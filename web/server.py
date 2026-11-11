@@ -151,6 +151,14 @@ AVAILABLE_SKILLS = [
         "starter_prompt": "Karakter hareketleri becerisini devreye al; senaryoyu yazarken her sahne için karakterin insani beden dilini ve fiziksel eylemini (walk, clutch_head, rub_eyes, pray_hands, secde vb.) ayrıntılı kurgula."
     },
     {
+        "id": "veo_video_generator",
+        "name": "Veo 3 AI Video Üretici",
+        "icon": "video",
+        "badge": "Veo 3 + Ses",
+        "description": "Veo 3 ve 136'lık API anahtar havuzu ile 10'ar saniyelik sinematik 9:16 dikey videolar üretir, Turso Derviş (#0001) seslendirmesiyle birleştirir.",
+        "starter_prompt": "Veo 3 AI Video Üretici becerisini devreye al; 136'lık API anahtar havuzu rotasyonuyla 10'ar saniyelik sinematik sahneler ve Derviş ses senkronizasyonu içeren eksiksiz bir tefekkür filmi kurgula."
+    },
+    {
         "id": "tefekkur",
         "name": "İslami Tefekkür & İlim",
         "icon": "book-open",
