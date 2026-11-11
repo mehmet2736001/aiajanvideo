@@ -154,15 +154,16 @@ class StudioOrchestrator:
         voice_id: Optional[str] = None,
         animation_style: str = "2d_canvas",
         character_actions: Optional[List[str]] = None,
+        scene_types: Optional[List[str]] = None,
     ) -> dict:
         try:
-            return self._produce(project_slug, title, lines, category, comp_id, voice_id, animation_style, character_actions)
+            return self._produce(project_slug, title, lines, category, comp_id, voice_id, animation_style, character_actions, scene_types)
         except Exception as e:  # tracker'ı her durumda hataya çek
             tracker.fail(str(e))
             print(f"   ✗ Üretim hatası: {e}")
             return {"status": "error", "error": str(e)}
 
-    def _produce(self, project_slug, title, lines, category, comp_id, voice_id, animation_style: str = "2d_canvas", character_actions: Optional[List[str]] = None) -> dict:
+    def _produce(self, project_slug, title, lines, category, comp_id, voice_id, animation_style: str = "2d_canvas", character_actions: Optional[List[str]] = None, scene_types: Optional[List[str]] = None) -> dict:
         from core.vision_critic import generate_and_evaluate_pano
         from core.voice_pipeline import clean_for_speech, synthesize_and_align
 
@@ -209,13 +210,23 @@ class StudioOrchestrator:
         if target["generic"]:
             with open(voice_result["kelimeler_path"], "r", encoding="utf-8") as f:
                 words = json.load(f)
-            # Sahne bazlı karakter hareketlerini çözümle
+            # Sahne bazlı karakter hareketlerini ve kalabalık/tekil tipini çözümle
             final_actions = []
+            final_types = []
             for i, l in enumerate(lines):
                 if character_actions and i < len(character_actions) and character_actions[i]:
                     final_actions.append(character_actions[i])
                 else:
                     final_actions.append(infer_character_action(l))
+
+                if scene_types and i < len(scene_types) and scene_types[i]:
+                    final_types.append(scene_types[i])
+                else:
+                    l_low = l.lower()
+                    if any(k in l_low for k in ["insanlar", "kalabalık", "sokak", "şehir", "dünya", "herkes", "telaş", "koşuştur", "çarşı", "meydan"]):
+                        final_types.append("crowd")
+                    else:
+                        final_types.append("solitary")
 
             props = {
                 "slug": project_slug,
@@ -224,6 +235,7 @@ class StudioOrchestrator:
                 "audioDurationSec": duration,
                 "animationStyle": animation_style or "2d_canvas",
                 "characterActions": final_actions,
+                "sceneTypes": final_types,
             }
             props_file = os.path.join(proj_dir, "props.json")
             atomic_write_json(props_file, props)

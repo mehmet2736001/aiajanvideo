@@ -27,6 +27,7 @@ export type TefekkurProps = {
   audioDurationSec?: number;
   animationStyle?: '2d_canvas' | '3d_motion' | '3d_character';
   characterActions?: RigAction[];
+  sceneTypes?: ('crowd' | 'solitary')[];
 };
 
 export const TAIL_SEC = 1.2;
@@ -619,12 +620,16 @@ const SceneVisualClay: React.FC<{
   frame: number;
   fps: number;
   overrideAction?: RigAction;
-}> = ({ sceneIdx, localFrame, sceneDurationFrames, frame, fps, overrideAction }) => {
+  overrideSceneType?: 'crowd' | 'solitary';
+}> = ({ sceneIdx, localFrame, sceneDurationFrames, frame, fps, overrideAction, overrideSceneType }) => {
   const m = sceneIdx % 12;
   const t = frame / fps;
 
   const bgFile = BG_FILES[m] || BG_FILES[0];
   const action = overrideAction || SCENE_RIG_ACTIONS[m] || 'idle_stand';
+
+  // Kalabalık sahnesi mi yoksa tekil tefekkür sahnesi mi?
+  const isCrowd = overrideSceneType === 'crowd' || (!overrideSceneType && (m === 2 || m === 3 || m === 4));
 
   // Yürüyüş ve kamera ilerlemesi
   const walkProgress = interpolate(localFrame, [0, sceneDurationFrames], [0, 1], {
@@ -632,10 +637,16 @@ const SceneVisualClay: React.FC<{
     extrapolateRight: 'clamp',
   });
 
-  const zoomScale = interpolate(localFrame, [0, sceneDurationFrames], [1.0, 1.05], {
+  // Eased Sinematik Kamera Dolly Yakınlaşması (1.0 -> 1.10 yumuşak eğri)
+  const zoomScale = interpolate(localFrame, [0, sceneDurationFrames], [1.0, 1.10], {
+    easing: Easing.bezier(0.22, 1, 0.36, 1),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+
+  // Canlı El Kamerası Mikro Salınımı (Cinematic Handheld Organic Drift)
+  const camDriftX = Math.sin(t * 1.1) * 6 + Math.cos(t * 2.3) * 3;
+  const camDriftY = Math.cos(t * 0.9) * 5 + Math.sin(t * 1.8) * 2.5;
 
   // Pozisyon ve parlama rengi
   let charX = 540;
@@ -655,27 +666,36 @@ const SceneVisualClay: React.FC<{
   }
 
   return (
-    <AbsoluteFill>
-      {/* 1. KATMAN: SİNEMATİK ARKA PLAN GÖRSELİ */}
-      <AbsoluteFill style={{ overflow: 'hidden' }}>
-        <Img
-          src={staticFile(`backgrounds/${bgFile}`)}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            transform: `scale(${zoomScale})`,
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'radial-gradient(circle at center, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.52) 100%)',
-          }}
-        />
-      </AbsoluteFill>
+    <AbsoluteFill style={{ overflow: 'hidden' }}>
+      {/* 2.5D SİNEMATİK KAMERA TAŞIYICI (ARKA PLAN + ATMOSFER + KARAKTER BİRLİKTE HAREKET EDER) */}
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          position: 'absolute',
+          transform: `scale(${zoomScale}) translate(${camDriftX}px, ${camDriftY}px)`,
+          transformOrigin: '540px 1250px',
+        }}
+      >
+        {/* 1. KATMAN: SİNEMATİK BÜTÜNLEŞİK SAHNE GÖRSELİ */}
+        <AbsoluteFill style={{ overflow: 'hidden' }}>
+          <Img
+            src={staticFile(`backgrounds/${bgFile}`)}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background:
+                'radial-gradient(circle at center, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.48) 100%)',
+            }}
+          />
+        </AbsoluteFill>
 
       {/* 2. KATMAN: ARKA PLANLA UYUMLU DİNAMİK CANVAS VE SVG EFEKTLERİ */}
       <AbsoluteFill style={{ pointerEvents: 'none' }}>
@@ -893,17 +913,45 @@ const SceneVisualClay: React.FC<{
         </svg>
       </AbsoluteFill>
 
-      {/* 3. KATMAN: İSKELETLİ (RIGGED) 3D VİNİL KARAKTER MOTORU (GERÇEK ADIM ATMA & KOL HAREKETLERİ) */}
-      <RiggedClayCharacter
-        action={action}
-        x={charX}
-        y={charY}
-        scale={1.08}
-        time={t}
-        walkProgress={walkProgress}
-        walkSpeed={7.5}
-        glowColor={glowColor}
-      />
+      {/* 3. KATMAN: İSKELETLİ (RIGGED) 3D VİNİL KARAKTER MOTORU */}
+      {isCrowd ? (
+        <>
+          {/* Arka Plan Derinlik Katmanı (Kaldırımlarda ve Derinlikte Yürüyen Vinil Karakterler) */}
+          <div style={{ filter: 'blur(1.0px) brightness(0.88)' }}>
+            {/* Sol Kaldırım Figürleri */}
+            <RiggedClayCharacter action="walk_slow" x={160} y={1270} scale={0.58} time={t + 0.4} walkProgress={(walkProgress + 0.35) % 1} mirror={false} />
+            <RiggedClayCharacter action="phone" x={290} y={1285} scale={0.62} time={t + 1.2} walkProgress={(walkProgress + 0.15) % 1} mirror={true} />
+            {/* Sağ Kaldırım Figürleri */}
+            <RiggedClayCharacter action="walk" x={790} y={1280} scale={0.62} time={t + 0.9} walkProgress={(walkProgress + 0.55) % 1} mirror={true} />
+            <RiggedClayCharacter action="walk" x={930} y={1265} scale={0.56} time={t + 1.6} walkProgress={(walkProgress + 0.25) % 1} mirror={false} />
+          </div>
+
+          {/* Orta Plan Odak Karakteri (Ana Kahraman) */}
+          <RiggedClayCharacter
+            action={action}
+            x={charX}
+            y={charY}
+            scale={1.08}
+            time={t}
+            walkProgress={walkProgress}
+            walkSpeed={7.5}
+            glowColor={glowColor}
+          />
+        </>
+      ) : (
+        /* Tekil Tefekkür & Huşu Modu */
+        <RiggedClayCharacter
+          action={action}
+          x={charX}
+          y={charY}
+          scale={1.08}
+          time={t}
+          walkProgress={walkProgress}
+          walkSpeed={7.5}
+          glowColor={glowColor}
+        />
+      )}
+      </div>
     </AbsoluteFill>
   );
 };
@@ -915,6 +963,7 @@ export const TefekkurVideo: React.FC<TefekkurProps> = ({
   words,
   animationStyle = '2d_canvas',
   characterActions,
+  sceneTypes,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -1028,6 +1077,7 @@ export const TefekkurVideo: React.FC<TefekkurProps> = ({
                   frame={frame}
                   fps={fps}
                   overrideAction={characterActions && characterActions[idx] ? characterActions[idx] : undefined}
+                  overrideSceneType={sceneTypes && sceneTypes[idx] ? sceneTypes[idx] : undefined}
                 />
               ) : animationStyle === '3d_motion' ? (
                 <SceneVisual3D

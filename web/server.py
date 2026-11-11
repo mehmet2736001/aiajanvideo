@@ -499,6 +499,7 @@ class ProduceRequest(BaseModel):
     voice_id: Optional[str] = None
     animation_style: Optional[str] = "2d_canvas"
     character_actions: Optional[List[str]] = None
+    scene_types: Optional[List[str]] = None
 
 
 @app.post("/api/produce")
@@ -523,6 +524,7 @@ def produce_video(req: ProduceRequest):
             voice_id=chosen_voice,
             animation_style=req.animation_style or "2d_canvas",
             character_actions=req.character_actions,
+            scene_types=req.scene_types,
         )
     finally:
         _produce_lock.release()
