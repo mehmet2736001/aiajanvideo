@@ -143,6 +143,14 @@ AVAILABLE_SKILLS = [
         "starter_prompt": "3D Clay Karakter Animasyon mimarisiyle; uykudan uyanış, panik, göğe bakış, batıdan doğan güneş, tövbe gözyaşları ve secde sahneleri içeren 12 sahnelik derin bir ibret filmi kurgula."
     },
     {
+        "id": "karakter_hareketleri",
+        "name": "Karakter Hareketleri Rejisi",
+        "icon": "activity",
+        "badge": "İnsani Kinematik",
+        "description": "Yürüyüş (walk), iki elle başı sıkıştırma (clutch_head), göz ovuşturma (rub_eyes), dua, secde ve tövbe beden dili rejisi.",
+        "starter_prompt": "Karakter hareketleri becerisini devreye al; senaryoyu yazarken her sahne için karakterin insani beden dilini ve fiziksel eylemini (walk, clutch_head, rub_eyes, pray_hands, secde vb.) ayrıntılı kurgula."
+    },
+    {
         "id": "tefekkur",
         "name": "İslami Tefekkür & İlim",
         "icon": "book-open",
@@ -490,6 +498,7 @@ class ProduceRequest(BaseModel):
     category: Optional[str] = "İslami Tefekkür"
     voice_id: Optional[str] = None
     animation_style: Optional[str] = "2d_canvas"
+    character_actions: Optional[List[str]] = None
 
 
 @app.post("/api/produce")
@@ -513,6 +522,7 @@ def produce_video(req: ProduceRequest):
             category=req.category,
             voice_id=chosen_voice,
             animation_style=req.animation_style or "2d_canvas",
+            character_actions=req.character_actions,
         )
     finally:
         _produce_lock.release()

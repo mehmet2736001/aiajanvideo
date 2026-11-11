@@ -96,6 +96,36 @@ def _render(entry: str, composition: str, out_path: str, props_file: Optional[st
         raise ProductionError("Render bitti ama çıktı dosyası oluşmadı.")
 
 
+def infer_character_action(line: str) -> str:
+    """Metindeki anahtar kelimelere göre en uygun insani beden dili eylemini türetir."""
+    l = line.lower()
+    if any(k in l for k in ["secde", "seccade", "alın", "namaz", "en yakın", "toprak", "teslimiyet"]):
+        return "secde"
+    if any(k in l for k in ["tövbe", "nedamet", "gözyaşı", "ağla", "diz çök", "kırık", "mahcup"]):
+        return "kneel_repentance"
+    if any(k in l for k in ["dua", "yalvar", "münacat", "niyaz", "ya rab", "allah'ım", "elleri"]):
+        return "pray_hands"
+    if any(k in l for k in ["baş", "sıkış", "keder", "pişman", "feryat", "çaresiz", "daral", "kor"]):
+        return "clutch_head"
+    if any(k in l for k in ["göz", "uyan", "sabah", "rüya", "gaflet", "kalk"]):
+        return "rub_eyes"
+    if any(k in l for k in ["şok", "dehşet", "korku", "titre", "ağız", "kıyamet", "siren", "panik"]):
+        return "cover_mouth"
+    if any(k in l for k in ["perde", "uzan", "pencere", "kapı", "dokun", "arala"]):
+        return "reach"
+    if any(k in l for k in ["sema", "gökyüzü", "yıldız", "kâinat", "ufuk", "güneş", "hayran", "nizam"]):
+        return "look_up_awe"
+    if any(k in l for k in ["boyun", "mahzun", "eğil", "yalnız", "aciz"]):
+        return "bow_head"
+    if any(k in l for k in ["şükür", "kurtuluş", "el salla", "tebessüm", "nur", "ferah", "aydınlık"]):
+        return "wave_gratitude"
+    if any(k in l for k in ["yürü", "adım", "yol", "sokak", "koş"]):
+        return "walk"
+    if any(k in l for k in ["tefekkür", "düşün", "ağır", "sessiz", "zaman", "akıp"]):
+        return "walk_slow"
+    return "walk"
+
+
 class StudioOrchestrator:
     """Fikirden nihai 30 FPS 1080x1920 MP4 videoya kadar tüm süreci yürütür."""
 
@@ -123,15 +153,16 @@ class StudioOrchestrator:
         comp_id: Optional[str] = None,
         voice_id: Optional[str] = None,
         animation_style: str = "2d_canvas",
+        character_actions: Optional[List[str]] = None,
     ) -> dict:
         try:
-            return self._produce(project_slug, title, lines, category, comp_id, voice_id, animation_style)
+            return self._produce(project_slug, title, lines, category, comp_id, voice_id, animation_style, character_actions)
         except Exception as e:  # tracker'ı her durumda hataya çek
             tracker.fail(str(e))
             print(f"   ✗ Üretim hatası: {e}")
             return {"status": "error", "error": str(e)}
 
-    def _produce(self, project_slug, title, lines, category, comp_id, voice_id, animation_style: str = "2d_canvas") -> dict:
+    def _produce(self, project_slug, title, lines, category, comp_id, voice_id, animation_style: str = "2d_canvas", character_actions: Optional[List[str]] = None) -> dict:
         from core.vision_critic import generate_and_evaluate_pano
         from core.voice_pipeline import clean_for_speech, synthesize_and_align
 
@@ -178,7 +209,22 @@ class StudioOrchestrator:
         if target["generic"]:
             with open(voice_result["kelimeler_path"], "r", encoding="utf-8") as f:
                 words = json.load(f)
-            props = {"slug": project_slug, "title": title, "words": words, "audioDurationSec": duration, "animationStyle": animation_style or "2d_canvas"}
+            # Sahne bazlı karakter hareketlerini çözümle
+            final_actions = []
+            for i, l in enumerate(lines):
+                if character_actions and i < len(character_actions) and character_actions[i]:
+                    final_actions.append(character_actions[i])
+                else:
+                    final_actions.append(infer_character_action(l))
+
+            props = {
+                "slug": project_slug,
+                "title": title,
+                "words": words,
+                "audioDurationSec": duration,
+                "animationStyle": animation_style or "2d_canvas",
+                "characterActions": final_actions,
+            }
             props_file = os.path.join(proj_dir, "props.json")
             atomic_write_json(props_file, props)
         _render(target["entry"], target["composition"], final_mp4, props_file)

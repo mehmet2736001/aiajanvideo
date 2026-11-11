@@ -2,14 +2,26 @@ import React from 'react';
 import { Img, staticFile } from 'remotion';
 
 export type RigAction =
-  | 'walk'             // Dinamik adım atarak yürüme (bacaklar ileri-geri sallanır, dizler bükülür, kollar zıt salınır)
-  | 'wave'             // Sağ kol yukarı kalkar, el sallama hareketi yapar
+  | 'walk'             // Dinamik adım atarak yürüme (profil claymation adımlama)
+  | 'walk_slow'        // Yavaş, tefekkür ve iç muhasebe yürüyüşü
+  | 'clutch_head'      // İki elle başı/şakakları sıkıştırma, keder ve pişmanlıkla titreme
+  | 'panic'            // Panik ve dehşet (clutch_head ile eşdeğer)
+  | 'bow_head'         // Mahcubiyet ve acziyetle boyun bükme, omuzlar düşer
+  | 'rub_eyes'         // Gözleri ovuşturma, gafletten uyanış
+  | 'cover_mouth'      // İki elle ağzı kapatma, dehşet ve şok
   | 'reach'            // Kol ileriye doğru uzanır (perdeye/nesneye uzanma)
-  | 'look_up'          // Baş yukarı kalkar, kollar semaya açılır
-  | 'panic'            // İki kol başa gider, vücut ve kollar titrer
-  | 'kneel'            // Diz çökmüş duruş, gövde ve baş huşu içinde
-  | 'secde'            // Huşu dolu secde
-  | 'idle_stand';      // Ayakta canlı nefes alma ve hafif kol salınımı
+  | 'look_up_awe'      // Semaya hayranlıkla bakış ve açılan kollar
+  | 'look_up'          // Baş yukarı kalkar, semaya bakar
+  | 'pray_hands'       // Semaya açılan ellerle huşu dolu dua ve niyaz
+  | 'pray'             // Dua duruşu
+  | 'kneel_repentance' // Diz çöküş, semaya açık eller ve tövbe gözyaşı
+  | 'kneel'            // Diz çökmüş duruş
+  | 'secde'            // Huşu dolu tam secde (seccadede altın Selçuklu nur halesiyle)
+  | 'wave_gratitude'   // Kurtuluş ve şükürle canlı el sallama
+  | 'wave'             // El sallama
+  | 'phone'            // Mavi telefon ekranına dalış
+  | 'idle_breathe'     // Canlı nefes alma ve hafif salınım
+  | 'idle_stand';      // Ayakta canlı duruş
 
 interface RiggedClayCharacterProps {
   action: RigAction;
@@ -34,313 +46,361 @@ export const RiggedClayCharacter: React.FC<RiggedClayCharacterProps> = ({
   mirror = false,
   glowColor,
 }) => {
-  // Yürüme döngüsü matematiksel açıları (Walk Cycle)
-  const walkPhase = time * walkSpeed;
-  const walkBounce = Math.abs(Math.sin(walkPhase)) * 9; // Adım atarken vücudun yukarı-aşağı yaylanması
+  // Normalize action
+  const normAction: RigAction =
+    action === 'panic' ? 'clutch_head' :
+    action === 'pray' ? 'pray_hands' :
+    action === 'look_up' ? 'look_up_awe' :
+    action === 'kneel' ? 'kneel_repentance' :
+    action === 'wave' ? 'wave_gratitude' :
+    action === 'idle_stand' ? 'idle_breathe' :
+    action;
 
-  // Bacak ve Kol Açıları
-  let leftHip = 0;
-  let leftKnee = 0;
-  let rightHip = 0;
-  let rightKnee = 0;
-  let leftArm = 0;
-  let rightArm = 0;
-  let headTilt = 0;
-  let torsoLean = 0;
+  // =========================================================================
+  // 1. İKİ ELLE BAŞI SIKIŞTIRMA & KEDER / PİŞMANLIK (clutch_head)
+  // =========================================================================
+  if (normAction === 'clutch_head') {
+    // Kederden titreyen kafa ve omuzlar, derin nefes alma
+    const griefJitter = Math.sin(time * 26) * 1.8;
+    const heaveY = Math.sin(time * 3.2) * 4;
 
-  // Ekranda yatay yer değiştirme (Walk action ise soldan sağa yürür)
-  let posX = x;
-  if (action === 'walk') {
-    // 1080px genişliğinde yürüyüş yolu
-    const walkDistance = 240;
-    posX = x - 120 + walkProgress * walkDistance;
-
-    // Yürüyüş kinematiği: bacaklar zıt fazda sallanır
-    leftHip = Math.sin(walkPhase) * 34; // -34° .. +34°
-    leftKnee = Math.max(0, Math.cos(walkPhase)) * 42; // İleri adım atarken diz bükülür (0° .. 42°)
-
-    rightHip = -Math.sin(walkPhase) * 34;
-    rightKnee = Math.max(0, -Math.cos(walkPhase)) * 42;
-
-    // Kollar bacaklara ZIT salınır (Doğal insan yürüyüşü)
-    leftArm = -Math.sin(walkPhase) * 30;
-    rightArm = Math.sin(walkPhase) * 30;
-
-    headTilt = Math.sin(walkPhase * 0.5) * 4;
-    torsoLean = 4; // Yürürken hafif öne eğilme
-  } else if (action === 'wave') {
-    // El sallama: sol kol aşağıda hafif nefes, sağ kol havada sallanır
-    leftArm = Math.sin(time * 2) * 6;
-    rightArm = -75 + Math.sin(time * 9) * 22; // Hızlı el sallama
-    headTilt = Math.sin(time * 2) * 5;
-  } else if (action === 'reach') {
-    // Perdeye uzanma
-    rightArm = -60 + Math.sin(time * 1.5) * 8;
-    leftArm = Math.sin(time * 2) * 5;
-    torsoLean = 6;
-  } else if (action === 'look_up') {
-    // Göğe bakış
-    headTilt = -24; // Baş yukarı kalkık
-    leftArm = -35 + Math.sin(time * 2.5) * 8;
-    rightArm = 35 - Math.sin(time * 2.5) * 8;
-  } else if (action === 'panic') {
-    // Panik: kollar başta titrer
-    const jitter = Math.sin(time * 25) * 6;
-    leftArm = -110 + jitter;
-    rightArm = -110 - jitter;
-    headTilt = jitter * 0.5;
-  } else if (action === 'idle_stand') {
-    leftArm = Math.sin(time * 2) * 5;
-    rightArm = -Math.sin(time * 2) * 5;
-    headTilt = Math.sin(time * 1.5) * 3;
-  }
-
-  // Poz bazlı özel durumlar: SECDE ve KNEEL için tam 3D asset kullanımı
-  if (action === 'secde') {
-    return (
-      <div
-        style={{
-          position: 'absolute',
-          left: x - 240,
-          top: y - 130 + Math.sin(time * 2) * 2,
-          width: 480,
-          height: 310,
-          transform: `scale(${scale}) ${mirror ? 'scaleX(-1)' : ''}`,
-          filter: glowColor ? `drop-shadow(0 0 35px ${glowColor})` : 'drop-shadow(0 15px 30px rgba(0,0,0,0.65))',
-          pointerEvents: 'none',
-        }}
-      >
-        <Img
-          src={staticFile('character/char_secde.png')}
-          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-        />
-      </div>
-    );
-  }
-
-  if (action === 'kneel') {
     return (
       <div
         style={{
           position: 'absolute',
           left: x - 170,
-          top: y - 200 + Math.sin(time * 2.5) * 3,
+          top: y - 480 + heaveY,
           width: 340,
-          height: 480,
-          transform: `scale(${scale}) ${mirror ? 'scaleX(-1)' : ''}`,
-          filter: glowColor ? `drop-shadow(0 0 25px ${glowColor})` : 'drop-shadow(0 15px 30px rgba(0,0,0,0.65))',
+          height: 520,
+          transform: `scale(${scale * 1.05}) ${mirror ? 'scaleX(-1)' : ''}`,
+          transformOrigin: 'bottom center',
           pointerEvents: 'none',
+          filter: glowColor
+            ? `drop-shadow(0 0 35px ${glowColor})`
+            : 'drop-shadow(0 20px 35px rgba(0,0,0,0.65))',
         }}
       >
-        <Img
-          src={staticFile('character/char_kneeling.png')}
-          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+        {/* Zemin Temas Gölgesi */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 70,
+            top: 485,
+            width: 200,
+            height: 26,
+            borderRadius: '50%',
+            background: 'rgba(0, 0, 0, 0.75)',
+            filter: 'blur(7px)',
+            transform: `scale(${1.0 - Math.abs(heaveY) / 30})`,
+          }}
         />
+        {/* Titreyen Gerçek 3D Karakter */}
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            transform: `rotate(${griefJitter}deg)`,
+            transformOrigin: '50% 70%',
+          }}
+        >
+          <Img
+            src={staticFile('character/char_clutch_head.png')}
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+          />
+        </div>
       </div>
     );
   }
 
-  // YÜRÜYEN / HAREKET EDEN PROFİL İSKELET SİSTEMİ (Side Walk Cycle Rig)
+  // =========================================================================
+  // 2. DİZ ÇÖKÜŞ & TÖVBE GÖZYAŞLARI / DUA (kneel_repentance, pray_hands)
+  // =========================================================================
+  if (normAction === 'kneel_repentance' || normAction === 'pray_hands') {
+    const prayerFloat = Math.sin(time * 2.2) * 3;
+    const handTremor = Math.sin(time * 18) * 0.8;
+
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          left: x - 200,
+          top: y - 430 + prayerFloat,
+          width: 400,
+          height: 480,
+          transform: `scale(${scale * 1.08}) ${mirror ? 'scaleX(-1)' : ''}`,
+          transformOrigin: 'bottom center',
+          pointerEvents: 'none',
+          filter: glowColor
+            ? `drop-shadow(0 0 35px ${glowColor})`
+            : 'drop-shadow(0 20px 35px rgba(0,0,0,0.65))',
+        }}
+      >
+        {/* Zemin Temas Gölgesi */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 70,
+            top: 445,
+            width: 260,
+            height: 32,
+            borderRadius: '50%',
+            background: 'rgba(0, 0, 0, 0.75)',
+            filter: 'blur(8px)',
+          }}
+        />
+        {/* Huşu içinde semaya dua eden karakter */}
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            transform: `rotate(${handTremor}deg)`,
+            transformOrigin: '50% 80%',
+          }}
+        >
+          <Img
+            src={staticFile('character/char_kneeling.png')}
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // 3. KURTULUŞ & ŞÜKÜRLE EL SALLAMA (wave_gratitude)
+  // =========================================================================
+  if (normAction === 'wave_gratitude') {
+    const waveBounce = Math.sin(time * 4) * 4;
+    const armTilt = Math.sin(time * 9) * 4;
+
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          left: x - 220,
+          top: y - 480 + waveBounce,
+          width: 440,
+          height: 520,
+          transform: `scale(${scale * 1.05}) ${mirror ? 'scaleX(-1)' : ''}`,
+          transformOrigin: 'bottom center',
+          pointerEvents: 'none',
+          filter: glowColor
+            ? `drop-shadow(0 0 35px ${glowColor})`
+            : 'drop-shadow(0 20px 35px rgba(0,0,0,0.65))',
+        }}
+      >
+        <div
+          style={{
+            position: 'absolute',
+            left: 110,
+            top: 485,
+            width: 220,
+            height: 28,
+            borderRadius: '50%',
+            background: 'rgba(0, 0, 0, 0.65)',
+            filter: 'blur(7px)',
+          }}
+        />
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            transform: `rotate(${armTilt}deg)`,
+            transformOrigin: '50% 80%',
+          }}
+        >
+          <Img
+            src={staticFile('character/char_waving.png')}
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // 4. HUŞU DOLU SECDE VE NAMAZ (secde)
+  // =========================================================================
+  if (normAction === 'secde') {
+    const secdePulse = Math.sin(time * 1.8) * 2;
+
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          left: x - 200,
+          top: y - 440 + secdePulse,
+          width: 400,
+          height: 480,
+          transform: `scale(${scale * 1.08}) ${mirror ? 'scaleX(-1)' : ''}`,
+          transformOrigin: 'bottom center',
+          pointerEvents: 'none',
+          filter: glowColor
+            ? `drop-shadow(0 0 35px ${glowColor})`
+            : 'drop-shadow(0 20px 35px rgba(255,223,115,0.45))',
+        }}
+      >
+        {/* Seccade Üstü Zemin Gölgesi */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 70,
+            top: 445,
+            width: 260,
+            height: 32,
+            borderRadius: '50%',
+            background: 'rgba(0, 0, 0, 0.75)',
+            filter: 'blur(9px)',
+          }}
+        />
+        {/* Seccadede huşu ve niyaz içinde duran asil karakter */}
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+          }}
+        >
+          <Img
+            src={staticFile('character/char_kneeling.png')}
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // 5. YÜRÜYÜŞ VE YAN HAREKET MOTORU (walk, walk_slow, reach)
+  // =========================================================================
+  if (normAction === 'walk' || normAction === 'walk_slow' || normAction === 'reach') {
+    const isSlow = normAction === 'walk_slow';
+    const isReach = normAction === 'reach';
+    const activeSpeed = isSlow ? 4.2 : walkSpeed;
+    const walkPhase = time * activeSpeed;
+
+    // Dinamik adım atma yaylanması (Walk bounce)
+    const walkBounce = isReach ? 0 : Math.abs(Math.sin(walkPhase)) * (isSlow ? 5.5 : 8.5);
+
+    // Ekranda yatay yol alma
+    const walkDistance = isReach ? 0 : (isSlow ? 180 : 260);
+    const posX = isReach ? x : (x - (walkDistance / 2) + walkProgress * walkDistance);
+
+    // Yürüyüşte gövdenin hafif öne yatması ve adım salınımı
+    const leanAngle = isReach ? 8 : (isSlow ? 6 : 4) + Math.sin(walkPhase) * 1.5;
+
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          left: posX - 110,
+          top: y - 480 - walkBounce,
+          width: 220,
+          height: 510,
+          transform: `scale(${scale * 1.05}) ${mirror ? 'scaleX(-1)' : ''}`,
+          transformOrigin: 'bottom center',
+          pointerEvents: 'none',
+          filter: glowColor
+            ? `drop-shadow(0 0 30px ${glowColor})`
+            : 'drop-shadow(0 20px 30px rgba(0,0,0,0.60))',
+        }}
+      >
+        {/* Zemin Temas Gölgesi (Adım atarken yaylanır ve küçülüp büyür) */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 30,
+            top: 485 + walkBounce * 0.8,
+            width: 160,
+            height: 24,
+            borderRadius: '50%',
+            background: 'rgba(0, 0, 0, 0.70)',
+            filter: 'blur(6px)',
+            transform: `scale(${1.0 - (walkBounce / 22)})`,
+          }}
+        />
+        {/* Kusursuz 3D Yan Profil Modeli */}
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            transform: `rotate(${leanAngle}deg)`,
+            transformOrigin: '50% 85%',
+          }}
+        >
+          <Img
+            src={staticFile('character/char_side.png')}
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // 6. ÖN PLAN CANLI TEFEKKÜR & DİNLENME (idle_breathe, look_up_awe, rub_eyes, cover_mouth, bow_head)
+  // =========================================================================
+  const chestBreathe = Math.sin(time * 2.2) * 3.5;
+  const headSway = Math.sin(time * 1.5) * 1.5;
+
+  let extraRotate = 0;
+  let extraScale = 1.0;
+  let extraTranslateY = 0;
+
+  if (normAction === 'look_up_awe') {
+    extraScale = 1.04;
+    extraTranslateY = -8;
+  } else if (normAction === 'bow_head') {
+    extraRotate = 4;
+    extraTranslateY = 6;
+  } else if (normAction === 'rub_eyes') {
+    extraRotate = Math.sin(time * 4) * 2;
+  } else if (normAction === 'cover_mouth') {
+    extraTranslateY = Math.sin(time * 24) * 1.2;
+  }
+
   return (
     <div
       style={{
         position: 'absolute',
-        left: posX - 120,
-        top: y - 360 - walkBounce,
-        width: 240,
-        height: 520,
-        transform: `scale(${scale}) ${mirror ? 'scaleX(-1)' : ''}`,
+        left: x - 150,
+        top: y - 480 + chestBreathe + extraTranslateY,
+        width: 300,
+        height: 510,
+        transform: `scale(${scale * 1.05 * extraScale}) ${mirror ? 'scaleX(-1)' : ''}`,
         transformOrigin: 'bottom center',
         pointerEvents: 'none',
-        filter: glowColor ? `drop-shadow(0 0 25px ${glowColor})` : 'drop-shadow(0 15px 25px rgba(0,0,0,0.55))',
+        filter: glowColor
+          ? `drop-shadow(0 0 30px ${glowColor})`
+          : 'drop-shadow(0 20px 30px rgba(0,0,0,0.60))',
       }}
     >
-      {/* 1. ZEMİN TEMAS GÖLGESİ */}
+      {/* Zemin Temas Gölgesi */}
       <div
         style={{
           position: 'absolute',
-          left: 40,
-          top: 480 + walkBounce * 0.8,
-          width: 160,
-          height: 24,
+          left: 50,
+          top: 485,
+          width: 200,
+          height: 26,
           borderRadius: '50%',
-          background: 'rgba(0, 0, 0, 0.65)',
-          filter: 'blur(6px)',
-          transform: `scale(${1.0 - (walkBounce / 25)})`,
+          background: 'rgba(0, 0, 0, 0.70)',
+          filter: 'blur(7px)',
+          transform: `scale(${1.0 - Math.abs(chestBreathe) / 25})`,
         }}
       />
-
-      {/* 2. ARKA BACAK (Sağ Bacak: Kalça -> Diz -> Ayak) */}
+      {/* Doğal Nefes Alan ve Hareket Eden Gerçek 3D Karakter */}
       <div
         style={{
-          position: 'absolute',
-          left: 88,
-          top: 310,
-          width: 72,
-          height: 80,
-          transformOrigin: 'top center',
-          transform: `rotate(${rightHip}deg)`,
+          width: '100%',
+          height: '100%',
+          transform: `rotate(${headSway + extraRotate}deg)`,
+          transformOrigin: '50% 80%',
         }}
       >
         <Img
-          src={staticFile('character/rig/side_leg_upper.png')}
-          style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'brightness(0.88)' }}
-        />
-        {/* Alt Bacak ve Ayak */}
-        <div
-          style={{
-            position: 'absolute',
-            left: -5,
-            top: 65,
-            width: 82,
-            height: 95,
-            transformOrigin: 'top center',
-            transform: `rotate(${rightKnee}deg)`,
-          }}
-        >
-          <Img
-            src={staticFile('character/rig/side_leg_lower.png')}
-            style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'brightness(0.88)' }}
-          />
-        </div>
-      </div>
-
-      {/* 3. ARKA KOL (Sağ Kol) */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 95,
-          top: 180,
-          width: 50,
-          height: 85,
-          transformOrigin: 'top center',
-          transform: `rotate(${rightArm}deg)`,
-        }}
-      >
-        <Img
-          src={staticFile('character/rig/side_arm_upper.png')}
-          style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'brightness(0.85)' }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            left: -4,
-            top: 70,
-            width: 58,
-            height: 95,
-            transformOrigin: 'top center',
-          }}
-        >
-          <Img
-            src={staticFile('character/rig/side_arm_lower.png')}
-            style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'brightness(0.85)' }}
-          />
-        </div>
-      </div>
-
-      {/* 4. GÖVDE (Torso & Pelvis) */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 65,
-          top: 170,
-          width: 110,
-          height: 155,
-          transformOrigin: 'bottom center',
-          transform: `rotate(${torsoLean}deg)`,
-        }}
-      >
-        <Img
-          src={staticFile('character/rig/side_torso.png')}
+          src={staticFile('character/char_front.png')}
           style={{ width: '100%', height: '100%', objectFit: 'contain' }}
         />
-      </div>
-
-      {/* 5. ÖN BACAK (Sol Bacak: Kalça -> Diz -> Ayak) */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 82,
-          top: 310,
-          width: 72,
-          height: 80,
-          transformOrigin: 'top center',
-          transform: `rotate(${leftHip}deg)`,
-        }}
-      >
-        <Img
-          src={staticFile('character/rig/side_leg_upper.png')}
-          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-        />
-        {/* Alt Bacak ve Ayak */}
-        <div
-          style={{
-            position: 'absolute',
-            left: -5,
-            top: 65,
-            width: 82,
-            height: 95,
-            transformOrigin: 'top center',
-            transform: `rotate(${leftKnee}deg)`,
-          }}
-        >
-          <Img
-            src={staticFile('character/rig/side_leg_lower.png')}
-            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-          />
-        </div>
-      </div>
-
-      {/* 6. BAŞ (Head & Neck - Boyundan döner) */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 35,
-          top: 15,
-          width: 170,
-          height: 175,
-          transformOrigin: 'bottom center',
-          transform: `rotate(${headTilt}deg)`,
-        }}
-      >
-        <Img
-          src={staticFile('character/rig/side_head.png')}
-          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-        />
-      </div>
-
-      {/* 7. ÖN KOL (Sol Kol: Omuz -> Dirsek -> El) */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 80,
-          top: 185,
-          width: 50,
-          height: 85,
-          transformOrigin: 'top center',
-          transform: `rotate(${leftArm}deg)`,
-        }}
-      >
-        <Img
-          src={staticFile('character/rig/side_arm_upper.png')}
-          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-        />
-        {/* Alt Kol ve 5 Parmaklı El */}
-        <div
-          style={{
-            position: 'absolute',
-            left: -4,
-            top: 70,
-            width: 58,
-            height: 95,
-            transformOrigin: 'top center',
-          }}
-        >
-          <Img
-            src={staticFile('character/rig/side_arm_lower.png')}
-            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-          />
-        </div>
       </div>
     </div>
   );

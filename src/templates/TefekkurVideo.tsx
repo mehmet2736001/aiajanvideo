@@ -26,6 +26,7 @@ export type TefekkurProps = {
   words: Kelime[];
   audioDurationSec?: number;
   animationStyle?: '2d_canvas' | '3d_motion' | '3d_character';
+  characterActions?: RigAction[];
 };
 
 export const TAIL_SEC = 1.2;
@@ -617,12 +618,13 @@ const SceneVisualClay: React.FC<{
   sceneDurationFrames: number;
   frame: number;
   fps: number;
-}> = ({ sceneIdx, localFrame, sceneDurationFrames, frame, fps }) => {
+  overrideAction?: RigAction;
+}> = ({ sceneIdx, localFrame, sceneDurationFrames, frame, fps, overrideAction }) => {
   const m = sceneIdx % 12;
   const t = frame / fps;
 
   const bgFile = BG_FILES[m] || BG_FILES[0];
-  const action = SCENE_RIG_ACTIONS[m] || 'idle_stand';
+  const action = overrideAction || SCENE_RIG_ACTIONS[m] || 'idle_stand';
 
   // Yürüyüş ve kamera ilerlemesi
   const walkProgress = interpolate(localFrame, [0, sceneDurationFrames], [0, 1], {
@@ -912,6 +914,7 @@ export const TefekkurVideo: React.FC<TefekkurProps> = ({
   title,
   words,
   animationStyle = '2d_canvas',
+  characterActions,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -1024,6 +1027,7 @@ export const TefekkurVideo: React.FC<TefekkurProps> = ({
                   sceneDurationFrames={sceneDurationFrames}
                   frame={frame}
                   fps={fps}
+                  overrideAction={characterActions && characterActions[idx] ? characterActions[idx] : undefined}
                 />
               ) : animationStyle === '3d_motion' ? (
                 <SceneVisual3D

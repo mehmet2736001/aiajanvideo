@@ -2060,10 +2060,15 @@
                 </div>
               </div>
 
-              <div class="flex items-center space-x-1.5">
-                <span class="px-2 py-0.5 rounded-full ${suggestedStyle === '3d_motion' ? 'bg-purple-500/15 text-purple-300 border-purple-500/30' : 'bg-brand-500/15 text-brand-300 border-brand-500/30'} border text-[10px] font-mono">
-                  ${suggestedStyle === '3d_motion' ? '🟣 3D Stories' : '🔵 2D Canvas'}
+              <div class="flex items-center space-x-1.5 flex-wrap gap-y-1">
+                <span class="px-2 py-0.5 rounded-full ${suggestedStyle === '3d_character' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' : suggestedStyle === '3d_motion' ? 'bg-purple-500/15 text-purple-300 border-purple-500/30' : 'bg-brand-500/15 text-brand-300 border-brand-500/30'} border text-[10px] font-mono">
+                  ${suggestedStyle === '3d_character' ? '🟠 3D Clay Karakter' : suggestedStyle === '3d_motion' ? '🟣 3D Stories' : '🔵 2D Canvas'}
                 </span>
+                ${payload.character_actions && payload.character_actions.length > 0 ? `
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 text-[10px] font-mono">
+                    🎭 ${payload.character_actions.length} İnsani Hareket
+                  </span>
+                ` : ''}
                 <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono truncate max-w-[140px]" title="${voiceDisplay}">
                   ${voiceDisplay}
                 </span>
@@ -2247,7 +2252,8 @@
             title: title,
             lines: lines,
             voice_id: voice_id,
-            animation_style: finalStyle
+            animation_style: finalStyle,
+            character_actions: pkg.character_actions || []
           })
         });
         const result = await res.json();
