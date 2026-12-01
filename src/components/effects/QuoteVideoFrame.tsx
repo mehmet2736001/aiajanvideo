@@ -1,17 +1,33 @@
 import React from 'react';
 import { interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Video } from 'remotion';
 import { QuoteVideoItem } from '../../types';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 export interface QuoteVideoFrameProps {
   quoteVideos?: QuoteVideoItem[];
 }
 
+const resolveSafeQuoteVideoSrc = (rawUrl: unknown): string => {
+  if (typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.includes('\x00') || trimmed.includes('..')) return '';
+  if (/^(https?:|blob:|data:)/i.test(trimmed)) return trimmed;
+  const cleanPath = trimmed.replace(/^\/?(public\/)?/, '');
+  return staticFile(cleanPath);
+};
+
 export const QuoteVideoFrame: React.FC<QuoteVideoFrameProps> = ({ quoteVideos = [] }) => {
-  const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const rawCfg = useVideoConfig();
+  const fps = clamp(rawCfg.fps, 1, 120);
+  const width = Math.max(1, finiteOr(rawCfg.width, 1080));
+  const height = Math.max(1, finiteOr(rawCfg.height, 1920));
   const currentTimeSec = frame / fps;
 
-  if (!quoteVideos || quoteVideos.length === 0) return null;
+  const safeItems = Array.isArray(quoteVideos)
+    ? quoteVideos.filter((qv): qv is QuoteVideoItem => Boolean(qv && typeof qv === 'object'))
+    : [];
+  if (safeItems.length === 0) return null;
 
   return (
     <div
@@ -28,9 +44,11 @@ export const QuoteVideoFrame: React.FC<QuoteVideoFrameProps> = ({ quoteVideos = 
         justifyContent: 'center',
       }}
     >
-      {quoteVideos.map((qv) => {
-        const startSec = qv.timelineStart ?? 0;
-        const dur = qv.duration || Math.max(1, (qv.trimEnd || 6) - (qv.trimStart || 0));
+      {safeItems.map((qv) => {
+        const startSec = Math.max(0, finiteOr(qv.timelineStart, 0));
+        const rawTrimStart = Math.max(0, finiteOr(qv.trimStart, 0));
+        const rawTrimEnd = finiteOr(qv.trimEnd, rawTrimStart + 6);
+        const dur = Math.max(0.2, finiteOr(qv.duration, Math.max(1, rawTrimEnd - rawTrimStart)));
         const endSec = startSec + dur;
 
         if (currentTimeSec < startSec || currentTimeSec > endSec) {
@@ -38,70 +56,93 @@ export const QuoteVideoFrame: React.FC<QuoteVideoFrameProps> = ({ quoteVideos = 
         }
 
         const startFrame = Math.round(startSec * fps);
-        const endFrame = Math.round(endSec * fps);
-        const localFrame = frame - startFrame;
-        const totalFrames = endFrame - startFrame;
+        const endFrame = Math.max(startFrame + 2, Math.round(endSec * fps));
+        const localFrame = Math.max(0, frame - startFrame);
+        const totalFrames = Math.max(2, endFrame - startFrame);
 
         // Entrance & Exit Transitions (Smooth Spring scale + fade)
-        const enterSpring = spring({
-          frame: localFrame,
-          fps,
-          config: { damping: 14, stiffness: 90 },
-        });
+        const enterSpring = clamp(
+          spring({
+            frame: localFrame,
+            fps,
+            config: { damping: 14, stiffness: 90 },
+          }),
+          0,
+          1.2
+        );
 
+        const fadeStart = Math.min(totalFrames - 1, Math.max(0, totalFrames - 12));
         const exitFade = interpolate(
           localFrame,
-          [Math.max(0, totalFrames - 12), totalFrames],
+          [fadeStart, totalFrames],
           [1, 0],
           { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
         );
 
-        const currentOpacity = enterSpring * exitFade;
-        const currentScale = interpolate(enterSpring, [0, 1], [0.88, 1]);
+        const currentOpacity = clamp(enterSpring, 0, 1) * exitFade;
+        const currentScale = interpolate(clamp(enterSpring, 0, 1.2), [0, 1], [0.88, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
         // Video playback trimmed range
-        const trimStartSec = qv.trimStart || 0;
-        const trimEndSec = qv.trimEnd || (trimStartSec + dur);
-        const trimStartFrame = Math.round(trimStartSec * fps);
-        const trimEndFrame = Math.round(trimEndSec * fps);
+        const trimStartSec = rawTrimStart;
+        const trimEndSec = Math.max(trimStartSec + 0.1, finiteOr(qv.trimEnd, trimStartSec + dur));
+        const trimStartFrame = Math.max(0, Math.round(trimStartSec * fps));
+        const trimEndFrame = Math.max(trimStartFrame + 1, Math.round(trimEndSec * fps));
 
-        // Resolve video source URL
-        let resolvedSrc = qv.videoUrl || (qv as any).url || '';
+        // Resolve video source URL safely
+        const resolvedSrc = resolveSafeQuoteVideoSrc(qv.videoUrl || (qv as any).url || '');
         if (!resolvedSrc) return null;
-        if (
-          !resolvedSrc.startsWith('http://') &&
-          !resolvedSrc.startsWith('https://') &&
-          !resolvedSrc.startsWith('blob:') &&
-          !resolvedSrc.startsWith('data:')
-        ) {
-          const cleanPath = resolvedSrc.replace(/^\/?(public\/)?/, '');
-          resolvedSrc = staticFile(cleanPath);
-        }
 
         // Animated Stamp calculation (appears during last 1.8 seconds)
-        const stampStartFrame = Math.max(10, totalFrames - Math.round(1.8 * fps));
+        const stampStartFrame = Math.min(totalFrames - 1, Math.max(2, totalFrames - Math.round(1.8 * fps)));
         const stampLocalFrame = localFrame - stampStartFrame;
         const showStamp = qv.stamp && qv.stamp !== 'none' && stampLocalFrame >= 0;
 
         const stampSpring = showStamp
-          ? spring({
-              frame: stampLocalFrame,
-              fps,
-              config: { damping: 10, stiffness: 180 },
-            })
+          ? clamp(
+              spring({
+                frame: Math.max(0, stampLocalFrame),
+                fps,
+                config: { damping: 10, stiffness: 180 },
+              }),
+              0,
+              1.5
+            )
           : 0;
 
-        const stampScale = interpolate(stampSpring, [0, 1], [2.4, 1]);
-        const stampOpacity = interpolate(stampSpring, [0, 0.4, 1], [0, 0.8, 1]);
+        const stampScale = interpolate(stampSpring, [0, 1], [2.4, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        const stampOpacity = interpolate(stampSpring, [0, 0.4, 1], [0, 0.8, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
         // Frame dimensions (If 9:16 vertical project, quote video is 9:16)
         const isVerticalAspect = width < height;
         const is916 = isVerticalAspect;
         const isFullScreenMode = qv.displayMode === 'fullscreen';
+        const safeQvWidth = typeof qv.width === 'number' ? finiteOr(qv.width, 0) : 0;
         const videoWidth = isFullScreenMode
           ? width
-          : (is916 ? Math.min(width * 0.92, 980) : (qv.width || Math.min(width * 0.90, 1200)));
+          : (is916 ? Math.min(width * 0.92, 980) : (safeQvWidth > 0 ? Math.min(width, safeQvWidth) : Math.min(width * 0.90, 1200)));
         const videoAspectRatio = isFullScreenMode ? undefined : (is916 ? '9/16' : (qv.theme === 'social_phone' ? '9/16' : '16/9'));
+
+        const themeBadge = (
+          qv.theme === 'red_alert'
+            ? '🚨 DİKKAT: YANILTICI İÇERİK'
+            : qv.theme === 'court_evidence'
+            ? '⚖️ DELİL DOSYASI & İNCELEME'
+            : qv.theme === 'news_broadcast'
+            ? '🔴 SON DAKİKA / İDDİA'
+            : qv.theme === 'social_phone'
+            ? '📱 SOSYAL MEDYA İDDİASI'
+            : '💬 ALINTI KESİT'
+        ).toLocaleUpperCase('tr-TR');
+
+        const stampText = (
+          qv.stamp === 'yalan'
+            ? '❌ YALAN / ÇÜRÜTÜLDÜ'
+            : qv.stamp === 'iddia'
+            ? '⚠️ KANITSIZ İDDİA'
+            : qv.stamp === 'carpitma'
+            ? '🔴 ÇARPITILMIŞ İÇERİK'
+            : '🚨 YANILTICI BİLGİ'
+        ).toLocaleUpperCase('tr-TR');
 
         return (
           <div
@@ -165,22 +206,12 @@ export const QuoteVideoFrame: React.FC<QuoteVideoFrameProps> = ({ quoteVideos = 
                   fontSize: 14,
                   fontWeight: 900,
                   letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
+                  overflowWrap: 'anywhere',
                   boxShadow: '0 4px 15px rgba(0,0,0,0.5)',
                   marginBottom: 8,
                 }}
               >
-                <span>
-                  {qv.theme === 'red_alert'
-                    ? '🚨 DİKKAT: YANILTICI İÇERİK'
-                    : qv.theme === 'court_evidence'
-                    ? '⚖️ DELİL DOSYASI & İNCELEME'
-                    : qv.theme === 'news_broadcast'
-                    ? '🔴 SON DAKİKA / İDDİA'
-                    : qv.theme === 'social_phone'
-                    ? '📱 SOSYAL MEDYA İDDİASI'
-                    : '💬 ALINTI KESİT'}
-                </span>
+                <span>{themeBadge}</span>
               </div>
 
               {/* Main Header Text */}
@@ -191,6 +222,7 @@ export const QuoteVideoFrame: React.FC<QuoteVideoFrameProps> = ({ quoteVideos = 
                   fontWeight: 900,
                   color: '#ffffff',
                   lineHeight: 1.25,
+                  overflowWrap: 'anywhere',
                   textShadow: '0 3px 12px rgba(0, 0, 0, 0.9), 0 0 25px rgba(239, 68, 68, 0.4)',
                   padding: '0 12px',
                 }}
@@ -291,7 +323,7 @@ export const QuoteVideoFrame: React.FC<QuoteVideoFrameProps> = ({ quoteVideos = 
                   src={resolvedSrc}
                   startFrom={trimStartFrame}
                   endAt={trimEndFrame}
-                  volume={qv.volume ?? 1.0}
+                  volume={clamp(finiteOr(qv.volume ?? 1.0, 1.0), 0, 1)}
                   muted={qv.muted ?? false}
                   onError={(err) => {
                     console.warn('Quote video playback warning:', err);
@@ -319,13 +351,12 @@ export const QuoteVideoFrame: React.FC<QuoteVideoFrameProps> = ({ quoteVideos = 
                       color: '#ffffff',
                       fontWeight: 800,
                       fontSize: 13,
-                      textTransform: 'uppercase',
                       letterSpacing: '0.05em',
                       borderTop: '2px solid #ffffff',
                     }}
                   >
-                    <span>🔴 CANLI YAYIN / İDDİA KAYDI</span>
-                    <span style={{ fontFamily: 'monospace', fontSize: 11 }}>ARŞİV BELGESİ</span>
+                    <span>{'🔴 CANLI YAYIN / İDDİA KAYDI'.toLocaleUpperCase('tr-TR')}</span>
+                    <span style={{ fontFamily: 'monospace', fontSize: 11 }}>{'ARŞİV BELGESİ'.toLocaleUpperCase('tr-TR')}</span>
                   </div>
                 )}
 
@@ -366,20 +397,13 @@ export const QuoteVideoFrame: React.FC<QuoteVideoFrameProps> = ({ quoteVideos = 
                         borderRadius: 14,
                         fontSize: isVerticalAspect ? 24 : 32,
                         fontWeight: 900,
-                        textTransform: 'uppercase',
                         letterSpacing: '0.12em',
                         boxShadow: '0 0 40px rgba(0,0,0,0.9), inset 0 0 15px rgba(239, 68, 68, 0.4)',
                         textAlign: 'center',
                         whiteSpace: 'nowrap',
                       }}
                     >
-                      {qv.stamp === 'yalan'
-                        ? '❌ YALAN / ÇÜRÜTÜLDÜ'
-                        : qv.stamp === 'iddia'
-                        ? '⚠️ KANITSIZ İDDİA'
-                        : qv.stamp === 'carpitma'
-                        ? '🔴 ÇARPITILMIŞ İÇERİK'
-                        : '🚨 YANILTICI BİLGİ'}
+                      {stampText}
                     </div>
                   </div>
                 )}

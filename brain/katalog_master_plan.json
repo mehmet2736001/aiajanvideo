@@ -1,0 +1,2040 @@
+{
+  "plan_version": "3.0-katalog-fts5-sfx-master",
+  "status": "completed",
+  "interval_minutes": 5,
+  "previous_cinema_plan_completed_tasks": 22,
+  "sfx_storage_mode": "self_contained_categorized_copy",
+  "sfx_source_dir": "E:\\Skills\\ses kütüphanesi\\seskütüphanesi\\sfx-library",
+  "voice_locked": {
+    "ses_id": "0069",
+    "display_name": "10kalp",
+    "voice_id": "deneme_77",
+    "fingerprint": "VA1-D2D65CDC"
+  },
+  "constraints": [
+    "100% Hanefi fikhi ve Islam ahlaki (sifir insan, yuz, beden, el, melek, put veya hayvan figuru)",
+    "Varsayilan melodisiz ses kilidi (yalnizca gurultu + tonal; melodik sesler dislanir)",
+    "Sifir Gemini API veya TTS kotasi harcamasi",
+    "Her 5 dakikalik turda SADECE 1 odakli gorev + pytest + npx tsc --noEmit + bayt kontrolu",
+    "Faz D'de gercek 1 dk Kutlu Dogum v4 MP4 + 48 kare gorsel pano (read_file) ve ses miksi denetimi"
+  ],
+  "next_task_id": null,
+  "completed_task_ids": [
+    "K-01",
+    "K-02",
+    "K-03",
+    "K-04",
+    "K-05",
+    "K-06",
+    "K-07",
+    "K-08",
+    "K-09",
+    "K-10",
+    "K-11",
+    "K-12",
+    "K-13",
+    "K-14",
+    "K-15",
+    "K-16",
+    "K-17",
+    "K-18",
+    "K-18B",
+    "K-19",
+    "K-20",
+    "K-21",
+    "K-22",
+    "K-23",
+    "K-24",
+    "K-25",
+    "K-26",
+    "K-27",
+    "K-28",
+    "K-29",
+    "K-30",
+    "K-31",
+    "K-32",
+    "K-33",
+    "K-34",
+    "K-35",
+    "K-36",
+    "K-37",
+    "K-38",
+    "K-39",
+    "K-40",
+    "K-41",
+    "K-42",
+    "K-43",
+    "K-44",
+    "K-45",
+    "K-46",
+    "K-47",
+    "K-48",
+    "K-49",
+    "K-50",
+    "K-51",
+    "K-52",
+    "K-53",
+    "K-54",
+    "K-55",
+    "K-56",
+    "K-57",
+    "K-58",
+    "K-59",
+    "K-60",
+    "K-61",
+    "K-62",
+    "K-63",
+    "K-64",
+    "K-65",
+    "K-66",
+    "K-67",
+    "K-68",
+    "K-69",
+    "K-70",
+    "K-71",
+    "K-72",
+    "K-73",
+    "K-74",
+    "K-75",
+    "K-76",
+    "K-77",
+    "K-78",
+    "K-79",
+    "K-80",
+    "K-81",
+    "K-82",
+    "K-83",
+    "K-84",
+    "K-85",
+    "K-86",
+    "K-87",
+    "K-88",
+    "K-89",
+    "K-90",
+    "K-91",
+    "K-92",
+    "K-93",
+    "K-94",
+    "K-95",
+    "K-96",
+    "K-97",
+    "K-98",
+    "K-99",
+    "K-100",
+    "K-101",
+    "K-102",
+    "K-103",
+    "K-104"
+  ],
+  "last_workspace_bytes": 1821036613,
+  "history": [
+    {
+      "task_id": "K-01",
+      "completed_at": "2026-11-29T00:58:51",
+      "summary": "katalog/ klasor hiyerarsisi (sema, rehberler, veri/sfx_kutuphanesi/sesler, araclar), SQLite+FTS5 katalog_schema.sql (7 tablo + unicode61 FTS5) ve etiket_taksonomisi.json (8 zorunlu Hanefi/melodisiz/miksaj kurali + 34 SFX klasor haritasi) olusturuldu.",
+      "files": [
+        "katalog/sema/katalog_schema.sql",
+        "katalog/sema/etiket_taksonomisi.json",
+        "brain/katalog_master_plan.json",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "410 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643961624,
+      "bytes_delta": 22282
+    },
+    {
+      "task_id": "K-02",
+      "completed_at": "2026-11-29T01:05:25",
+      "summary": "1.953 adet CC0 ses dosyasi (0 eksik, 1.864 melodisiz + 89 melodik) 34 anlamli Turkce kategori alt klasorune (katalog/veri/sfx_kutuphanesi/sesler/<KATEGORI>/), 105 Turkce rehber katalog/veri/sfx_kutuphanesi/rehberler/ altina ve goreli proje yollari manifest.json dosyasina yerlestirildi. core/sfx_library_service.py proje ici arsivi birincil kaynak yapacak sekilde guncellendi.",
+      "files": [
+        "katalog/araclar/ses_kutuphanesini_yerlestir.py",
+        "katalog/veri/sfx_kutuphanesi/manifest.json",
+        "core/sfx_library_service.py",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "412 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1786370229,
+      "bytes_delta": 142408605
+    },
+    {
+      "task_id": "K-03",
+      "completed_at": "2026-11-29T01:12:54",
+      "summary": "katalog/araclar/katalog_olustur.py ETL motoru yazildi ve nexus_katalog.db (SQLite + FTS5) olusturuldu: 478 bg + 150 anim + 75 text + 36 tr + 28 pt + 24 cam + 5 uslub + 1.953 CC0 ses = 2.749 varlik, ses_detaylari, kanonik etiket grafi, 8 zorunlu kural, birlikte_kullan iliskileri ve Turkce diyakritik-katlamali FTS5 indeksi eksiksiz yuklendi; cift cron (superseded task-14529) durduruldu.",
+      "files": [
+        "katalog/araclar/katalog_olustur.py",
+        "katalog/veri/nexus_katalog.db",
+        "tests/test_cinema_director.py",
+        "brain/katalog_master_plan.json"
+      ],
+      "verification": {
+        "pytest": "413 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1800427328,
+      "bytes_delta": 14057099
+    },
+    {
+      "task_id": "K-04",
+      "completed_at": "2026-11-29T01:18:44",
+      "summary": "katalog/araclar/dogrula.py butunluk denetleyicisi ve katalog/ETIKETLEME_KURALLARI.md veri sozlesmesi olusturuldu. nexus_katalog.db icin SQLite PRAGMA integrity_check, foreign_key_check, canli kaynak kodla 2.749 varlik sayi uyumu, diskte 1.953 ses dosyasinin varligi, Faz 2 flagship TS dosyalari, 8 zorunlu kural ve Turkce FTS5 arama testleri tam gecti. Faz A tamamlandi.",
+      "files": [
+        "katalog/araclar/dogrula.py",
+        "katalog/ETIKETLEME_KURALLARI.md",
+        "tests/test_cinema_director.py",
+        "brain/katalog_master_plan.json"
+      ],
+      "verification": {
+        "dogrula": 0,
+        "pytest": "414 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1800450589,
+      "bytes_delta": 23261
+    },
+    {
+      "task_id": "K-05",
+      "status": "done",
+      "prev_bytes": 1800450589,
+      "total_bytes": 1800551907,
+      "bytes_delta": 101318,
+      "pytest": "415 passed",
+      "tsc": "0",
+      "bridge_rows": 133,
+      "surah_rows": 114
+    },
+    {
+      "task_id": "K-06",
+      "status": "done",
+      "prev_bytes": 1800551907,
+      "total_bytes": 1800744293,
+      "bytes_delta": 192386,
+      "pytest": "416 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-07",
+      "status": "done",
+      "prev_bytes": 1800744293,
+      "total_bytes": 1800777608,
+      "bytes_delta": 33315,
+      "pytest": "417 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-08",
+      "status": "done",
+      "prev_bytes": 1800777608,
+      "total_bytes": 1800799601,
+      "bytes_delta": 21993,
+      "pytest": "418 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-08",
+      "status": "done",
+      "prev_bytes": 1800799601,
+      "total_bytes": 1800825334,
+      "bytes_delta": 25733,
+      "pytest": "418 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-09",
+      "status": "done",
+      "prev_bytes": 1800825334,
+      "total_bytes": 1800926675,
+      "bytes_delta": 101341,
+      "pytest": "420 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-09",
+      "status": "done",
+      "prev_bytes": 1800926675,
+      "total_bytes": 1800920329,
+      "bytes_delta": -6346,
+      "pytest": "420 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-10",
+      "status": "done",
+      "prev_bytes": 1800920329,
+      "total_bytes": 1800947022,
+      "bytes_delta": 26693,
+      "pytest": "421 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-11",
+      "status": "done",
+      "prev_bytes": 1800947022,
+      "total_bytes": 1800959252,
+      "bytes_delta": 12230,
+      "pytest": "422 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-12",
+      "status": "done",
+      "prev_bytes": 1800959252,
+      "total_bytes": 1801016851,
+      "bytes_delta": 57599,
+      "pytest": "423 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-13",
+      "status": "done",
+      "prev_bytes": 1801016851,
+      "total_bytes": 1801039125,
+      "bytes_delta": 22274,
+      "pytest": "424 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-14",
+      "status": "done",
+      "prev_bytes": 1801039125,
+      "total_bytes": 1857763649,
+      "bytes_delta": 56724524,
+      "mp4_bytes": 36419188,
+      "critic_score": 100,
+      "ducking_db": -13.12
+    },
+    {
+      "task_id": "K-15",
+      "status": "done",
+      "prev_bytes": 1857763649,
+      "total_bytes": 1857764230,
+      "bytes_delta": 581,
+      "v3_lufs": -19.1,
+      "v4_lufs": -19.0,
+      "v4_sfx_ducking_db": -13.12,
+      "puruz_count": 3
+    },
+    {
+      "task_id": "K-16",
+      "status": "done",
+      "prev_bytes": 1857764230,
+      "total_bytes": 1857772912,
+      "bytes_delta": 8682,
+      "pytest": "425 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-17",
+      "status": "done",
+      "prev_bytes": 1857772912,
+      "total_bytes": 1906511216,
+      "bytes_delta": 48738304,
+      "mp4_bytes": 34899186,
+      "critic_score": 100,
+      "ducking_db": -12.6
+    },
+    {
+      "task_id": "K-18",
+      "status": "done",
+      "prev_bytes": 1906511216,
+      "total_bytes": 1906511820,
+      "bytes_delta": 604,
+      "v5_lufs": -19.1,
+      "v5_true_peak_dbfs": -4.9,
+      "v5_sfx_lufs": -30.6,
+      "v5_sfx_ducking_db": -12.6
+    },
+    {
+      "task_id": "K-18B",
+      "status": "done",
+      "prev_bytes": 1906511820,
+      "total_bytes": 1906542455,
+      "bytes_delta": 30635,
+      "pytest": "425 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-19",
+      "status": "done",
+      "prev_bytes": 1906542455,
+      "total_bytes": 1906571752,
+      "bytes_delta": 29297,
+      "pytest": "426 passed",
+      "tsc": "0",
+      "isra_17_1_ducking_db": -12.65,
+      "isra_17_1_peak_dbfs": -15.529,
+      "kursi_2_255_zemin": "SFX-UZ-ZNR-02",
+      "kursi_2_255_gecis": "SFX-SR-AKR-01"
+    },
+    {
+      "task_id": "K-20",
+      "status": "done",
+      "prev_bytes": 1906571752,
+      "total_bytes": 1956866519,
+      "bytes_delta": 50294767,
+      "mp4_bytes": 36960851,
+      "critic_score": 100,
+      "v6_lufs": -19.1,
+      "v6_true_peak_dbfs": -4.9,
+      "ducking_db": -12.6,
+      "scene_4_bg": "bg_mecca_571_dawn_streets"
+    },
+    {
+      "task_id": "K-21",
+      "status": "done",
+      "prev_bytes": 1956866519,
+      "total_bytes": 1956881364,
+      "bytes_delta": 14845,
+      "pytest": "427 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-22",
+      "status": "done",
+      "prev_bytes": 1956881364,
+      "total_bytes": 2001386526,
+      "bytes_delta": 44505162,
+      "mp4_bytes": 35826195,
+      "critic_score": 100,
+      "mean_brightness": 48.28,
+      "brightness_arc": 56.63,
+      "motion_index": 13.09,
+      "v7_lufs": -19.1,
+      "v7_true_peak_dbfs": -4.9,
+      "ducking_db": -12.6
+    },
+    {
+      "task_id": "K-23",
+      "status": "done",
+      "prev_bytes": 2001386526,
+      "total_bytes": 2001404320,
+      "bytes_delta": 17794,
+      "pytest": "428 passed",
+      "tsc": "0",
+      "unique_sfx_count": 38,
+      "uz_zemin_scenes": 13
+    },
+    {
+      "task_id": "K-24",
+      "status": "done",
+      "prev_bytes": 2001404320,
+      "total_bytes": 2049626704,
+      "bytes_delta": 48222384,
+      "mp4_bytes": 34892371,
+      "critic_score": 100,
+      "mean_brightness": 46.48,
+      "brightness_arc": 57.12,
+      "motion_index": 12.39,
+      "v8_lufs": -19.1,
+      "v8_true_peak_dbfs": -5.0,
+      "measured_speech_ducking_db": -4.58,
+      "unique_sfx_count": 38
+    },
+    {
+      "task_id": "K-25",
+      "status": "done",
+      "prev_bytes": 2049626704,
+      "total_bytes": 2049645665,
+      "bytes_delta": 18961,
+      "pytest": "429 passed",
+      "tsc": "0",
+      "measured_speech_ducking_db": -10.98,
+      "applied_env_ducking_db": -10.46,
+      "sfx_bed_lra_lu": 7.5
+    },
+    {
+      "task_id": "K-26",
+      "status": "done",
+      "prev_bytes": 2049645665,
+      "total_bytes": 2096672595,
+      "bytes_delta": 47026930,
+      "mp4_bytes": 33705112,
+      "critic_score": 100,
+      "mean_brightness": 44.24,
+      "brightness_arc": 57.4,
+      "motion_index": 12.88,
+      "v9_lufs": -19.2,
+      "v9_true_peak_dbfs": -5.0,
+      "measured_speech_ducking_db": -10.98,
+      "unique_sfx_count": 38,
+      "uz_zemin_scenes": 13
+    },
+    {
+      "task_id": "K-27",
+      "status": "done",
+      "prev_bytes": 2096672595,
+      "total_bytes": 2118422675,
+      "bytes_delta": 21750080,
+      "mp4_bytes": 16006903,
+      "critic_score": 100,
+      "brightness_arc": 57.9,
+      "measured_speech_ducking_db": -10.01,
+      "unique_sfx_count": 18,
+      "defects_found": 3
+    },
+    {
+      "task_id": "K-28",
+      "status": "done",
+      "prev_bytes": 2118422675,
+      "total_bytes": 2118448672,
+      "bytes_delta": 25997,
+      "pytest": "430 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-29",
+      "status": "done",
+      "prev_bytes": 2118448672,
+      "total_bytes": 2143254154,
+      "bytes_delta": 24805482,
+      "pytest": "431 passed",
+      "tsc": "0",
+      "mp4_bytes": 13604638,
+      "critic_score": 100,
+      "v2_lufs": -25.4,
+      "v2_true_peak_dbfs": -14.2,
+      "measured_speech_ducking_db": -11.71,
+      "unique_sfx_count": 18
+    },
+    {
+      "task_id": "K-30",
+      "status": "done",
+      "prev_bytes": 2143254154,
+      "total_bytes": 2143264418,
+      "bytes_delta": 10264,
+      "pytest": "432 passed",
+      "tsc": "0",
+      "surah_hadith_themes_verified": 10,
+      "web_api_endpoints_ok": 5,
+      "anomalies": 0
+    },
+    {
+      "task_id": "K-31",
+      "status": "done",
+      "prev_bytes": 2143264418,
+      "total_bytes": 2143277086,
+      "bytes_delta": 12668,
+      "pytest": "433 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-32",
+      "status": "done",
+      "prev_bytes": 2143277086,
+      "total_bytes": 2165047496,
+      "bytes_delta": 21770410,
+      "mp4_bytes": 16034263,
+      "critic_score": 100,
+      "mean_brightness": 36.27,
+      "brightness_arc": 37.38,
+      "v3_lufs": -25.4,
+      "v3_true_peak_dbfs": -14.2,
+      "measured_speech_ducking_db": -11.71,
+      "scene_3_bg": "bg_bakara_ayetel_kursi_throne_cosmos"
+    },
+    {
+      "task_id": "K-33",
+      "status": "done",
+      "prev_bytes": 2165047496,
+      "total_bytes": 1878307014,
+      "bytes_delta": -286740482,
+      "freed_bytes": 286753125,
+      "pytest": "434 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-34",
+      "status": "done",
+      "prev_bytes": 1878307014,
+      "total_bytes": 1900235311,
+      "bytes_delta": 21928297,
+      "mp4_bytes": 16188246,
+      "critic_score": 100,
+      "mean_brightness": 36.04,
+      "brightness_arc": 33.07,
+      "motion_index": 5.21,
+      "v4_lufs": -25.4,
+      "v4_true_peak_dbfs": -14.2,
+      "measured_speech_ducking_db": -11.71,
+      "scene_5_bg": "bg_mosque_skyline"
+    },
+    {
+      "task_id": "K-35",
+      "status": "done",
+      "prev_bytes": 1900235311,
+      "total_bytes": 1900245269,
+      "bytes_delta": 9958,
+      "js_check": 0,
+      "pytest": "435 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-36",
+      "status": "done",
+      "prev_bytes": 1900245269,
+      "total_bytes": 1921904848,
+      "bytes_delta": 21659579,
+      "mp4_bytes": 15776714,
+      "critic_score": 100,
+      "brightness_arc": 82.97,
+      "v1_lufs": -25.9,
+      "v1_true_peak_dbfs": -15.4,
+      "measured_speech_ducking_db": -12.68,
+      "unique_sfx_count": 18
+    },
+    {
+      "task_id": "K-37",
+      "status": "done",
+      "prev_bytes": 1921904848,
+      "total_bytes": 1921906789,
+      "bytes_delta": 1941,
+      "pytest": "436 passed",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-38",
+      "status": "done",
+      "prev_bytes": 1921906789,
+      "total_bytes": 1942921090,
+      "bytes_delta": 21014301,
+      "mp4_bytes": 15152879,
+      "critic_score": 100,
+      "mean_brightness": 36.68,
+      "brightness_arc": 57.33,
+      "v2_lufs": -25.6,
+      "v2_lra": 1.9,
+      "v2_true_peak_dbfs": -14.9,
+      "measured_speech_ducking_db": -12.68,
+      "unique_sfx_count": 18
+    },
+    {
+      "task_id": "K-39",
+      "status": "done",
+      "prev_bytes": 1942921090,
+      "total_bytes": 1921283323,
+      "bytes_delta": -21637767,
+      "reclaimed_v1_bytes": 21651424,
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-40",
+      "status": "done",
+      "prev_bytes": 1921283323,
+      "total_bytes": 1942157140,
+      "bytes_delta": 20873817,
+      "mp4_bytes": 14829608,
+      "critic_score": 100,
+      "mean_brightness": 36.41,
+      "brightness_arc": 66.66,
+      "v3_lufs": -25.6,
+      "v3_lra": 1.9,
+      "v3_true_peak_dbfs": -14.9,
+      "measured_speech_ducking_db": -12.68,
+      "unique_sfx_count": 18
+    },
+    {
+      "task_id": "K-41",
+      "status": "done",
+      "prev_bytes": 1942157140,
+      "total_bytes": 1921146727,
+      "bytes_delta": -21010413,
+      "reclaimed_v2_bytes": 21015964,
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-42",
+      "status": "done",
+      "prev_bytes": 1921146727,
+      "total_bytes": 1970361219,
+      "bytes_delta": 49214492,
+      "mp4_bytes": 35100115,
+      "critic_score": 100,
+      "mean_brightness": 46.92,
+      "brightness_arc": 60.51,
+      "motion_index": 12.94,
+      "v10_lufs": -19.2,
+      "v10_lra": 2.8,
+      "v10_true_peak_dbfs": -5.0,
+      "measured_speech_ducking_db": -12.96,
+      "unique_sfx_count": 38,
+      "unique_renderer_families": 13
+    },
+    {
+      "task_id": "K-43",
+      "status": "done",
+      "prev_bytes": 1970361219,
+      "total_bytes": 1923339329,
+      "bytes_delta": -47021890,
+      "reclaimed_v9_bytes": 47030100,
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-44",
+      "status": "done",
+      "prev_bytes": 1923339329,
+      "total_bytes": 1967092497,
+      "bytes_delta": 43753168,
+      "mp4_bytes": 35358856,
+      "critic_score": 100,
+      "mean_brightness": 46.66,
+      "mean_contrast": 34.32,
+      "brightness_arc": 59.11,
+      "motion_index": 12.23,
+      "v11_lufs": -19.2,
+      "v11_lra": 2.8,
+      "v11_true_peak_dbfs": -5.0,
+      "measured_speech_ducking_db": -12.96,
+      "unique_sfx_count": 38
+    },
+    {
+      "task_id": "K-45",
+      "status": "done",
+      "prev_bytes": 1967092497,
+      "total_bytes": 1918670675,
+      "bytes_delta": -48421822,
+      "reclaimed_v10_bytes": 48431675,
+      "suppressed_floating_ratio": "100%",
+      "tsc": "0"
+    },
+    {
+      "task_id": "K-46",
+      "status": "done",
+      "prev_bytes": 1918670675,
+      "total_bytes": 1971800755,
+      "bytes_delta": 53130080,
+      "mp4_bytes": 35732976,
+      "critic_score": 100,
+      "mean_brightness": 48.58,
+      "mean_contrast": 34.98,
+      "brightness_arc": 57.53,
+      "motion_index": 13.29,
+      "v12_lufs": -19.2,
+      "v12_lra": 2.8,
+      "v12_true_peak_dbfs": -5.0,
+      "measured_speech_ducking_db": -12.96,
+      "unique_sfx_count": 38,
+      "suppressed_floating_scenes": "13/13"
+    },
+    {
+      "task_id": "K-47",
+      "status": "done",
+      "prev_bytes": 1971800755,
+      "total_bytes": 1923131617,
+      "bytes_delta": -48669138,
+      "reclaimed_v11_bytes": 48690080,
+      "themes_passed": 5,
+      "ducking_range_db": "-8.51..-13.64"
+    },
+    {
+      "task_id": "K-48",
+      "status": "done",
+      "prev_bytes": 1923131617,
+      "total_bytes": 1944268326,
+      "bytes_delta": 21136709,
+      "mp4_bytes": 15778811,
+      "critic_score": 100,
+      "mean_brightness": 41.53,
+      "mean_contrast": 29.93,
+      "brightness_arc": 67.75,
+      "motion_index": 9.42,
+      "v1_lufs": -26.2,
+      "v1_lra": 2.0,
+      "v1_true_peak_dbfs": -14.2,
+      "measured_speech_ducking_db": -12.17,
+      "unique_sfx_count": 18,
+      "suppressed_floating_scenes": "6/6"
+    },
+    {
+      "task_id": "K-49",
+      "status": "done",
+      "prev_bytes": 1944268326,
+      "total_bytes": 1944280721,
+      "bytes_delta": 12395,
+      "added_place_rules": 5,
+      "thematic_matrix_pass": "6/6 unique iconic scenes"
+    },
+    {
+      "task_id": "K-50",
+      "status": "done",
+      "prev_bytes": 1944280721,
+      "total_bytes": 1943243637,
+      "bytes_delta": -1037084,
+      "reclaimed_v1_bytes": 21135717,
+      "mp4_bytes": 14729477,
+      "critic_score": 100,
+      "mean_brightness": 38.52,
+      "mean_contrast": 29.36,
+      "brightness_arc": 53.34,
+      "motion_index": 7.76,
+      "v2_lufs": -26.2,
+      "v2_lra": 2.0,
+      "v2_true_peak_dbfs": -14.2,
+      "measured_speech_ducking_db": -12.17,
+      "unique_sfx_count": 18,
+      "suppressed_floating_scenes": "6/6"
+    },
+    {
+      "task_id": "K-51",
+      "status": "done",
+      "prev_bytes": 1943243637,
+      "total_bytes": 1943264668,
+      "bytes_delta": 21031,
+      "test_server_passed": 15,
+      "ui_js_check": 0,
+      "cli_api_parity": true
+    },
+    {
+      "task_id": "K-52",
+      "status": "done",
+      "prev_bytes": 1943264668,
+      "total_bytes": 1943277868,
+      "bytes_delta": 13200,
+      "test_server_passed": 16,
+      "thematic_recipe_cli_sync": "5/5"
+    },
+    {
+      "task_id": "K-53",
+      "status": "done",
+      "prev_bytes": 1943277868,
+      "total_bytes": 1831803532,
+      "bytes_delta": -111474336,
+      "reclaimed_bytes": 111475418,
+      "final_mp4s_verified": 4,
+      "artifact_report": "nexus_katalog_kalite_raporu.md"
+    },
+    {
+      "task_id": "K-54",
+      "status": "done",
+      "prev_bytes": 1831803532,
+      "total_bytes": 1831821502,
+      "bytes_delta": 17970,
+      "bridge_total_rows": 138,
+      "special_ayah_siyer_rows": 24,
+      "sr_sfx_matched_surahs": 114
+    },
+    {
+      "task_id": "K-55",
+      "status": "done",
+      "prev_bytes": 1831821502,
+      "total_bytes": 1831830641,
+      "bytes_delta": 9139,
+      "scratch_rebuild_parity": "7/7 tables exact",
+      "dogrula_ok": true
+    },
+    {
+      "task_id": "K-56",
+      "status": "done",
+      "prev_bytes": 1831830641,
+      "total_bytes": 1831841172,
+      "bytes_delta": 10531,
+      "combining_dot_fixed_modules": 6,
+      "targeted_k56_passed": true
+    },
+    {
+      "task_id": "K-57",
+      "status": "done",
+      "prev_bytes": 1831841172,
+      "total_bytes": 1831874861,
+      "bytes_delta": 33689,
+      "mixer_edge_cases_hardened": 5,
+      "targeted_k09_k25_k47_k57_passed": true
+    },
+    {
+      "task_id": "K-58",
+      "status": "done",
+      "prev_bytes": 1831874861,
+      "total_bytes": 1831903602,
+      "bytes_delta": 28741,
+      "hanefi_content_audit": "clean",
+      "sfx_safety_cached_ram": true,
+      "legacy_humanoid_prompts_removed": true
+    },
+    {
+      "task_id": "K-59",
+      "status": "done",
+      "prev_bytes": 1831903602,
+      "total_bytes": 1831931928,
+      "bytes_delta": 28326,
+      "suites_audited": 4,
+      "all_suites_grade": "SINEMA USTASI",
+      "targeted_k59_passed": "10 passed"
+    },
+    {
+      "task_id": "K-60",
+      "status": "done",
+      "prev_bytes": 1831931928,
+      "total_bytes": 1831946790,
+      "bytes_delta": 14862,
+      "out_mp4_count": 45,
+      "out_mp4_total_mb": 482.46,
+      "cron_iteration": "51/120",
+      "targeted_k60_passed": "42 passed"
+    },
+    {
+      "task_id": "K-61",
+      "status": "done",
+      "prev_bytes": 1831946790,
+      "total_bytes": 1831968193,
+      "bytes_delta": 21403,
+      "live_bridge_count_exposed": 138,
+      "server_tests_passed": "17 passed"
+    },
+    {
+      "task_id": "K-62",
+      "status": "done",
+      "prev_bytes": 1831968193,
+      "total_bytes": 1820151111,
+      "bytes_delta": -11817082,
+      "removed_legacy_test_files": 16,
+      "reclaimed_bytes": 11841957,
+      "protected_slugs_intact": 5
+    },
+    {
+      "task_id": "K-63",
+      "status": "done",
+      "prev_bytes": 1820151111,
+      "total_bytes": 1820158739,
+      "bytes_delta": 7628,
+      "template_strict_unused_errors": 0,
+      "targeted_k63_passed": true
+    },
+    {
+      "task_id": "K-64",
+      "status": "done",
+      "prev_bytes": 1820158739,
+      "total_bytes": 1820168100,
+      "bytes_delta": 9361,
+      "strict_ts_errors_cleared": 55,
+      "tsconfig_strict_locked": true,
+      "full_strict_tsc_exit": 0
+    },
+    {
+      "task_id": "K-65",
+      "status": "done",
+      "prev_bytes": 1820168100,
+      "total_bytes": 1820179589,
+      "bytes_delta": 11489,
+      "ruff_errors_fixed": 24,
+      "ruff_core_web_katalog_exit": 0
+    },
+    {
+      "task_id": "K-66",
+      "status": "done",
+      "prev_bytes": 1820179589,
+      "total_bytes": 1820217651,
+      "bytes_delta": 38062,
+      "surahs_verified": 114,
+      "special_bridge_rows_verified": 24,
+      "warm_kit_p50_ms": 8.19,
+      "warm_catalog_p95_ms": 15.0,
+      "warm_search_p95_ms": 13.92
+    },
+    {
+      "task_id": "K-67",
+      "status": "done",
+      "prev_bytes": 1820217651,
+      "total_bytes": 1820231097,
+      "bytes_delta": 13446,
+      "ruff_all_repo_exit": 0,
+      "utils_io_edge_cases_hardened": true
+    },
+    {
+      "task_id": "K-68",
+      "status": "done",
+      "prev_bytes": 1820231097,
+      "total_bytes": 1820251558,
+      "bytes_delta": 20461,
+      "scenes_tested": 15,
+      "unique_sfx_out_of_45": 45,
+      "speech_ducking_db": -12.65,
+      "ebur128_mix_verified": true
+    },
+    {
+      "task_id": "K-69",
+      "status": "done",
+      "prev_bytes": 1820251558,
+      "total_bytes": 1820264468,
+      "bytes_delta": 12910,
+      "unique_families_15_scenes": 15,
+      "stress_hira_kaaba_unique": "6/6",
+      "targeted_k69_passed": "6 passed"
+    },
+    {
+      "task_id": "K-70",
+      "status": "done",
+      "prev_bytes": 1820264468,
+      "total_bytes": 1820274345,
+      "bytes_delta": 9877,
+      "out_mp4_count": 43,
+      "out_mp4_total_mb": 481.72,
+      "cron_iteration": "65/120",
+      "targeted_k70_passed": "3 passed"
+    },
+    {
+      "task_id": "K-71",
+      "status": "done",
+      "prev_bytes": 1820274345,
+      "total_bytes": 1820331113,
+      "bytes_delta": 56768,
+      "cron_iteration": "66/120",
+      "targeted_k71_passed": "11 passed"
+    },
+    {
+      "task_id": "K-72",
+      "status": "done",
+      "prev_bytes": 1820331113,
+      "total_bytes": 1820376457,
+      "bytes_delta": 45344,
+      "cron_iteration": "67/120",
+      "targeted_k72_passed": "263 passed"
+    },
+    {
+      "task_id": "K-73",
+      "status": "done",
+      "prev_bytes": 1820376457,
+      "total_bytes": 1820411709,
+      "bytes_delta": 35252,
+      "cron_iteration": "69/120",
+      "targeted_k73_passed": "14 passed"
+    },
+    {
+      "task_id": "K-74",
+      "status": "done",
+      "prev_bytes": 1820411709,
+      "total_bytes": 1820440082,
+      "bytes_delta": 28373,
+      "cron_iteration": "70/120",
+      "targeted_k74_passed": "18 passed"
+    },
+    {
+      "task_id": "K-75",
+      "status": "done",
+      "prev_bytes": 1820440082,
+      "total_bytes": 1820464898,
+      "bytes_delta": 24816,
+      "cron_iteration": "71/120",
+      "targeted_k75_passed": "19 passed"
+    },
+    {
+      "task_id": "K-76",
+      "status": "done",
+      "prev_bytes": 1820464898,
+      "total_bytes": 1820488684,
+      "bytes_delta": 23786,
+      "cron_iteration": "72/120",
+      "targeted_k76_passed": "18 passed"
+    },
+    {
+      "task_id": "K-77",
+      "status": "done",
+      "prev_bytes": 1820488684,
+      "total_bytes": 1820518778,
+      "bytes_delta": 30094,
+      "cron_iteration": "73/120",
+      "targeted_k77_passed": "3 passed"
+    },
+    {
+      "task_id": "K-78",
+      "status": "done",
+      "prev_bytes": 1820518778,
+      "total_bytes": 1820532629,
+      "bytes_delta": 13851,
+      "cron_iteration": "74/120",
+      "targeted_k78_passed": "1 passed"
+    },
+    {
+      "task_id": "K-79",
+      "status": "done",
+      "prev_bytes": 1820532629,
+      "total_bytes": 1820552560,
+      "bytes_delta": 19931,
+      "cron_iteration": "75/120",
+      "targeted_k79_passed": "7 passed"
+    },
+    {
+      "task_id": "K-80",
+      "status": "done",
+      "prev_bytes": 1820552560,
+      "total_bytes": 1820562672,
+      "bytes_delta": 10112,
+      "out_mp4_count": 43,
+      "out_mp4_total_mib": 459.4,
+      "cron_iteration": "76/120",
+      "targeted_k80_passed": "3 passed"
+    },
+    {
+      "task_id": "K-81",
+      "status": "done",
+      "prev_bytes": 1820562672,
+      "total_bytes": 1820598846,
+      "bytes_delta": 36174,
+      "cron_iteration": "77/120",
+      "targeted_k81_passed": "29 passed"
+    },
+    {
+      "task_id": "K-82",
+      "status": "done",
+      "prev_bytes": 1820598846,
+      "total_bytes": 1820634456,
+      "bytes_delta": 35610,
+      "cron_iteration": "78/120",
+      "targeted_k82_passed": "6 passed"
+    },
+    {
+      "task_id": "K-83",
+      "status": "done",
+      "prev_bytes": 1820634456,
+      "total_bytes": 1820701520,
+      "bytes_delta": 67064,
+      "cron_iteration": "79/120",
+      "targeted_k83_passed": "158 passed"
+    },
+    {
+      "task_id": "K-84",
+      "status": "done",
+      "prev_bytes": 1820701520,
+      "total_bytes": 1820724172,
+      "bytes_delta": 22652,
+      "cron_iteration": "81/120",
+      "targeted_k84_passed": "1 passed"
+    },
+    {
+      "task_id": "K-85",
+      "status": "done",
+      "prev_bytes": 1820724172,
+      "total_bytes": 1820737525,
+      "bytes_delta": 13353,
+      "cron_iteration": "82/120",
+      "targeted_k85_passed": "21 passed"
+    },
+    {
+      "task_id": "K-86",
+      "status": "done",
+      "prev_bytes": 1820737525,
+      "total_bytes": 1820755941,
+      "bytes_delta": 18416,
+      "cron_iteration": "83/120",
+      "targeted_k86_passed": "2 passed (task4+k86)"
+    },
+    {
+      "task_id": "K-87",
+      "status": "done",
+      "prev_bytes": 1820755941,
+      "total_bytes": 1820776703,
+      "bytes_delta": 20762,
+      "cron_iteration": "84/120",
+      "targeted_k87_passed": "23 passed"
+    },
+    {
+      "task_id": "K-88",
+      "status": "done",
+      "prev_bytes": 1820776703,
+      "total_bytes": 1820794521,
+      "bytes_delta": 17818,
+      "cron_iteration": "85/120",
+      "targeted_k88_passed": "24 passed"
+    },
+    {
+      "task_id": "K-89",
+      "status": "done",
+      "prev_bytes": 1820794521,
+      "total_bytes": 1820804510,
+      "bytes_delta": 9989,
+      "cron_iteration": "88/120",
+      "targeted_k89_passed": "25 passed"
+    },
+    {
+      "task_id": "K-90",
+      "status": "done",
+      "prev_bytes": 1820804510,
+      "total_bytes": 1820826377,
+      "bytes_delta": 21867,
+      "cron_iteration": "89/120",
+      "targeted_k90_passed": "26 passed"
+    },
+    {
+      "task_id": "K-91",
+      "status": "done",
+      "prev_bytes": 1820826377,
+      "total_bytes": 1820845481,
+      "bytes_delta": 19104,
+      "cron_iteration": "90/120",
+      "targeted_k91_passed": "27 passed"
+    },
+    {
+      "task_id": "K-92",
+      "status": "done",
+      "prev_bytes": 1820845481,
+      "total_bytes": 1820854011,
+      "bytes_delta": 8530,
+      "cron_iteration": "91/120",
+      "targeted_k92_passed": "28 passed"
+    },
+    {
+      "task_id": "K-93",
+      "status": "done",
+      "prev_bytes": 1820854011,
+      "total_bytes": 1820874157,
+      "bytes_delta": 20146,
+      "cron_iteration": "92/120",
+      "targeted_k93_passed": "29 passed"
+    },
+    {
+      "task_id": "K-94",
+      "status": "done",
+      "prev_bytes": 1820874157,
+      "total_bytes": 1820886136,
+      "bytes_delta": 11979,
+      "cron_iteration": "93/120",
+      "targeted_k94_passed": "30 passed"
+    },
+    {
+      "task_id": "K-95",
+      "status": "done",
+      "prev_bytes": 1820886136,
+      "total_bytes": 1820906944,
+      "bytes_delta": 20808,
+      "cron_iteration": "94/120",
+      "targeted_k95_passed": "31 passed"
+    },
+    {
+      "task_id": "K-96",
+      "status": "done",
+      "prev_bytes": 1820906944,
+      "total_bytes": 1820916048,
+      "bytes_delta": 9104,
+      "cron_iteration": "95/120",
+      "targeted_k96_passed": "32 passed"
+    },
+    {
+      "task_id": "K-97",
+      "status": "done",
+      "prev_bytes": 1820916048,
+      "total_bytes": 1820931976,
+      "bytes_delta": 15928,
+      "cron_iteration": "96/120",
+      "targeted_k97_passed": "33 passed"
+    },
+    {
+      "task_id": "K-98",
+      "status": "done",
+      "prev_bytes": 1820931976,
+      "total_bytes": 1820952229,
+      "bytes_delta": 20253,
+      "cron_iteration": "97/120",
+      "targeted_k98_passed": "34 passed"
+    },
+    {
+      "task_id": "K-99",
+      "status": "done",
+      "prev_bytes": 1820952229,
+      "total_bytes": 1820960464,
+      "bytes_delta": 8235,
+      "cron_iteration": "98/120",
+      "targeted_k99_passed": "35 passed"
+    },
+    {
+      "task_id": "K-100",
+      "status": "done",
+      "prev_bytes": 1820960464,
+      "total_bytes": 1820978770,
+      "bytes_delta": 18306,
+      "cron_iteration": "99/120",
+      "targeted_k100_passed": "36 passed"
+    },
+    {
+      "task_id": "K-101",
+      "status": "done",
+      "prev_bytes": 1820978770,
+      "total_bytes": 1820988489,
+      "bytes_delta": 9719,
+      "cron_iteration": "100/120",
+      "targeted_k101_passed": "37 passed"
+    },
+    {
+      "task_id": "K-102",
+      "status": "done",
+      "prev_bytes": 1820988489,
+      "total_bytes": 1821012974,
+      "bytes_delta": 24485,
+      "cron_iteration": "102/120",
+      "targeted_k102_passed": "45 passed (alignment+vision)"
+    },
+    {
+      "task_id": "K-103",
+      "status": "done",
+      "prev_bytes": 1821012974,
+      "total_bytes": 1821025442,
+      "bytes_delta": 12468,
+      "cron_iteration": "103/120",
+      "targeted_k103_passed": "39 passed"
+    },
+    {
+      "task_id": "K-104",
+      "status": "done",
+      "prev_bytes": 1821025442,
+      "total_bytes": 1821036613,
+      "bytes_delta": 11171,
+      "cron_iteration": "105-final",
+      "targeted_k104_passed": "40 passed"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "K-01",
+      "phase": "A",
+      "title": "katalog/ klasor iskeleti + katalog_schema.sql (SQLite+FTS5) + etiket_taksonomisi.json",
+      "status": "done",
+      "completed_at": "2026-11-29T00:58:51"
+    },
+    {
+      "id": "K-02",
+      "phase": "A",
+      "title": "1.953 CC0 ses ve 105 rehberin katalog/veri/sfx_kutuphanesi/sesler/<KATEGORI>/ altina duzenli kopyalanmasi + yol haritasi",
+      "status": "done",
+      "completed_at": "2026-11-29T01:05:25"
+    },
+    {
+      "id": "K-03",
+      "phase": "A",
+      "title": "katalog/araclar/katalog_olustur.py ETL motoru: 478 bg + 150 anim + 75 text + 36 tr + 28 pt + 24 cam + 5 uslub + 1.953 ses -> nexus_katalog.db (FTS5)",
+      "status": "done",
+      "completed_at": "2026-11-29T01:12:54"
+    },
+    {
+      "id": "K-04",
+      "phase": "A",
+      "title": "katalog/araclar/dogrula.py butunluk denetleyicisi + katalog/ETIKETLEME_KURALLARI.md",
+      "status": "done",
+      "completed_at": "2026-11-29T01:18:44"
+    },
+    {
+      "id": "K-05",
+      "phase": "B",
+      "title": "114 Sure & meshur ayet/Siyer eslesmeleri (sure_ayet_eslesmeleri) + kuran_master_fihrist_v2.db koprusu",
+      "status": "done",
+      "result_summary": "katalog/araclar/sure_koprusu_olustur.py eklendi ve katalog_olustur.py/dogrula.py icine baglandi: 114 sure + 19 meshur ayet & Siyer kaydi (toplam 133 sure_ayet_eslesmeleri satiri), 114 surede SFX eslesmesi, ok=true, errors=[], 415 pytest passed, npx tsc --noEmit EXIT=0."
+    },
+    {
+      "id": "K-06",
+      "phase": "B",
+      "title": "core/katalog_service.py + katalog/araclar/sorgula.py (BM25 FTS5 + kural skorlamasi -> tam uretim recetesi)",
+      "status": "done",
+      "result_summary": "core/katalog_service.py (FTS5 BM25 + 114/19 sure-ayet koprusu + 8 kural + ~25ms sorgu) ve katalog/araclar/sorgula.py CLI eklendi. dogrula.py ok=true, 416 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-07",
+      "phase": "B",
+      "title": "Ana Kullanim Kilavuzu (katalog/KULLANIM_KILAVUZU.md + README.md) ve 5 uzman rehber (katalog/rehberler/01..05_*.md)",
+      "status": "done",
+      "result_summary": "katalog/README.md, katalog/KULLANIM_KILAVUZU.md ve 5 uzman rehber (katalog/rehberler/01..05_*.md) + pytest denetimi tamamlandi. dogrula.py ok=true, 417 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-08",
+      "phase": "B",
+      "title": "core/scene_composer.py ve core/orchestrator.py FTS5 katalog_service.py entegrasyonu",
+      "status": "done",
+      "result_summary": "core/scene_composer.py (_compact_katalog_recipe + quote/sure baglami + ardil gecis/vurgu tekrarsizligi + zengin cumlede Siyer konu cakismasini onleme) ve core/orchestrator.py (disableFloatingAnim, katalogMatchInfo.rulesApplied, build_katalog_summary -> props['katalogSummary']) entegre edildi. dogrula.py ok=true, 418 pytest passed, tsc EXIT=0. Faz B tamamlandi."
+    },
+    {
+      "id": "K-09",
+      "phase": "C",
+      "title": "core/sfx_mixer_service.py: 1.953 melodisiz CC0 kutuphaneden 3-katmanli miks + konusmada -8dB ducking + 0.40s dramatik sessizlik + -0.9dBFS limiter",
+      "status": "done",
+      "result_summary": "core/sfx_mixer_service.py (1.953 melodisiz kutuphaneden 3-katmanli stereo miks: zemin+gecis+vurgu, konusmada <= -8 dB ducking, 0.40s dramatik sessizlik, -0.9 dBFS limiter, kilitli #0069 SHA-256 dokunulmazlik) ve katalog_olustur/test_k03 Windows atomik koruma eklendi. dogrula.py ok=true, 420 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-10",
+      "phase": "C",
+      "title": "TefekkurVideo.tsx ve orchestrator.py master SFX seridi baglantisi (tek parca senkron stereo miks)",
+      "status": "done",
+      "result_summary": "core/orchestrator.py (build_master_sfx_props_bundle -> render_3layer_master_sfx_wav + masterSfxMeta props paketi) ve src/templates/TefekkurVideo.tsx (masterSfxMeta/katalogSummary tipleri, voiceMixMul baglantisi, tek parca senkron master SFX seridi ve !hasMasterSfxBed cakismasizlik kilidi) baglandi. dogrula.py ok=true, 421 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-11",
+      "phase": "C",
+      "title": "Viral kanca (0-3 sn) + her 8-10 sn gorsel ritim degisimi + akilli guvenli bolge (Reels/Shorts/TikTok) tipografisi",
+      "status": "done",
+      "result_summary": "core/cinema_storyboard.py (cift apply_cinema_storyboard temizligi + 0-3 sn viralHook + her 8-10 sn rhythmEpoch/visualRhythmChange + REELS_SAFE_ZONE) ve src/templates/TefekkurVideo.tsx (REELS_SAFE_ZONE: topPx=180, bottomPx=300, rightPx=116; 0-3 sn siyah-baslamayan optik acilis kancasi; 8-10 sn screen ritim nabzi; tum alt-uc tipografiler ve altyazi bari guvenli alana tasindi) tamamlandi. dogrula.py ok=true, 422 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-12",
+      "phase": "C",
+      "title": "web/ studyosuna canli FTS5 Katalog Arama + Storyboard On Izleme + Ses/Zemin/SFX Denge Paneli entegrasyonu",
+      "status": "done",
+      "result_summary": "web/server.py (/api/katalog/stats, /api/katalog/search, /api/katalog/recipe, /api/katalog/storyboard_preview ve SettingsRequest mix_voice_gain/mix_ambient_gain/mix_sfx_gain/enable_sfx) ile web/index.html (#settings-tab-katalog FTS5 arama, storyboard on izleme, 3-kanalli denge paneli) tamamlandi. JS_CHECK_EXIT=0, dogrula.py ok=true, 423 pytest passed, tsc EXIT=0. Faz C tamamlandi."
+    },
+    {
+      "id": "K-13",
+      "phase": "D",
+      "title": "Gercek Test #1: Nur Suresi 24:34 canli FTS5 katalog sorgusu, 3-katmanli ses ve tam sahne recetesi uctan uca denetimi",
+      "status": "done",
+      "result_summary": "Nur Suresi 24:34 canli FTS5 katalog sorgusu ve uctan uca 3-katmanli ses denetimi tamamlandi: SFX-UZ-ZNR-02 zemin + SFX-SR-NRS-* gecis (yanlis sure SR sifir), measuredSpeechDuckingDb=-9.58 dB, SPEECH_DUCK_GAIN=0.27 & smooth_win=0.065s ayari yapildi. dogrula.py ok=true, 424 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-14",
+      "phase": "D",
+      "title": "Gercek MP4 Render #4: Kutlu Dogum 571 v4 (12 el emegi mekan + v3 duzeltmeleri + 2.5D paralaks + 5-perde storyboard + 1.953 SFX miksi)",
+      "status": "done",
+      "result_summary": "Gercek 1dk 1080x1920 30fps MP4 render #4 (kutlu-dogum-571-1dk-v4.mp4, 58.12s, 36.42 MB) ve 48 kare pano.jpg (critic=100, SINEMA USTASI, 0 blank/frozen/overexposed) uretildi. #0069 SHA-256 birebir korundu, measuredSpeechDuckingDb=-13.12 dB, peak=-16.067 dBFS, 13 benzersiz aile, 0 TTS kotasi."
+    },
+    {
+      "id": "K-15",
+      "phase": "D",
+      "title": "48 Kare Gorsel Pano (read_file) & Ses LUFS/Ducking Denetimi: v3 -> v4 yan yana kiyaslama ve son puruz listesi",
+      "status": "done",
+      "result_summary": "v3 vs v4 48 kare panolar read_file ile incelendi + FFmpeg ebur128 ses denetimi yapildi: v4 MP4 (-19.0 LUFS, LRA 2.9 LU, Peak -4.8 dBFS), sfx_bed (-29.8 LUFS, Peak -16.1 dBFS, ducking -13.12 dB), Reels guvenli bolge ve dikey perde temizligi dogrulandi; K-16 icin 3 somut son puruz cikarildi.",
+      "puruz_list": [
+        "P1: Siyer cumlelerinde ('bir nur', 'Muhammed Mustafa') 'suresi/ayet/X:Y' gecmedigi halde parse_verse_ref tetiklenip yanlis sure jenerigi (SFX-SR-NRS-01, SFX-SR-MHM-01) secilmesi.",
+        "P2: Sahne 4 'Mekke sokaklarindan yukselen bir nur' cumlesinde mecca_streets ailesi dolu olunca bg_medina_alley secilmesi (Mekke sahnesine Medine sokagi gelmemeli).",
+        "P3: Kisra kemeri (Sahne 6) ve Ahzab 33:46 alt penceresi (Sahne 11) uzerindeki beyaz-altin parlamada alt scrim / centerVeil opakliginin biraz daha guclendirilmesi."
+      ]
+    },
+    {
+      "id": "K-16",
+      "phase": "D",
+      "title": "Son puruz temizligi + nexus_katalog.db nihai yenileme + surekli otonom cilalama dongusu",
+      "status": "done",
+      "result_summary": "K-15'te tespit edilen 3 son puruz giderildi: (1) core/katalog_service.py _has_explicit_quran_intent ile Siyer cumlelerinde ('bir nur', 'Muhammed Mustafa') sahte SFX-SR-* tetiklemesi kapatildi; (2) core/scene_composer.py + katalog_service.py Mekke/Hira cumlelerinde bg_medina_* secimi engellendi ve bg_ibrahim_barren_valley_mecca ayri aileye alindi; (3) src/templates/TefekkurVideo.tsx centerVeil (0.48/0.32/0.12) ve alt gradient scrim (0.78) guclendirildi. nexus_katalog.db yeniden derlendi, dogrula.py ok=true, 425 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-17",
+      "phase": "E",
+      "title": "Gercek MP4 Render #5 (kutlu-dogum-571-1dk-v5): K-16 Mekke/Medine kronolojisi, sahte SR engeli & guclendirilmis scrim dogrulama renderi",
+      "status": "done",
+      "result_summary": "Gercek MP4 Render #5 (kutlu-dogum-571-1dk-v5.mp4, 58.12s, 34.90 MB) ve 48 kare pano.jpg (critic=100, SINEMA USTASI, 0 blank/frozen/overexposed) uretildi. Sahte SR jenerikleri (SFX-SR-NRS/MHM) sifirlandi (Sahne 4 -> SFX-PK-SYM, Sahne 8 -> SFX-IS-BEM), #0069 SHA-256 birebir korundu, measuredSpeechDuckingDb=-12.6 dB."
+    },
+    {
+      "id": "K-18",
+      "phase": "E",
+      "title": "v4 -> v5 48 Kare Gorsel (read_file) & Ses EBU R128 Kiyaslamasi + Mikro-Kusur Taramasi",
+      "status": "done",
+      "result_summary": "v4 -> v5 48 kare pano read_file ile incelendi ve FFmpeg ebur128 ses kiyaslamasi tamamlandi (-19.1 LUFS, TruePeak -4.9 dBFS, sfx_bed -30.6 LUFS, ducking -12.6 dB). Sahne 4'te bg_medina_alley seciminin kok nedeni (resolve_place_theme_pool + L825 theme_safe_f atlamasi) belirlendi.",
+      "audit_findings": [
+        "Gorsel (v5_pano.jpg read_file): YIL 571 acilisi temiz, Hira/Kisra/Kabe/Enbiya/Ahzab 33:46 (bg_mamluk_lamp_gallery) ve centerVeil+scrim kontrast guclendirmesi yuksek okunabilirlikte, 0 bos/patlak kare.",
+        "Ses (ffmpeg ebur128): v5 MP4=-19.1 LUFS / LRA=2.9 LU / TruePeak=-4.9 dBFS; sfx_bed=-30.6 LUFS / Peak=-16.1 dBFS / ducking=-12.6 dB; sahte SR jenerigi 0.",
+        "Teshis edilen kok mikro-kusur (Sahne 4 bg_medina_alley): scene_composer.py resolve_place_theme_pool('Mekke sokaklarindan...') donen listeye bg_medina_alley koyuyor ve L825-827 place_pool filtreleri theme_safe_f kontrolunu atliyor."
+      ]
+    },
+    {
+      "id": "K-18B",
+      "phase": "E",
+      "title": "Kok duzeltme: resolve_place_theme_pool & L825 bg_filters theme_safe_f Mekke/Medine ayrimi (Sahne 4 -> bg_mecca_571_dawn_streets) + pytest/tsc",
+      "status": "done",
+      "result_summary": "core/scene_composer.py Mekke/Medine yer kurali (#4A mekke sokak -> bg_mecca_571_dawn_streets, bg_medina_alley Mekke havuzundan cikarildi), L825 place_pool filtrelerine theme_safe_f baglandi, place_pool oncelik katsayisi (7.0 - 2.5*rank) eklendi ve _is_offtheme_background icindeki '_sea' alt dize hatasi ('_seair') token eslemesiyle giderildi. dogrula.py ok=true, 425 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-19",
+      "phase": "E",
+      "title": "Canli Test #2: Isra 17:1 (Kudus Mescid-i Aksa) & Bakara 2:255 (Ayetul Kursi) FTS5 katalog + 3-katmanli ses denetimi",
+      "status": "done",
+      "result_summary": "Isra 17:1 ve Ayetu'l-Kursi (Bakara 2:255) FTS5 katalog + 3-katmanli ses denetimi tamamlandi: (1) core/katalog_service.py Kudus/Isra koruma kilidi & zemin kesintisiz dongu agirligi (+16.0 / +5.5 / -22.0) ile Ayetu'l-Kursi parser'i ('ayetul','kursi', _KURSI_COMPACT_KEYS -> 2:255) eklendi; (2) core/scene_composer.py Kudus/Medine ayriligi (has_mecca_or_quds + jerusalem_golden_rock / isra_night_journey aile ayrimi) guncellendi; (3) Isra 17:1 -> bg_isra_haram_to_aqsa_night + SFX-SR-ISR-01, cok sahneli Kudus'te 0 Medine sizmasi, ducking=-12.65 dB, peak=-15.529 dBFS; Ayetu'l-Kursi -> 2:255 + SFX-UZ-ZNR-02 (59.2s dongu) + SFX-SR-AKR-01; nexus_katalog.db (14.012.416 B) rebuild edildi, dogrula.py ok=true, 426 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-20",
+      "phase": "E",
+      "title": "Gercek MP4 Render #6 (kutlu-dogum-571-1dk-v6): K-18B + K-19 tam Mekke/Medine & Sahne 4 bg_mecca_571_dawn_streets + 48 kare pano denetimi",
+      "status": "done",
+      "result_summary": "Gercek MP4 Render #6 (kutlu-dogum-571-1dk-v6.mp4, 58.12s, 36.960.851 B) ve 48 kare pano.jpg (1920x2556, 186.722 B, critic=100, SINEMA USTASI, 0 blank/underlit/frozen/overexposed, motion_index=12.9) uretildi. Sahne 4 tam isabetle bg_mecca_571_dawn_streets (mecca_streets) oldu, 13/13 benzersiz aile, 39 SFX katmani / 33 benzersiz SFX, nonMelodicVerified=true, ducking=-12.6 dB, peak=-16.067 dBFS (sfx_bed), MP4 -19.1 LUFS / LRA 2.9 LU / TruePeak -4.9 dBFS, #0069 SHA-256 birebir korundu. read_file pano incelemesinde Sahne 11 (bg_nur_35_mishkat_crystal_lamp / Kare 39-43) mihrap kenar parlakliginda Arapca/Turkce tipografi kontrastinin ve Kare 24 Kisra gecis/flare aydinlik tepesinin daha da inceltilebilecegi tespit edildi (K-21)."
+    },
+    {
+      "id": "K-21",
+      "phase": "E",
+      "title": "Gorsel Kontrast & Parlanti Cilasi: bg_nur_35_mishkat_crystal_lamp (Sahne 11) & Sahne 6->7 gecis flare kontrast korumasi",
+      "status": "done",
+      "result_summary": "Gorsel kontrast ve parlama tepe korumasi tamamlandi: (1) TefekkurVideo.tsx L4836 trOut.overlayStyle optik gecis flasi metin/altyazi katmaninin altina alindi ve isCenterText centerVeil (0.56/0.42/0.18, r=0.86W) genisletilerek guclendirildi; (2) cameraAndTransitions.ts flash_gold/flash_white_nur/flash_emerald tepe opakligi <= 0.38'e dusuruldu; (3) backgroundEngines.ts mishkat_crystal_lamp beyaz wallWash yikamasindan (#ffffff 0.87) kontrollu altin kehribar parlakligina (0.20+0.16) indirildi; (4) siyerMekke.ts Kisra sahnesi hak safagi tepe parlamasi dengelendi; (5) test_katalog_k21_highlight_and_typography_contrast_protection eklendi. dogrula.py ok=true, 427 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-22",
+      "phase": "E",
+      "title": "Gercek MP4 Render #7 (kutlu-dogum-571-1dk-v7): K-21 parlama/kontrast cilasi dogrulamasi + 48 kare pano kiyaslamasi",
+      "status": "done",
+      "result_summary": "Gercek MP4 Render #7 (kutlu-dogum-571-1dk-v7.mp4, 58.12s, 35.826.195 B) ve 48 kare pano.jpg (1920x2556, 184.257 B, critic=100, SINEMA USTASI, 0 blank/underlit/frozen/overexposed; mean_brightness 49.55->48.28, brightness_arc 54.59->56.63, motion_index 12.90->13.09) uretildi. #0069 SHA-256 korundu, -19.1 LUFS / LRA 2.9 LU / TruePeak -4.9 dBFS, ducking=-12.6 dB. read_file ile v6->v7 kiyaslamasinda Sahne 11 (Ahzab 33:46 / mishkat_crystal_lamp, Kare 40-43) Arapca+Turkce okunabilirligi ve Kare 25 Kisra/Enbiya gecisi parlaklik dengesi belirgin bicimde iyilesti. Yeni ses cilasi firsati tespit edildi: 13 sahnede SFX-UZ-ZNR-02 (4 kez) ve SFX-UZ-ZHS-02 (3 kez) ardil/sik tekrar ediyor (K-23)."
+    },
+    {
+      "id": "K-23",
+      "phase": "E",
+      "title": "3-Katmanli Ses Zemin Cesitliligi & Rotasyon Cilasi: cok sahnede ardil/coklu zemin tekrarini (ZNR-02 x4, ZHS-02 x3, IS-GSS-02 x2) azaltma",
+      "status": "done",
+      "result_summary": "Zemin ses katmani rotasyonu ve uzun dongu secimi mukemmellestirildi: (1) core/katalog_service.py _SFX_DEFAULT_LAYER_SEEDS['zemin'] tum 16 melodisiz SFX-UZ-* (29.2s/59.2s) uzun yatak ile guncellendi (kisa 4.6s IS-CMI-02 tohumdan cikarildi), kategori='UZ' (+18.0) ve dongu/sure agirligi ile <8s dongulere (-12.0/-24.0) ceza verildi, sentetik fiksturler icin guvenli zemin fallback eklendi; (2) core/scene_composer.py 10 sahnelik kayan zemin dislama penceresi (v_zemin_history[-10:]) ve video basina >=2 kullanim kilidi eklendi; (3) Kutlu Dogum 13 sahnede 13/13 SFX-UZ-* zemin, ardil tekrar 0 ve uniqueSfxIdsCount=38/39 oldu; test_katalog_k23_zemin_rotation_and_uz_drone_continuity eklendi. dogrula.py ok=true, 428 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-24",
+      "phase": "E",
+      "title": "Gercek MP4 Render #8 (kutlu-dogum-571-1dk-v8): K-23 13/13 benzersiz UZ zemin + 38/39 SFX miksi, 48 kare pano & ebur128 denetimi",
+      "status": "done",
+      "result_summary": "Gercek MP4 Render #8 (kutlu-dogum-571-1dk-v8.mp4, 58.12s, 34.892.371 B) ve 48 kare pano.jpg (1920x2556, 182.185 B, critic=100, SINEMA USTASI, mean_brightness=46.48, brightness_arc=57.12, motion_index=12.39, 0 blank/underlit/frozen/overexposed) uretildi. 13/13 benzersiz sahne ailesi, 13/13 SFX-UZ-* zemin yatagi, 38/39 benzersiz SFX, nonMelodicVerified=true, #0069 SHA-256 korundu, -19.1 LUFS / LRA 2.9 LU / TruePeak -5.0 dBFS. Canli render denetimi kritik bir miksaj bulgusunu yakaladi: 13 farkli SFX-UZ WAV dosyasi core/sfx_mixer_service.py icinde RMS yerine tepe genlik (peak) ile olceklendiginden ZCM-01 baslangic/son bosluklari ile orta sahne UZ yollari arasinda akustik siddet farki olustu ve measuredSpeechDuckingDb=-4.58 dB olculdu (<= -8.0 dB hedefi icin K-25)."
+    },
+    {
+      "id": "K-25",
+      "phase": "E",
+      "title": "Zemin Katmani RMS Esitleme & Konusma Ducking Tutarliligi: core/sfx_mixer_service.py L384 RMS normalizasyonu + K-24 -4.58 dB sapmasini <= -10 dB seviyesine cekme",
+      "status": "done",
+      "result_summary": "Zemin katmani RMS esitlemesi ve salt-okunur akustik VAD nefes ducking'i tamamlandi: (1) core/sfx_mixer_service.py _detect_narrator_speech_spans (0.0 gap zorunlu hizalama durumunda #0069 WAV dosyasini salt-okunur 25 ms RMS analizinden gecirip 15.43 sn gercek nefes arasi bulur, SHA-256'ya asla dokunmaz) eklendi; (2) tum SFX-UZ-* zemin yataklari tepe yerine esit RMS ile olceklendi, 0.85 sn sessiz giris basligi atlandi ve esit guclu sin/cos capraz gecis uygulandi; (3) Kutlu Dogum v8 verisinde measuredSpeechDuckingDb=-4.58 dB -> -10.98 dB (appliedEnvelopeDuckingDb=-10.46 dB, sfx_bed LRA=7.5 LU) oldu; test_katalog_k25_rms_equalization_and_vad_ducking eklendi. dogrula.py ok=true, 429 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-26",
+      "phase": "E",
+      "title": "Gercek MP4 Render #9 (kutlu-dogum-571-1dk-v9): K-25 RMS esitleme + VAD nefes ducking (-10.98 dB) + 13/13 SFX-UZ & 48 kare pano son tescili",
+      "status": "done",
+      "result_summary": "Kutlu Dogum 571 Gercek MP4 Render #9 (kutlu-dogum-571-1dk-v9.mp4, 58.12s, 33.705.112 B) ve 48 kare pano.jpg (1920x2556, 173.919 B, critic=100, SINEMA USTASI, mean_brightness=44.24, brightness_arc=57.40, motion_index=12.88, 0 blank/underlit/frozen/overexposed) ile nihai kalite tescili tamamlandi. #0069 SHA-256 birebir korundu, measuredSpeechDuckingDb=-10.98 dB (K-25 VAD+RMS duzeltmesiyle -4.58 dB -> -10.98 dB), peakDbfs=-12.017 dBFS (sfx_bed), tam MP4 -19.2 LUFS / LRA 2.8 LU / TruePeak -5.0 dBFS, 13/13 benzersiz sahne ailesi, 13/13 SFX-UZ-* kesintisiz yatak ve 38/39 benzersiz SFX dogrulandi; v9_pano.jpg read_file ile 48 karenin tamami temiz gozlemlendi."
+    },
+    {
+      "id": "K-27",
+      "phase": "E",
+      "title": "Coklu Tur Denetimi #1 (Kudus Isra 17:1 + Ayetu'l-Kursi 2:255): gercek 1080x1920 Remotion MP4 (kudus-isra-kursi-audit-v1.mp4) renderi & read_file 48 kare pano incelemesi",
+      "status": "done",
+      "result_summary": "Coklu tur MP4 denetimi (kudus-isra-kursi-audit-v1.mp4, 24.41s, 16.006.903 B, critic=100, brightness_arc=57.9, 18/18 benzersiz SFX, measuredSpeechDuckingDb=-10.01 dB, MP4 -25.7 LUFS / Peak -14.2 dBFS, #0069 SHA-256 korundu) tamamlandi. read_file pano incelemesinde Siyer disi coklu Kudus/Kuran turleri icin 3 gercek gorsel/semantik iyilestirme firsati saptandi (K-28 & K-29).",
+      "audit_findings": [
+        "D1 (renderQudsAqsaIsra siluet tekrari): Rows 1-3 (isra_night, golden_dawn, aqsa_twilight) 3 farkli sahnede neredeyse ayni merkezli Kubbetu's-Sahra kubbe silueti ciziyor; her biri ayri kompozisyon olmali.",
+        "D2 (Sahne 3 Bakara 2:255 uzun Arapca hat duzeni): Ayetu'l-Kursi (50 kelime) Kare 25-31'de ayrik kelime kutucuklari gibi aralıklı gorunuyor; uzun ayetlerde akici RTL satir sarimi & olceklendirme gerekli.",
+        "D3 (Sahne 5 bg_fil_1_kaaba_protected_571 sizmasi & Sahne 2 isQuote=false): 'Mescid-i Aksa'nin sekineti' duasina Kabe/Fil sahnesi geldi ve 'Isra Suresi 17:1 buyurur' isQuote=false kaldi."
+      ]
+    },
+    {
+      "id": "K-28",
+      "phase": "E",
+      "title": "K-27 D1+D3 Duzeltmesi: renderQudsAqsaIsra 3 ozgun Kudus kompozisyonu + Isra/Aksa duasina bg_fil_1 engeli & sure:ayet quote algilama",
+      "status": "done",
+      "result_summary": "K-27'deki D1 ve D3 bulgulari tamamlandi: (1) siyerMekke.ts renderQudsAqsaIsra 3 farkli kadraja ayrildi: isra_night (hilal, Mirac/Isra nur kavsi, uzak Mescid ufku ve ayna yansima havuzu), golden_dawn (Kubbetu's-Sahra hero kadraj) ve aqsa_twilight (Mescid-i Kibli gumus-kursun kubbe + drawAqsaAblaqArchColonnade zeytin avlusu & 3 ablak tas kemer); (2) orchestrator.py Turkce 'İ' kucuk harf katlamasi (İ->i), Suresi 17:1 -> İSRÂ SÛRESİ · 1 regexi ve 4+ quote durumunda acik sure:ayet/buyurur onceliklendirmesi eklendi; (3) scene_composer.py Kudus/Aksa duasina bg_fil_1_/bg_kaaba_ sizma engeli & Ayetu'l-Kursi kozmik havuz (#12) eklendi; (4) sfx_mixer_service.py SPEECH_DUCK_GAIN=0.22 / IDLE_BED_GAIN=1.00 guvenlik payi guncellendi; test_katalog_k28 eklendi. dogrula.py ok=true, 430 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-29",
+      "phase": "E",
+      "title": "K-27 D2 Arapca Uzun Ayet Akici RTL Tipografi Cilasi (TefekkurVideo.tsx) + kudus-isra-kursi-audit-v2 MP4 & pano tescili",
+      "status": "done",
+      "result_summary": "Uzun Arapca ayet akici Mushaf RTL tipografisi ve Kudus v2 MP4+pano tescili tamamlandi: (1) TefekkurVideo.tsx getArabicAyahTypo (>260 -> 27px, >150 -> 32px, >85 -> 37px, diger -> 44px) ve isLongArabicAyah (>8 kelime veya >80 karakter -> ayrilmis arWords kutucuklari yerine unicodeBidi:'plaintext' akici altin Mushaf hatti & akilli dikey yukseklik) eklendi; (2) test_katalog_k29 eklendi, dogrula.py ok=true, 431 pytest passed, tsc EXIT=0; (3) kudus-isra-kursi-audit-v2.mp4 (24.41s, 13.604.638 B, critic=100 SINEMA USTASI, 0 blank/frozen/overexposed, measuredSpeechDuckingDb=-11.71 dB, MP4 -25.4 LUFS / TruePeak -14.2 dBFS, 18/18 benzersiz SFX, #0069 SHA-256 korundu) uretildi ve v2_pano.jpg read_file ile incelendi: Row 1-3 3 ozgun Kudus kadraji (ablak revak+Kibli, Isra gece ufku, Kubbetu's-Sahra safak) + Row 4 50 kelimelik Ayetu'l-Kursi mukemmel Mushaf satirlari halinde goruntulendi."
+    },
+    {
+      "id": "K-30",
+      "phase": "E",
+      "title": "Coklu Sure (10 Farkli Sure/Hadis Temasi) & Web Studyo (/api/katalog/* + /api/render preflight) Stres Denetimi",
+      "status": "done",
+      "result_summary": "10 farkli Sure & Hadis temasi (Fatiha 1:1, Rahman 55:13, Yasin 36:58, Kehf 18:10, Mulk 67:3, Ihlas 112:1, Nas 114:1, Felak 113:1, Asr 103:1, Hadis Buhari -> tamaminda 9/9 benzersiz SFX, nonMelodicVerified=true, ducking -9.62 .. -13.79 dB, sifir anomali) ile 5 Web Studyo API ucu (/api/katalog/stats, search, recipe, storyboard_preview, /api/settings -> HTTP 200) uctan uca test edildi. test_katalog_k30_multi_genre_10_surahs_and_web_studio_audit eklendi. dogrula.py ok=true, 432 pytest passed, tsc EXIT=0. Ince gozlemde Kehf/Asr/Ihlas sahnelerinde dar Elmalili terimlerinin (tahrif, ketm, lagv, taqlid, dirar) filtrelenmesi K-31 olarak planlandi."
+    },
+    {
+      "id": "K-31",
+      "phase": "E",
+      "title": "Elmalili Dar-Baglam & Tema Safligi Cilasi: _NARROW_ELMALILI_TOKENS (tahrif/ketm/lagv/ehille/dirar/taqlid) ile Asr/Kehf/Ihlas tematik isabetini keskinlestirme",
+      "status": "done",
+      "result_summary": "Dar Bakara cedel/fikih sizmasi tamamen engellendi ve ozgun Sure dunyalari baglandi: (1) core/scene_composer.py _NARROW_ELMALILI_TOKENS listesi tahrif/ketm/taqlid/vasiyyet/ehille/intehev/yemini/lagv/dirar/tariz/tilke_ummetun/ayat_beyyinat_tebdil/tenbih_inverted_prism/ijaz_unmatched_surah ile genisletildi ve _is_offtheme_background baglam izni eslendi; (2) _SIYER_PLACE_RULES #12 Ayetu'l-Kursi basina bg_bakara_ayetel_kursi_throne_cosmos alindi; #13 Asr (bg_asr_1_flowing_time_horizon), #14 Mulk (bg_zariyat_47_expanding_cosmos) ve #15 Ihlas (bg_ihlas_1_tawhid_pure_unity) ozel havuzlari eklendi; (3) test_katalog_k31 eklendi, K-28 Kozmik setine bg_bakara_ayetel_kursi_throne_cosmos islendi. dogrula.py ok=true, 433 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-32",
+      "phase": "E",
+      "title": "Coklu Render v3 (kudus-isra-kursi-audit-v3 -> bg_bakara_ayetel_kursi_throne_cosmos & K-31 temizligi) MP4 + read_file 48 kare pano denetimi",
+      "status": "done",
+      "result_summary": "Gercek MP4 Render #v3 (kudus-isra-kursi-audit-v3.mp4, 24.41s, 16.034.263 B) ve 48 kare pano.jpg (1920x2556, 196.984 B, critic=100, SINEMA USTASI, mean_brightness=36.27, brightness_arc=37.38, motion_index=5.64, 0 blank/underlit/frozen/overexposed) uretildi. Sahne 3 tam isabetle bg_bakara_ayetel_kursi_throne_cosmos ve Sahne 4 bg_zariyat_47_expanding_cosmos aldi; 18/18 tekil SFX, ducking=-11.71 dB, MP4 -25.4 LUFS / TruePeak -14.2 dBFS, #0069 SHA-256 korundu. read_file incelemesinde Sahne 3 Kursi kozmosu ve RTL hat mukemmel gorulurken Sahne 5 'Mescid-i Aksa sekineti' duasina bg_kisra_palace_extinguished_fire geldigi saptandi (K-33)."
+    },
+    {
+      "id": "K-33",
+      "phase": "E",
+      "title": "Kisra Siyer Kilit Korumasi & Quds Sekinet Yedek Havuzu + Disk Hijyeni (eski v4..v8 & v1..v2 ara cache klasorlerini temizleme)",
+      "status": "done",
+      "result_summary": "Kisra kilit korumasi, Kudus sekinet yedek havuzu ve disk hijyeni tamamlandi: (1) core/scene_composer.py Kudus kurali (#7) icine bg_mosque_skyline, bg_rum_sekine_tranquil_horizon ve bg_nisa_nuran_mubina_radiance yedekleri eklendi; (2) _is_offtheme_background icinde has_kisra_ctx kontroluyle bg_kisra_palace_extinguished_fire ve bg_volcanic_obsidian_mist sahnelerinin Kudus veya huzur/sekinet dualarina sizmasi engellendi; (3) #0069 SHA-256 dogrulandiktan sonra eski ara test ciktilari (v4..v8 & audit v1..v2) kaldirilarak 286.753.125 B (~286.75 MB) yer acildi (v9 ve v3 korundu); test_katalog_k33 eklendi. dogrula.py ok=true, 434 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-34",
+      "phase": "E",
+      "title": "Nihai Multi-Genre Render Tescili (kudus-isra-kursi-audit-v4 -> Sahne 5 Sekinet yedek sahnesi + Kursi kozmosu + Kisra engelini 48 kare pano ile dogrulama)",
+      "status": "done",
+      "result_summary": "Nihai Kudus & Ayetu'l-Kursi coklu tur MP4 tescili (kudus-isra-kursi-audit-v4.mp4, 24.41s, 16.188.246 B, critic=100 SINEMA USTASI, mean_brightness=36.04, mean_contrast=24.63, motion_index=5.21, brightness_arc=33.07, 0 blank/underlit/frozen/overexposed) tamamlandi. Sahne 0-2 3 ozgun Kudus sahnesi, Sahne 3 bg_bakara_ayetel_kursi_throne_cosmos + 3 satirlik akici RTL Ayetu'l-Kursi, Sahne 4 bg_zariyat_47_expanding_cosmos, Sahne 5 Kisra sizmasi olmadan bg_mosque_skyline aldi; 18/18 tekil SFX, ducking=-11.71 dB, MP4 -25.4 LUFS / TruePeak -14.2 dBFS, #0069 SHA-256 korundu ve v4_pano.jpg read_file ile 48 kare eksiksiz dogrulandi."
+    },
+    {
+      "id": "K-35",
+      "phase": "E",
+      "title": "Web Studyo & Performans/Eszamanlilik Cilasi: web/index.html JS + web/server.py /api/katalog/* & SQLite FTS5 olcek/cache saglamlastirma denetimi",
+      "status": "done",
+      "result_summary": "Web Studyo ve FTS5 eszamanlilik/guvenlik cilasi tamamlandi: (1) core/katalog_service.py _connect_ro URI Path.as_uri()+?mode=ro + timeout=5.0 + check_same_thread=False ve _db_version_key (path, mtime_ns, size_bytes) ile guvenli kilitsiz okuma guncellendi; (2) web/server.py /api/katalog/* uclari eksik DB icin 503 ve bilinmeyen uslubta guvenli yedekle sarildi; (3) web/index.html _escHtml HTML/XSS kacisi + HTTP hata kontrolu eklendi; test_katalog_k35_concurrency_error_resilience_and_xss_esc eklendi. JS_CHECK_EXIT=0, dogrula.py ok=true, 435 pytest passed, tsc EXIT=0."
+    },
+    {
+      "id": "K-36",
+      "phase": "E",
+      "title": "3. Ozgun Tur Gercek MP4 Denetimi (asr-mulk-ihlas-audit-v1.mp4): Asr 103:1 + Mulk 67:3 + Ihlas 112:1 K-31 ozel sahneleri + 48 kare pano incelemesi",
+      "status": "done",
+      "result_summary": "3. ozgun tur gercek Remotion MP4 (asr-mulk-ihlas-audit-v1.mp4, 25.09s, 15.776.714 B, critic=100 SINEMA USTASI, mean_brightness=41.45, mean_contrast=29.03, motion_index=7.63, brightness_arc=82.97, 0 blank/underlit/frozen/overexposed) uretildi ve 48 kare pano.jpg read_file ile incelendi. Asr 103:1 -> bg_asr_1_flowing_time_horizon, Mulk 67:3 -> bg_fatiha_alemin_cosmos, Ihlas 112:1 -> bg_ihlas_1_tawhid_pure_unity, Hadis Buhari -> bg_medina_green_dome_dawn tam isabetle goruntulendi; 18/18 tekil SFX, measuredSpeechDuckingDb=-12.68 dB, peakDbfs=-14.538 dBFS, MP4 -25.9 LUFS / TruePeak -15.4 dBFS, #0069 SHA-256 korundu. Ince denetimde Sahne 1 vurgu katmaninda gecis ile ayni aileden ikinci bir SFX-SR-MLK-02 secildigi gorulup K-37 olarak kuyruga alindi."
+    },
+    {
+      "id": "K-37",
+      "phase": "E",
+      "title": "3-Katman Vurgu Katmani Temizligi: core/katalog_service.py vurgu rolunde cift SFX-SR-* yerine hakiki IS/NU/HT aksan kilidi & hadis/ayet dengesi",
+      "status": "done",
+      "result_summary": "core/katalog_service.py vurgu rolunde ('SR', 'UZ') ceza kilidi (-18.0) ile Mülk Sahne 1'de cift SFX-SR-MLK-02 onlendi ve zemin='SFX-UZ-ZGC-02', gecis='SFX-SR-MLK-01', vurgu='SFX-EM-EKY-01' secildi; test_katalog_k37_no_sr_duplicate_in_vurgu_layer eklendi."
+    },
+    {
+      "id": "K-38",
+      "phase": "E",
+      "title": "3. Ozgun Tur Final MP4 Render Tescili (asr-mulk-ihlas-audit-v2.mp4 -> K-37 tekil vurgu aksani SFX-EM-EKY-01 & 48 kare pano denetimi)",
+      "status": "done",
+      "result_summary": "asr-mulk-ihlas-audit-v2.mp4 (25.09s, 15,152,879 B) ve 48 kare pano uretildi ve gozle incelendi: critic=100 (CINEMA USTASI, mean_brightness=36.68, brightness_arc=57.33), ebur128=-25.6 LUFS / LRA=1.9 LU / TruePeak=-14.9 dBFS, measuredSpeechDuckingDb=-12.68 dB, 18/18 benzersiz non-melodik SFX (Mulk 67:3 sahnesinde cift SR yerine zemin=SFX-UZ-ZGC-02, gecis=SFX-SR-MLK-01, vurgu=SFX-NU-SHM-05), #0069 SHA-256 korundu. Pano gozleminde Sahne 3 (Ihlas 112:1) baslik rozeti 'AYET-I KERIME' dustugu ve Buhari hadisinin isQuote=false kaldigi goruldu -> K-39'a kuyruklandi."
+    },
+    {
+      "id": "K-39",
+      "phase": "E",
+      "title": "Sure/Hadis Rozet Butunlugu & v1 Artigi Temizligi: Ihlas 112:1 rozetinin IHLAS SURESI · 1 gosterimi, Buhari hadis isQuote tespiti, asr-mulk-ihlas-audit-v1 disk temizligi",
+      "status": "done",
+      "result_summary": "textMotionEngines.tsx icinde formatSacredQuoteHeaders eklendi ve TefekkurVideo.tsx Motor Grubu 1 ile ortak kullanilarak sure/hadis kaynaginin (IHLAS SURESI · 1, HADIS-I SERIF · BUHARI) ust rozete tasinmasi saglandi; orchestrator.py acik ayet+hadis birlesiminde max_quotes=4 ile Buhari hadisini korudu ve scene_composer.py hadis tipografi motorlarina (hadis_green_crescent_card/hadis_window) yonlendirdi; eski v1 klasorleri temizlenerek 21.65 MB yer acildi."
+    },
+    {
+      "id": "K-40",
+      "phase": "E",
+      "title": "3. Ozgun Tur Final MP4 Render Tescili v3 (asr-mulk-ihlas-audit-v3.mp4 -> Ihlas 112:1 ust rozeti + Buhari Hadis-i Serif karti & 48 kare pano denetimi)",
+      "status": "done",
+      "result_summary": "asr-mulk-ihlas-audit-v3.mp4 (25.09s, 14,829,608 B) ve 48 kare pano uretildi ve gozle incelendi: critic=100 (CINEMA USTASI, mean_brightness=36.41, brightness_arc=66.66, 0 hatali kare), ebur128=-25.6 LUFS / LRA=1.9 LU / TruePeak=-14.9 dBFS, measuredSpeechDuckingDb=-12.68 dB, 18/18 benzersiz non-melodik SFX, #0069 SHA-256 korundu. Sahne 3 (Ihlas 112:1) ust rozette 'IHLAS SURESI · 1' ve Sahne 4 (Buhari) yesil hadis kartinda 'HADIS-I SERIF · BUHARI' gozle teyit edildi. Ilk render denemesinde src/fonts.ts 62 font varyasyonunun gecici ERR_NAME_NOT_RESOLVED / 30s timeout tetikledigi tespit edilerek K-41'e kuyruklandi."
+    },
+    {
+      "id": "K-41",
+      "phase": "E",
+      "title": "Google Fonts & Render Timeout Sertlestirmesi + Eski v2 Temizligi: src/fonts.ts Latin/Latin-Ext subset kilidi, orchestrator.py --timeout=60000 kilidi, asr-mulk-ihlas-audit-v2 temizligi",
+      "status": "done",
+      "result_summary": "src/fonts.ts ve ModernIslamicScientificScene.tsx icindeki Google Font yuklemeleri 62 varyasyondan yalnizca gereken normal agirlik + latin/latin-ext (ve Amiri icin arabic/latin) alt kumelerine indirildi; core/orchestrator.py _render komutuna --timeout=60000 kilidi eklendi; test_katalog_k41_font_subset_lock_and_render_timeout testi eklendi; superseded asr-mulk-ihlas-audit-v2 klasorleri silinerek 21.02 MB disk alani geri kazanildi."
+    },
+    {
+      "id": "K-42",
+      "phase": "E",
+      "title": "Ana Bayrak Gemisi Kutlu Dogum 571 v10 Full-Stack Regresyon MP4 Denetimi (#0069 gercek ses + K-28..K-41 tum iyilestirmeler -> kutlu-dogum-571-1dk-v10.mp4 render, ebur128 & 48 kare pano goz denetimi)",
+      "status": "done",
+      "result_summary": "kutlu-dogum-571-1dk-v10.mp4 (58.12s, 35,100,115 B) ve 48 kare pano ilk seferde K-41 font alt kume kilidi & --timeout=60000 ile sorunsuz uretildi ve gozle incelendi: critic=100 (CINEMA USTASI, mean_brightness=46.92, brightness_arc=60.51, motion_index=12.94, 0 hatali kare), 13/13 benzersiz sahne ailesi, 38/39 benzersiz non-melodik SFX (cift SR sifirlandi), measuredSpeechDuckingDb=-12.96 dB, ebur128=-19.2 LUFS / LRA=2.8 LU / TruePeak=-5.0 dBFS, #0069 SHA-256 korundu. Pano gozleminde Sahne 9 (Hira) uzerindeki 'inecek ilk' ve Sahne 11 (Mishkat/Ahzab) merkez kandil halosu arkasindaki metin kontrastinin ince scrim cilasiyla guclendirilebilecegi goruldu -> K-43'e kuyruklandi."
+    },
+    {
+      "id": "K-43",
+      "phase": "E",
+      "title": "Hira & Mishkat Altyazi Kontrast Scrim Cilasi + Eski v9 Temizligi: bg_alak_1_hira_iqra_first_revelation ve bg_nur_35_mishkat_crystal_lamp aydinlik bant arkasi altlik derinligi & kutlu-dogum-571-1dk-v9 temizligi",
+      "status": "done",
+      "result_summary": "backgroundEngines.ts cave_window tepe beyaz isigi (0.26+0.34) & taban yansimasi (0.14+0.14) ile mishkat_crystal_lamp billur fanus tepe parlakligi (0.56) yumusatildi; textMotionEngines.tsx mist_unveil_serif vb. 10 zarif motor arkasina yumusak radyal optik scrim eklendi; TefekkurVideo.tsx ayet_nur_mihrab scrim derinlestirildi (0.68/0.32); test_katalog_k43_hira_mishkat_scrim_contrast_and_v9_cleanup eklendi ve superseded kutlu-dogum-571-1dk-v9 klasorlerinden 47.03 MB geri kazanildi."
+    },
+    {
+      "id": "K-44",
+      "phase": "E",
+      "title": "Kutlu Dogum 571 v11 Hira & Mishkat Altyazi Kontrast Render Tescili (kutlu-dogum-571-1dk-v11.mp4 -> K-43 Hira/Mishkat scrim cilasi, ebur128 & 48 kare pano denetimi)",
+      "status": "done",
+      "result_summary": "kutlu-dogum-571-1dk-v11.mp4 (58.12s, 35,358,856 B) ve 48 kare pano uretildi ve gozle incelendi: Hira (Sahne 9) 'inecek ilk vahiy' ve Mishkat/Ahzab (Sahne 11) 'nur sacan bir kandildir' metin kontrastinin K-43 scrim cilasiyla cok keskinlestigi teyit edildi (critic=100, mean_contrast=34.32, ebur128=-19.2 LUFS / TruePeak=-5.0 dBFS, -12.96 dB ducking, 38/39 benzersiz non-melodik SFX, #0069 SHA-256 korundu). Ayrica pano 3. satir 4-5. karede (Sahne 5 bg_fecr_1_ten_nights_dawn) gokyuzunde tekil yuzen geometrik kafes katmani (suppressedFloatingAnimScenes=12/13) yakalandi -> K-45'e kuyruklandi."
+    },
+    {
+      "id": "K-45",
+      "phase": "E",
+      "title": "Sinema Dunyasi Yuzen Animasyon Kafesi Temizligi & v10 Temizligi: suppressedFloatingAnimScenes=12/13 aciginin (bg_fecr_1_ten_nights_dawn) 13/13 NO_FLOATING_ICON kilidine kapatilmasi & kutlu-dogum-571-1dk-v10 temizligi",
+      "status": "done",
+      "result_summary": "TefekkurVideo.tsx AMBIENT_LAYER_B_ANIMS icinden gokyuzunde kafes/orgu olusturan anim_aurora_ribbon_weave kaldirildi; core/katalog_service.py is_flagship_bg icinde flagship_faz2 + elmalili_6katman birlikte korundu; core/scene_composer.py _MINIMAL_ICON_BGS disi gercek sinema dunyasi secildiginde kr['suppressedAnim']=True senkronu eklendi; test_katalog_k45_aurora_removed_and_13_of_13_floating_anim_suppressed eklendi; eski v10 klasorlerinden 48.43 MB geri kazanildi."
+    },
+    {
+      "id": "K-46",
+      "phase": "E",
+      "title": "Kutlu Dogum 571 v12 Kusursuz Final Render Tescili (kutlu-dogum-571-1dk-v12.mp4 -> 13/13 NO_FLOATING_ICON, aurora kafesi temiz, ebur128 & 48 kare pano denetimi)",
+      "status": "done",
+      "result_summary": "kutlu-dogum-571-1dk-v12.mp4 (58.12s, 35,732,976 B) ve 48 kare pano uretildi ve gozle incelendi: critic=100 (CINEMA USTASI, mean_brightness=48.58, mean_contrast=34.98, brightness_arc=57.53, motion_index=13.29, 0 hatali kare), suppressedFloatingAnimScenes=13/13 (%100, Sahne 5 Fecr gokyuzu tertemiz ve sifir yuzen kafes), 13/13 benzersiz sahne dunyasi, 38/39 benzersiz non-melodik SFX, measuredSpeechDuckingDb=-12.96 dB, ebur128=-19.2 LUFS / LRA=2.8 LU / TruePeak=-5.0 dBFS, #0069 SHA-256 korundu."
+    },
+    {
+      "id": "K-47",
+      "phase": "E",
+      "title": "5 Yeni Tematik Tur Tam Pipeline & Gercek Ses Karisimi Stres Testi (Sevr Hicret, Rahman 55:19, Mizan/Zumer, Yusuf Sabir, Dua) + Eski v11 Temizligi",
+      "status": "done",
+      "result_summary": "5 bagimsiz tema (sevr_hicret, rahman_deniz, mizan_zumer, yusuf_sabir, dua_munacat) uzerinde tam orchestrator + gercek WAV sfx_mixer_service karisimi calistirildi: %100 yuzen animasyon bastirmasi (4/4), %100 benzersiz non-melodik SFX (12/12 x 5 = 60/60), ducking -8.51 dB .. -13.64 dB, sifir cift SFX-SR vurgu, Sevr colunde sifir deniz sizintisi, #0069 SHA-256 korundu. test_katalog_k47_5_theme_pipeline_matrix_and_v11_cleanup eklendi; eski v11 klasorlerinden 48.69 MB geri kazanildi."
+    },
+    {
+      "id": "K-48",
+      "phase": "E",
+      "title": "4. Ozgun Tur Gercek MP4 & Pano Denetimi (yusuf-mizan-dua-audit-v1.mp4 -> Yusuf 12:87 + Bakara 2:186 Dua + Mizan sahneleri, ebur128 & 48 kare pano denetimi)",
+      "status": "done",
+      "result_summary": "yusuf-mizan-dua-audit-v1.mp4 (22.71s, 15,778,811 B) ve 48 kare pano uretildi ve gozle incelendi: critic=100 (CINEMA USTASI, mean_brightness=41.53, mean_contrast=29.93, brightness_arc=67.75, motion_index=9.42, 0 hatali kare), suppressedFloatingAnimScenes=6/6, 6/6 benzersiz Elmalili 6-katman sinema dunyasi, 18/18 benzersiz non-melodik SFX (YUSUF 12:87 -> SFX-SR-YUS-01, RAHMAN 55:19 -> SFX-SR-RHM-01, BAKARA 2:186 -> SFX-SR-BKR-01, Mizan -> SFX-IS-KYM-01), measuredSpeechDuckingDb=-12.17 dB, ebur128=-26.2 LUFS / TruePeak=-14.2 dBFS, #0069 SHA-256 korundu. Tematik gozlemde kuyu/Yusuf, iki deniz/berzah (Rahman 55:19) ve mizan/terazi sahnelerinin dogrudan kendi ikonik dunya havuzunu (bg_yusuf_eleven_stars_well_light vb.) alabilmesi K-49'a kuyruklandi."
+    },
+    {
+      "id": "K-49",
+      "phase": "E",
+      "title": "Yusuf 12:87, Rahman 55:19 Iki Deniz & Mizan Tematik Dunya Kilidi: core/scene_composer.py _PLACE_WORLD_POOLS icinde kuyu/Yusuf, iki deniz/berzah ve mizan/terazi sahnelerine ozel gorsel havuzu onceligi",
+      "status": "done",
+      "result_summary": "core/scene_composer.py icinde _WATER_EXPLICIT_STEMS'e 'berzah' eklendi ve _SIYER_PLACE_RULES'a 5 tematik kural eklendi: #1B Sevr/Tevbe 9:40 (bg_tevbe_sevr_cave_sekine), #16 Yusuf/Kuyu/Zindan 12:87 (bg_yusuf_eleven_stars_well_light), #17 Rahman 55:19 Iki Deniz/Berzah (bg_rahman_19_two_seas_coral / bg_furkan_two_seas_barrier / bg_fatir_two_seas_pearls_depth), #18 Mizan/Terazi (bg_elmalili_001_004_maliki_yevmiddin_mizan / bg_nisa_atom_scale_justice) ve #19 Bakara 2:186 Dua/Icabet (bg_elmalili_002_186_fe_inni_qarib_dua_icabet_whisper_nur). test_katalog_k49_yusuf_rahman_mizan_dua_thematic_pools testi eklendi."
+    },
+    {
+      "id": "K-50",
+      "phase": "E",
+      "title": "4. Ozgun Tur Final MP4 Render Tescili v2 (yusuf-mizan-dua-audit-v2.mp4 -> K-49 ikonik Yusuf kuyu + Rahman iki deniz + Mizan + Bakara 2:186, v1 temizligi & 48 kare pano denetimi)",
+      "status": "done",
+      "result_summary": "yusuf-mizan-dua-audit-v2.mp4 (22.71s, 14,729,477 B) ve 48 kare pano uretildi ve gozle incelendi: K-49 tematik dunya kilidi canli MP4'te dogrudan teyit edildi (Sahne 0 -> bg_yusuf_eleven_stars_well_light 11 yildiz & kuyu isigi, Sahne 2 -> bg_rahman_19_two_seas_coral iki deniz & berzah cizgisi, Sahne 3 -> bg_elmalili_001_004_maliki_yevmiddin_mizan adalet terazisi, Sahne 4 -> bg_elmalili_002_186_fe_inni_qarib_dua_icabet_whisper_nur); critic=100 (mean_brightness=38.52, mean_contrast=29.36, 0 hatali kare), suppressedFloatingAnimScenes=6/6, 18/18 benzersiz non-melodik SFX, -12.17 dB ducking, ebur128=-26.2 LUFS / TruePeak=-14.2 dBFS, #0069 SHA-256 korundu, eski v1 klasorlerinden 21.14 MB geri kazanildi."
+    },
+    {
+      "id": "K-51",
+      "phase": "E",
+      "title": "Web Studyo & CLI E2E Tutarlilik Denetimi: web/server.py canli /api/* uretim onizleme & katalog araclarinin (dogrula.py, ara.py) K-37..K-50 kurallariyla %100 uyumu + node --check UI JS dogrulamasi",
+      "status": "done",
+      "result_summary": "web/server.py POST /api/katalog/storyboard_preview yanitina isQuote, quoteType, quoteSource ve disableFloatingAnim alanlari eklendi; GET /api/katalog/recipe?q=... ve CLI sorgula.py --json esitligi teyit edildi (8 kural, cift SFX-SR vurgu yok); web/index.html inline <script> bloklari node --check (exit 0) ile dogrulandi; test_katalog_k51_web_studio_e2e_k37_to_k50_parity_and_cli testi eklendi (15 passed). Ayrica tekli /api/katalog/recipe ve sorgula.py sorgularinda K-49 tematik dunya onceliginin senkronlanabilmesi K-52'ye kuyruklandi."
+    },
+    {
+      "id": "K-52",
+      "phase": "E",
+      "title": "Katalog & Web Studyo Tam Senkronizasyon (sorgula.py + /api/katalog/recipe + UI Preview): core/katalog_service.py icinde Yusuf kuyu/Rahman iki deniz/Mizan/Sevr tematik skor kilidi ve web/index.html storyboard onizlemede isQuote/quoteSource/NO_FLOATING_ICON rozet gosterimi",
+      "status": "done",
+      "result_summary": "core/katalog_service.py _WATER_STEMS icine 'berzah' eklendi ve _THEMATIC_BG_PRIORITY_RULES (tier_boost=34.0 - rank*14.0) ile tekli /api/katalog/recipe ve CLI sorgula.py sorgularinda Sevr/Yusuf/Rahman iki deniz/Mizan/Bakara 2:186 tematik dunyalari kilitlendi; web/index.html previewKatalogStoryboard icinde Yuzen Ikon Kilitli sayaci, alinti/hadis [quoteSource] rozeti ve NO_FLOATING_ICON etiketi guvenli _escHtml ile eklendi; test_katalog_k52_recipe_cli_thematic_sync_and_ui_badges eklendi (16 passed)."
+    },
+    {
+      "id": "K-53",
+      "phase": "E",
+      "title": "Butunsel Kalite, Disk Hijyeni & 4 Ozgun MP4 Final Pano Raporu: eski gecici klasorlerin kontrolu, 4 final MP4 & #0069 SHA-256 butunluk denetimi, gorsel/ses KPI ozet raporu & tam test tescili",
+      "status": "done",
+      "result_summary": "Eski kudus-isra-kursi-audit-v3, kutlu-dogum-571-1dk-v2 ve kutlu-dogum-571-1dk-v3 gecici klasorleri silinerek 111,475,418 B (111.48 MB) geri kazanildi (workspace 1,831,803,532 B'ye indi). 4 ozgun tur final MP4 (v12, kudus-v4, asr-v3, yusuf-v2) ebur128 & critic=100 verileri olculdu, #0069 SHA-256 dogrulandi, nexus_katalog_kalite_raporu.md karuselli ozet artifact olusturuldu ve test_katalog_k53_locked_0069_integrity_and_disk_hygiene testi eklendi."
+    },
+    {
+      "id": "K-54",
+      "phase": "E",
+      "title": "Veritabani Tohum & Kopru Kaliciligi (sure_koprusu_olustur.py): Tevbe 9:40, Yusuf 12:87, Rahman 55:19, Bakara 2:186 ve Mizan/Kiyamet kayitlarinin nexus_katalog.db sure_ayet_eslesmeleri tablosuna kalici islenmesi & DB yeniden insa testi",
+      "status": "done",
+      "result_summary": "katalog/araclar/sure_koprusu_olustur.py icinde _FAMOUS_AYAH_SIYER_ROWS ve _pick_theme_assets guncellendi (Fatiha 1:4 Mizan, Bakara 2:186 Dua, Bakara 2:255 Ayetu'l-Kursi tahti, Tevbe 9:40 Sevr, Yusuf 12:87 kuyu/11 yildiz, Rahman 55:19 iki deniz/berzah, Mulk 67:3 yedi gok, Asr 103:1 zaman ufku, Ihlas 112:1 saf tevhid); sure_koprusu_olustur.py calistirilarak nexus_katalog.db sure_ayet_eslesmeleri 138 satira (114 sure + 24 ozel ayet/siyer) yukseltildi; test_katalog_k54_bridge_persistence_in_sqlite eklendi."
+    },
+    {
+      "id": "K-55",
+      "phase": "E",
+      "title": "Tam DB Yeniden Insa & Idempotentlik Denetimi (katalog_olustur.py): gecici kopya uzerinde sifirdan 2.749 varlik + 1.953 SFX + 138 kopru satirinin eksiksiz yeniden uretimi ve dogrulanmasi",
+      "status": "done",
+      "result_summary": "Gecici veritabaninda build_nexus_katalog_db + validate_nexus_katalog_db sifirdan calistirildi: varliklar=2,749, ses_detaylari=1,953, etiketler=19, varlik_etiketleri=43,580, sure_ayet_eslesmeleri=138 (114 sure + 24 ozel), kurallar=8, varlik_iliskileri=3,007 tablolari canli DB ile birebir esit cikti (0 hata/uyari); test_katalog_k55_scratch_rebuild_idempotence_and_parity testi eklendi."
+    },
+    {
+      "id": "K-56",
+      "phase": "E",
+      "title": "Tum Kod Tabaninda Turkce I/i/İ Kombinasyon Noktasi (U+0307) & Normalizasyon Denetimi: core/* ve katalog/* icindeki tum lower() / fold zincirlerinin combining dot U+0307 kacirmamasi icin denetim ve paylasimli duzeltme",
+      "status": "done",
+      "result_summary": "core/utils.py icine paylasimli fold_tr_lower() yardimcisi eklendi (I\\u0307, i\\u0307, İ, I ve tekil U+0307 temizligi). core/director_brain.py (extract_requested_duration_and_scenes, _find_script_flaws, _tr_l, _detect_wardrobe), core/orchestrator.py (infer_character_action, _compute_film_anchor_hue, _generate_unique_palette, _quote_priority), core/quran_verse_service.py (_norm_tr), core/tefsir_fihrist_service.py (_norm_ascii_fihrist) ve web/server.py (/api/tefsir/cinema-catalog) modullerinde fold_tr_lower() kullanimina gecildi; test_katalog_k56_turkish_combining_dot_normalization_everywhere testi eklendi ve gecti."
+    },
+    {
+      "id": "K-57",
+      "phase": "E",
+      "title": "Audio Studio Mix & Sessizlik Penceresi Denetimi (sfx_mixer_service.py): speech_ducking <= -8.0 dB, 0.40 s dramatik es, -0.9 dBFS peak limiti, kisa/uzun/sessiz segment kenar durumlari ve #0069 disi senaryo dayaniklilik testleri",
+      "status": "done",
+      "result_summary": "core/sfx_mixer_service.py icinde 5 kritik kenar durum duzeltildi: (1) build_3layer_mix_plan icinde gecis_rec == prev_gecis_id oldugunda hic degismeyen `gecis_rec or fallback_gecis` bug'i gercek dogrulanmis fallback_gecis_pool (SFX-NU-SFT-02/01, SFX-NU-SHM-01/07) rotasyonuyla giderildi; (2) explicit pauseDurationSec=0.0 korunumu ve startSec altina tasan dramatik eslerde actual_dur siniri eklendi; (3) _merge_speech_spans negatif kelime zamanlari ve _render_cue_layer sirasiz cue budamasi sertlestirildi; (4) render_3layer_master_sfx_wav icinde 60ms/180ms bitisik anti-click + overlap bed_mono capraz gecis, SPEECH_DUCK_GAIN=0.19 (-14.4 dB) ve <1.8s kisa kliplerde master fade cakisma onlemi (n_samples//3) + 0.5s taban suresi getirildi; (5) metrics icine speechCoverageRatio eklendi ve k09+k25+k47+k57 testleri tam gecti."
+    },
+    {
+      "id": "K-58",
+      "phase": "E",
+      "title": "Hanefî Fıkhı İkonografi & Melodik SFX Yasak Kilidi Tam Kod & DB Kapı Denetimi (ethics/safety guardrails): prompt rewrite, scene_composer, tefsir_fihrist, Remotion fallback bilesenleri ve 2.749 katalog varliginin yasakli figur/melodi sizintisi denetimi",
+      "status": "done",
+      "result_summary": "core/auto_gemini_producer.py icindeki eski humanoid/vinyl-clay/cartoon-eyes docstring ve __main__ ornek promptu %100 Hanefi fikhi uyumlu figursuz mimari/seher sahnesiyle yenilendi; core/katalog_service.py icine _load_static_catalog_cached RAM tabanli sfx_safety_by_id (1,953 SFX) onbellegi, contains_forbidden_figurative_terms() ve audit_plan_hanefi_and_non_melodic_compliance() eklendi; core/orchestrator.py build_katalog_summary() artik melodisiz_uygun anahtari gizlenmis DB melodik ID sızıntılarını da yakalayan gercek audit sonucunu (hanefiCompliant + nonMelodicLocked + complianceViolations) donduruyor; katalog/araclar/dogrula.py 2.749 varligin tamaminda hanefi_content_audit='clean' ve sure_ayet_eslesmeleri hanefi_figursiz=1 BG denetimi eklendi; test_katalog_k58_hanefi_and_non_melodic_security_gate gecti."
+    },
+    {
+      "id": "K-59",
+      "phase": "E",
+      "title": "Remotion Preview Props & 48-Kare Vision Critic Kalibrasyonu (vision_critic.py + cinema_storyboard.py): karanlik/yuksek kontrast sahne tespitleri, okunabilirlik/parlaklik metrik esikleri ve son uretilen 4 ana MP4 suite props-timeline tutarlilik testi",
+      "status": "done",
+      "result_summary": "core/cinema_storyboard.py icinde build_cinema_storyboard startSec=0.0 falsy-fallback hatasi giderildi, apply_cinema_storyboard bgTheme/katalogMatchInfo.bgTitle fallback'i ile continuityNote bug'i cozuldu ve audit_props_timeline_and_storyboard() eklendi. core/vision_critic.py icinde evaluate_tiles bos-kare korumasi + alt %35 altyazi bandi kontrast metrikleri (subtitle_band_mean, subtitle_band_std, dark_ratio, bright_ratio) ve mevcut panolari okuyan DRY evaluate_pano_image() eklendi. Canli 4 ana MP4 suite (kutlu-dogum-571-1dk-v12, kudus-isra-kursi-audit-v4, asr-mulk-ihlas-audit-v3, yusuf-mizan-dua-audit-v2) props.json + 48-kare pano testleri tam puan (SINEMA USTASI, 0 black/overexposed) ile gecti."
+    },
+    {
+      "id": "K-60",
+      "phase": "E",
+      "title": "60. Gorev Kilidi — Genel E2E Sinema & Web Studio Bütünlük Raporu (nexus_katalog_kalite_raporu.md v2 + 120. iterasyon cron esigi kontrolu): web/index.html, server API, Remotion TSX + Python pipeline son kalibrasyonu ve yeni kusur avciligi backlog uretimi",
+      "status": "done",
+      "result_summary": "web/index.html storyboard preview bandina `Hanefî: FİGÜRSÜZ OK` (`hanefiCompliant`) rozeti eklendi; nexus_katalog_kalite_raporu.md v2 (K-01..K-60 tam ozeti, K-54..K-60 teknik yukselisler, 4 final MP4 suite tablosu + K-59 altyazi bandi olcumleri, out/ altindaki 45 MP4 = 482.46 MB disk envanteri ve 51/120 cron durumu) yazildi; test_katalog_k60_studio_integrity_and_quality_report_v2 + TestClient /api/katalog/storyboard_preview testi (42 passed) gecti ve Faz F backlog'u K-61 ile baslatildi."
+    },
+    {
+      "id": "K-61",
+      "phase": "F",
+      "title": "Web Studio API & E2E Sozlesme Sertlestirmesi (web/server.py + web/index.html): /api/projects, /api/katalog/* ve /api/tefsir/* uc noktalarinda hanefiCompliant, audioMixDefaults, UTF-8 guvenligi ve hatali/eksik payload dayaniklilik testleri",
+      "status": "done",
+      "result_summary": "web/server.py icinde 4 API sozlesme/guvenlik sertlestirmesi yapildi: (1) /api/katalog/stats eski meta 133 yerine canli len(bridge_by_key)=138 donduruyor + hanefi_compliant, non_melodic_locked ve audio_mix_defaults ekledi; (2) /api/katalog/search gecersiz tur filtresinde _VALID_KATALOG_TURS ile 422 donduruyor; (3) /api/katalog/storyboard_preview mixPlanSummary icine hanefiCompliant eklendi; (4) /api/produce custom_audio_path parametresine BASE_DIR disi path-traversal, uzanti ve dosya varligi 422 dogrulamasi eklendi. test_katalog_k61_api_contracts_security_and_error_resilience (17 passed) gecti."
+    },
+    {
+      "id": "K-62",
+      "phase": "F",
+      "title": "Kalan Superseded / Gecici Render & Test Kareleri Disk Hijyeni (out/ + public/ + cache/): K-01..K-59 uretimi superseded v2..v11 kopyalari ve gecici PNG test karelerinin kilitli #0069 ve 4 ana suite'e dokunulmadan envanter/temizligi",
+      "status": "done",
+      "result_summary": "core/auto_cleanup.py icine PROTECTED_AUDIT_SLUGS (#0069 kutlu-dogum-571-1dk + 4 final suite v12/v4/v3/v2), LEGACY_TEST_ROOT_FILES, find_superseded_audit_targets() ve clean_superseded_audit_outputs() (dry_run destekli) eklendi; clean_temp_artifacts() icinde katalog/veri mutlak koruma altina alindi. out/ kokundeki kullanilmayan 16 eski 12-13 Kasim deneme dosyasi (11,841,957 B) guvenle temizlendi (toplam klasor boyutu 1,831,968,193 B -> 1,820,151,111 B); tests/test_cleanup.py 6/6 gecti ve canli E:\\aiajanvideo diskinde 0 superseded kalinti dogrulandi."
+    },
+    {
+      "id": "K-63",
+      "phase": "F",
+      "title": "Remotion TypeScript & Canvas 2D Motor Hijyeni (src/templates/TefekkurVideo.tsx + animations/*): sifir kullanilmayan prop/import, REELS_SAFE_ZONE + subtitle scrim kenar tasmalarina karsi birim/tip sertlestirmesi ve strict tsc --noEmit temizligi",
+      "status": "done",
+      "result_summary": "src/templates/** icindeki 8 adet strict TS6133 unused hatasi tamamen temizlendi: backgroundEngines.ts (cTop, cx, windPass), cameraAndTransitions.ts (pPct), cinema/siyerMekke.ts (xMin), textMotionEngines.tsx (cMid) ve TefekkurVideo.tsx (cTop, cMid) kaldirildi; TefekkurVideo.tsx TefekkurProps.katalogSummary arayuzu hanefiCompliant + nonMelodicLocked + complianceViolations alanlariyla tiplendi; npx tsc --noEmit --noUnusedLocals --noUnusedParameters altinda src/templates/ icin 0 uyari ve test_katalog_k63_remotion_strict_template_typescript_hygiene gecti."
+    },
+    {
+      "id": "K-64",
+      "phase": "F",
+      "title": "Tam src/ Strict TypeScript Hijyeni (--noUnusedLocals --noUnusedParameters = EXIT 0): src/components/*, src/canvas-story-demo/*, src/hud-112/*, IslamicMotionVideo.tsx ve NotebookVideo.tsx icindeki tum kullanilmayan parametre/importlarin temizlenip tam strict tsc kilidinin konulmasi",
+      "status": "done",
+      "result_summary": "Tum src/** altindaki 52+3 = 55 strict unused hatasi sifirlandi: effects (CaveSilhouetteFrame, EarthShieldTelemetryHUD, HalalSilhouetteRig, IslamicBalanceScale, ModernIslamicScientificScene, PipSplitView, PipVideoOverlay, PolaroidCard, StardustConstellation, TectonicGlobeMap, TriConceptView), components (MetricImpactView, QuoteSpotlightView, SceneBlock, VsSplitView), hud-112/Video.tsx, IslamicMotionVideo.tsx, NotebookVideo.tsx ve canvas-story-demo (GunesDogmadigindaCanvas, MedineBatanGunesCanvas) temizlendi. tsconfig.json icine kalici `noUnusedLocals: true` ve `noUnusedParameters: true` kilidi eklendi; npx tsc --noEmit ve test_katalog_k64_full_repo_strict_typescript_lock EXIT=0 ile gecti."
+    },
+    {
+      "id": "K-65",
+      "phase": "F",
+      "title": "Python Cekirdek Statik Kalite & AST Dead-Import / Syntax Denetimi (core/*.py + web/*.py + katalog/araclar/*.py): kullanilmayan import, olu degisken ve saglam tip/exception yapisi denetimi",
+      "status": "done",
+      "result_summary": "core/*.py, web/*.py ve katalog/araclar/*.py genelinde 24 adet F401/F541/F821 hatasi sifirlandi: vision_critic.py TYPE_CHECKING+np F821 cozumu, auto_gemini_producer.py, clay_character_engine.py, gemini_pc_macro.py, orchestrator.py, scene_composer.py, scene_skills_library.py, voice_pipeline.py, katalog_olustur.py ve sure_koprusu_olustur.py icindeki olu import ve gereksiz f-string kaldirildi. `ruff check core web katalog/araclar --select F,E722` ve AST bare-except/duplicate-key test_katalog_k65_python_static_ast_and_ruff_zero_errors EXIT=0 ile gecti."
+    },
+    {
+      "id": "K-66",
+      "phase": "F",
+      "title": "114 Sure Tam Kapsama & p95 Katalog Sorgu Performansi Denetimi (katalog_service.py): 114 surenin tamaminda resolve_production_kit & search_catalog p95 < 15 ms gecikme, bos olmayan arkaplan+3-katman melodisiz SFX garantisi ve RAM onbellek kararliligi",
+      "status": "done",
+      "result_summary": "core/katalog_service.py cProfile ile analiz edilip 5 darbogaz giderildi: (1) _load_static_catalog_cached icine sfx_by_id (1,953 SFX) ve tag_to_sfx_weights RAM onbellegi eklenip SQL JOIN/GROUP BY kaldirildi; (2) 500x re.search yerine p3 prefix + multi-word synonym_index ile _infer_canonical_tags hizlandirildi; (3) 114 regex yerine surah_name_single/multi O(1) haritasi eklendi; (4) _build_fts_match OR token limiti 24->8'e cekildi ve all_ids_upper RAM eslemesi ile UPPER(id) tam-tablo taramasi kaldirildi; (5) iki-asamali _score_candidate_raw + _materialize_scored_item ile 5,800+ adayda gereksiz dict/round/sort kaldirildi. 114 sure + 24 ozel satirda 0 anomali, Hanefi+melodisiz %100 uyum, WARM_KIT p50=8.19 ms, CATALOG_MS p95=15.0 ms, WARM_SR p95=13.92 ms (onceden 44.5 ms) saglandi."
+    },
+    {
+      "id": "K-67",
+      "phase": "F",
+      "title": "Tests Modulu & Core Dosya-IO/JSON Butunluk Sertlestirmesi (tests/*.py + core/utils.py): ruff check tests --select F,E722 temizligi, atomic_write_json + safe_join Unicode/Windows edge-case sertlestirmesi ve sinir kosulu testleri",
+      "status": "done",
+      "result_summary": "tests/*.py icindeki 5 adet F401 unused import (test_cinema_director.py L855/2244/2421/2640 ve test_render_target.py ProductionError) kaldirilarak tum repo (core, web, katalog/araclar, tests) icin ruff F/E722 = 0 saglandi. core/utils.py icinde safe_join() Windows surucu koku (E:\\) + case-insensitive commonpath + null bayt korumasiyla sertlestirildi ve read_json() UTF-8 BOM (utf-8-sig) destegi kazandi; test_katalog_k67_tests_ruff_clean_and_utils_edge_cases gecti."
+    },
+    {
+      "id": "K-68",
+      "phase": "F",
+      "title": "Multi-Scene SFX Cesitlilik & Uzun Film Ses Miksaj Kalibrasyonu (sfx_library_service.py + sfx_mixer_service.py): 15-sahneli 60 sn tam filmde katman tekrar orani, ebur128 dinamik aralik ve FFmpeg sinema son-miks zinciri testi",
+      "status": "done",
+      "result_summary": "core/scene_composer.py icinde v_zemin_history penceresi [-10:] -> [-14:] yapilarak 15-sahneli 60 sn tam filmde 45/45 (%100 esiz) zemin+gecis+vurgu SFX kilidi saglandi. core/sfx_library_service.py render_cinema_sfx_bed_wav() icinde negatif kelime zamani korumasi, n_samples//3 kisa klip fade cakisma onlemi ve Haas 9 ms delay sinir korumasi eklendi. test_katalog_k68_15scene_sfx_diversity_and_ffmpeg_ebur128_mix 15 sahnede 45/45 SFX eslesmesi, -12.65 dB speech ducking ve FFmpeg amix+alimiter sonrasinda I:-21.9 LUFS / Peak:-13.0 dBFS ile gecti."
+    },
+    {
+      "id": "K-69",
+      "phase": "F",
+      "title": "15-Sahneli Filmde %100 Benzersiz Renderer Ailesi & Hira/Mekke Ardisik Tekrar Onleme Sertlestirmesi (core/scene_composer.py): NO_DUPLICATE_RENDERER_FAMILY kuralinin ardisik ayet+tematik Hira/Kudus/Sevr sahnelerinde kirilmaz kilidi + 15/15 uniqueRendererFamilies testi",
+      "status": "done",
+      "result_summary": "core/scene_composer.py icinde 3 iyileştirme yapildi: (1) _SIYER_PLACE_RULES #1 Hira havuzuna farkli renderer ailelerinden bg_nisa_nuran_mubina_radiance ve bg_nur_35_mishkat_crystal_lamp eklendi; (2) _norm() combining-dot U+0307 uyumlu fold_tr_lower() kullanimina gecirildi; (3) compose_scene_plan bg_filters oncelik zincirinde NO_DUPLICATE_RENDERER_FAMILY (ff) her zaman yer/ayet tekrarinin onune alindi. test_katalog_k69_15_of_15_unique_renderer_families_stress ile 15 sahnede 15/15 ve 3x Hira + 3x Kabe stresinde 6/6 benzersiz aile (6 passed) gecti."
+    },
+    {
+      "id": "K-70",
+      "phase": "F",
+      "title": "70. Gorev Kilidi — Sinema Kalite Raporu v3 (nexus_katalog_kalite_raporu.md v3: K-01..K-70, strict TS kilidi, full-repo ruff=0, 114 sure p50=8.19ms, 15/15 benzersiz aile & 45/45 SFX) + Cron İterasyon Kontrolu [64/120] & 4 Suite Butunluk Denetimi",
+      "status": "done",
+      "result_summary": "nexus_katalog_kalite_raporu.md v3 (K-01..K-70) güncellendi; v2 uyumlu subtitle_band_std korundu; test_katalog_k70_quality_report_v3_and_milestone_integrity eklendi; out/ (43 MP4, 481.72 MB), 4 canlı MP4 paketi, strict TS ve cron 65/120 doğrulandı."
+    },
+    {
+      "id": "K-71",
+      "phase": "F",
+      "title": "Remotion Render Komut & Offline Font/Yol Dayaniklilik Denetimi (core/orchestrator.py + src/): 1080x1920 props JSON dogrulama, Windows yol kacisi, offline font fallback guvencesi ve render/timeout log korumasi testi",
+      "status": "done",
+      "result_summary": "core/orchestrator.py icinde _normalize_remotion_cli_path, validate_render_props_file, build_remotion_render_command, _terminate_render_process (Windows taskkill /T /F alt agac), threading.Timer timeout watchdog ve render_error.log kayit/temizlik korumasi eklendi; produce() oncesinde props.json sema dogrulamasi aktif edildi. src/fonts.ts icinde loadGoogleFontSafe ve buildFontFamilyChain (navigator.onLine===false / FontFace yoklugu fallback + unhandled waitUntilDone engeli) paylasilarak src/NotebookVideo.tsx ve src/components/effects/ModernIslamicScientificScene.tsx daraltilmis subsetlerle sertlestirildi. tests/test_render_target.py K-71 testleriyle (11 passed) dogrulandi."
+    },
+    {
+      "id": "K-72",
+      "phase": "F",
+      "title": "Kelime Zamanlama (Word-Alignment), Sure/Ayet Zenginlestirme & Sahne Gecis Sure Butunlugu Denetimi (core/orchestrator.py + core/quran_verse_service.py + core/scene_composer.py): kesintisiz startSec<endSec araligi, wordStartIdx..wordEndIdx sinir korumasi, Arapca hareke/meal baslik tutarliligi ve regresyon testi",
+      "status": "done",
+      "result_summary": "core/scene_composer.py icinde normalize_scene_timeline eklenip smart_editor_segment_scenes fast-path ve dinamik kesim dallarina baglandi; core/orchestrator.py build_scene_specs tum dallari kesintisiz [0.0, total_dur] ve wordCount/wordStartIdx..wordEndIdx sinirlariyla hizalandi, _normalize_surah_label tum 114 surede Turkce İ/I sapkali buyuk harf (FIL->FÎL, FETIH->FETİH) verecek sekilde SURAH_NAMES'e baglandi, detect_quote_and_source ek/parantezli (Bakara Sûresi'nde 2:255) desenleri kapsadi; core/quran_verse_service.py _clean_arabic_text (NFC hareke), format_canonical_surah_label ve eksik ayet numarali quoteSource yükseltmesi eklendi; tests/test_alignment.py (263 passed) dogrulandi."
+    },
+    {
+      "id": "K-73",
+      "phase": "F",
+      "title": "Anlatim Uslubu (Narration Styles), Siyer Dramatik Pacing & ProductionTracker Eszamanlilik Denetimi (core/narration_styles_library.py + core/director_brain.py + core/production_tracker.py): wps_min/wps_max ve sfx/voice kazanc dengesi, figüratif ihlalsiz yönetmen sahne notu ve tracker thread-safe durum kilidi testi",
+      "status": "done",
+      "result_summary": "core/production_tracker.py icinde busy property _lock ile koruma altina alindi, update_step adim/yuzde sinirlari ve get_status() negatif sure kirpma + recent_logs/result_package kopya izolasyonu eklendi. core/narration_styles_library.py tum 5 yerlesik usluba dengeli voice_gain/sfx_gain/ambient_gain profili, validate_style_pacing_and_gains(), Turkce İ/I duyarli fold_tr_lower() arama ve save_custom_narration_style Turkce slug transliterasyonu eklendi. core/director_brain.py find_script_flaws() icine contains_forbidden_figurative_terms + _TURKISH_FIGURATIVE_DEPICTION_RE Hanefî figürsüzlük kapisi ve uzun video kelime hizi denetimi baglandi; tests/test_tracker.py ve tests/test_narration_styles.py (14 passed) dogrulandi."
+    },
+    {
+      "id": "K-74",
+      "phase": "F",
+      "title": "Seslendirme & Konusma On-Isleme Guvenligi (#0069 Kilitli Ses Butunlugu, clean_for_speech, WAV Baslik/Sure Okuma ve Sifir API Kota Sizintisi Denetimi — core/voice_pipeline.py): honorifics/sapka koruma, URL normalize & offline guvenlik, #0069 VA1-D2D65CDC hash/parametre degismezligi testi",
+      "status": "done",
+      "result_summary": "core/voice_pipeline.py icinde LOCKED_VOICE_0069_PROFILE, verify_locked_0069_wav_integrity() ve is_tts_quota_blocked() (NEXUS_BLOCK_TTS_NETWORK) korumalari eklendi; _normalize_cloud_base_url yalnizca http/https URL'leri kabul edip kontrol/bosluk karakterlerini reddetti; _duration() .wav dosyalarinda ffprobe sureci acmadan stdlib wave basligiyla milisaniyede sure hesaplamaya gecirildi; clean_for_speech() NFD birlesik nokta NFC normalizasyonu ve (k.s.)/(r.anha)/(Sahne N) korumalariyla guclendirildi; synthesize_and_align custom_audio_path akisi cevrimdisi/kota korumali #0069 yedegine izole edildi; tests/test_alignment.py (18 passed) dogrulandi."
+    },
+    {
+      "id": "K-75",
+      "phase": "F",
+      "title": "TefekkurVideo.tsx Sahne/Zamanlama/Canvas Boyut Guvenlik Kilidi & Kütüphane Capraz Tutarlilik Denetimi (src/templates/TefekkurVideo.tsx + core/visual_skills_library.py + core/text_skills_library.py): fps/totalFrames sifir-bolme korumasi, Arapca ayet tipografi tasma kilidi ve 150 anim + 75 text + 36 gecis + 28 parcacik + 24 kamera TS/Python senkron testi",
+      "status": "done",
+      "result_summary": "src/templates/TefekkurVideo.tsx icine clampFinite(), resolveScenePalette(), DEFAULT_PALETTE_5 eklendi; computeDurationFrames(), buildScenes() (yogun kisa sahnelerde geriye donuk kare cakismasini onleyen adaptif minFrames/maxEndForRemaining), SceneTextEngineOverlay, getArabicAyahTypo (380+ karakter Arapca tasma siniri) ve audioMix/pauseSec NaN korumalari sertlestirildi. tests/test_alignment.py K-75 testi ile tum 478 bg + 150 anim + 75 text + 36 gecis + 28 parcacik + 24 kamera motorunun TS/Python senkronu ve figuratif temizligi (19 passed) dogrulandi."
+    },
+    {
+      "id": "K-76",
+      "phase": "F",
+      "title": "Web Studio UI & Live API Sozlesme/Guvenlik Denetimi (web/index.html + web/server.py): katalog/produce/chat/settings/styles uc noktalarinda frontend-backend JSON alan eslesmesi, XSS/DOM kacisi ve Hanefî/melodisiz varsayilan kilit gosterge testi",
+      "status": "done",
+      "result_summary": "web/index.html DOM XSS ve tirnak kirma aciklari (renderVoiceStudioList, renderSkills, loadVideos, formatTurn nexus-video, openSkillsLibraryModal) _escHtml + data-*/this.dataset.* gecisiyle kapatildi; escapeHtml() tekil _escHtml() sarmalayicisina indirgendi; DOMContentLoaded baslangicina loadKatalogStats() eklendi; startProgressPolling/checkProductionStatus backend ProductionTracker (PREPARING/VOICE_SYNTHESIS/REMOTION_RENDERING/QUALITY_AUDIT/COMPLETED/ERROR) durumlariyla esitlendi; /api/produce res.ok ve FastAPI result.detail hata yakalamasi eklendi. tests/test_server.py (18 passed) ile tum API yollari ve Hanefi/Melodisiz UI kilidi dogrulandi."
+    },
+    {
+      "id": "K-77",
+      "phase": "F",
+      "title": "Turso Cloud & Tefsir Fihrist Cevrimdisi/Zaman Asimi & Onbellek Dayaniklilik Denetimi (core/turso_client.py + core/tefsir_fihrist_service.py): HTTP timeout/baglanti yedegi, #0069 yerel profil cozumu, FTS5 Turkce combining-dot sorgu guvencesi ve offline dayaniklilik testi",
+      "status": "done",
+      "result_summary": "core/turso_client.py icinde _validate_http_url (http/https semasi zorunlulugu), _is_network_blocked() (NEXUS_BLOCK_TTS_NETWORK), _cache_lock RLock eszamanlilik korumasi, bayat onbellek yedegi, fold_tr_lower() Turkce İ/I ses aramasi ve #0069 (10kalp · deneme_77) cevrimdisi yedek cozumu eklendi. core/tefsir_fihrist_service.py _connect_ro() Path.resolve().as_uri()?mode=ro Windows ozel-karakter uyumlulugu, sure/ayet sinir kontrolu ve _sanitize_fts5_query() (İ\\u0307 -> İ NFC + FTS5 sozdizimi temizligi) sertlestirildi; tests/test_tefsir_fihrist.py K-77 testi (3 passed) dogrulandi."
+    },
+    {
+      "id": "K-78",
+      "phase": "F",
+      "title": "Katalog DB Araclari (katalog/araclar/dogrula.py + katalog_olustur.py + ses_kutuphanesini_yerlestir.py + sorgula.py + sure_koprusu_olustur.py) Salt-Okunur Denetim Kilidi: 56+ Flagship sahne, 138 sure/ayet koprusu, 1.953 SFX + 8 kural butunlugu ve sahte DB uzerinde ihlal yakalama testi",
+      "status": "done",
+      "result_summary": "katalog/araclar/dogrula.py salt-okunur URI (?mode=ro) ile DB dosya degismezligi saglandi; Windows stdout UTF-8 reconfigure, ses_detaylari (ses_tipi in gurultu/tonal/melodik -> 1864/89, onerilen_fader_db -24.5..+8.2 / [-45,+12]) ve sure_ayet_eslesmeleri guvenli JSON/bos-liste denetimleri eklendi. tests/test_cinema_director.py K-78 testi canli salt-okunur denetim + sahte DB ihlal yakalama (Hanefi ihlal + fader_db=99 + bozuk JSON) dogruladi (1 passed)."
+    },
+    {
+      "id": "K-79",
+      "phase": "F",
+      "title": "Hanefî Fıkhı Tam Kaynak Tarama, Legacy Figüratif Artık İzolasyonu & Cinema Storyboard/Kontrast Denetimi (core/ + src/): aktif uretim yolunda sıfır figüratif varlik, 5-perde storyboard surekliligi ve pano altyazi bandi esik dogrulama testi",
+      "status": "done",
+      "result_summary": "web/server.py (/api/character/upload HTTP 403, /api/character/toggle her zaman use_character=False muhurlu), core/director_brain.py load_settings() ve core/orchestrator.py produce() (useCharacter=False, characterImageUrl=None) Hanefi figursiz kilidi kalici hale getirildi; core/cinema_storyboard.py audit_props_timeline_and_storyboard() icine characterImageUrl, hanefiCompliant/nonMelodicLocked ve sahne ortusme (overlapping_start) kontrolleri eklendi; core/vision_critic.py evaluate_pano_image dosya kilidi kapatma guvenligi saglandi; tests/test_vision.py K-79 testi ve 4 canli suite (score>=95, SINEMA USTASI, subtitle_band_std>=14) dogrulandi (7 passed)."
+    },
+    {
+      "id": "K-80",
+      "phase": "F",
+      "title": "80. Gorev Kilidi — Sinema Kalite Raporu v4 (nexus_katalog_kalite_raporu.md v4: K-01..K-80, K-71..K-79 sertlestirmeleri + strict TS + full-repo ruff=0 + 474+ pytest) + Cron Iterasyon Kontrolu [75/120] & 4 Suite Butunluk Denetimi",
+      "status": "done",
+      "result_summary": "nexus_katalog_kalite_raporu.md v4 (K-01..K-80 ve K-71..K-79 sertlestirmeleri, 4 canli suite MP4+pano matrisi, 43 MP4 / 459.40 MiB out/ envanteri ve task-15063 76/120 durumu) guncellendi; tests/test_cinema_director.py test_katalog_k80_quality_report_v4_and_80_milestone_integrity eklendi ve k60/k70/k80 hedefli kosusu (3 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-81",
+      "phase": "F",
+      "title": "Disk Koruma & Atomik Yardimci Moduller Sertlestirmesi (core/auto_cleanup.py & core/utils.py): PROTECTED_AUDIT_SLUGS koruma kilidi, gecici dosya/klasor temizligi ve atomik UTF-8 JSON okuma/yazma guvenligi + pytest",
+      "status": "done",
+      "result_summary": "core/auto_cleanup.py icine _validate_cleanup_base (bosluk/null/surucu koku/ev dizini kilidi), _remove_tree_reclaimed_bytes gercek geri kazanim olcumu, sembolik bag atlama ve clean_temp_artifacts icinde PROTECTED_AUDIT_SLUGS buyuk-kucuk harf duyarsiz tam koruma eklendi; core/utils.py validate_slug (\\Z satir sonu + Windows ayrilmis aygit adlari), safe_join (null/mutlak/surucu parcasi kilidi), atomic_write_json (fsync + 3x PermissionError retry) ve read_json(TypeError) sertlestirildi; tests/test_cleanup.py ve tests/test_utils.py K-81 testleri (29 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-82",
+      "phase": "F",
+      "title": "SFX Kutuphanesi & Ses Miksaj Motoru Sertlestirmesi (core/sfx_library_service.py & core/sfx_mixer_service.py): melodisiz filtre, 3 katman/ducking (-8 dB / -0.9 dBFS) ve path-traversal/ffmpeg hata yonetimi + pytest",
+      "status": "done",
+      "result_summary": "core/sfx_library_service.py icine _is_path_within path-traversal kilidi, _safe_finite_float, bozuk manifest JSON kurtarmasi, fold_tr_lower baslik normalizasyonu, timeout=20s _decode_mono_f32 ve NaN/Inf temizleyici eklendi; core/sfx_mixer_service.py icine _validate_sfx_output_path (#0069/anlatici WAV uzerine yazma kilidi), _merge_speech_spans NaN/Inf suzgeci, dosya_yolu path-traversal engeli, <= -8 dB ducking / <= -0.9 dBFS tavan garantisi ve nonMelodicVerified zorunlu durdurma eklendi; tests/test_cinema_director.py K-82 testleri (6 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-83",
+      "phase": "F",
+      "title": "Gorsel/Sahne/Metin Yetenek Kutuphaneleri Sertlestirmesi (core/scene_skills_library.py, core/visual_skills_library.py & core/text_skills_library.py): 478 bg + 150 anim + 75 text esleme butunlugu, Turkce I/i normalizasyonu ve Hanefi figursiz guvenlik denetimi + pytest",
+      "status": "done",
+      "result_summary": "core/visual_skills_library.py TAG_KEYWORDS haritasindaki 181 eslenmemis etiket tamamlanarak 478 bg + 150 anim + 75 text icin %100 semantik kapsama saglandi ve saf/wealth kokleri genis cakismaya karsi daraltildi (43.580 DB paritesi korundu); core/scene_composer.py place_pool oncelik destegi (18.0, 8.0, 3.0) ile k31 Ihlas/Asr/Mulk secimi korundu. visual_catalog()/variant_combos() kopya izolasyonu + resolve_visual_skill(), core/text_skills_library.py resolve_text_skill() + text_catalog() kopya guvenligi, core/scene_skills_library.py audit_skills_library_integrity() eklendi; test_cinema_director + test_alignment tam kosusu (158 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-84",
+      "phase": "F",
+      "title": "Katalog FTS5 Servisi & Sorgu Araci Sertlestirmesi (core/katalog_service.py & katalog/araclar/sorgula.py): FTS5 sorgu guvenligi, salt-okunur ?mode=ro URI baglantisi, thread-safe statik indeks ve Hanefi/melodisiz plan denetimi + pytest",
+      "status": "done",
+      "result_summary": "core/katalog_service.py icine _STATIC_CATALOG_LOCK (RLock) eszamanlilik kilidi, PRAGMA query_only=ON + _validate_db_path salt-okunur URI guvenligi, _safe_json_loads bozuk JSON korumasi, norm_ascii NFD Turkce I\\u0307 duzeltmesi, bridge_matches kopya izolasyonu, FTS5 OperationalError kurtarmasi, search_catalog/resolve_production_kit limit sinirlamasi ve audit_plan_hanefi_and_non_melodic_compliance useCharacter/characterImageUrl/bozuk mel_val kontrolleri eklendi; katalog/araclar/sorgula.py --tur/--limit/--db ve bos sorgu dogrulamalariyla sertlestirildi (test_cinema_director.py K-84 testleri 1 passed)."
+    },
+    {
+      "id": "K-85",
+      "phase": "F",
+      "title": "Remotion Animasyon Matematik & Tipografi Motorlari Sertlestirmesi (src/templates/animations/mathUtils.ts, cameraAndTransitions.ts, particleEngines.ts & textMotionEngines.tsx): NaN/sifir-sure/tasma kilitleri, RTL/uzun ayet guvenligi, strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/templates/animations/mathUtils.ts icine finiteOr(), NaN/Inf/ters-sinir guvenli clamp/smoothstep/smootherstep, #RRGGBBAA/NaN alpha guvenli withAlpha() ve traceStarPolygon() korumalari eklendi. cameraAndTransitions.ts (sifir/NaN FPS, rawDurationFrames<=0, directive NaN korumasi), particleEngines.ts (bos/null parcacik dizisi & >=0.8 yaricap normalizasyonu) ve textMotionEngines.tsx (toLocaleUpperCase('tr-TR'), chunkWords<=0 kilidi, 380+ karakter uzun Arapca ayet kademeli olcekleme ve overflowWrap:'anywhere') sertlestirildi; tests/test_alignment.py Node/tsc calisma zamani testiyle (21 passed) dogrulandi."
+    },
+    {
+      "id": "K-86",
+      "phase": "F",
+      "title": "Remotion Arkaplan, Gorsel Hareket & Sinema Dunya Motorlari Sertlestirmesi (src/templates/animations/visualMotionEngines.ts, backgroundEngines.ts & cinema/index.ts): Canvas save/restore dengesi, createRadialGradient yaricap/NaN guvenligi ve Hanefi figursiz kaynak denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/templates/animations/mathUtils.ts icine sanitizeSceneContext() eklendi; visualMotionEngines.ts (ctx.save/try/finally restore sarmali, drawGlowHalo r>=0.5 & drawGear sTeeth>=2, erken giris kilidi), backgroundEngines.ts (drawLightBeam finiteOr ve erken null/bos koruma), cinema/index.ts & cinemaPrimitives.ts (makeCinemaInput, drawAtmosphericSky, drawScreenGlow NaN/r>=0.5 korumasi) sertlestirildi. Tum 7 Canvas2D dosyasi Hanefi figursiz ve save/restore esitlik (98/98, 401/401) denetiminden gecti; tests/test_alignment.py K-86 Node/tsc testi (22 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-87",
+      "phase": "F",
+      "title": "Remotion React Sahne, Altyazi & Bilimsel Sahne Bilesenleri Sertlestirmesi (src/components/SubtitlesBar.tsx, SceneBlock.tsx & effects/ModernIslamicScientificScene.tsx): alt bant kontrast scrim, NaN/bos kelime dizisi korumalari, Turkce I/i buyuk harf ve Hanefi figursiz kilit + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/SubtitlesBar.tsx (clamp(cfg.fps,1,120), Number.isFinite(sub.start/end) ve bos dizi kilidi, Turkce I/i uyumlu isCliticToken & toLocaleUpperCase('tr-TR')), SceneBlock.tsx (sceneIndex/totalScenes sonlu sinirlar, HTTP(S)/data/blob dis URL koruyucu ve \\x00/.. video yolu kilidi, toLocaleUpperCase('tr-TR')) ve ModernIslamicScientificScene.tsx (regex ozel karakter kacisi, 380+ karakter Arapca ayet kademeli olcekleme + overflowWrap:'anywhere', citationHeader.toLocaleUpperCase('tr-TR') & safeFps) sertlestirildi; tests/test_alignment.py K-87 testi (23 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-88",
+      "phase": "F",
+      "title": "Remotion Ana Kompozisyon & Root Sertlestirmesi (src/Root.tsx, src/NotebookVideo.tsx & src/IslamicMotionVideo.tsx): kalici Hanefi figursiz kilidi, sifir-sure/NaN calculateMetadata guvenligi, offline font & varsayilan props butunlugu + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/Root.tsx icine sanitizeTefekkurProps/sanitizeNotebookProps (useCharacter: false ve characterImageUrl temizligi), notebookSeconds()/notebookFrames() & IslamicMotionVideo calculateMetadata NaN/sifir-sure korumalari eklendi. src/NotebookVideo.tsx icine resolveSafeAudioAsset(\\x00/.. kilidi), clamp(rawCfg.fps,1,120), useMemo sonrasi is_empty cikisi, durationInFrames>95 outro sonumleme kilidi ve kalan mojibake metinlerin temizligi uygulandi. src/IslamicMotionVideo.tsx icine resolveSafeMotionAsset, tekduze monoton fadeEdge enter/exit interpolate kilidi, Turkce toLocaleUpperCase('tr-TR') baslik donusumu ve >380 karakter Arapca ayet olcekleme + overflowWrap:'anywhere' eklendi; tests/test_alignment.py K-88 testi (24 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-89",
+      "phase": "F",
+      "title": "Remotion Alinti, Ayet Tablosu & Mizan Bilesenleri Sertlestirmesi (src/components/QuoteSpotlightView.tsx, src/components/effects/QuranMatrixTable.tsx & IslamicBalanceScale.tsx): Turkce I/i buyuk harf, mojibake temizligi, NaN/sifir-sure/uzun-ayet kilitleri ve Hanefi figursiz denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/QuoteSpotlightView.tsx icinde CSS textTransform:'uppercase' ve toLowerCase yerine toLocaleUpperCase('tr-TR') / toLocaleLowerCase('tr-TR'), clamp(rawFps,1,120), safeStartFrame, bos quoteSpotlight korumasi, >220/>360 karakter alintilara uyarlanir quoteFontSize ve overflowWrap:'anywhere' eklendi. src/components/effects/QuranMatrixTable.tsx (baslik ve altbaslikta toLocaleUpperCase('tr-TR'), clamp(rawFps,1,120), extrapolateLeft:'clamp', overflowWrap:'anywhere') ile IslamicBalanceScale.tsx (safeLeftCount/safeRightCount NaN kilidi, isBalanced tabanli settleAngle, tum etiketlerde toLocaleUpperCase('tr-TR') ve dinamik sayac ozeti) sertlestirildi; tests/test_alignment.py K-89 testi (25 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-90",
+      "phase": "F",
+      "title": "Remotion Ebced, Kok & Parlak Metin Efektleri Sertlestirmesi (src/components/effects/EbcedFlyingCards.tsx, EtymologyRootCard.tsx & DeepGlowText.tsx): Turkce I/i buyuk harf, NaN/FPS/spring korumalari, uzun Arapca/Turkce tasma onleme ve Hanefi figursiz denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/effects/EbcedFlyingCards.tsx icine safeScale (clamp 0.1..3.0), clamp(rawFps,1,120), Math.max(0, frame - delay) ile [0,1] opacity kilidi, CSS uppercase yerine toLocaleUpperCase('tr-TR') ve offline font yedegi eklendi. EtymologyRootCard.tsx icine >24/>48 karakter Arapca olcekleme, >180 karakter tanim boyut uyumu, overflowWrap:'anywhere', unicodeBidi:'plaintext' ve Turkce baslik donusumu eklendi. DeepGlowText.tsx icine withAlpha() ile #RGB/#RRGGBBAA/rgb() guvenli golge renkleri, safeY (clamp 40..1720), 120/240/380+ karakter Arapca ayet uyarlanir boyutlandirma, regex kacisli kelime vurgulama ve subtext toLocaleUpperCase('tr-TR') eklendi; tests/test_alignment.py K-90 testi (26 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-91",
+      "phase": "F",
+      "title": "Remotion Akis, Metrik & Uclu Kavram Bilesenleri Sertlestirmesi (src/components/FlowchartView.tsx, MetricImpactView.tsx & effects/TriConceptView.tsx): Turkce I/i buyuk harf, NaN/sifir-dizi/FPS korumalari, tasma onleme ve Hanefi figursiz denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/FlowchartView.tsx icine clamp(rawFps,1,120), safeStartFrame, bos/null steps[] erken cikisi, st.badge.toLocaleUpperCase('tr-TR') ve overflowWrap:'anywhere' eklendi. MetricImpactView.tsx icine safeMetric, uzun degerlerde uyarlanir bigNumberSize (64/82/108), bigLabel toLocaleUpperCase('tr-TR') ve spring NaN korumalari eklendi. effects/TriConceptView.tsx icinde varsayilan anatomik ikonlar (eye/brain/heart) kaldirilarak Hanefi uyumlu geometrik/ilmi simgelere (islamic_star/scale/book) cevrildi, resolveNonFigurativeIcon() ile figurative ikon girisleri engellendi, withAlpha() ve badge/bottomNote toLocaleUpperCase('tr-TR') eklendi; tests/test_alignment.py K-91 testi (27 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-92",
+      "phase": "F",
+      "title": "Remotion Kozmolojik & Bilimsel Telemetri Efektleri Sertlestirmesi (src/components/effects/DopplerExpansionHUD.tsx, TectonicGlobeMap.tsx & ThermalMetricGauge.tsx): Turkce I/i buyuk harf, NaN/sifir-sure/bolme korumalari, tasma onleme ve Hanefi figursiz denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/effects/DopplerExpansionHUD.tsx icine clamp(rawFps,1,120), safeScale (clamp 0.1..3.0), entranceOpacity [0,1] kilidi, SVG dalga kesilmesini onleyen 960*waveStretch uzatmasi, unicodeBidi:'plaintext' ve etymHeader.toLocaleUpperCase('tr-TR') eklendi. TectonicGlobeMap.tsx icine displayTitle/displayLabel.toLocaleUpperCase('tr-TR'), uzun metriklerde uyarlanir boyutlandirma (34/48px) ve extrapolateLeft:'clamp' eklendi. ThermalMetricGauge.tsx icine safeTemp (Math.max(0, finiteOr(currentTemp,1200))), dinamik {Math.round(safeTemp)}°C magma olcegi ve baslik/rozette Turkce toLocaleUpperCase('tr-TR') eklendi; tests/test_alignment.py K-92 testi (28 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-93",
+      "phase": "F",
+      "title": "Remotion Grafik, Grid Patlama & Hidrotermal Efekt Sertlestirmesi (src/components/effects/HydrothermalVentWindow.tsx, IconGridExplosion.tsx & ScientificPieChart.tsx): Turkce I/i buyuk harf, NaN/sifir-toplam/ikon guvenligi, tasma onleme ve Hanefi figursiz denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/effects/HydrothermalVentWindow.tsx icine clamp(rawFps,1,120), safeMagma/safeWater/displayTitle.toLocaleUpperCase('tr-TR'), extrapolateLeft:'clamp' ve overflowWrap:'anywhere' eklendi. IconGridExplosion.tsx icine resolveSafeGridIcon() ile figüratif 'human' dahil dis ikonlarin 'fingerprint' simgesine guvenli yonlendirilmesi, safeCount (0..16), withAlpha() renk guvenligi ve badgeUpper/safeSub/safeTitle tasma korumasi eklendi. ScientificPieChart.tsx icine safePct (0..100 clamp), displayTitle/displayPrimaryLabel toLocaleUpperCase('tr-TR') ve dinamik yuzde gosterimi (Math.round(100 - safePct)) eklendi; tests/test_alignment.py K-93 testi (29 passed) ile dogrulandi."
+    },
+    {
+      "id": "K-94",
+      "phase": "F",
+      "title": "Remotion Yildiz Tozu, Vurgulu Metin & Alinti Video Cerceve Sertlestirmesi (src/components/effects/StardustConstellation.tsx, StrikethroughText.tsx & QuoteVideoFrame.tsx): Turkce I/i buyuk harf, NaN/FPS/URL guvenligi, tasma onleme ve Hanefi figursiz denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/effects/StardustConstellation.tsx icine safePrimary/safeSecondary.toLocaleUpperCase('tr-TR'), clamp(rawFps,1,120), uyarlanir primaryFontSize (40..104px), unicodeBidi:'plaintext' ve overflowWrap:'anywhere' eklendi. StrikethroughText.tsx icine safeStartFrame, safeStrikeDuration (Math.max(1,...)), safeFontSize (16..160) ve safePrefix.toLocaleUpperCase('tr-TR') eklendi. QuoteVideoFrame.tsx icine resolveSafeQuoteVideoSrc (\\x00/.. kilidi), clamp(rawCfg.fps,1,120), tekduze fadeStart/endFrame/trimEndFrame korumalari, safeQvWidth, volume clamp (0..1) ve tum rozet/haber/muhur metinlerinde toLocaleUpperCase('tr-TR') uygulandi; tests/test_alignment.py K-94 testi (30 passed) ve strict TS ile dogrulandi."
+    },
+    {
+      "id": "K-95",
+      "phase": "F",
+      "title": "Remotion PIP Bolunmus Ekran, Video & PNG Katman Sertlestirmesi (src/components/effects/PipSplitView.tsx, PipVideoOverlay.tsx & PngOverlayLayer.tsx): medya URL/traversal kilidi, Turkce I/i buyuk harf, NaN/FPS/trim/opacity guvenligi ve Hanefi figursiz denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/effects/PipSplitView.tsx icine resolveSafeSplitAsset(\\x00/.. kilidi), clamp(rawFps,1,120), safeCards filtreleme, withAlpha(), rozet/metrik/konusmaci alanlarinda Turkce toLocaleUpperCase('tr-TR') ve overflowWrap:'anywhere' eklendi. PipVideoOverlay.tsx icine resolveSafePipMediaSrc(), Array.isArray korumasi, tekduze fadeStart siniri, clamp(opacity/volume 0..1) ve borderWidth/pipW/pipH sinirlari eklendi. PngOverlayLayer.tsx icine resolveSafeOverlayImageSrc(), safeOverlays filtresi, spin/slide_up/bounce NaN/rotation korumalari, tekduze fadeStart ve width/height/opacity sinirlandirmasi uygulandi; tests/test_alignment.py K-95 testi (31 passed) ve strict TS ile dogrulandi."
+    },
+    {
+      "id": "K-96",
+      "phase": "F",
+      "title": "Remotion Kart Izgarasi, Zaman Cizelgesi & Karsilastirma Bilesenleri Sertlestirmesi (src/components/CardGrid.tsx, TimelineView.tsx & VsSplitView.tsx): bos/null dizi korumasi, Turkce I/i buyuk harf, NaN/FPS/spring guvenligi, tasma onleme ve Hanefi figursiz denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/CardGrid.tsx icine resolveSafeCardIcon() (figuratif eye/goz/human ikonlarini islamic_star'a yonlendirme), bos/null safeCards erken cikisi, withAlpha(borderColor, 0.19) guvenligi, [0,1] opacity kilidi, clamp(rawFps,1,120) ve tasma korumalari eklendi. TimelineView.tsx icine bos timeline erken cikisi, 120/240+ karakter Arapca olcekleme, unicodeBidi:'plaintext', spring/FPS NaN korumasi ve overflowWrap:'anywhere' eklendi. VsSplitView.tsx icine bos vsData erken cikisi, leftPoints/rightPoints dizi korumasi ve leftTitle/rightTitle.toLocaleUpperCase('tr-TR') eklendi; tests/test_alignment.py K-96 testi (32 passed) ve strict TS ile dogrulandi."
+    },
+    {
+      "id": "K-97",
+      "phase": "F",
+      "title": "Remotion Bilimsel Atom, Usturlab Mandala & Dunya Kalkani Telemetri Sertlestirmesi (src/components/effects/AtomFe26HoloModel.tsx, AstrolabeGoldenMandala.tsx & EarthShieldTelemetryHUD.tsx): NaN/FPS/spring/SVG yaricap korumalari, Turkce I/i & Hanefi figursiz denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/effects/AtomFe26HoloModel.tsx icine clamp(rawFps,1,120), safeScale (clamp 0.1..3.0), entrance finiteOr ve fadeIn/protonCount icin extrapolateLeft:'clamp' eklendi. AstrolabeGoldenMandala.tsx icine safeSize (60..2400) ve safeOpacity (0..1) sinirlamalari ile frame NaN korumasi uygulandi. EarthShieldTelemetryHUD.tsx icine safeScale, [0,1] entranceOpacity, dinamok/kalkan metinlerinde Turkce toLocaleUpperCase('tr-TR') ve manyetosfer SVG yayinda gecerli merkezli translate(390 120) scale(...) translate(-390 -120) donusumu eklendi; tests/test_alignment.py K-97 testi (33 passed) ve strict TS ile dogrulandi."
+    },
+    {
+      "id": "K-98",
+      "phase": "F",
+      "title": "Remotion B-Roll, Polaroid & Yirtik Kagit Gorsel Cerceve Sertlestirmesi (src/components/effects/BRollOverlay.tsx, PolaroidCard.tsx & TornPaperImage.tsx): medya URL/traversal kilidi, NaN/FPS/opacity/aci sinirlari, RTL/caption tasma onleme ve Hanefi figursiz denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/effects/BRollOverlay.tsx icine resolveSafeBrollSrc() (http(s)/blob/data ve \\x00/.. kilidi), compWidth/compHeight uyumlu kapsayici boyutu (16:9 siyah kenar onleme), safeDuration/extrapolateLeft:'clamp' ve safeOpacity (0..1) eklendi. PolaroidCard.tsx & TornPaperImage.tsx icine resolveSafePolaroidSrc/resolveSafeTornImageSrc, bos kaynakta <img> cokmesini onleyen koruyucu, clamp(safeWidth 80..1800) / safeRotation (-45..45), FPS/NaN korumasi ve RTL/uzun caption tasmasini onleyen unicodeBidi:'plaintext' + overflowWrap:'anywhere' uygulandi; tests/test_alignment.py K-98 testi (34 passed) ve strict TS ile dogrulandi."
+    },
+    {
+      "id": "K-99",
+      "phase": "F",
+      "title": "Remotion El Cizimi Baslik, Karalama & Aksan Bilesenleri Sertlestirmesi (src/components/HanddrawnHeader.tsx, HanddrawnDoodle.tsx & effects/HanddrawnAccents.tsx): NaN/FPS/spring/SVG korumalari, Turkce I/i buyuk harf, RTL/tasma onleme ve Hanefi figursiz denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/components/HanddrawnHeader.tsx icine clamp(rawFps,1,120), safeSubtitle/safeTitle1/safeTitle2/safeCircled/safeHighlighted string korumalari, uzun metinlerde uyarlanir boyutlandirma, unicodeBidi:'plaintext' ve overflowWrap:'anywhere' eklendi. HanddrawnDoodle.tsx icine type==='none' erken cikisi, safeDuration (Math.max(1,...)), safeStartFrame ve safeSize (32..1200) sinirlamalari uygulandi. effects/HanddrawnAccents.tsx icine safeWidth/safeHeight (16..1920), extrapolateLeft:'clamp' ve negatif scaleX/scaleY onleyici koruyucu eklendi; tests/test_alignment.py K-99 testi (35 passed) ve strict TS ile dogrulandi."
+    },
+    {
+      "id": "K-100",
+      "phase": "F",
+      "title": "100. Gorev Kilometre Tasi — Kalan Remotion Efekt & Ikon Sertlestirmesi (src/components/effects/ParallaxAtmosphereLayer.tsx, HalalSilhouetteRig.tsx & src/components/Icons.tsx): figüratif ikon kilidi, medya traversal guvenligi, NaN/FPS korumalari ve Hanefi %100 denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "100. gorev kilometre tasinda tum aktif src/components/ agaci %100 sertlestirmeye ulasti: ParallaxAtmosphereLayer.tsx icine compWidth/compHeight uyumu, panDirection yatay/dikey/none destekleri, clamp(zoomSpeed), [0,1] parcacik seffafligi ve extrapolateLeft:'clamp' eklendi. HalalSilhouetteRig.tsx icindeki tum insan basi/govde/kol/el silueti SVG yollari tamamen kaldirilarak %100 anikonik Islam mimarisi ve geometrik motiflere (Mihrap & Kandil, Rub'ul-Hizb yildizi, col/hilal ufku, astrolab kubbe) donusturuldu. Icons.tsx icinde eye/goz ve human/person/face/man/woman figüratif ikonlari geometrik yildiz/basiret prizmasina yonlendirilip toLocaleLowerCase('tr-TR') ve safeSize (8..1024) korumalari eklendi; tests/test_alignment.py K-100 testi (36 passed) ve strict TS ile dogrulandi."
+    },
+    {
+      "id": "K-101",
+      "phase": "F",
+      "title": "Ana Veri Gudumlu Sablon Sertlestirmesi (src/templates/TefekkurVideo.tsx): kalici Hanefi figursiz kilidi, sifir-sure/NaN ses-altyazi/sahne guvenligi, SFX katman & arka plan senkron denetimi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/templates/TefekkurVideo.tsx icine kalici HANEFI_NON_FIGURATIVE_LOCK kilidi ve useCharacter/characterImageUrl @deprecated Hanefi dislama korumasi, sanitizeWordTimings() (NaN/null/bozuk kelime zamanlamasi temizleyici), resolveSafeStaticAudioPath() (.. / backslash / protokol / public/ prefix / null-undefined guvenligi), computeDurationFrames() & buildScenes() icinde NaN/sıfır-süre sahne engelleyicisi, SceneTextEngineOverlay icinde safeFps/safeSceneFrame senkronu, Arapca & CapCut/alt altyazi satirlarinda unicodeBidi:'plaintext' ve overflowWrap:'anywhere', SFX/ambient ses kanali kazanclarinda clampFinite() sinirlandirmasi ve safeSceneDurFrames tutarliligi eklendi; tests/test_alignment.py K-101 testi (37 passed, ctx.save==ctx.restore=84) ve strict TS ile dogrulandi."
+    },
+    {
+      "id": "K-102",
+      "phase": "F",
+      "title": "Tuval Hikaye Demolari Sertlestirmesi (src/canvas-story-demo/CanvasStoryVideo.tsx, GunesDogmadigindaCanvas.tsx & MedineBatanGunesCanvas.tsx): kalici Hanefi figursiz kilidi, NaN/FPS/canvas save-restore dengesi, Turkce I/i buyuk harf ve medya guvenligi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "CanvasStoryVideo.tsx icindeki ClayHumanoid figur katmani kaldirilip saf anikonik Rub'ul-Hizb geometrik nisanina donusturuldu; CSS uppercase yerine toLocaleUpperCase('tr-TR'), finiteOr FPS/boyut korumasi ve RTL/tasma kalkanlari eklendi. GunesDogmadigindaCanvas.tsx icindeki ClayHumanoid, userSettings/useCharacter portre yukleme ve <img> figur dali tamamen kapatilip HANEFI_NON_FIGURATIVE_LOCK geometrik ufuk nisanina gecildi; useCharacter/characterImageUrl @deprecated kilidi, resolveAssetUrl guvenligi ve Turkce toLocaleUpperCase('tr-TR') eklendi. MedineBatanGunesCanvas.tsx sahne 11'deki cift hayalet alev ve dengesiz fazla ctx.restore() hatasi giderilerek ctx.save==ctx.restore=27 saglandi, _rawLast/TOTAL_FRAMES/FPS/resolveAssetUrl korumalari eklendi; tests/test_alignment.py K-102 testi (alignment+vision 45 passed) ve strict TS ile dogrulandi."
+    },
+    {
+      "id": "K-103",
+      "phase": "F",
+      "title": "Klasik HUD & Ozel Sablon Sertlestirmesi (src/hud-112/Video.tsx & src/olum-son-mu/Video.tsx): kalici Hanefi figursiz kilidi, NaN/FPS/medya traversal guvenligi, Turkce I/i buyuk harf ve RTL/tasma korumasi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "src/hud-112/Video.tsx ve src/olum-son-mu/Video.tsx dosyalarinin ikisine de kalici HANEFI_NON_FIGURATIVE_LOCK kilidi, useVideoConfig() uzerinden clamp(finiteOr(rawFps, FPS), 1, 120) senkronu, resolveSafeStaticMediaPath() medya/traversal korumasi, bos/NaN kelimeler.json filtrelemesi, gir() icinde safeSure >= 0.05 tekduzelik kilidi ve Altyazi bileseninde unicodeBidi:'plaintext' + overflowWrap:'anywhere' tasma kalkanlari eklendi. hud-112/Video.tsx icindeki uc Arapca hat <text> ogesine direction='rtl' unicodeBidi='plaintext' ve sureKare>=90 alt siniri; olum-son-mu/Video.tsx StardustLayer icinde safeCount siniri (0..200) ve sure>=90 alt siniri eklendi; tests/test_alignment.py K-103 testi (39 passed) ve strict TS ile dogrulandi."
+    },
+    {
+      "id": "K-104",
+      "phase": "F",
+      "title": "Web Studio UI & FastAPI Sunucu Katmani Sertlestirmesi (web/server.py & web/index.html): Hanefi figursiz kilidi, melodisiz SFX varsayilani, yol/traversal ve NaN/JSON guvenligi, kilitli #0069 ses korumasi + strict TS + pytest",
+      "status": "done",
+      "result_summary": "web/index.html icindeki updateCharacterUI() ve toggleCharacterSwitch() kalici Hanefi figursiz kilidiyle muhurlenerek FİGÜRSÜZ KİLİT durumu ve false zorlamasi UI/API katmaninda esitlendi; web/server.py /api/character/*, allow_melodic=False ve CURRENT_VOICE='0069' korumaları test_k104_web_studio_hanefi_and_voice_locks ile dogrulandi. Tum plan gorevleri temiz sekilde tamamlandi (status=completed) ve task-15063 zamanlayicisi kapatildi."
+    }
+  ],
+  "updated_at": "2026-11-29T19:47:46"
+}

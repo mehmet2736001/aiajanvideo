@@ -1,6 +1,7 @@
 import React from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { MetricImpactData } from '../types';
+import { clamp, finiteOr } from '../templates/animations/mathUtils';
 
 interface MetricImpactViewProps {
   metricImpact: MetricImpactData;
@@ -13,33 +14,50 @@ export const MetricImpactView: React.FC<MetricImpactViewProps> = ({
   theme = 'notebook',
   startFrame = 10,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeStartFrame = Math.max(0, finiteOr(startFrame, 10));
+  const safeMetric: MetricImpactData & Record<string, any> =
+    metricImpact && typeof metricImpact === 'object'
+      ? (metricImpact as MetricImpactData & Record<string, any>)
+      : ({} as MetricImpactData & Record<string, any>);
 
   const isChalkboard = theme === 'chalkboard';
   const isBlueprint = theme === 'blueprint';
-  const isParchment = theme === 'parchment';
-  const isKraft = theme === 'kraft';
   const isDarkMotion =
     theme === 'dark_minimalist' ||
     theme === 'neon_cyber' ||
     theme === 'gold_luxury';
 
-  const circleSpring = spring({
-    frame: frame - startFrame,
-    fps,
-    config: { damping: 11, mass: 0.8 },
-  });
+  const circleSpring = finiteOr(
+    spring({
+      frame: Math.max(0, frame - safeStartFrame),
+      fps,
+      config: { damping: 11, mass: 0.8 },
+    }),
+    1
+  );
 
-  const bannerSpring = spring({
-    frame: frame - (startFrame + 18),
-    fps,
-    config: { damping: 13, mass: 0.9 },
-  });
+  const bannerSpring = finiteOr(
+    spring({
+      frame: Math.max(0, frame - (safeStartFrame + 18)),
+      fps,
+      config: { damping: 13, mass: 0.9 },
+    }),
+    1
+  );
 
-  const accentColor = metricImpact.accentColor || (theme === 'neon_cyber' ? '#38bdf8' : theme === 'gold_luxury' ? '#facc15' : isChalkboard ? '#f87171' : '#dc2626');
+  const accentColor =
+    safeMetric.accentColor ||
+    (theme === 'neon_cyber' ? '#38bdf8' : theme === 'gold_luxury' ? '#facc15' : isChalkboard ? '#f87171' : '#dc2626');
   const textPrimary = isChalkboard || isBlueprint || isDarkMotion ? '#ffffff' : '#0f172a';
   const textMuted = isChalkboard ? '#cbd5e1' : isBlueprint ? '#93c5fd' : isDarkMotion ? '#94a3b8' : '#475569';
+  const bigNumberText = String(safeMetric.bigNumber || safeMetric.mainMetric || '%100');
+  const bigNumberSize = bigNumberText.length > 6 ? 64 : bigNumberText.length > 4 ? 82 : 108;
+  const bigLabelUpper = String(safeMetric.bigLabel || safeMetric.label || 'ETKİ').toLocaleUpperCase('tr-TR');
+  const subheadingText = String(safeMetric.subheading || safeMetric.description || '');
+  const takeawayText = String(safeMetric.keyTakeaway || '');
 
   return (
     <div
@@ -100,15 +118,18 @@ export const MetricImpactView: React.FC<MetricImpactViewProps> = ({
         {/* The Big Number */}
         <div
           style={{
-            fontSize: 108,
+            fontSize: bigNumberSize,
             fontWeight: 900,
             color: accentColor,
             lineHeight: 0.9,
             letterSpacing: -2,
+            maxWidth: 310,
+            textAlign: 'center',
+            overflowWrap: 'anywhere',
             textShadow: '0 4px 15px rgba(220, 38, 38, 0.25)',
           }}
         >
-          {metricImpact.bigNumber || (metricImpact as any).mainMetric || '%100'}
+          {bigNumberText}
         </div>
 
         {/* The Label under Number */}
@@ -119,10 +140,12 @@ export const MetricImpactView: React.FC<MetricImpactViewProps> = ({
             color: textPrimary,
             marginTop: 8,
             letterSpacing: 2,
-            textTransform: 'uppercase',
+            maxWidth: 300,
+            textAlign: 'center',
+            overflowWrap: 'anywhere',
           }}
         >
-          {metricImpact.bigLabel || (metricImpact as any).label || 'ETKİ'}
+          {bigLabelUpper}
         </div>
       </div>
 
@@ -152,9 +175,10 @@ export const MetricImpactView: React.FC<MetricImpactViewProps> = ({
             fontWeight: 900,
             color: textPrimary,
             marginBottom: 8,
+            overflowWrap: 'anywhere',
           }}
         >
-          {metricImpact.subheading || (metricImpact as any).description || ''}
+          {subheadingText}
         </div>
         <div
           style={{
@@ -162,9 +186,10 @@ export const MetricImpactView: React.FC<MetricImpactViewProps> = ({
             fontWeight: 600,
             color: textMuted,
             lineHeight: 1.3,
+            overflowWrap: 'anywhere',
           }}
         >
-          {metricImpact.keyTakeaway || (metricImpact as any).keyTakeaway || ''}
+          {takeawayText}
         </div>
       </div>
     </div>

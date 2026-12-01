@@ -1,0 +1,477 @@
+{
+  "started_at": "2026-11-27T01:58:00+03:00",
+  "total_ayahs": 6236,
+  "current_ayah_index": 6236,
+  "current_surah": 114,
+  "current_surah_name": "Nâs",
+  "current_ayah": 6,
+  "last_workspace_bytes": 554775826,
+  "hanefi_compliance": true,
+  "no_human_depiction": true,
+  "completed_batches": [
+    {
+      "batch_id": 1,
+      "surah": "1. Fâtiha Sûresi",
+      "ayah_range": "1:1 - 1:7 (1..7 / 6236)",
+      "added_backgrounds": [
+        "bg_fatiha_bismillah_dawn",
+        "bg_fatiha_alemin_cosmos",
+        "bg_fatiha_rahmet_valley",
+        "bg_fatiha_yevmiddin_horizon",
+        "bg_kaaba_sacred_sanctuary",
+        "bg_sirat_mustakim_lightpath",
+        "bg_mecca_571_dawn_streets"
+      ],
+      "added_archetypes": [
+        "kaaba_sanctuary",
+        "sirat_lightpath",
+        "mecca_571_streets"
+      ],
+      "completed_at": "2026-11-27T01:58:30+03:00"
+    },
+    {
+      "batch_id": 2,
+      "surah": "2. Bakara Sûresi",
+      "ayah_range": "2:1 - 2:20 (8..27 / 6236)",
+      "added_backgrounds": [
+        "bg_bakara_kitab_light_vault",
+        "bg_bakara_gayb_starfield",
+        "bg_bakara_ember_fade_night",
+        "bg_bakara_storm_lightning_rain",
+        "bg_medina_green_dome_dawn"
+      ],
+      "added_archetypes": [
+        "storm_lightning_rain",
+        "green_dome_dawn"
+      ],
+      "workspace_bytes": 554461827,
+      "byte_delta": 34542,
+      "completed_at": "2026-11-27T02:03:32.195716"
+    },
+    {
+      "batch_id": 3,
+      "surah": "2. Bakara Sûresi",
+      "ayah_range": "2:21 - 2:50 (28..57 / 6236)",
+      "added_backgrounds": [
+        "bg_bakara_earth_canopy_rain",
+        "bg_bakara_jannah_rivers_garden",
+        "bg_bakara_seven_heavens_layers",
+        "bg_bakara_parted_sea_corridor",
+        "bg_aqsa_courtyard_twilight"
+      ],
+      "added_archetypes": [
+        "jannah_rivers_garden",
+        "seven_heavens_layers",
+        "parted_sea_corridor"
+      ],
+      "workspace_bytes": 554482752,
+      "byte_delta": 20925,
+      "completed_at": "2026-11-27T02:07:26.831835"
+    },
+    {
+      "batch_id": 4,
+      "surah": "2. Bakara Sûresi",
+      "ayah_range": "2:51 - 2:127 (58..134 / 6236)",
+      "added_backgrounds": [
+        "bg_bakara_mount_tur_clouds",
+        "bg_bakara_twelve_springs_rock",
+        "bg_bakara_split_rock_water",
+        "bg_bakara_east_west_compass",
+        "bg_bakara_kaaba_foundations_rise"
+      ],
+      "added_archetypes": [
+        "twelve_springs_rock",
+        "kaaba_foundations_rise"
+      ],
+      "workspace_bytes": 554503786,
+      "byte_delta": 21034,
+      "completed_at": "2026-11-27T02:12:26.081217"
+    },
+    {
+      "batch_id": 5,
+      "surah": "2. Bakara Sûresi",
+      "ayah_range": "2:128 - 2:255 (135..262 / 6236)",
+      "added_backgrounds": [
+        "bg_bakara_safa_marwa_gallery",
+        "bg_bakara_sailing_ships_cosmos",
+        "bg_bakara_ramadan_crescent_sky",
+        "bg_bakara_near_dua_sanctuary",
+        "bg_bakara_ayetel_kursi_throne_cosmos"
+      ],
+      "added_archetypes": [
+        "sailing_ships_cosmos",
+        "kursi_encompassing_cosmos"
+      ],
+      "workspace_bytes": 554524981,
+      "byte_delta": 21195,
+      "completed_at": "2026-11-27T02:17:26.618113"
+    },
+    {
+      "batch_id": 6,
+      "surah": "2. Bakara Sûresi (Tamamlandı)",
+      "ayah_range": "2:256 - 2:286 (263..293 / 6236)",
+      "added_backgrounds": [
+        "bg_bakara_firm_handhold_ring",
+        "bg_bakara_darkness_to_light_portal",
+        "bg_bakara_seven_ears_grain_gold",
+        "bg_bakara_hilltop_rain_garden",
+        "bg_bakara_amenerrasulu_night_shield"
+      ],
+      "added_archetypes": [
+        "seven_ears_grain_gold",
+        "amenerrasulu_night_shield"
+      ],
+      "workspace_bytes": 554535887,
+      "byte_delta": 10906,
+      "completed_at": "2026-11-27T02:22:29.235500"
+    },
+    {
+      "batch_id": 7,
+      "surah": "3. Âl-i İmrân Sûresi (Tamamlandı)",
+      "ayah_range": "3:1 - 3:200 (294..493 / 6236)",
+      "added_backgrounds": [
+        "bg_ali_imran_night_into_day_cycle",
+        "bg_ali_imran_mihrab_sanctuary_glow",
+        "bg_ali_imran_bekke_first_house",
+        "bg_ali_imran_hablullah_light_cord",
+        "bg_ali_imran_ulul_elbab_cosmos"
+      ],
+      "added_archetypes": [
+        "night_into_day_cycle",
+        "hablullah_light_cord"
+      ],
+      "workspace_bytes": 554554970,
+      "byte_delta": 19083,
+      "completed_at": "2026-11-27T02:27:27.244111"
+    },
+    {
+      "batch_id": 8,
+      "surah": "4. Nisâ Sûresi (Tamamlandı)",
+      "ayah_range": "4:1 - 4:176 (494..669 / 6236)",
+      "added_backgrounds": [
+        "bg_nisa_atom_scale_justice",
+        "bg_nisa_emanet_golden_vault",
+        "bg_nisa_fortress_towers_dusk",
+        "bg_nisa_five_prayer_horizons",
+        "bg_nisa_nuran_mubina_radiance"
+      ],
+      "added_archetypes": [
+        "atom_scale_justice",
+        "five_prayer_horizons"
+      ],
+      "workspace_bytes": 554568644,
+      "byte_delta": 13674,
+      "completed_at": "2026-11-27T02:32:28.265286"
+    },
+    {
+      "batch_id": 9,
+      "surah": "5. Mâide Sûresi (Tamamlandı)",
+      "ayah_range": "5:1 - 5:120 (670..789 / 6236)",
+      "added_backgrounds": [
+        "bg_maide_arafat_completion_dawn",
+        "bg_maide_subul_salam_corridor",
+        "bg_maide_life_spark_sanctuary",
+        "bg_maide_kaaba_qiyam_pillar",
+        "bg_maide_heavenly_blessing_rain"
+      ],
+      "added_archetypes": [
+        "arafat_completion_dawn",
+        "heavenly_blessing_rain"
+      ],
+      "workspace_bytes": 554580995,
+      "byte_delta": 12351,
+      "completed_at": "2026-11-27T02:37:25.621545"
+    },
+    {
+      "batch_id": 10,
+      "surah": "6. En'âm Sûresi (Tamamlandı)",
+      "ayah_range": "6:1 - 6:165 (790..954 / 6236)",
+      "added_backgrounds": [
+        "bg_enam_falling_leaf_omniscience",
+        "bg_enam_ibrahim_star_moon_sun",
+        "bg_enam_splitting_seed_sprout",
+        "bg_enam_falikul_isbah_dawn",
+        "bg_enam_guiding_stars_navigator"
+      ],
+      "added_archetypes": [
+        "falling_leaf_omniscience",
+        "ibrahim_star_moon_sun"
+      ],
+      "workspace_bytes": 554584085,
+      "byte_delta": 3090,
+      "completed_at": "2026-11-27T02:42:28.138796"
+    },
+    {
+      "batch_id": 11,
+      "surah": "7. A'râf Sûresi (Tamamlandı)",
+      "ayah_range": "7:1 - 7:206 (955..1160 / 6236)",
+      "added_backgrounds": [
+        "bg_araf_six_days_creation_veil",
+        "bg_araf_mercy_winds_clouds",
+        "bg_araf_sinai_tecelli_light",
+        "bg_araf_esmaul_husna_sanctuary",
+        "bg_araf_quran_silence_mercy"
+      ],
+      "added_archetypes": [
+        "mercy_winds_clouds",
+        "sinai_tecelli_light"
+      ],
+      "workspace_bytes": 554597451,
+      "byte_delta": 13366,
+      "completed_at": "2026-11-27T02:47:25.302257"
+    },
+    {
+      "batch_id": 12,
+      "surah": "8. Enfâl & 9. Tevbe Sûreleri (Tamamlandı)",
+      "ayah_range": "8:1 - 9:129 (1161..1364 / 6236)",
+      "added_backgrounds": [
+        "bg_enfal_trembling_heart_nur",
+        "bg_enfal_bedir_purifying_rain",
+        "bg_tevbe_sevr_cave_sekine",
+        "bg_tevbe_quba_mosque_dawn",
+        "bg_tevbe_hasbiyallah_horizon"
+      ],
+      "added_archetypes": [
+        "sevr_cave_sekine"
+      ],
+      "workspace_bytes": 554610462,
+      "byte_delta": 13011,
+      "completed_at": "2026-11-27T02:52:25.464892"
+    },
+    {
+      "batch_id": 13,
+      "surah": "10. Yûnus, 11. Hûd & 12. Yûsuf Sûreleri (Tamamlandı)",
+      "ayah_range": "10:1 - 12:111 (1365..1707 / 6236)",
+      "added_backgrounds": [
+        "bg_yunus_lunar_mansions_orbit",
+        "bg_yunus_storm_waves_mercy",
+        "bg_hud_noah_ark_cudi_dawn",
+        "bg_hud_istikamet_pillar_112",
+        "bg_yusuf_eleven_stars_well_light"
+      ],
+      "added_archetypes": [
+        "lunar_mansions_orbit",
+        "eleven_stars_well_light"
+      ],
+      "workspace_bytes": 554623104,
+      "byte_delta": 12642,
+      "completed_at": "2026-11-27T02:57:24.268235"
+    },
+    {
+      "batch_id": 14,
+      "surah": "13. Ra'd, 14. İbrâhim, 15. Hicr & 16. Nahl (Tamamlandı)",
+      "ayah_range": "13:1 - 16:128 (1708..2029 / 6236)",
+      "added_backgrounds": [
+        "bg_rad_dhikr_tranquil_heart",
+        "bg_ibrahim_good_word_tree",
+        "bg_ibrahim_barren_valley_mecca",
+        "bg_hicr_celestial_constellations",
+        "bg_nahl_honeycomb_healing_gold"
+      ],
+      "added_archetypes": [
+        "dhikr_tranquil_heart",
+        "good_word_tree"
+      ],
+      "workspace_bytes": 554626898,
+      "byte_delta": 3794,
+      "completed_at": "2026-11-27T03:02:27.457806"
+    },
+    {
+      "batch_id": 15,
+      "surah": "17. İsrâ, 18. Kehf, 19. Meryem & 20. Tâhâ (Tamamlandı)",
+      "ayah_range": "17:1 - 20:135 (2030..2483 / 6236)",
+      "added_backgrounds": [
+        "bg_isra_haram_to_aqsa_night",
+        "bg_isra_teheccud_fecr_dawn",
+        "bg_kehf_cave_sun_arc",
+        "bg_kehf_ocean_of_ink_words",
+        "bg_taha_tuwa_sacred_valley"
+      ],
+      "added_archetypes": [
+        "isra_haram_to_aqsa_night",
+        "ocean_of_ink_words"
+      ],
+      "workspace_bytes": 554640002,
+      "byte_delta": 13104,
+      "completed_at": "2026-11-27T03:07:26.832979"
+    },
+    {
+      "batch_id": 16,
+      "surah": "21. Enbiyâ – 24. Nûr Sûreleri (Tamamlandı)",
+      "ayah_range": "21:1 - 24:64 (2484..2855 / 6236)",
+      "added_backgrounds": [
+        "bg_enbiya_big_bang_separation",
+        "bg_enbiya_yunus_depths_light",
+        "bg_hac_beyti_atik_call_dawn",
+        "bg_nur_35_mishkat_crystal_lamp",
+        "bg_nur_40_abyss_stacked_waves"
+      ],
+      "added_archetypes": [
+        "big_bang_separation",
+        "mishkat_crystal_lamp"
+      ],
+      "workspace_bytes": 554653729,
+      "byte_delta": 13727,
+      "completed_at": "2026-11-27T03:12:27.055316"
+    }
+  ],
+  "last_byte_delta": 47367,
+  "last_updated": "2026-11-27T08:06:28.517640",
+  "batches": [
+    {
+      "batch_id": 17,
+      "ayah_range": "2856-3503",
+      "surahs": "25. Furkân – 31. Lokmân",
+      "added_backgrounds": [
+        "bg_furkan_two_seas_barrier",
+        "bg_neml_drifting_mountains_clouds",
+        "bg_ankebut_fragile_web_dusk",
+        "bg_rum_sekine_tranquil_horizon",
+        "bg_lokman_seven_seas_reed_pens"
+      ],
+      "added_archetypes": [
+        "two_seas_barrier",
+        "seven_seas_reed_pens"
+      ],
+      "workspace_bytes": 554667832,
+      "byte_delta": 14103,
+      "tests": "passed"
+    },
+    {
+      "batch_id": 18,
+      "ayah_range": "3504-3788",
+      "surahs": "32. Secde – 36. Yâsîn",
+      "added_backgrounds": [
+        "bg_secde_night_teheccud_sanctuary",
+        "bg_ahzab_siracen_munira_beacon",
+        "bg_fatir_two_seas_pearls_depth",
+        "bg_yasin_38_40_celestial_orbits",
+        "bg_yasin_82_kun_feyekun_burst"
+      ],
+      "added_archetypes": [
+        "yasin_celestial_orbits",
+        "kun_feyekun_burst"
+      ],
+      "workspace_bytes": 554671387,
+      "byte_delta": 3555,
+      "tests": "passed"
+    },
+    {
+      "batch_id": 19,
+      "ayah_range": "3789-4510",
+      "surahs": "37. Sâffât – 45. Câsiye",
+      "added_backgrounds": [
+        "bg_saffat_adorned_lowest_sky",
+        "bg_zumer_53_mercy_horizon",
+        "bg_mumin_60_dua_ascension",
+        "bg_fussilet_53_horizons_soul",
+        "bg_duhan_44_blessed_night_veil"
+      ],
+      "added_archetypes": [
+        "zumer_mercy_horizon",
+        "afak_enfus_rings"
+      ],
+      "workspace_bytes": 554684618,
+      "byte_delta": 13231,
+      "tests": "passed"
+    },
+    {
+      "batch_id": 20,
+      "ayah_range": "4511-5104",
+      "surahs": "46. Ahkâf – 57. Hadîd",
+      "added_backgrounds": [
+        "bg_zariyat_47_expanding_cosmos",
+        "bg_necm_14_sidretul_munteha",
+        "bg_kamer_1_split_moon_night",
+        "bg_rahman_19_two_seas_coral",
+        "bg_hadid_25_iron_descent_balance"
+      ],
+      "added_archetypes": [
+        "expanding_cosmos_grid",
+        "sidretul_munteha_glow"
+      ],
+      "workspace_bytes": 554697687,
+      "byte_delta": 13069,
+      "tests": "passed"
+    },
+    {
+      "batch_id": 21,
+      "ayah_range": "5105-5672",
+      "surahs": "58. Mücâdele – 77. Mürselât",
+      "added_backgrounds": [
+        "bg_hasr_21_humbled_mountain_glow",
+        "bg_mulk_3_flawless_seven_skies",
+        "bg_kalem_1_nun_pen_scroll",
+        "bg_muzzemmil_4_night_tertil_peace",
+        "bg_insan_13_jannah_shade_fountain"
+      ],
+      "added_archetypes": [
+        "humbled_mountain_glow",
+        "mulk_lamp_skies"
+      ],
+      "workspace_bytes": 554710710,
+      "byte_delta": 13023,
+      "tests": "passed"
+    },
+    {
+      "batch_id": 22,
+      "ayah_range": "5673-6125",
+      "surahs": "78. Nebe - 96. Alak",
+      "added_backgrounds": [
+        "bg_fecr_1_ten_nights_dawn",
+        "bg_sems_1_sun_moon_harmony",
+        "bg_duha_1_morning_brightness",
+        "bg_insirah_5_ease_after_hardship",
+        "bg_alak_1_hira_iqra_first_revelation"
+      ],
+      "added_archetypes": [
+        "sems_sun_moon_arc",
+        "insirah_dual_ease"
+      ],
+      "workspace_bytes": 554714331,
+      "byte_delta": 3621,
+      "tests": "passed"
+    },
+    {
+      "batch_id": 23,
+      "ayah_range": "6126-6236",
+      "surahs": "97. Kadir - 114. Nâs",
+      "added_backgrounds": [
+        "bg_kadir_1_night_of_power_peace",
+        "bg_asr_1_flowing_time_horizon",
+        "bg_fil_1_kaaba_protected_571",
+        "bg_kevser_1_abundant_fountain",
+        "bg_ihlas_1_tawhid_pure_unity",
+        "bg_felak_nas_protective_dawn_shield"
+      ],
+      "added_archetypes": [
+        "kadir_peace_descent",
+        "ihlas_unity_sphere"
+      ],
+      "workspace_bytes": 554728459,
+      "byte_delta": 14128,
+      "tests": "passed"
+    },
+    {
+      "batch_id": 24,
+      "ayah_range": "Kur-an Yolu Tefsiri + 32 Kutsal Mekan",
+      "surahs": "Tefsir Fihrist Entegrasyonu (6236 Ayet)",
+      "added_backgrounds": [
+        "bg_safa_merve_say_corridor",
+        "bg_uhud_mountain_steadfast_dawn",
+        "bg_sebe_marib_dam_garden",
+        "bg_hicr_medain_salih_carved_cliffs",
+        "bg_kehf_zulkarneyn_iron_barrier",
+        "bg_mina_muzdelife_pilgrim_lanterns"
+      ],
+      "added_archetypes": [
+        "zulkarneyn_iron_wall"
+      ],
+      "workspace_bytes": 554775826,
+      "byte_delta": 47367,
+      "tests": "passed"
+    }
+  ],
+  "status": "completed_6236_hatim",
+  "tefsir_db_integrated": true
+}

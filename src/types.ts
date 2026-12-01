@@ -8,12 +8,13 @@ export type LayoutType =
   | 'tri_concept'
   | 'pip_split'
   | 'cinematic_ambient'
-  | 'modern_islamic';
+  | 'modern_islamic'
+  | 'timeline';
 
 export type LanguageCode = 'tr' | 'en' | 'ar' | 'es';
 export type TextDirection = 'ltr' | 'rtl';
 
-export type DoodleType = 'galaxy' | 'hourglass' | 'book' | 'lightbulb' | 'compass' | 'fingerprint' | 'dna';
+export type DoodleType = 'galaxy' | 'hourglass' | 'book' | 'lightbulb' | 'compass' | 'fingerprint' | 'dna' | 'none';
 
 export type VideoTheme =
   | 'notebook'
@@ -180,6 +181,7 @@ export interface QuoteVideoItem {
   freezeAtEnd?: boolean;        // Klip bitiminde son kareyi dondurup filtre uygula
   width?: number;               // Özel genişlik (px)
   height?: number;              // Özel yükseklik (px)
+  displayMode?: string;         // Gösterim modu ('pip', 'full', vb.)
 }
 
 export interface VideoScene {
@@ -187,6 +189,7 @@ export interface VideoScene {
   startTime: number; // in seconds (e.g. 0.0, 12.0)
   endTime: number; // in seconds (e.g. 12.0, 24.0)
   layoutType: LayoutType;
+  narration?: string;
   headerSubtitle?: string;
   headerLine1?: string;
   circledWord?: string;
@@ -302,4 +305,6 @@ export interface VideoData {
   language?: LanguageCode;
   direction?: TextDirection;
   isRTL?: boolean;
+  is_empty?: boolean;
+  aiKurguStartOffset?: number;
 }

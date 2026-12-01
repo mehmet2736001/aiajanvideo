@@ -7,8 +7,8 @@ interface CaveSilhouetteFrameProps {
 }
 
 export const CaveSilhouetteFrame: React.FC<CaveSilhouetteFrameProps> = ({
-  glowColor = 'rgba(245, 158, 11, 0.55)',
-  theme = 'gold_luxury',
+  glowColor: _glowColor = 'rgba(245, 158, 11, 0.55)',
+  theme: _theme = 'gold_luxury',
 }) => {
   const frame = useCurrentFrame();
 

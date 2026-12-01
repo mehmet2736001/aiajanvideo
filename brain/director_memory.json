@@ -1,10 +1,9 @@
 {
   "preferences": {
-    "voice": "0001",
-    "voice_name": "dervis",
-    "speed": "-4%",
-    "model": "gemini-3.8-flash",
-    "voice_title": "Derviş (114 Hz)"
+    "voice": "0069",
+    "voice_name": "deneme_77",
+    "model": "gemini-3.5-flash",
+    "voice_title": "10kalp (deneme_77 · Kilitli)"
   },
   "learned_notes": [
     "Yönetmen dikey formatta (9:16, 1080x1920) 45-60 saniyelik vurucu tefekkür videoları üretir.",
@@ -12,5 +11,8 @@
     "Görseller saf SVG ve altın oran tipografiyle Remotion'da çizilir, yapay zeka video halüsinasyonu kullanılmaz.",
     "Kayıtlı Beceri: Kozmolojik Tefekkür & Zâriyât 47 - Kâinatın genişlemesi ve 0-3 saniyelik şok kancası formülü",
     "Kayıtlı Beceri: Sarsıcı Tefekkür & Şok Kanca Kurgusu - 0-3 saniyelik şok kancasıyla başlayan, ilahi hakikatleri vurucu dikey ritim ve kalbe dokunan dille sunan senaryo formülü."
+  ],
+  "mandatory_rules": [
+    "HANEFI_NON_FIGURATIVE_LOCK: Tüm sahneler %100 figürsüz (insan, yüz, el, canlı silüet veya yapay zeka video halüsinasyonu olmadan) saf Remotion 2D Canvas + SVG ile çizilir."
   ]
 }

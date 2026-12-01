@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../templates/animations/mathUtils';
 import { SubtitleWord } from '../types';
 
 // Turkish clitics that must NEVER wrap alone or be separated from their host word
@@ -18,7 +19,11 @@ const TURKISH_CLITICS = new Set([
 
 const isCliticToken = (token: string): boolean => {
   if (!token) return false;
-  const clean = token.toLowerCase().replace(/[^a-zçğıöşü]/g, '');
+  const clean = token
+    .replace(/İ/g, 'i')
+    .replace(/I/g, 'ı')
+    .toLocaleLowerCase('tr-TR')
+    .replace(/[^a-zçğıöşü]/g, '');
   return TURKISH_CLITICS.has(clean);
 };
 
@@ -30,15 +35,18 @@ interface SubtitlesBarProps {
 }
 
 export const SubtitlesBar: React.FC<SubtitlesBarProps> = ({
-  subtitles = [],
+  subtitles: rawSubtitles = [],
   socialHandle = '@birkissa',
   theme = 'notebook',
   isRTL = false,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const cfg = useVideoConfig();
+  const fps = clamp(cfg.fps, 1, 120);
+  const width = Math.max(1, finiteOr(cfg.width, 1080));
+  const height = Math.max(1, finiteOr(cfg.height, 1920));
   const isHorizontal = width > height;
-
+  const subtitles = Array.isArray(rawSubtitles) ? rawSubtitles : [];
 
   const currentTime = frame / fps;
 
@@ -55,7 +63,11 @@ export const SubtitlesBar: React.FC<SubtitlesBarProps> = ({
   let activeWord: SubtitleWord | null = null;
   for (let i = 0; i < subtitles.length; i++) {
     const sub = subtitles[i];
-    const nextStart = i + 1 < subtitles.length ? subtitles[i + 1].start : sub.end + 0.5;
+    if (!sub || !Number.isFinite(sub.start) || !Number.isFinite(sub.end)) {
+      continue;
+    }
+    const nextItem = i + 1 < subtitles.length ? subtitles[i + 1] : null;
+    const nextStart = nextItem && Number.isFinite(nextItem.start) ? nextItem.start : sub.end + 0.5;
     const holdUntil = Math.min(nextStart, sub.end + 0.45);
     if (currentTime >= sub.start && currentTime <= holdUntil) {
       activeWord = sub;
@@ -137,7 +149,7 @@ export const SubtitlesBar: React.FC<SubtitlesBarProps> = ({
     : 'rgba(254, 240, 138, 0.85)';
 
   const effectiveFont = isRTL
-    ? '"Cairo", "Amiri", -apple-system, sans-serif'
+    ? '"Zakirun", "Zakirun-Regular", "Cairo", "Amiri", -apple-system, sans-serif'
     : isDarkMotion
     ? '"Montserrat", "Inter", -apple-system, sans-serif'
     : '"Caveat", "Kalam", cursive, sans-serif';
@@ -264,7 +276,6 @@ export const SubtitlesBar: React.FC<SubtitlesBarProps> = ({
                           ? 'rgba(255,255,255,0.6)'
                           : '#64748b',
                         letterSpacing: isDarkMotion ? 2 : 1.5,
-                        textTransform: isDarkMotion ? 'uppercase' : 'none',
                         transform: isWordActive ? 'scale(1.12)' : 'scale(1)',
                         transition: 'transform 0.1s ease, color 0.1s ease',
                         textShadow: isWordActive
@@ -278,7 +289,7 @@ export const SubtitlesBar: React.FC<SubtitlesBarProps> = ({
                           : undefined,
                       }}
                     >
-                      {word}
+                      {isDarkMotion ? word.toLocaleUpperCase('tr-TR') : word}
                     </span>
                   );
                 })}

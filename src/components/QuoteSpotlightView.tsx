@@ -1,6 +1,7 @@
 import React from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { QuoteSpotlightData } from '../types';
+import { clamp, finiteOr } from '../templates/animations/mathUtils';
 
 interface QuoteSpotlightViewProps {
   quoteSpotlight: QuoteSpotlightData;
@@ -13,8 +14,14 @@ export const QuoteSpotlightView: React.FC<QuoteSpotlightViewProps> = ({
   theme = 'notebook',
   startFrame = 10,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeStartFrame = Math.max(0, finiteOr(startFrame, 10));
+  const safeSpot: QuoteSpotlightData & Record<string, any> =
+    quoteSpotlight && typeof quoteSpotlight === 'object'
+      ? (quoteSpotlight as QuoteSpotlightData & Record<string, any>)
+      : ({ quoteText: '', title: '' } as QuoteSpotlightData & Record<string, any>);
 
   const isChalkboard = theme === 'chalkboard';
   const isBlueprint = theme === 'blueprint';
@@ -24,17 +31,23 @@ export const QuoteSpotlightView: React.FC<QuoteSpotlightViewProps> = ({
   const isGold = theme === 'gold_luxury';
   const isNeon = theme === 'neon_cyber';
 
-  const paperScale = spring({
-    frame: frame - startFrame,
-    fps,
-    config: { damping: 13, mass: 0.9 },
-  });
+  const paperScale = finiteOr(
+    spring({
+      frame: Math.max(0, frame - safeStartFrame),
+      fps,
+      config: { damping: 13, mass: 0.9 },
+    }),
+    1
+  );
 
-  const sealSpring = spring({
-    frame: frame - (startFrame + 25),
-    fps,
-    config: { damping: 10, mass: 0.7 },
-  });
+  const sealSpring = finiteOr(
+    spring({
+      frame: Math.max(0, frame - (safeStartFrame + 25)),
+      fps,
+      config: { damping: 10, mass: 0.7 },
+    }),
+    1
+  );
 
   const paperBg = isDarkMotion
     ? 'rgba(10, 15, 26, 0.82)'
@@ -63,23 +76,38 @@ export const QuoteSpotlightView: React.FC<QuoteSpotlightViewProps> = ({
   const textPrimary = isDarkMotion || isChalkboard || isBlueprint ? '#ffffff' : '#0f172a';
   const textMuted = isDarkMotion ? '#94a3b8' : isChalkboard ? '#cbd5e1' : isBlueprint ? '#93c5fd' : '#475569';
 
-  const isVerse = (quoteSpotlight as any).isVerse || (quoteSpotlight.title && (quoteSpotlight.title.toLowerCase().includes('ayet') || quoteSpotlight.title.toLowerCase().includes('sure') || quoteSpotlight.title.toLowerCase().includes('hadis')));
-  const badgeText = (quoteSpotlight as any).verseBadge || (isVerse ? 'AYET-İ KERİME' : (quoteSpotlight.title || 'HİKMETLİ SÖZ'));
-  const rawText = quoteSpotlight.quoteText || (quoteSpotlight as any).quote || (quoteSpotlight as any).text || '';
+  const rawTitle = typeof safeSpot.title === 'string' ? safeSpot.title : '';
+  const titleLower = rawTitle.toLocaleLowerCase('tr-TR');
+  const isVerse = Boolean(
+    safeSpot.isVerse ||
+      (titleLower && (titleLower.includes('ayet') || titleLower.includes('âyet') || titleLower.includes('sure') || titleLower.includes('sûre') || titleLower.includes('hadis')))
+  );
+  const badgeText = String(safeSpot.verseBadge || (isVerse ? 'AYET-İ KERİME' : rawTitle || 'HİKMETLİ SÖZ')).toLocaleUpperCase('tr-TR');
+  const rawText =
+    typeof safeSpot.quoteText === 'string'
+      ? safeSpot.quoteText
+      : typeof safeSpot.quote === 'string'
+      ? safeSpot.quote
+      : typeof safeSpot.text === 'string'
+      ? safeSpot.text
+      : '';
 
   // Typewriter calculation
-  const elapsedFrames = Math.max(0, frame - (startFrame + 12));
+  const elapsedFrames = Math.max(0, frame - (safeStartFrame + 12));
   const charsToShow = Math.min(rawText.length, Math.floor(elapsedFrames * 1.6));
   const currentText = rawText.slice(0, charsToShow);
   const isFinished = charsToShow >= rawText.length;
 
-  const targetWords = (((quoteSpotlight as any).underlinedWords) || ['adalet', 'ilim', 'sabır', 'allah', 'huzur', 'hakikat']).map((w: string) => w.toLowerCase());
+  const rawTargets: string[] = Array.isArray(safeSpot.underlinedWords)
+    ? safeSpot.underlinedWords.filter((w: unknown): w is string => typeof w === 'string' && w.trim().length > 0)
+    : ['adalet', 'ilim', 'sabır', 'allah', 'huzur', 'hakikat'];
+  const targetWords = rawTargets.map((w: string) => w.toLocaleLowerCase('tr-TR'));
 
-  const words = currentText.split(' ');
+  const words = currentText.split(/\s+/).filter(Boolean);
   const renderedWords = words.map((w: string, idx: number) => {
-    const clean = w.replace(/[.,/#!$%^&*;:{}=\-_`~()"“”!?’]/g, '').toLowerCase();
-    const shouldUnderline = targetWords.some((tw: string) => clean.includes(tw) || tw.includes(clean));
-    if (shouldUnderline && clean.length > 2) {
+    const clean = w.replace(/[.,/#!$%^&*;:{}=\-_`~()"“”!?’]/g, '').toLocaleLowerCase('tr-TR');
+    const shouldUnderline = clean.length > 2 && targetWords.some((tw: string) => clean.includes(tw) || tw.includes(clean));
+    if (shouldUnderline) {
       return (
         <span
           key={idx}
@@ -104,6 +132,8 @@ export const QuoteSpotlightView: React.FC<QuoteSpotlightViewProps> = ({
       </span>
     );
   });
+
+  const quoteFontSize = rawText.length > 360 ? 24 : rawText.length > 220 ? 30 : 38;
 
   return (
     <div
@@ -173,12 +203,12 @@ export const QuoteSpotlightView: React.FC<QuoteSpotlightViewProps> = ({
             fontWeight: 900,
             color: isVerse ? '#d97706' : borderColor,
             letterSpacing: 3,
-            textTransform: 'uppercase',
             marginBottom: 14,
             padding: isVerse ? '4px 20px' : '0',
             borderRadius: 20,
             backgroundColor: isVerse ? 'rgba(217, 119, 6, 0.12)' : 'transparent',
             border: isVerse ? '2px solid rgba(217, 119, 6, 0.4)' : 'none',
+            overflowWrap: 'anywhere',
           }}
         >
           {badgeText}
@@ -187,7 +217,7 @@ export const QuoteSpotlightView: React.FC<QuoteSpotlightViewProps> = ({
         {/* The Giant Quote Text with Typewriter & Gold Underline */}
         <div
           style={{
-            fontSize: 38,
+            fontSize: quoteFontSize,
             fontWeight: 900,
             color: textPrimary,
             lineHeight: 1.4,
@@ -195,6 +225,7 @@ export const QuoteSpotlightView: React.FC<QuoteSpotlightViewProps> = ({
             marginBottom: 26,
             fontStyle: 'italic',
             minHeight: 110,
+            overflowWrap: 'anywhere',
           }}
         >
           “{renderedWords}
@@ -228,11 +259,11 @@ export const QuoteSpotlightView: React.FC<QuoteSpotlightViewProps> = ({
         >
           <div style={{ textAlign: 'left' }}>
             <div style={{ fontSize: 30, fontWeight: 900, color: textPrimary }}>
-              — {quoteSpotlight.speaker || (quoteSpotlight as any).author || 'Ses Kaydı'}
+              — {safeSpot.speaker || safeSpot.author || 'Ses Kaydı'}
             </div>
-            {quoteSpotlight.sourceRef && (
+            {safeSpot.sourceRef && (
               <div style={{ fontSize: 22, fontWeight: 600, color: textMuted, marginTop: 2 }}>
-                {quoteSpotlight.sourceRef}
+                {safeSpot.sourceRef}
               </div>
             )}
           </div>

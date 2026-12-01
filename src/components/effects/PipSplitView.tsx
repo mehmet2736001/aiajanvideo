@@ -1,8 +1,9 @@
 import React from 'react';
-import { interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CardItem, QuoteSpotlightData, MetricImpactData } from '../../types';
 import { PolaroidCard } from './PolaroidCard';
 import { TornPaperImage } from './TornPaperImage';
+import { clamp, finiteOr, withAlpha } from '../../templates/animations/mathUtils';
 
 export interface PipSplitViewProps {
   illustrationUrl?: string;
@@ -16,6 +17,13 @@ export interface PipSplitViewProps {
   isRTL?: boolean;
 }
 
+const resolveSafeSplitAsset = (rawUrl: unknown, fallback = 'illustrations/test_sample.jpg'): string => {
+  if (typeof rawUrl !== 'string') return fallback;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.includes('\x00') || trimmed.includes('..')) return fallback;
+  return trimmed;
+};
+
 export const PipSplitView: React.FC<PipSplitViewProps> = ({
   illustrationUrl = 'illustrations/test_sample.jpg',
   illustrationCaption,
@@ -27,19 +35,28 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
   isDarkTheme = false,
   isRTL = false,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
 
   // Bottom content entrance
-  const bottomEntrance = spring({
-    frame: frame - 15,
-    fps,
-    config: { damping: 14, stiffness: 85 }
-  });
-  const bottomY = interpolate(bottomEntrance, [0, 1], [60, 0]);
-  const bottomOpacity = interpolate(frame, [15, 28], [0, 1], { extrapolateRight: 'clamp' });
+  const bottomEntrance = finiteOr(
+    spring({
+      frame: Math.max(0, frame - 15),
+      fps,
+      config: { damping: 14, stiffness: 85 },
+    }),
+    1
+  );
+  const bottomY = interpolate(bottomEntrance, [0, 1], [60, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const bottomOpacity = interpolate(frame, [15, 28], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
+  const safeIllustrationUrl = resolveSafeSplitAsset(illustrationUrl);
   const captionText = illustrationCaption || pipData?.caption || pipData?.subtitle || 'Gözlem & Hakikat';
+  const badgeUpper = typeof pipData?.badge === 'string' && pipData.badge.trim() ? pipData.badge.toLocaleUpperCase('tr-TR') : '';
+  const safeMetricLabel = typeof metricImpact?.bigLabel === 'string' ? metricImpact.bigLabel.toLocaleUpperCase('tr-TR') : '';
+  const safeSpeaker = typeof quoteSpotlight?.speaker === 'string' && quoteSpotlight.speaker.trim() ? quoteSpotlight.speaker.toLocaleUpperCase('tr-TR') : 'KİLİT SÖZ';
+  const safeCards = Array.isArray(cards) ? cards.filter((c): c is CardItem => Boolean(c && typeof c === 'object')) : [];
 
   return (
     <div
@@ -67,7 +84,7 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
           justifyContent: 'center',
         }}
       >
-        {pipData?.badge && (
+        {badgeUpper && (
           <div
             style={{
               marginBottom: 10,
@@ -78,17 +95,17 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
               fontSize: 16,
               fontWeight: 900,
               letterSpacing: 2,
-              textTransform: 'uppercase',
+              overflowWrap: 'anywhere',
               boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
             }}
           >
-            {pipData.badge}
+            {badgeUpper}
           </div>
         )}
 
         {illustrationStyle === 'torn_paper' ? (
           <TornPaperImage
-            imageSrc={illustrationUrl}
+            imageSrc={safeIllustrationUrl}
             caption={captionText}
             width={520}
             rotation={1.2}
@@ -96,7 +113,7 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
           />
         ) : (
           <PolaroidCard
-            imageSrc={illustrationUrl}
+            imageSrc={safeIllustrationUrl}
             caption={captionText}
             width={480}
             rotation={-2}
@@ -140,6 +157,7 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
                 fontWeight: 900,
                 color: '#facc15',
                 lineHeight: 1.1,
+                overflowWrap: 'anywhere',
                 fontFamily: isDarkTheme ? 'inherit' : '"Caveat", "Kalam", cursive',
               }}
             >
@@ -149,13 +167,13 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
               style={{
                 fontSize: 22,
                 fontWeight: 800,
-                textTransform: 'uppercase',
                 letterSpacing: 2,
                 marginTop: 4,
+                overflowWrap: 'anywhere',
                 color: isDarkTheme ? '#38bdf8' : '#1e3a8a',
               }}
             >
-              {metricImpact.bigLabel}
+              {safeMetricLabel}
             </div>
             <div
               style={{
@@ -163,6 +181,7 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
                 color: isDarkTheme ? '#cbd5e1' : '#44403c',
                 marginTop: 6,
                 lineHeight: 1.3,
+                overflowWrap: 'anywhere',
                 fontFamily: isDarkTheme ? 'inherit' : '"Kalam", cursive',
               }}
             >
@@ -189,14 +208,14 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
             <div
               style={{
                 fontSize: 18,
-                textTransform: 'uppercase',
                 fontWeight: 800,
                 letterSpacing: 2,
                 color: '#d97706',
                 marginBottom: 6,
+                overflowWrap: 'anywhere',
               }}
             >
-              — {quoteSpotlight.speaker || 'Kilit Söz'} —
+              — {safeSpeaker} —
             </div>
             <div
               style={{
@@ -204,16 +223,17 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
                 fontWeight: 700,
                 color: isDarkTheme ? '#fef08a' : '#292524',
                 lineHeight: 1.3,
+                overflowWrap: 'anywhere',
                 fontFamily: isDarkTheme ? 'inherit' : '"Caveat", "Kalam", cursive',
               }}
             >
-              "{quoteSpotlight.quoteText}"
+              "{typeof quoteSpotlight.quoteText === 'string' ? quoteSpotlight.quoteText : ''}"
             </div>
           </div>
-        ) : cards && cards.length > 0 ? (
+        ) : safeCards.length > 0 ? (
           /* Scenario C: Explainer Cards inside PiP (compact) */
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {cards.slice(0, 2).map((c, idx) => (
+            {safeCards.slice(0, 2).map((c, idx) => (
               <div
                 key={c.id || idx}
                 style={{
@@ -242,7 +262,7 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
                       justifyContent: 'center',
                       fontWeight: 800,
                       fontSize: 20,
-                      backgroundColor: `${c.color || '#3b82f6'}25`,
+                      backgroundColor: withAlpha(c.color || '#3b82f6', 0.15),
                       color: c.color || '#3b82f6',
                     }}
                   >
@@ -254,6 +274,7 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
                         fontSize: 22,
                         fontWeight: 800,
                         color: isDarkTheme ? '#ffffff' : '#1c1917',
+                        overflowWrap: 'anywhere',
                       }}
                     >
                       {c.label}
@@ -262,6 +283,7 @@ export const PipSplitView: React.FC<PipSplitViewProps> = ({
                       style={{
                         fontSize: 18,
                         color: isDarkTheme ? '#94a3b8' : '#78716c',
+                        overflowWrap: 'anywhere',
                       }}
                     >
                       {c.value}

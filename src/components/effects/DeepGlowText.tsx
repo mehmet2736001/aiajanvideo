@@ -1,5 +1,7 @@
 import React from 'react';
 import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { clamp, finiteOr, withAlpha } from '../../templates/animations/mathUtils';
+import { ZAKIRUN_ARABIC_FONT } from '../../fonts';
 
 interface DeepGlowTextProps {
   arabicText?: string;
@@ -27,28 +29,41 @@ export const DeepGlowText: React.FC<DeepGlowTextProps> = ({
   primaryColor = '#f8fafc',
   yPosition = 500,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeY = clamp(finiteOr(yPosition, 500), 40, 1720);
 
   // Entrance spring animation
-  const enterScale = spring({
-    frame,
-    fps,
-    config: { damping: 16, stiffness: 80 },
-  });
+  const enterScale = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 16, stiffness: 80 },
+    }),
+    1
+  );
 
   const enterOpacity = interpolate(frame, [0, 15], [0, 1], {
+    extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
   // Breathing spiritual luminescence
-  const glowIntensity = 1 + Math.sin(frame * 0.05) * 0.25;
+  const glowIntensity = 1 + Math.sin(frame * 0.05) * 0.16;
+  const safeArabic = typeof arabicText === 'string' ? arabicText : '';
+  const safeMeal = typeof turkishMeal === 'string' ? turkishMeal : '';
+  const safeKeyword = typeof keywordHighlight === 'string' && keywordHighlight.trim().length > 0 ? keywordHighlight.trim() : '';
+  const safeSubtext = typeof subtext === 'string' && subtext.trim().length > 0 ? subtext.toLocaleUpperCase('tr-TR') : '';
+  const arabicFontSize =
+    safeArabic.length > 380 ? '28px' : safeArabic.length > 240 ? '34px' : safeArabic.length > 120 ? '44px' : '56px';
+  const keywordRegex = safeKeyword ? new RegExp(`(${safeKeyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'i') : null;
 
   return (
     <div
       style={{
         position: 'absolute',
-        top: yPosition,
+        top: safeY,
         left: 0,
         width: 1080,
         display: 'flex',
@@ -64,87 +79,92 @@ export const DeepGlowText: React.FC<DeepGlowTextProps> = ({
       }}
     >
       {/* Arabic Calligraphy with 3-Layer Deep Glow */}
-      {arabicText && (
+      {safeArabic && (
         <div
           style={{
-            fontFamily: "'Amiri', 'Traditional Arabic', 'Scheherazade New', serif",
-            fontSize: '56px',
-            lineHeight: '1.6',
+            fontFamily: ZAKIRUN_ARABIC_FONT,
+            fontSize: arabicFontSize,
+            lineHeight: safeArabic.length > 240 ? '1.45' : '1.6',
+            unicodeBidi: 'plaintext',
+            overflowWrap: 'anywhere',
+            maxWidth: '940px',
             color: '#ffffff',
             direction: 'rtl',
             marginBottom: '24px',
             textShadow: `
               0 0 10px ${glowColor},
               0 0 25px ${glowColor},
-              0 0 60px ${glowColor}aa,
-              0 0 100px ${glowColor}44
+              0 0 60px ${withAlpha(glowColor, 0.67)},
+              0 0 100px ${withAlpha(glowColor, 0.27)}
             `,
             transform: `scale(${glowIntensity})`,
             transition: 'transform 0.1s ease',
           }}
         >
-          {arabicText}
+          {safeArabic}
         </div>
       )}
 
       {/* Turkish Meaning with Accent Highlight */}
-      {turkishMeal && (
+      {safeMeal && (
         <div
           style={{
             fontFamily: "'Cinzel', 'Cormorant Garamond', Georgia, serif",
-            fontSize: '32px',
+            fontSize: safeMeal.length > 220 ? '26px' : '32px',
             lineHeight: '1.5',
             color: primaryColor,
             maxWidth: '960px',
             letterSpacing: '0.5px',
+            overflowWrap: 'anywhere',
             textShadow: '0 4px 16px rgba(0, 0, 0, 0.9)',
           }}
         >
-          {keywordHighlight ? (
+          {keywordRegex ? (
             <span>
-              {turkishMeal.split(keywordHighlight).map((part, i, arr) => (
-                <React.Fragment key={i}>
-                  {part}
-                  {i < arr.length - 1 && (
-                    <span
-                      style={{
-                        color: glowColor,
-                        fontWeight: 700,
-                        textShadow: `0 0 16px ${glowColor}, 0 0 35px ${glowColor}88`,
-                        padding: '0 6px',
-                      }}
-                    >
-                      {keywordHighlight}
-                    </span>
-                  )}
-                </React.Fragment>
-              ))}
+              {safeMeal.split(keywordRegex).map((part, i) => {
+                const isMatch = part.toLocaleLowerCase('tr-TR') === safeKeyword.toLocaleLowerCase('tr-TR');
+                return isMatch ? (
+                  <span
+                    key={i}
+                    style={{
+                      color: glowColor,
+                      fontWeight: 700,
+                      textShadow: `0 0 16px ${glowColor}, 0 0 35px ${withAlpha(glowColor, 0.53)}`,
+                      padding: '0 6px',
+                    }}
+                  >
+                    {part}
+                  </span>
+                ) : (
+                  <React.Fragment key={i}>{part}</React.Fragment>
+                );
+              })}
             </span>
           ) : (
-            turkishMeal
+            safeMeal
           )}
         </div>
       )}
 
       {/* Surah Citation & Reference Badge */}
-      {subtext && (
+      {safeSubtext && (
         <div
           style={{
             marginTop: '20px',
             padding: '6px 20px',
             borderRadius: '9999px',
-            border: `1px solid ${glowColor}44`,
+            border: `1px solid ${withAlpha(glowColor, 0.27)}`,
             background: 'rgba(5, 8, 20, 0.75)',
             backdropFilter: 'blur(8px)',
-            fontFamily: "'Cinzel', sans-serif",
+            fontFamily: "'Cinzel', 'Georgia', serif",
             fontSize: '18px',
             letterSpacing: '2px',
             color: glowColor,
-            textTransform: 'uppercase',
-            boxShadow: `0 0 20px ${glowColor}22`,
+            overflowWrap: 'anywhere',
+            boxShadow: `0 0 20px ${withAlpha(glowColor, 0.13)}`,
           }}
         >
-          {subtext}
+          {safeSubtext}
         </div>
       )}
     </div>

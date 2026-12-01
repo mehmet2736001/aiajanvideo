@@ -1,0 +1,33 @@
+{
+  "aciklama": "Animasyon hattının olay günlüğündeki olay adlarını kütüphane ses ID'lerine eşler. 'hedef_tepe_db': sesin miksteki tepe hedefi (dBFS). 'mod': rotate (sırayla), random, yakin_sure (g süresine en yakın süreli varyant). 'g_carpan': olayın g değerini kazanç çarpanı olarak kullan. 'dongu': drone_start/drone_stop arasında bu döngü sesi döşenir.",
+  "takma_adlar": {
+    "tus": "key", "bosluk": "space", "kelime": "tick", "simsek": "crackle", "cerceve_crackle": "crackle",
+    "simsek_kucuk": "crackle", "gok_gurultusu": "thunder", "gok_gurultusu_hafif": "thunder", "cerceve_hum": "hum",
+    "chime_buyuk": "chime", "whoosh_alt_pencere": "whoosh"
+  },
+  "profiller": {
+    "sablon1": {
+      "key":      {"ids": ["SFX-UI-KEY-01", "SFX-UI-KEY-02", "SFX-UI-KEY-03", "SFX-UI-KEY-04", "SFX-UI-KEY-05"], "mod": "random", "hedef_tepe_db": -24},
+      "space":    {"ids": ["SFX-UI-KEY-06"], "hedef_tepe_db": -22},
+      "ding":     {"ids": ["SFX-TN-DNG-03"], "hedef_tepe_db": -18},
+      "chime":    {"ids": ["SFX-TN-CHM-04"], "hedef_tepe_db": -18, "g_carpan": true},
+      "thunder":  {"ids": ["SFX-DG-THN-02"], "hedef_tepe_db": -10, "g_carpan": true},
+      "crackle":  {"ids": ["SFX-DG-ZPC-01"], "hedef_tepe_db": -16},
+      "zap":      {"ids": ["SFX-SF-ZAP-01"], "hedef_tepe_db": -16},
+      "whoosh":   {"ids": ["SFX-TR-WHO-05"], "hedef_tepe_db": -16},
+      "hum":      {"ids": ["SFX-SF-HUM-01"], "hedef_tepe_db": -24},
+      "drone":    {"dongu": "SFX-DG-STO-02", "hedef_tepe_db": -30}
+    },
+    "sablon2": {
+      "swell":    {"ids": ["SFX-NU-PAD-02"], "hedef_tepe_db": -18},
+      "shimmer":  {"ids": ["SFX-NU-SHM-02"], "hedef_tepe_db": -20},
+      "pen":      {"ids": ["SFX-NU-PEN-01", "SFX-NU-PEN-02", "SFX-NU-PEN-03", "SFX-NU-PEN-04"], "mod": "yakin_sure", "hedef_tepe_db": -22},
+      "bowl":     {"ids": ["SFX-TN-BWL-03"], "hedef_tepe_db": -18, "g_carpan": true},
+      "tick":     {"ids": ["SFX-NU-TCK-02", "SFX-NU-TCK-01", "SFX-NU-TCK-03", "SFX-NU-TCK-04"], "mod": "rotate", "hedef_tepe_db": -24},
+      "rise":     {"ids": ["SFX-NU-LRS-03"], "hedef_tepe_db": -20},
+      "whoosh":   {"ids": ["SFX-NU-SFT-02"], "hedef_tepe_db": -20},
+      "chime":    {"ids": ["SFX-TN-CHM-04"], "hedef_tepe_db": -20, "g_carpan": true},
+      "drone":    {"dongu": "SFX-BS-ZBD-04", "hedef_tepe_db": -30}
+    }
+  }
+}

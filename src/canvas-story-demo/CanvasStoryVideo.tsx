@@ -1,7 +1,8 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { AbsoluteFill, Audio, Composition, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import rawWords from '../../public/canvas-story-demo/kelimeler.json';
+import rawWords from './data/canvas-story-demo.kelimeler.json';
 
+export const HANEFI_NON_FIGURATIVE_LOCK = true as const;
 export const FPS = 30;
 export const TOTAL_DURATION_SEC = 37.0;
 export const TOTAL_FRAMES = Math.round(TOTAL_DURATION_SEC * FPS);
@@ -13,7 +14,15 @@ interface WordItem {
   c: number;
 }
 
-const words: WordItem[] = rawWords as WordItem[];
+const finiteOr = (v: unknown, fallback: number): number =>
+  typeof v === 'number' && Number.isFinite(v) ? v : fallback;
+
+const words: WordItem[] = Array.isArray(rawWords)
+  ? (rawWords as Partial<WordItem>[]).filter(
+      (item): item is WordItem =>
+        Boolean(item && typeof item.w === 'string' && Number.isFinite(Number(item.s)) && Number.isFinite(Number(item.e)))
+    )
+  : [];
 
 // ============================================================================
 // CANVAS STORY ANIMATION ENGINE (SKILL-COMPLIANT ARCHITECTURE)
@@ -68,14 +77,22 @@ const PARTICLES: Particle[] = Array.from({ length: PARTICLE_COUNT }, () => {
   };
 });
 
-// Scene Time Windows
-const SCENES = [
-  { id: 0, start: 0.0, end: 3.8, title: 'Kanca: Hakikat ve Nizam' },
-  { id: 1, start: 3.8, end: 9.8, title: 'Kozmik Usturlap Mandalas' },
-  { id: 2, start: 9.8, end: 16.0, title: 'Kuantum Mizan & Holo Atom' },
-  { id: 3, start: 16.0, end: 23.0, title: 'İstikamet & İlahi Terazi' },
-  { id: 4, start: 23.0, end: 30.0, title: 'Kâinatın Aynası & Kalp' },
-  { id: 5, start: 30.0, end: 37.0, title: 'Ömür Sermayesi & Ebediyet' },
+// Scene Time Windows (20-Second Aniconic Geometry Masterpiece)
+interface SceneDef {
+  id: number;
+  start: number;
+  end: number;
+  title: string;
+  motif: 'mihrap' | 'usturlab' | 'mizan' | 'husu';
+}
+
+const SCENES: SceneDef[] = [
+  { id: 0, start: 0.0, end: 4.2, title: 'Kanca: Hakikat ve Nizam', motif: 'mihrap' },
+  { id: 1, start: 4.2, end: 9.8, title: 'Kozmik Usturlap Mandalas', motif: 'usturlab' },
+  { id: 2, start: 9.8, end: 15.2, title: 'Kuantum Mizan & Holo Atom', motif: 'mizan' },
+  { id: 3, start: 15.2, end: 22.7, title: 'İlahi Mizan & Huşu', motif: 'husu' },
+  { id: 4, start: 22.7, end: 30.0, title: 'Kalp Aynası & Nur', motif: 'husu' },
+  { id: 5, start: 30.0, end: 37.0, title: 'Zaman & Ebediyet', motif: 'mizan' },
 ];
 
 // ============================================================================
@@ -246,9 +263,9 @@ function renderCanvasStory(ctx: CanvasRenderingContext2D, t: number, W: number, 
   }
 
   // --------------------------------------------------------------------------
-  // SCENE 2: 3D Holographic Atom Model (9.8s - 16.0s)
+  // SCENE 2: 3D Holographic Atom Model (9.8s - 15.2s)
   // --------------------------------------------------------------------------
-  const s2Blend = smoothstep(9.5, 10.2, t) * (1 - smoothstep(15.4, 16.0, t));
+  const s2Blend = smoothstep(9.5, 10.2, t) * (1 - smoothstep(14.8, 15.2, t));
   if (s2Blend > 0.001) {
     ctx.save();
     ctx.globalAlpha = s2Blend;
@@ -302,9 +319,9 @@ function renderCanvasStory(ctx: CanvasRenderingContext2D, t: number, W: number, 
   }
 
   // --------------------------------------------------------------------------
-  // SCENE 3: Divine Mizan (Cosmic Balance Scales) (16.0s - 23.0s)
+  // SCENE 3: Divine Mizan (Cosmic Balance Scales) (15.2s - 20.0s)
   // --------------------------------------------------------------------------
-  const s3Blend = smoothstep(15.7, 16.5, t) * (1 - smoothstep(22.3, 23.0, t));
+  const s3Blend = smoothstep(14.8, 15.5, t) * (1 - smoothstep(19.4, 20.0, t));
   if (s3Blend > 0.001) {
     ctx.save();
     ctx.globalAlpha = s3Blend;
@@ -329,7 +346,7 @@ function renderCanvasStory(ctx: CanvasRenderingContext2D, t: number, W: number, 
     ctx.stroke();
 
     // Tilting Balance Beam: Damps gently to zero equilibrium
-    const dampTime = t - 16.0;
+    const dampTime = t - 15.2;
     const tiltAngle = Math.sin(dampTime * 1.8) * Math.exp(-dampTime * 0.25) * 0.12;
     const beamLength = 16 * U;
 
@@ -465,9 +482,10 @@ function renderCanvasStory(ctx: CanvasRenderingContext2D, t: number, W: number, 
     ctx.lineTo(cx, cy + hgH * 0.9);
     ctx.stroke();
 
-    // Cascading sand particles in lower bulb
+    // Cascading sand particles in lower bulb (pure deterministic hash from index `i`)
     for (let i = 0; i < 30; i++) {
-      const sx = cx + (R() - 0.5) * 8 * U;
+      const detHash = (((Math.sin(i * 12.9898 + 78.233) * 43758.5453) % 1) + 1) % 1;
+      const sx = cx + (detHash - 0.5) * 8 * U;
       const sy = cy + 2 * U + ((t * 15 + i * 2) % (hgH * 0.8));
       ctx.fillStyle = 'rgba(255, 223, 115, 0.8)';
       ctx.beginPath();
@@ -493,9 +511,13 @@ function renderCanvasStory(ctx: CanvasRenderingContext2D, t: number, W: number, 
 // REMOTION REACT ROOT COMPONENT
 // ============================================================================
 export const CanvasStoryVideo: React.FC = () => {
+  const hanefiLocked = HANEFI_NON_FIGURATIVE_LOCK;
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
-  const t = frame / FPS;
+  const { fps: rawFps, width: rawWidth, height: rawHeight } = useVideoConfig();
+  const safeFps = clamp(finiteOr(rawFps, FPS), 1, 120);
+  const width = Math.max(1, Math.round(finiteOr(rawWidth, 1080)));
+  const height = Math.max(1, Math.round(finiteOr(rawHeight, 1920)));
+  const t = finiteOr(frame, 0) / safeFps;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // Synchronous paint before frame capture
@@ -516,7 +538,7 @@ export const CanvasStoryVideo: React.FC = () => {
   const activeWordIdx = currentWords.findIndex((w) => t >= w.s && t <= w.e);
 
   // Top Progress Percentage
-  const progressPct = clamp((t / TOTAL_DURATION_SEC) * 100, 0, 100);
+  const progressPct = clamp((t / Math.max(0.1, TOTAL_DURATION_SEC)) * 100, 0, 100);
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#070A10', overflow: 'hidden' }}>
@@ -555,7 +577,6 @@ export const CanvasStoryVideo: React.FC = () => {
                 fontSize: '12px',
                 fontWeight: 700,
                 letterSpacing: '0.15em',
-                textTransform: 'uppercase',
                 color: '#F5D061',
                 padding: '4px 10px',
                 borderRadius: '8px',
@@ -563,10 +584,10 @@ export const CanvasStoryVideo: React.FC = () => {
                 border: '1px solid rgba(212, 175, 55, 0.3)',
               }}
             >
-              CANVAS 2D SKILL // DEMO
+              {'CANVAS 2D SKILL // DEMO'.toLocaleUpperCase('tr-TR')}
             </span>
             <span style={{ fontSize: '13px', color: '#94A3B8', fontFamily: 'monospace' }}>
-              SAHNE {activeScene.id + 1}/6
+              SAHNE {activeScene.id + 1}/{SCENES.length}
             </span>
           </div>
 
@@ -595,7 +616,58 @@ export const CanvasStoryVideo: React.FC = () => {
         </div>
       </div>
 
-      {/* 3. Lower-Third Frosted Glass Subtitles Capsule */}
+      {/* 3. Pure Aniconic Sacred Geometry Seal (Hanefi Non-Figurative Lock) */}
+      {hanefiLocked && (
+        <svg
+          viewBox="0 0 1080 1920"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            pointerEvents: 'none',
+            zIndex: 25,
+          }}
+        >
+          <g
+            transform={`translate(540, 1470) rotate(${(t * 14).toFixed(2)}) scale(${(
+              1 +
+              0.03 * Math.sin(t * 2.2)
+            ).toFixed(3)})`}
+            opacity={0.78}
+          >
+            <circle cx={0} cy={0} r={96} fill="none" stroke="rgba(212, 175, 55, 0.45)" strokeWidth={2} />
+            <rect
+              x={-54}
+              y={-54}
+              width={108}
+              height={108}
+              fill="none"
+              stroke="rgba(245, 208, 97, 0.65)"
+              strokeWidth={2}
+            />
+            <rect
+              x={-54}
+              y={-54}
+              width={108}
+              height={108}
+              transform="rotate(45)"
+              fill="none"
+              stroke="rgba(245, 208, 97, 0.65)"
+              strokeWidth={2}
+            />
+            <circle
+              cx={0}
+              cy={0}
+              r={activeScene.motif === 'husu' ? 20 : 12}
+              fill="rgba(255, 223, 115, 0.85)"
+            />
+          </g>
+        </svg>
+      )}
+
+      {/* 4. Lower-Third Frosted Glass Subtitles Capsule */}
       <div
         style={{
           position: 'absolute',
@@ -625,6 +697,8 @@ export const CanvasStoryVideo: React.FC = () => {
             color: '#CBD5E1',
             fontFamily: "'Plus Jakarta Sans', sans-serif",
             letterSpacing: '-0.01em',
+            unicodeBidi: 'plaintext',
+            overflowWrap: 'anywhere',
           }}
         >
           {currentWords.map((item, idx) => {
@@ -640,6 +714,8 @@ export const CanvasStoryVideo: React.FC = () => {
                   transition: 'all 0.1s ease',
                   marginRight: '6px',
                   display: 'inline-block',
+                  unicodeBidi: 'plaintext',
+                  overflowWrap: 'anywhere',
                 }}
               >
                 {item.w}
@@ -659,11 +735,10 @@ export const CanvasStoryVideo: React.FC = () => {
             color: '#10B981',
             fontWeight: 700,
             letterSpacing: '0.08em',
-            textTransform: 'uppercase',
           }}
         >
           <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10B981' }} />
-          <span>Turso Voice #0001 (Derviş 114 Hz) · Studio Mastering</span>
+          <span>{'Turso Voice #0001 (Derviş 114 Hz) · Studio Mastering'.toLocaleUpperCase('tr-TR')}</span>
         </div>
       </div>
 

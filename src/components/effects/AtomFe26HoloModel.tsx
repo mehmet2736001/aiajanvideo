@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface AtomFe26HoloModelProps {
   scaleMultiplier?: number;
@@ -8,17 +9,22 @@ interface AtomFe26HoloModelProps {
 export const AtomFe26HoloModel: React.FC<AtomFe26HoloModelProps> = ({
   scaleMultiplier = 1.0,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeScale = clamp(finiteOr(scaleMultiplier, 1.0), 0.1, 3.0);
 
   // Spring entrance from bottom with slight tilt
-  const entrance = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 90, mass: 0.8 },
-  });
+  const entrance = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 14, stiffness: 90, mass: 0.8 },
+    }),
+    1
+  );
 
-  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const pulse = 1 + Math.sin(frame * 0.12) * 0.05;
 
   // 3D rotation angles
@@ -29,20 +35,20 @@ export const AtomFe26HoloModel: React.FC<AtomFe26HoloModelProps> = ({
 
   // Number counter for protons and electrons
   const protonCount = Math.round(
-    interpolate(frame, [10, 40], [1, 26], { extrapolateRight: 'clamp' })
+    interpolate(frame, [10, 40], [1, 26], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
   );
 
   return (
     <div
       style={{
         position: 'relative',
-        width: 640 * scaleMultiplier,
-        height: 640 * scaleMultiplier,
+        width: 640 * safeScale,
+        height: 640 * safeScale,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         opacity: fadeIn,
-        transform: `scale(${entrance * scaleMultiplier})`,
+        transform: `scale(${entrance * safeScale})`,
         perspective: 1000,
         margin: '0 auto',
       }}

@@ -1,0 +1,613 @@
+{
+  "plan_version": "2.1-cinema-master-autonomous",
+  "status": "superseded_by_katalog_master_plan",
+  "old_ayah_cron_disabled": true,
+  "previous_ayah_ordinal_paused_at": 243,
+  "interval_minutes": 5,
+  "last_workspace_bytes": 1644019515,
+  "voice_locked": {
+    "ses_id": "0069",
+    "display_name": "10kalp",
+    "voice_id": "deneme_77",
+    "fingerprint": "VA1-D2D65CDC"
+  },
+  "constraints": [
+    "100% Hanefi fikhi ve Islam ahlaki (sifir insan, yuz, beden, melek, hayvan figuru)",
+    "Sifir Gemini API kotasi harcamasi (yerel Python/TypeScript/Remotion gelistirme)",
+    "Her 5 dakikalik turda SADECE 1 odakli sinema gorevi + pytest + npx tsc --noEmit + bayt kontrolu",
+    "Her faz sonunda gercek 1 dk Kutlu Dogum MP4 render + 48-kare gorsel pano denetimi (read_file ile gozle kontrol)"
+  ],
+  "next_task_id": 24,
+  "completed_task_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "history": [
+    {
+      "taskId": 1,
+      "phase": 0,
+      "summary": "Added 28 famous Siyer/Tefekkür verses to _TEXT_PHRASE_MAP and SQLite in-surah semantic ayah resolver find_best_ayah_in_surah in core/tefsir_fihrist_service.py + core/quran_verse_service.py so named surah quotes (Enbiyâ 21:107, Ahzâb 33:46, Yûsuf 12:87, etc.) never falsely default to ayah 1.",
+      "testsPassed": 389,
+      "tscExit": 0,
+      "workspaceBytes": 1562217844,
+      "bytesDelta": 97320961,
+      "timestamp": "2026-11-28T23:03:21+03:00"
+    },
+    {
+      "task_id": 2,
+      "completed_at": "2026-11-28T23:10:08",
+      "summary": "Tam-sahne sinema dunyalarinda ve merkez ayet kartlarinda havada asili slayt anim_* ikonlari kapatildi (yalnizca saf atmosferik animasyonlara dusuk opaklikla izin); Katman B isik koprusu ve Katman D optik bitisi 'lighter' yerine fotografik 'screen' harmanlamaya alindi + merkez okunabilirlik perdesi eklendi.",
+      "files": [
+        "src/templates/TefekkurVideo.tsx",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "390 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1562226107,
+      "bytes_delta": 8263
+    },
+    {
+      "task_id": 3,
+      "completed_at": "2026-11-28T23:14:50",
+      "summary": "Siyer ve kutsal mekan akilli esleyici (resolve_place_theme_pool + _is_offtheme_background) core/scene_composer.py icine eklendi; Safa-Merve, Mekke, Kabe, Hira, Kisra, Medine, Rebiulevvel ve Kandil sahneleri kendi gercek dunyalarina kilitlendi ve alakasiz deniz/gemi/nifak/kisas arka planlari engellendi.",
+      "files": [
+        "core/scene_composer.py",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "391 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1562247671,
+      "bytes_delta": 21564
+    },
+    {
+      "task_id": 4,
+      "completed_at": "2026-11-28T23:17:40",
+      "summary": "src/templates/animations/cinema/ moduler mimarisi (cinemaPrimitives.ts, siyerMekke.ts, kozmos.ts, dogaSu.ts, index.ts) kuruldu ve backgroundEngines.ts icindeki renderExtraBackground girisine geriye donuk uyumlu sekilde baglandi.",
+      "files": [
+        "src/templates/animations/cinema/cinemaPrimitives.ts",
+        "src/templates/animations/cinema/siyerMekke.ts",
+        "src/templates/animations/cinema/kozmos.ts",
+        "src/templates/animations/cinema/dogaSu.ts",
+        "src/templates/animations/cinema/index.ts",
+        "src/templates/animations/backgroundEngines.ts",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "392 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1562267210,
+      "bytes_delta": 19539
+    },
+    {
+      "task_id": 5,
+      "completed_at": "2026-11-28T23:21:49",
+      "summary": "cinemaPrimitives.ts icine 3-nokta sinema aydinlatmasi (drawThreePointLighting), cok-bantli atmosferik derinlik sisi (drawAtmosphericDepthHaze), hareketli kum/duman/toz motoru (drawDriftingDustAndSmoke), 5 stil on-plan DOF siluet cercevesi (drawForegroundFramingSilhouette) ve renk sicakligi derecelendirmesi (drawColorTempGrade) eklendi.",
+      "files": [
+        "src/templates/animations/cinema/cinemaPrimitives.ts",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "393 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1562284683,
+      "bytes_delta": 17473
+    },
+    {
+      "task_id": 6,
+      "completed_at": "2026-11-28T23:27:07",
+      "summary": "4-perdeli sahne ici dramatik akis ve ardisik sahneler arasi renk sicakligi/isik devamli koprusu (inferPaletteWarmth, computeContinuityBridge, drawCinemaContinuityOverlay) cinemaPrimitives.ts icine yazilip TefekkurVideo.tsx SceneVisualCanvas2D katmanina baglandi. Faz 1 tamamlandi.",
+      "files": [
+        "src/templates/animations/cinema/cinemaPrimitives.ts",
+        "src/templates/TefekkurVideo.tsx",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "394 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1562298180,
+      "bytes_delta": 13497
+    },
+    {
+      "task_id": 7,
+      "completed_at": "2026-11-28T23:32:15",
+      "summary": "El emegi sinema mekani 01: Yil 571 Mekke Sokaklari (bg_mecca_571_dawn_streets + bg_ibrahim_barren_valley_mecca) siyerMekke.ts icinde 6 katmanli tek-kacis-noktali kerpic/tas sokak perspektifi, Cebel-i Nur safagi, 4 yag kandili, 3 safak huzmesi, Hicaz tozu ve on-plan kemer cercevesiyle insa edildi.",
+      "files": [
+        "src/templates/animations/cinema/siyerMekke.ts",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "395 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1562316317,
+      "bytes_delta": 18137
+    },
+    {
+      "task_id": 8,
+      "completed_at": "2026-11-28T23:38:12",
+      "summary": "El emegi sinema mekani 02: Kabe-i Muazzama & Mescid-i Haram (renderKaabaSanctuary3D: 3B iki-kacisli perspektif, ipek Kisve, altin Hizam & Bab-i Kabe, Hatim, Sadirvan, Haceru'l-Esved, Makam-i Ibrahim, 11 kemerli revaklar, cift minare, Mataf mermer halkalari ve seher huzmeleri) siyerMekke.ts icinde insa edildi; TefekkurVideo.tsx oncelikli moduler yonlendiriciye baglandi.",
+      "files": [
+        "src/templates/animations/cinema/siyerMekke.ts",
+        "src/templates/TefekkurVideo.tsx",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "396 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1562329947,
+      "bytes_delta": 13630
+    },
+    {
+      "task_id": 9,
+      "completed_at": "2026-11-28T23:41:45",
+      "summary": "El emegi sinema mekani 03: Hira Magarasi & Nur Dagi (renderHiraCaveNurMountain: magara ici cift katmanli bazalt kaya tuneli ve cave_mouth on-plan DOF cercevesi, uzak Mekke vadisi ve Kabe yonu isigi, ilk vahiy safagi huzmeleri, tek toprak kandil ve altin toz zerreleri) siyerMekke.ts icinde insa edildi.",
+      "files": [
+        "src/templates/animations/cinema/siyerMekke.ts",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "397 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1562344324,
+      "bytes_delta": 14377
+    },
+    {
+      "task_id": 10,
+      "completed_at": "2026-11-28T23:46:55",
+      "summary": "El emegi sinema mekani 04: Medine-i Munevvere & Kubbe-i Hadra (renderMedinaGreenDome: 3B kuresel Yesil Kubbe + altin alem, cift 3-serefeli minare, 9 kemerli Ravza revak cephesi, Cebel-i Uhud ufku, salinan Medine hurmaliklari, 3 pirinc kandil avizesi ve on-plan hurma dallari DOF) siyerMekke.ts icinde insa edildi.",
+      "files": [
+        "src/templates/animations/cinema/siyerMekke.ts",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "398 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1562362557,
+      "bytes_delta": 18233
+    },
+    {
+      "task_id": 11,
+      "completed_at": "2026-11-28T23:52:18",
+      "summary": "El emegi sinema mekani 05: Kisra Sarayi Eyvani & Sonen Bin Yillik Ates (bg_kisra_palace_extinguished_fire) visual_skills_library.py, backgroundEngines.ts ve siyerMekke.ts icinde 4-perdeli 571 sarsintisi, 14 burc, catlayan parabolik kemer, sonen kor ocagi + dumani ve hak safagi huzmesiyle insa edildi. Faz 2A'nin 5 amiral gemisi Siyer dunyasi tamamlandi.",
+      "files": [
+        "core/visual_skills_library.py",
+        "src/templates/animations/backgroundEngines.ts",
+        "src/templates/animations/cinema/siyerMekke.ts",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "399 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1562382619,
+      "bytes_delta": 20062
+    },
+    {
+      "task_id": 12,
+      "completed_at": "2026-11-29T00:00:55",
+      "summary": "Gercek 1 dk Kutlu Dogum v3 MP4 render alindi (58.71s, 39.68 MB, #0069 10kalp kilitli ses, sifir TTS kotasi, skor 100) ve 48 karelik kutlu-dogum-571-1dk-v3_pano.jpg read_file ile gozle denetlendi. Buyuk sicrama: 3B Kabe, Hira Magarasi, Medine Yesil Kubbe, Kisra Sarayi + Sonen Ates, Enbiya 21:107 ve Ahzab 33:46 tam dogru ve patlamasiz cikti. 4 somut gorsel kusur tespit edilip hemen yeni Gorev #13 olarak kuyruga alindi.",
+      "artifacts": [
+        "C:\\Users\\xd\\.gemini\\antigravity\\brain\\40eeb9b3-ce04-4902-a14b-2d1fc63937e4\\kutlu-dogum-571-1dk-v3.mp4",
+        "C:\\Users\\xd\\.gemini\\antigravity\\brain\\40eeb9b3-ce04-4902-a14b-2d1fc63937e4\\kutlu-dogum-571-1dk-v3_pano.jpg"
+      ],
+      "defects_found_v3": [
+        "Mekke 571 sokaklarinda on-plan arch_frame katmani sol/sag kerpic evleri ve kandilleri kapatmis; cerceve daraltilip sokak mimarisi one cikarilacak.",
+        "bg_velvet_noir_vignette, bg_cloud_sea ve bg_violet_twilight_cirrus dikey perde cizgisi gibi gorunuyor; gercek gokyuzu/bulut/vadi dunyalariyla yukseltilecek.",
+        "Ayni videoda iki sahne ayni renderer ailesine (2x Kabe, 2x Yesil Kubbe) dustu; renderer-ailesi tekrarsizligi ve ozgun Medine sokagi eklenecek.",
+        "Yesil Kubbe ustunde havada asili anim_drop_ripples halkasi kaldi ve bazi pasif altyazi kelimeleri karanlik zeminde cok soluk; kapatilip kontrast yukseltilecek."
+      ],
+      "workspace_bytes": 1643760227,
+      "bytes_delta": 81377608
+    },
+    {
+      "task_id": 13,
+      "completed_at": "2026-11-29T00:08:48",
+      "summary": "v3 48-kare gorsel denetimde yakalanan 4 kusurun tamami giderildi: (1) Mekke 571 sokaklarinda arch_frame stone_parapet'e cevrildi ve kerpic cepheler aydinlatildi, (2) bg_cloud_sea/bg_violet_twilight_cirrus/bg_velvet_noir_vignette kozmos.ts icinde gercek ufuklu bulut/gece sinemasina yukseltildi, (3) bg_medina_alley ozgun renderMedinaLanternAlley sahnesine kavustu + scene_composer.py renderer-ailesi tekrarsizligi ve Mekke/Kabe ayrimi eklendi, (4) anim_drop_ripples gokyuzu halkasi kaldirildi ve pasif altyazi kontrast tabani yukseltildi.",
+      "files": [
+        "src/templates/animations/cinema/cinemaPrimitives.ts",
+        "src/templates/animations/cinema/siyerMekke.ts",
+        "src/templates/animations/cinema/kozmos.ts",
+        "src/templates/TefekkurVideo.tsx",
+        "src/templates/animations/textMotionEngines.tsx",
+        "core/scene_composer.py",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "400 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643790081,
+      "bytes_delta": 29854
+    },
+    {
+      "task_id": 14,
+      "completed_at": "2026-11-29T00:12:02",
+      "summary": "El emegi sinema mekani 06: Hicret Colu & Sevr Magarasi Sekineti (renderHicretDesertSevr: bg_desert_dunes, bg_desert_camp, bg_sandstorm_golden_dunes, bg_canyon_stars; ay isikli 5 cift-tonlu Hicaz kumulu, Cebel-i Sevr zirvesi, figursiz 5 kervan fener izi, sekinet huzmeleri ve savrulan col kumu) dogaSu.ts icinde insa edildi.",
+      "files": [
+        "src/templates/animations/cinema/dogaSu.ts",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "401 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643796532,
+      "bytes_delta": 6451
+    },
+    {
+      "task_id": 15,
+      "completed_at": "2026-11-29T00:16:56",
+      "summary": "El emegi sinema mekani 07: Firtinali Gece Denizi & Rahmet Feneri (renderStormySeaLighthouse: 6 katmanli dalgalar, dalga egimiyle salinan ahsap sefine silueti, sarp burunda tas deniz feneri ve donen altin rahmet huzmesi, egik firtina yagmuru) dogaSu.ts icinde insa edildi.",
+      "files": [
+        "src/templates/animations/cinema/dogaSu.ts",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "402 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643814435,
+      "bytes_delta": 17903
+    },
+    {
+      "task_id": 16,
+      "completed_at": "2026-11-29T00:21:39",
+      "summary": "El emegi sinema mekani 08: Derin Kozmos, Samanyolu & Yaratilis (renderDeepCosmosMilkyWay: 3-derinlikli paralaks yildiz tarlasi, karanlik yildizlararasi toz yarikli capraz Samanyolu kusagi, iyonize bulutsu loblari, 4-uclu teleskop kirinim yildizlari, kayan sahaplar ve olcek veren alt ufuk dagi) kozmos.ts icinde insa edildi.",
+      "files": [
+        "src/templates/animations/cinema/kozmos.ts",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "403 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643828858,
+      "bytes_delta": 14423
+    },
+    {
+      "task_id": 17,
+      "completed_at": "2026-11-29T00:26:51",
+      "summary": "El emegi sinema mekani 09: Bereketli Vadi & Cennet Bahcesi (renderParadiseValleyRiver: sisli zumrut vadi tepeleri, kivrilan billur nehir ve su pariltisi, katmanli selvi ve zeytin korulari, capraz bereket huzmeleri ve sabah sebnemi zerreleri) dogaSu.ts icinde insa edildi.",
+      "files": [
+        "src/templates/animations/cinema/dogaSu.ts",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "404 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643846142,
+      "bytes_delta": 17284
+    },
+    {
+      "task_id": 18,
+      "completed_at": "2026-11-29T00:32:05",
+      "summary": "El emegi sinema mekani 10: Kadim Hat & Ilim Masasi (renderCalligraphyScholarDesk: kemerli gece penceresi, kitap raflari, cilali maun masa, oymali rahle ve tezhipli sahifeler, titreyen pirinc samdan, murekkep hokkasi ve kamis kalem) kozmos.ts icinde insa edildi.",
+      "files": [
+        "src/templates/animations/cinema/kozmos.ts",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "405 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643863961,
+      "bytes_delta": 17819
+    },
+    {
+      "task_id": 19,
+      "completed_at": "2026-11-29T00:37:36",
+      "summary": "El emegi sinema mekani 11: Kudus & Mescid-i Aksa (renderQudsAqsaIsra: sekizgen cini govdeli ve 3B metalik altin Kubbetu's-Sahra, Mescid-i Kibli silueti, 4 kemerli Mevazin gecidi, 10 basamakli Kudus tas merdiven derinligi, altin avlu yansimasi ve Isra gecesi yukselis huzmeleri) siyerMekke.ts icinde insa edildi.",
+      "files": [
+        "src/templates/animations/cinema/siyerMekke.ts",
+        "core/scene_composer.py",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "406 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643881827,
+      "bytes_delta": 17866
+    },
+    {
+      "task_id": 20,
+      "completed_at": "2026-11-29T00:42:33",
+      "summary": "El emegi sinema mekani 12 (Faz 2B Finali): Mizan & Hesap Ufku / Sirat-i Mustakim & Sonsuzluk Aynasi (renderMizanHorizon: iki yana acilan bulut yarilmasi, mutlak dengeye oturan ince goksel mizan hatti, sonsuzluk su aynasi yansimasi ve sekinet safagi) kozmos.ts icinde insa edildi; Medine havuzu yalnizca el emegi 4 Medine dunyasina kilitlendi. Tum 12 el emegi sinema mekani tamamlandi.",
+      "files": [
+        "src/templates/animations/cinema/kozmos.ts",
+        "core/scene_composer.py",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "407 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643888904,
+      "bytes_delta": 7077
+    },
+    {
+      "task_id": 21,
+      "completed_at": "2026-11-29T00:47:31",
+      "summary": "Storyboard & Sureklilik Yonetmeni (core/cinema_storyboard.py) kuruldu ve core/orchestrator.py build_scene_specs hattina baglandi: 5-perdeli sinema film arki, Genis->Orta->Yakin plan olcegi ritmi, kamera direktifleri, akici renk sicakligi hedef egrisi ve kritik ayet/doruk oncesi 0.40 sn dramatik sessizlik isaretcileri.",
+      "files": [
+        "core/cinema_storyboard.py",
+        "core/orchestrator.py",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "408 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643922734,
+      "bytes_delta": 33830
+    },
+    {
+      "task_id": 21,
+      "completed_at": "2026-11-29T00:51:05",
+      "summary": "Faz 3 · Storyboard & Sureklilik Yonetmeni (core/cinema_storyboard.py) olusturuldu ve core/orchestrator.py + TefekkurVideo.tsx SceneSpec arayuzune baglandi: 5-perdeli film arki (ACT_1_HOOK..ACT_5_SEAL_SERENITY), Genis->Orta->Yakin plan tekrarsiz cekim olcegi ritmi, kamera direktifleri, renk sicakligi hedef egrisi ve kritik ayet/doruk oncesi 0.40 sn dramatik sessizlik isaretleri eklendi.",
+      "files": [
+        "core/cinema_storyboard.py",
+        "core/orchestrator.py",
+        "src/templates/TefekkurVideo.tsx",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "408 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643940876,
+      "bytes_delta": 18142
+    },
+    {
+      "task_id": 22,
+      "completed_at": "2026-11-29T00:56:30",
+      "summary": "Faz 3 · Gercek 3-Katmanli 2.5D Derinlik Paralaksi (far 0.52x · mid 1.0x · near 1.48x+) & 5-Perdeli Duyguya Gore Kamera Koreografisi (computeThreeLayerParallaxCamera + actLiftY/actBreathZoom + kutsal ayet sarsinti sonumlemesi) cameraAndTransitions.ts ve TefekkurVideo.tsx icine entegre edildi.",
+      "files": [
+        "src/templates/animations/cameraAndTransitions.ts",
+        "src/templates/TefekkurVideo.tsx",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "409 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1643935863,
+      "bytes_delta": -3479
+    },
+    {
+      "task_id": 23,
+      "completed_at": "2026-11-29T01:02:11",
+      "summary": "Faz 3 · Sinematik Ses & SFX Miksi (core/sfx_library_service.py): E:\\Skills\\ses kutuphanesi\\seskutuphanesi\\sfx-library (1.953 adet CC0, 1.864 melodisiz gurultu+tonal ses) disk kopyalamadan baglandi; uzun zemin + gecis whoosh + doruk sub-bass + ayet/final muhru + konusmada otomatik -8.8 dB ducking + kritik ayet/doruk oncesi 0.40 sn dramatik sessizlik cukuru ile tek parca stereo cinema_sfx_bed.wav uretilip orchestrator.py ve TefekkurVideo.tsx icine entegre edildi.",
+      "files": [
+        "core/sfx_library_service.py",
+        "core/orchestrator.py",
+        "src/templates/TefekkurVideo.tsx",
+        "tests/test_cinema_director.py"
+      ],
+      "verification": {
+        "pytest": "410 passed",
+        "tsc": 0
+      },
+      "workspace_bytes": 1644019515,
+      "bytes_delta": 83652
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "phase": 0,
+      "title": "Kritik 48-Kare Kusur Duzeltmesi 1: Yanlis 1. Ayet dusmesini kaldir (SQLite sure-ici ayet bulucu + meshur Siyer/Tefekkur ayetleri)",
+      "status": "done",
+      "completed_at": "2026-11-28T23:03:21+03:00"
+    },
+    {
+      "id": 2,
+      "phase": 0,
+      "title": "Kritik 48-Kare Kusur Duzeltmesi 2: Havada asili slayt anim_* ikonlarini tam-sahne sinemada kapat + lighter isik patlamasini (overexposure) kontrol altina al",
+      "status": "done",
+      "completed_at": "2026-11-28T23:10:08"
+    },
+    {
+      "id": 3,
+      "phase": 0,
+      "title": "Kritik 48-Kare Kusur Duzeltmesi 3: Siyer & mekan akilli esleyici (Mekke/Kabe/Hira/Kisra/Medine/Rebiulevvel'de asla alakasiz deniz/gemi/spiral gelmesin)",
+      "status": "done",
+      "completed_at": "2026-11-28T23:14:50"
+    },
+    {
+      "id": 4,
+      "phase": 1,
+      "title": "backgroundEngines.ts moduler bolme (siyerMekke, kozmos, dogaSu, archive) ve ortak cinemaPrimitives.ts cekirdegi",
+      "status": "done",
+      "completed_at": "2026-11-28T23:17:40"
+    },
+    {
+      "id": 5,
+      "phase": 1,
+      "title": "cinemaPrimitives.ts 3-nokta isik, atmosferik derinlik sisi, hareketli kum/duman ve on-plan siluet derinligi",
+      "status": "done",
+      "completed_at": "2026-11-28T23:21:49"
+    },
+    {
+      "id": 6,
+      "phase": 1,
+      "title": "4-perdeli sahne ici dramatik akis ve ardisik sahneler arasi renk sicakligi/isik devamli koprusu",
+      "status": "done",
+      "completed_at": "2026-11-28T23:27:07"
+    },
+    {
+      "id": 7,
+      "phase": 2,
+      "title": "El emegi sinema mekani 01: Mekke Sokaklari (Yil 571 Gece -> Kutlu Safak, kerpic ev perspektifi, yag kandilleri, toz)",
+      "status": "done",
+      "completed_at": "2026-11-28T23:32:15"
+    },
+    {
+      "id": 8,
+      "phase": 2,
+      "title": "El emegi sinema mekani 02: Kabe-i Muazzama & Mescid-i Haram (3D hacimsel perspektif, altin kisve, revaklar, seher huzmesi)",
+      "status": "done",
+      "completed_at": "2026-11-28T23:38:12"
+    },
+    {
+      "id": 9,
+      "phase": 2,
+      "title": "El emegi sinema mekani 03: Hira Magarasi & Nur Dagi (magara ici kaya cercevesi, uzak Mekke vadisi, ilk vahiy safagi)",
+      "status": "done",
+      "completed_at": "2026-11-28T23:41:45"
+    },
+    {
+      "id": 10,
+      "phase": 2,
+      "title": "El emegi sinema mekani 04: Medine-i Munevvere & Kubbe-i Hadra (hurmalik silueti, yesil kubbe nuru, kandil avizeleri)",
+      "status": "done",
+      "completed_at": "2026-11-28T23:46:55"
+    },
+    {
+      "id": 11,
+      "phase": 2,
+      "title": "El emegi sinema mekani 05: Kisra Sarayi & Sonen Bin Yillik Ates (571 gecesi catlayan kemerler, sonen ocak dumani, hak safagi)",
+      "status": "done",
+      "completed_at": "2026-11-28T23:52:18"
+    },
+    {
+      "id": 12,
+      "phase": 2,
+      "title": "Gercek MP4 Ara Denetim #1: Kutlu Dogum 571 (1 dk) v3 render + 48-kare pano gozle kiyas ve kusur avciligi",
+      "status": "done",
+      "completed_at": "2026-11-29T00:00:55"
+    },
+    {
+      "id": 13,
+      "phase": 2,
+      "title": "v3 48-Kare Gorsel Denetim Kusur Duzeltmeleri: Mekke 571 arch_frame ev gorunurlugu, Medine sokagi ozgun kompozisyon, ayni renderer-ailesi tekrarini engelleme, gokyuzu anim_drop_ripples kapatma ve altyazi pasif kelime kontrast tabani",
+      "status": "done",
+      "source": "audit_v3_pano",
+      "completed_at": "2026-11-29T00:08:48"
+    },
+    {
+      "id": 14,
+      "phase": 2,
+      "title": "El emegi sinema mekani 06: Hicret Colu & Sevr Magarasi Sekineti (ay isikli kum tepeleri, figursiz kervan fener izi)",
+      "status": "done",
+      "completed_at": "2026-11-29T00:12:02"
+    },
+    {
+      "id": 15,
+      "phase": 2,
+      "title": "El emegi sinema mekani 07: Firtinali Gece Denizi & Rahmet Feneri (katmanli dalgalar, ahsap gemi silueti, fener huzmesi)",
+      "status": "done",
+      "completed_at": "2026-11-29T00:16:56"
+    },
+    {
+      "id": 16,
+      "phase": 2,
+      "title": "El emegi sinema mekani 08: Derin Kozmos, Samanyolu & Yaratilis (cok katmanli yildiz paralaksi, iyonize bulutsu)",
+      "status": "done",
+      "completed_at": "2026-11-29T00:21:39"
+    },
+    {
+      "id": 17,
+      "phase": 2,
+      "title": "El emegi sinema mekani 09: Bereketli Vadi & Cennet Bahcesi (akan billur nehir, katmanli selvi/zeytin, su pariltisi)",
+      "status": "done",
+      "completed_at": "2026-11-29T00:26:51"
+    },
+    {
+      "id": 18,
+      "phase": 2,
+      "title": "El emegi sinema mekani 10: Kadim Hat & Ilim Masasi (rahle, murekkep hokkasi, mum isiginda acilan tezhipli sahifeler)",
+      "status": "done",
+      "completed_at": "2026-11-29T00:32:05"
+    },
+    {
+      "id": 19,
+      "phase": 2,
+      "title": "El emegi sinema mekani 11: Kudus & Mescid-i Aksa (Isra Gecesi, Kubbetu's-Sahra altin yansimasi, merdiven derinligi)",
+      "status": "done",
+      "completed_at": "2026-11-29T00:37:36"
+    },
+    {
+      "id": 20,
+      "phase": 2,
+      "title": "El emegi sinema mekani 12: Mizan & Hesap Ufku (dramatik bulut yarilmasi, goksel adalet mizani, sekinet safagi)",
+      "status": "done",
+      "completed_at": "2026-11-29T00:42:33"
+    },
+    {
+      "id": 21,
+      "phase": 3,
+      "title": "Storyboard & Sureklilik Yonetmeni (core/cinema_storyboard.py: Genis -> Orta -> Yakin plan & 5 perdeli film arki)",
+      "status": "done",
+      "completed_at": "2026-11-29T00:51:05"
+    },
+    {
+      "id": 22,
+      "phase": 3,
+      "title": "Gercek 3-katmanli 2.5D derinlik paralaksi & duyguya gore kamera koreografisi",
+      "status": "done",
+      "completed_at": "2026-11-29T00:56:30"
+    },
+    {
+      "id": 23,
+      "phase": 3,
+      "title": "Sinematik ses & SFX miksi (gecis whoosh, doruk sub-bass, konusmada muzik ducking, kritik cumle oncesi 0.4s sessizlik)",
+      "status": "done",
+      "completed_at": "2026-11-29T01:02:11"
+    },
+    {
+      "id": 24,
+      "phase": 3,
+      "title": "Viral kanca (0-3 sn) & her 8-10 sn gorsel ritim degisimi + akilli guvenli bolge tipografisi",
+      "status": "pending"
+    },
+    {
+      "id": 25,
+      "phase": 4,
+      "title": "Gercek MP4 Final Denetim #2: Kutlu Dogum 571 (1 dk) v4 render + 48-kare gorsel kiyas & son puruz temizligi",
+      "status": "pending"
+    },
+    {
+      "id": 26,
+      "phase": 4,
+      "title": "Web studyosu (web/) storyboard on izleme, mekan secici ve ses/müzik/SFX denge paneli entegrasyonu",
+      "status": "pending"
+    }
+  ],
+  "last_byte_delta": 97320961,
+  "last_updated": "2026-11-28T23:03:21+03:00",
+  "updated_at": "2026-11-29T01:02:11",
+  "superseded_by": "E:\\aiajanvideo\\brain\\katalog_master_plan.json"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-29 23:16:17",
+  "immutable_locks": [
+    {
+      "id": "ONLY_HANEFI_FIGURELESS",
+      "title": "Hanefî %100 Figürsüzlük Kilidi",
+      "description": "Tüm sahneler saf Remotion 2D Canvas + SVG ile çizilir; insan, yüz, el, canlı silüet veya yapay zeka video halüsinasyonu yasaktır."
+    },
+    {
+      "id": "NO_MELODIC_DEFAULT",
+      "title": "Melodisiz & Enstrümansız SFX Kilidi",
+      "description": "Varsayılan olarak 1.864 adet ritimsiz/melodisiz CC0 ses (`gurultu`, `tonal`) kullanılır; maksimum 3 katman ve konuşmada -8 dB ducking uygulanır."
+    },
+    {
+      "id": "VOICE_0069_IMMUTABLE",
+      "title": "Kilitli Anlatıcı Sesi (#0069 10kalp)",
+      "description": "#0069 (10kalp · deneme_77 · VA1-D2D65CDC) orijinal WAV kaydı bayt düzeyinde korunur."
+    },
+    {
+      "id": "ZAKIRUN_FONT_AND_ROSETTE",
+      "title": "Zakirun-Regular & Âyet Sonu Gülü Standardı",
+      "description": "Tüm Arapça Kur'ân metinleri Zakirun-Regular.ttf fontu ve AyetEndRosette âyet sonu gülü ile gösterilir."
+    },
+    {
+      "id": "TURSO_PRIMARY_MEAL",
+      "title": "Diyanet Vakfı Birincil Meâl Referansı",
+      "description": "Turso `translations` / yerel `kuran_master_fihrist_v2.db` üzerinden öncelikli referans `diyanet_vakfi` (`tr-vakfi`), yedek `kuran_yolu` seçilir."
+    },
+    {
+      "id": "CLEAN_PUBLIC_AND_CACHE_ISOLATION",
+      "title": "Saf Ana Uygulama & cache/ İzolasyonu",
+      "description": "Tüm render çıktıları (mp4, wav, kelimeler.json, pano.jpg, props.json), yüklemeler ve test kalıntıları yalnızca cache/ içinde tutulur; public/ klasöründe yalnızca fonts/, sfx/ ve assets/ kalır."
+    }
+  ],
+  "terminology_replacements": [],
+  "general_rules": [
+    {
+      "id": "tr_kurani_saygi",
+      "category": "Dil & İtikat",
+      "title": "Ehl-i Sünnet & Doğru Türkçe",
+      "rule": "Kur'ân âyetleri hadis gibi 'Efendimiz buyurdu ki' kalıbıyla sunulmaz; ters itikat tamlamaları ve robotik geçiş kalıpları kullanılmaz.",
+      "updated_at": "2026-11-29 00:00:00"
+    },
+    {
+      "id": "reels_safe_zone",
+      "category": "Görsel & Tipografi",
+      "title": "9:16 Dikey Güvenli Alan & Kontrast",
+      "rule": "Tüm sahneler 1080x1920 30 FPS dikey formatta ve alt altyazılar bottom>=300px güvenli alanında üretilir.",
+      "updated_at": "2026-11-29 00:00:00"
+    }
+  ]
+}

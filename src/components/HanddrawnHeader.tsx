@@ -1,6 +1,7 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { PenCursor } from './PenCursor';
+import { clamp, finiteOr } from '../templates/animations/mathUtils';
 
 interface HeaderProps {
   subtitle?: string;
@@ -21,8 +22,14 @@ export const HanddrawnHeader: React.FC<HeaderProps> = ({
   theme = 'notebook',
   isRTL = false,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeSubtitle = typeof subtitle === 'string' ? subtitle : '';
+  const safeTitle1 = typeof title1 === 'string' ? title1 : '';
+  const safeTitle2 = typeof title2 === 'string' ? title2 : '';
+  const safeCircled = typeof circledWord === 'string' ? circledWord : '';
+  const safeHighlighted = typeof highlightedText === 'string' ? highlightedText : '';
 
   const isChalkboard = theme === 'chalkboard';
   const isBlueprint = theme === 'blueprint';
@@ -74,11 +81,14 @@ export const HanddrawnHeader: React.FC<HeaderProps> = ({
   const highlightBg = isNeon ? '#38bdf8' : isDarkMotion || isGold ? '#facc15' : isChalkboard ? '#fef08a' : isBlueprint ? '#38bdf8' : isParchment ? '#fde68a' : '#fef08a';
 
   // Entrance scale
-  const scale = spring({
-    frame,
-    fps,
-    config: { damping: 14, mass: 0.8 },
-  });
+  const scale = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 14, mass: 0.8 },
+    }),
+    1
+  );
 
   // Red circle drawing animation
   const circleProgress = interpolate(frame, [15, 35], [350, 0], {
@@ -119,57 +129,63 @@ export const HanddrawnHeader: React.FC<HeaderProps> = ({
       }}
     >
       {/* Subtitle */}
-      {subtitle && (
+      {safeSubtitle && (
         <div
           style={{
-            fontSize: 44,
+            fontSize: safeSubtitle.length > 36 ? 32 : 44,
             fontWeight: 700,
             color: subtitleColor,
             letterSpacing: 1,
             marginBottom: 4,
+            unicodeBidi: 'plaintext',
+            overflowWrap: 'anywhere',
             textShadow: isChalkboard ? '0 0 8px rgba(134, 239, 172, 0.4)' : isBlueprint ? '0 0 10px rgba(56, 189, 248, 0.5)' : undefined,
           }}
         >
-          {subtitle}
+          {safeSubtitle}
         </div>
       )}
 
       {/* Line 1: Main hook word */}
-      {title1 && (
+      {safeTitle1 && (
         <div
           style={{
-            fontSize: 78,
+            fontSize: safeTitle1.length > 22 ? 56 : 78,
             fontWeight: 900,
             color: titleColor,
             lineHeight: 1.1,
             letterSpacing: 2,
+            unicodeBidi: 'plaintext',
+            overflowWrap: 'anywhere',
             textShadow: isChalkboard ? '0 0 10px rgba(255,255,255,0.4)' : isBlueprint ? '0 0 12px rgba(255,255,255,0.6)' : undefined,
           }}
         >
-          {title1}
+          {safeTitle1}
         </div>
       )}
 
       {/* Line 2: Circled Word + Optional Title2 */}
-      {(circledWord || title2) && (
+      {(safeCircled || safeTitle2) && (
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             gap: 16,
-            fontSize: 64,
+            fontSize: safeCircled.length + safeTitle2.length > 22 ? 48 : 64,
             fontWeight: 800,
             color: titleColor,
             position: 'relative',
             marginTop: 4,
+            unicodeBidi: 'plaintext',
+            overflowWrap: 'anywhere',
             textShadow: isChalkboard ? '0 0 10px rgba(255,255,255,0.4)' : undefined,
           }}
         >
           {/* Circled Word */}
-          {circledWord && (
+          {safeCircled && (
             <div style={{ position: 'relative', display: 'inline-block', padding: '0 12px' }}>
-              <span>{circledWord}</span>
+              <span>{safeCircled}</span>
               <svg
                 style={{
                   position: 'absolute',
@@ -204,12 +220,12 @@ export const HanddrawnHeader: React.FC<HeaderProps> = ({
             </div>
           )}
 
-          {title2 && <span>{title2}</span>}
+          {safeTitle2 && <span>{safeTitle2}</span>}
         </div>
       )}
 
       {/* Line 3: Highlighted Text */}
-      {highlightedText && (
+      {safeHighlighted && (
         <div
           style={{
             position: 'relative',
@@ -240,14 +256,16 @@ export const HanddrawnHeader: React.FC<HeaderProps> = ({
             style={{
               position: 'relative',
               zIndex: 1,
-              fontSize: 74,
+              fontSize: safeHighlighted.length > 18 ? 52 : 74,
               fontWeight: 900,
               color: highlightTextColor,
               fontStyle: 'italic',
               letterSpacing: 2,
+              unicodeBidi: 'plaintext',
+              overflowWrap: 'anywhere',
             }}
           >
-            {highlightedText}
+            {safeHighlighted}
           </span>
 
           {/* Marker Cursor */}

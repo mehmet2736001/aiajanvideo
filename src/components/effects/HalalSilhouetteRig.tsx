@@ -1,5 +1,6 @@
 import React from 'react';
-import { useCurrentFrame, interpolate, spring, useVideoConfig } from 'remotion';
+import { useCurrentFrame, spring, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 export type SilhouettePosture = 'sujood' | 'dua' | 'traveler' | 'contemplation';
 
@@ -14,144 +15,121 @@ interface HalalSilhouetteRigProps {
 }
 
 /**
- * HalalSilhouetteRig (İslami Hareketli Karakter Rig'i)
+ * HalalSilhouetteRig (%100 Hanefi Fikhina Uygun Mimari & Geometrik Atmosfer Katmani)
  * 
- * Tasvir adabına %100 sadık kalarak, hiçbir yüz veya şahıs tasviri içermeyen;
- * derin tefekkür, secde, dua ve yolculuk anlarını minimalist ve estetik bir
- * silüet ve altın rim-light ışığıyla canlandıran modern İslami Motion Design bileşeni.
- * (Sufariq, Visual Deen & Yaqeen Institute standartlarında)
+ * Insan, yuz, el, beden veya canli sureti kesinlikle icermez.
+ * Mihrap kemeri, kandil isigi, Rub'ul-Hizb yildizi, hilal ve ufuk kemeri gibi
+ * soyut İslami mimari ve nur motiflerini altin kenar isigiyla canlandirir.
  */
 export const HalalSilhouetteRig: React.FC<HalalSilhouetteRigProps> = ({
   posture = 'sujood',
   scale = 1.0,
   xOffset = 0,
   yOffset = 0,
-  glowColor = 'rgba(243, 208, 129, 0.45)',
+  glowColor: _glowColor = 'rgba(243, 208, 129, 0.45)',
   rimColor = '#f3d081',
   showAuraParticles = true,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const rawCfg = useVideoConfig();
+  const fps = clamp(rawCfg.fps, 1, 120);
+  const compWidth = Math.max(1, finiteOr(rawCfg.width, 1080));
+  const compHeight = Math.max(1, finiteOr(rawCfg.height, 1920));
+  const safeScale = clamp(finiteOr(scale, 1.0), 0.1, 3.0);
+  const safeX = finiteOr(xOffset, 0);
+  const safeY = finiteOr(yOffset, 0);
 
   // Gentle spiritual breathing cycle
   const breath = Math.sin(frame * 0.045) * 0.025;
   const pulseAura = 0.85 + Math.sin(frame * 0.06) * 0.15;
 
   // Entrance spring
-  const enterScale = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 60 },
-  });
+  const enterScale = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 14, stiffness: 60 },
+    }),
+    1
+  );
 
-  // SVG Paths for different postures (minimalist, faceless, sacred contours)
-  const getSilhouetteContent = () => {
+  // Pure aniconic Islamic architecture & geometric motifs (zero human/animal silhouettes)
+  const getSacredGeometryContent = () => {
     switch (posture) {
       case 'sujood':
-        // Sujood (Secde): Head grounded, back arched in deep humility, arms extended
+        // Sacred Pointed Mihrab Arch & Suspended Mosque Lamp (Kandil)
         return (
-          <g transform="translate(240, 1150)">
-            {/* Ground reflection glow */}
-            <ellipse cx="300" cy="460" rx="420" ry="25" fill="url(#groundGlow)" opacity={0.6 * pulseAura} />
-            
-            {/* Sujood Body Contour */}
+          <g transform="translate(240, 950)">
+            <ellipse cx="300" cy="660" rx="380" ry="24" fill="url(#groundGlow)" opacity={0.6 * pulseAura} />
             <path
-              d="
-                M 120 450
-                C 140 430, 210 400, 240 370
-                C 270 340, 310 270, 370 240
-                C 430 210, 520 220, 560 270
-                C 590 310, 570 380, 510 430
-                C 470 460, 350 465, 120 450 Z
-              "
+              d="M 110 660 L 110 340 Q 115 170 300 70 Q 485 170 490 340 L 490 660"
+              fill="#060913"
+              fillOpacity="0.65"
+              stroke={rimColor}
+              strokeWidth="4"
+              filter="url(#silhouetteGlow)"
+            />
+            <line x1="300" y1="70" x2="300" y2="270" stroke={rimColor} strokeWidth="2.5" strokeDasharray="6 6" />
+            <polygon
+              points="300,270 335,340 300,400 265,340"
               fill="#060913"
               stroke={rimColor}
               strokeWidth="3.5"
               filter="url(#silhouetteGlow)"
             />
-
-            {/* Head grounded in prostration (No face, pure smooth sphere) */}
-            <circle
-              cx="130"
-              cy="410"
-              r="45"
-              fill="#060913"
-              stroke={rimColor}
-              strokeWidth="3.5"
-              filter="url(#silhouetteGlow)"
-            />
-
-            {/* Forearms resting on ground */}
-            <path
-              d="M 170 440 C 190 410, 240 420, 270 450 Z"
-              fill="#060913"
-              stroke={rimColor}
-              strokeWidth="2.5"
-            />
+            <circle cx="300" cy="340" r="14" fill="#fef08a" opacity={pulseAura} />
           </g>
         );
 
       case 'dua':
-        // Dua: Kneeling / sitting in tahiyyat, hands raised toward heavens
+        // Ascending Rub'ul-Hizb 8-Pointed Star & Vertical Nur Axis
         return (
           <g transform="translate(320, 920)">
-            {/* Torso & Head */}
-            <circle cx="220" cy="190" r="50" fill="#060913" stroke={rimColor} strokeWidth="3.5" filter="url(#silhouetteGlow)" />
-            <path
-              d="
-                M 170 250
-                C 190 230, 250 230, 270 250
-                C 290 290, 320 480, 310 650
-                C 280 670, 160 670, 130 650
-                C 120 480, 150 290, 170 250 Z
-              "
+            <ellipse cx="220" cy="240" rx="190" ry="260" fill="url(#groundGlow)" opacity={0.28 * pulseAura} />
+            <rect
+              x="120"
+              y="180"
+              width="200"
+              height="200"
               fill="#060913"
+              fillOpacity="0.55"
               stroke={rimColor}
               strokeWidth="3.5"
               filter="url(#silhouetteGlow)"
             />
-            {/* Raised Hands for Supplication (Avuçlar semaya açık) */}
-            <path
-              d="
-                M 160 360 C 120 300, 110 220, 140 180
-                M 280 360 C 320 300, 330 220, 300 180
-              "
+            <rect
+              x="120"
+              y="180"
+              width="200"
+              height="200"
+              fill="#060913"
+              fillOpacity="0.55"
               stroke={rimColor}
-              strokeWidth="5"
-              strokeLinecap="round"
-              fill="none"
+              strokeWidth="3.5"
+              transform="rotate(45 220 280)"
               filter="url(#silhouetteGlow)"
             />
-            {/* Organic Soft Heavenly Glow (No hard cone, purely atmospheric light) */}
-            <ellipse
-              cx="220"
-              cy="180"
-              rx="180"
-              ry="260"
-              fill="url(#groundGlow)"
-              opacity={0.25 * pulseAura}
-            />
+            <circle cx="220" cy="280" r="38" fill="#060913" stroke={rimColor} strokeWidth="3" />
           </g>
         );
 
       case 'traveler':
-        // Traveler in Desert: Walking alone, cloak billowing slightly
+        // Desert Horizon Sand Dunes & Guiding Crescent Beacon
         return (
-          <g transform="translate(360, 850)">
-            <circle cx="180" cy="180" r="48" fill="#060913" stroke={rimColor} strokeWidth="3.5" filter="url(#silhouetteGlow)" />
-            {/* Cloak & Striding Legs */}
+          <g transform="translate(200, 960)">
             <path
-              d="
-                M 140 230
-                C 160 210, 210 210, 230 230
-                C 260 300, 290 520, 300 780
-                C 250 780, 210 680, 190 620
-                C 170 680, 130 790, 80 780
-                C 90 520, 120 300, 140 230 Z
-              "
+              d="M 40 580 Q 220 430 400 520 Q 560 440 680 580 Z"
               fill="#060913"
               stroke={rimColor}
               strokeWidth="3.5"
+              filter="url(#silhouetteGlow)"
+            />
+            <path
+              d="M 380 120 A 75 75 0 1 0 380 270 A 56 56 0 1 1 380 120 Z"
+              fill="#fef08a"
+              stroke={rimColor}
+              strokeWidth="2.5"
+              opacity={pulseAura}
               filter="url(#silhouetteGlow)"
             />
           </g>
@@ -159,29 +137,18 @@ export const HalalSilhouetteRig: React.FC<HalalSilhouetteRigProps> = ({
 
       case 'contemplation':
       default:
-        // Contemplation: Gazing into cosmic horizon, arms at side or behind back
+        // Celestial Horizon Rings & Geometric Dome Frame
         return (
-          <g transform="translate(340, 900)">
-            <circle cx="200" cy="180" r="50" fill="#060913" stroke={rimColor} strokeWidth="3.5" filter="url(#silhouetteGlow)" />
-            <path
-              d="
-                M 150 240
-                C 170 220, 230 220, 250 240
-                C 280 320, 290 540, 280 750
-                C 250 770, 150 770, 120 750
-                C 110 540, 120 320, 150 240 Z
-              "
-              fill="#060913"
-              stroke={rimColor}
-              strokeWidth="3.5"
-              filter="url(#silhouetteGlow)"
-            />
+          <g transform="translate(240, 940)">
+            <circle cx="300" cy="300" r="210" fill="none" stroke={rimColor} strokeWidth="3" strokeDasharray="10 12" opacity={pulseAura} />
+            <circle cx="300" cy="300" r="145" fill="#060913" fillOpacity="0.55" stroke={rimColor} strokeWidth="3.5" filter="url(#silhouetteGlow)" />
+            <circle cx="300" cy="300" r="45" fill="url(#groundGlow)" stroke={rimColor} strokeWidth="2.5" />
           </g>
         );
     }
   };
 
-  // Generate floating spiritual gold dust particles around the silhouette
+  // Generate floating spiritual gold dust particles around the architectural motif
   const particles = Array.from({ length: 16 }).map((_, i) => {
     const seed = (i * 73) % 100;
     const px = 200 + (seed * 6.8);
@@ -197,7 +164,7 @@ export const HalalSilhouetteRig: React.FC<HalalSilhouetteRigProps> = ({
         cy={py}
         r={pRadius}
         fill="#f3d081"
-        opacity={Math.max(0, pAlpha)}
+        opacity={clamp(pAlpha, 0, 1)}
         filter="url(#particleBlur)"
       />
     );
@@ -209,13 +176,13 @@ export const HalalSilhouetteRig: React.FC<HalalSilhouetteRigProps> = ({
         position: 'absolute',
         top: 0,
         left: 0,
-        width: 1080,
-        height: 1920,
+        width: compWidth,
+        height: compHeight,
         pointerEvents: 'none',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        transform: `translate(${xOffset}px, ${yOffset}px) scale(${(scale + breath) * enterScale})`,
+        transform: `translate(${safeX}px, ${safeY}px) scale(${(safeScale + breath) * enterScale})`,
         transformOrigin: 'bottom center',
         zIndex: 10,
       }}
@@ -228,7 +195,7 @@ export const HalalSilhouetteRig: React.FC<HalalSilhouetteRigProps> = ({
         }}
       >
         <defs>
-          {/* Intense golden rim glow for sacred silhouette borders */}
+          {/* Intense golden rim glow for geometric borders */}
           <filter id="silhouetteGlow" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur1" />
             <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="blur2" />
@@ -260,8 +227,8 @@ export const HalalSilhouetteRig: React.FC<HalalSilhouetteRigProps> = ({
         {/* Aura Particles */}
         {showAuraParticles && <g>{particles}</g>}
 
-        {/* Main Silhouette Rig */}
-        {getSilhouetteContent()}
+        {/* Main Sacred Architecture / Geometric Motif */}
+        {getSacredGeometryContent()}
       </svg>
     </div>
   );

@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface IslamicBalanceScaleProps {
   leftLabel?: string;
@@ -22,42 +23,50 @@ export const IslamicBalanceScale: React.FC<IslamicBalanceScaleProps> = ({
   rightSubtext = 'TOPLAM: 6.236',
   title = '114 SÛRENİN KUSURSUZ MİZANI',
   isBalanced = true,
-  themeColor = '#10b981', // Emerald green
+  themeColor: _themeColor = '#10b981', // Emerald green
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeLeftCount = Math.max(0, Math.round(finiteOr(leftCount, 57)));
+  const safeRightCount = Math.max(0, Math.round(finiteOr(rightCount, 57)));
+  const settleAngle = isBalanced ? 0 : clamp((safeRightCount - safeLeftCount) * 0.25, -8, 8);
+  const displayTitle = typeof title === 'string' && title.trim() ? title.toLocaleUpperCase('tr-TR') : '';
 
   // Spring entrance
-  const entrance = spring({
-    frame,
-    fps,
-    config: { damping: 16, stiffness: 85, mass: 0.9 },
-  });
+  const entrance = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 16, stiffness: 85, mass: 0.9 },
+    }),
+    1
+  );
 
-  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const gentleFloat = Math.sin(frame * 0.05) * 4;
 
   // Animated numerical counters
   const currentLeft = Math.round(
-    interpolate(frame, [10, 50], [0, leftCount], {
+    interpolate(frame, [10, 50], [0, safeLeftCount], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     })
   );
 
   const currentRight = Math.round(
-    interpolate(frame, [10, 50], [0, rightCount], {
+    interpolate(frame, [10, 50], [0, safeRightCount], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     })
   );
 
-  // Dynamic scale tilt animation: starts tilting/oscillating, then settles to 0 deg balance
+  // Dynamic scale tilt animation: starts tilting/oscillating, then settles to equilibrium or tilt
   const beamAngle = interpolate(
     frame,
     [0, 15, 30, 45, 60],
-    [-7, 5, -3, 1.5, 0],
-    { extrapolateRight: 'clamp' }
+    [-7, 5, -3, 1.5, settleAngle],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
 
   // Left and Right pan vertical displacements based on beam tilt
@@ -92,21 +101,21 @@ export const IslamicBalanceScale: React.FC<IslamicBalanceScaleProps> = ({
       }}
     >
       {/* 1. Header Title */}
-      {title && (
+      {displayTitle && (
         <div
           style={{
-            fontFamily: '"Cinzel", "Amiri", serif',
+            fontFamily: '"Cinzel", "Zakirun", "Amiri", serif',
             fontSize: 24,
             fontWeight: 800,
             letterSpacing: '3px',
             color: '#a7f3d0',
-            textTransform: 'uppercase',
             textAlign: 'center',
+            overflowWrap: 'anywhere',
             marginBottom: 14,
             textShadow: '0 0 15px rgba(16, 185, 129, 0.6)',
           }}
         >
-          {title}
+          {displayTitle}
         </div>
       )}
 
@@ -240,7 +249,7 @@ export const IslamicBalanceScale: React.FC<IslamicBalanceScaleProps> = ({
               marginTop: 4,
             }}
           >
-            {leftLabel}
+            {(leftLabel || '').toLocaleUpperCase('tr-TR')}
           </div>
           {leftSubtext && (
             <div style={{ fontSize: 12, color: '#a7f3d0', marginTop: 2, fontWeight: 700 }}>
@@ -283,7 +292,7 @@ export const IslamicBalanceScale: React.FC<IslamicBalanceScaleProps> = ({
               marginTop: 4,
             }}
           >
-            {rightLabel}
+            {(rightLabel || '').toLocaleUpperCase('tr-TR')}
           </div>
           {rightSubtext && (
             <div style={{ fontSize: 12, color: '#fef08a', marginTop: 2, fontWeight: 700 }}>
@@ -316,10 +325,9 @@ export const IslamicBalanceScale: React.FC<IslamicBalanceScaleProps> = ({
               fontWeight: 900,
               letterSpacing: '2px',
               color: '#f8fafc',
-              textTransform: 'uppercase',
             }}
           >
-            {leftCount} TEK = {rightCount} ÇİFT = 114 SÛRE
+            {`${safeLeftCount} TEK = ${safeRightCount} ÇİFT = ${safeLeftCount + safeRightCount} SÛRE`.toLocaleUpperCase('tr-TR')}
           </span>
           <span style={{ color: '#facc15', fontSize: 18 }}>⚖️</span>
         </div>

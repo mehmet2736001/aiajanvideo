@@ -1,5 +1,6 @@
 import React from 'react';
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 export interface PolaroidCardProps {
   imageSrc: string;
@@ -11,43 +12,56 @@ export interface PolaroidCardProps {
   isRTL?: boolean;
 }
 
+const resolveSafePolaroidSrc = (rawUrl: unknown): string => {
+  if (typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.includes('\x00') || trimmed.includes('..')) return '';
+  if (/^(https?:|blob:|data:)/i.test(trimmed)) return trimmed;
+  return staticFile(trimmed.replace(/^\/?(public\/)?/, ''));
+};
+
 export const PolaroidCard: React.FC<PolaroidCardProps> = ({
   imageSrc,
   caption,
   rotation = -2.5,
   width = 560,
-  className = '',
+  className: _className = '',
   style = {},
   isRTL = false,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeWidth = clamp(finiteOr(width, 560), 80, 1800);
+  const safeRotation = clamp(finiteOr(rotation, -2.5), -45, 45);
 
   // Natural spring entrance (drop and bounce slightly)
-  const springProgress = spring({
-    frame,
-    fps,
-    config: {
-      damping: 14,
-      stiffness: 90,
-      mass: 0.8
-    }
-  });
+  const springProgress = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: {
+        damping: 14,
+        stiffness: 90,
+        mass: 0.8,
+      },
+    }),
+    1
+  );
 
-  const translateY = interpolate(springProgress, [0, 1], [-80, 0]);
-  const scale = interpolate(springProgress, [0, 1], [0.88, 1.0]);
+  const translateY = interpolate(springProgress, [0, 1], [-80, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const scale = interpolate(springProgress, [0, 1], [0.88, 1.0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const opacity = interpolate(frame, [0, 15], [0, 1], {
-    extrapolateRight: 'clamp'
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
   });
 
   // Micro floating drift
   const floatY = Math.sin(frame / 25) * 4;
   const floatRot = Math.cos(frame / 30) * 0.6;
 
-  // Resolve image static file path
-  const fullSrc = imageSrc.startsWith('http')
-    ? imageSrc
-    : staticFile(imageSrc.startsWith('/') ? imageSrc.slice(1) : imageSrc);
+  const fullSrc = resolveSafePolaroidSrc(imageSrc);
+  const safeCaption = typeof caption === 'string' && caption.trim() ? caption : '';
 
   return (
     <div
@@ -55,7 +69,7 @@ export const PolaroidCard: React.FC<PolaroidCardProps> = ({
         position: 'relative',
         display: 'inline-block',
         userSelect: 'none',
-        transform: `translateY(${translateY + floatY}px) scale(${scale}) rotate(${rotation + floatRot}deg)`,
+        transform: `translateY(${translateY + floatY}px) scale(${scale}) rotate(${safeRotation + floatRot}deg)`,
         opacity,
         filter: 'drop-shadow(0 25px 35px rgba(0,0,0,0.55)) drop-shadow(0 10px 15px rgba(0,0,0,0.3))',
         ...style
@@ -102,7 +116,7 @@ export const PolaroidCard: React.FC<PolaroidCardProps> = ({
       {/* 3. Authentic Polaroid Frame Body */}
       <div
         style={{
-          width,
+          width: safeWidth,
           backgroundColor: '#f8f6f0',
           padding: '16px 16px 24px 16px',
           borderRadius: 4,
@@ -119,20 +133,22 @@ export const PolaroidCard: React.FC<PolaroidCardProps> = ({
             overflow: 'hidden',
             backgroundColor: '#000000',
             width: '100%',
-            height: Math.round(width * 0.95),
+            height: Math.round(safeWidth * 0.95),
             borderRadius: 2,
             border: '1px solid rgba(120, 113, 108, 0.3)'
           }}
         >
-          <Img
-            src={fullSrc}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              filter: 'contrast(1.05) saturate(1.1)'
-            }}
-          />
+          {fullSrc && (
+            <Img
+              src={fullSrc}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                filter: 'contrast(1.05) saturate(1.1)',
+              }}
+            />
+          )}
           {/* Subtle Vintage Vignette inside photo */}
           <div
             style={{
@@ -148,19 +164,21 @@ export const PolaroidCard: React.FC<PolaroidCardProps> = ({
         </div>
 
         {/* 4. Handwritten Caption Area */}
-        {caption && (
-          <div style={{ paddingTop: 14, textAlign: 'center' }}>
+        {safeCaption && (
+          <div style={{ paddingTop: 14, textAlign: 'center', direction: isRTL ? 'rtl' : 'ltr' }}>
             <span
               style={{
-                fontFamily: isRTL ? '"Amiri", "Cairo", serif' : '"Kalam", "Caveat", cursive',
-                fontSize: isRTL ? 34 : 32,
+                fontFamily: isRTL ? '"Zakirun", "Zakirun-Regular", "Amiri", "Traditional Arabic", "Cairo", serif' : '"Kalam", "Caveat", cursive',
+                fontSize: safeCaption.length > 80 ? 22 : (isRTL ? 34 : 32),
                 fontWeight: 700,
                 color: '#292524',
                 letterSpacing: isRTL ? 'normal' : '0.02em',
-                lineHeight: 1.2
+                lineHeight: 1.2,
+                unicodeBidi: 'plaintext',
+                overflowWrap: 'anywhere',
               }}
             >
-              {caption}
+              {safeCaption}
             </span>
           </div>
         )}

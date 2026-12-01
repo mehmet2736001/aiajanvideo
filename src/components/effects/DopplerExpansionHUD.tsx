@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface DopplerExpansionHUDProps {
   scaleMultiplier?: number;
@@ -10,27 +11,36 @@ export const DopplerExpansionHUD: React.FC<DopplerExpansionHUDProps> = ({
   scaleMultiplier = 1.0,
   mode = 'spectrum',
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeScale = clamp(finiteOr(scaleMultiplier, 1.0), 0.1, 3.0);
 
-  const entrance = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 90 },
-  });
+  const entrance = clamp(
+    spring({
+      frame,
+      fps,
+      config: { damping: 14, stiffness: 90 },
+    }),
+    0,
+    1.5
+  );
+  const entranceOpacity = clamp(entrance, 0, 1);
 
   // Animated wave frequency (stretches from tight blue waves to wide red waves)
   const waveStretch = interpolate(frame, [0, 90], [1.0, 2.4], {
+    extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
   const waveShift = (frame * 5) % 120;
+  const etymHeader = "✦ KUR'AN'IN LİSAN MUCİZESİ · İSM-İ FÂİL ✦".toLocaleUpperCase('tr-TR');
 
   if (mode === 'etymology') {
     return (
       <div
         style={{
           position: 'relative',
-          width: 880 * scaleMultiplier,
+          width: 880 * safeScale,
           padding: '24px 36px',
           background: 'linear-gradient(135deg, rgba(8, 14, 30, 0.92) 0%, rgba(20, 10, 35, 0.95) 100%)',
           border: '2px solid rgba(212, 175, 55, 0.75)',
@@ -40,41 +50,43 @@ export const DopplerExpansionHUD: React.FC<DopplerExpansionHUDProps> = ({
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          transform: `scale(${entrance * scaleMultiplier})`,
-          opacity: entrance,
+          transform: `scale(${entrance * safeScale})`,
+          opacity: entranceOpacity,
           margin: '0 auto',
         }}
       >
         <div
           style={{
-            fontFamily: "'Cinzel', serif",
+            fontFamily: "'Cinzel', 'Georgia', serif",
             fontSize: 20,
             fontWeight: 800,
             color: '#d4af37',
             letterSpacing: 3,
             marginBottom: 16,
-            textTransform: 'uppercase',
+            textAlign: 'center',
+            overflowWrap: 'anywhere',
           }}
         >
-          ✦ KUR'AN'IN LİSAN MUCİZESİ · İSM-İ FÂİL ✦
+          {etymHeader}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 30, marginBottom: 16 }}>
           <div
             style={{
-              fontFamily: "'Amiri', serif",
+              fontFamily: "'Zakirun', 'Zakirun-Regular', 'Amiri', 'Traditional Arabic', serif",
               fontSize: 64,
               color: '#ffffff',
+              unicodeBidi: 'plaintext',
               textShadow: '0 0 20px #d4af37, 0 0 40px #f59e0b',
             }}
           >
             مُوسِعُونَ
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <span style={{ color: '#38bdf8', fontSize: 16, fontWeight: 700, fontFamily: "'Cinzel', serif" }}>
+            <span style={{ color: '#38bdf8', fontSize: 16, fontWeight: 700, fontFamily: "'Cinzel', 'Georgia', serif" }}>
               KÖK: [ و - س - ع ] (V-S-A)
             </span>
-            <span style={{ color: '#e2e8f0', fontSize: 22, fontWeight: 700 }}>
+            <span style={{ color: '#e2e8f0', fontSize: 22, fontWeight: 700, overflowWrap: 'anywhere' }}>
               "Genişleticiyiz / Aralıksız Genişletmekteyiz"
             </span>
           </div>
@@ -90,6 +102,7 @@ export const DopplerExpansionHUD: React.FC<DopplerExpansionHUDProps> = ({
             fontSize: 18,
             fontWeight: 600,
             textAlign: 'center',
+            overflowWrap: 'anywhere',
           }}
         >
           Arapçada mazi (geçmiş) değil; <span style={{ color: '#fbbf24', fontWeight: 800 }}>Şu anda ve sürekli devam eden</span> bir eylemi bildirir!
@@ -103,15 +116,15 @@ export const DopplerExpansionHUD: React.FC<DopplerExpansionHUDProps> = ({
     <div
       style={{
         position: 'relative',
-        width: 880 * scaleMultiplier,
+        width: 880 * safeScale,
         padding: '20px 32px',
         background: 'rgba(5, 10, 24, 0.9)',
         border: '1.5px solid rgba(56, 189, 248, 0.65)',
         borderRadius: 24,
         boxShadow: '0 16px 45px rgba(0,0,0,0.85), 0 0 25px rgba(56, 189, 248, 0.25)',
         backdropFilter: 'blur(12px)',
-        transform: `scale(${entrance * scaleMultiplier})`,
-        opacity: entrance,
+        transform: `scale(${entrance * safeScale})`,
+        opacity: entranceOpacity,
         margin: '0 auto',
       }}
     >
@@ -126,7 +139,7 @@ export const DopplerExpansionHUD: React.FC<DopplerExpansionHUDProps> = ({
         <span
           style={{
             color: '#38bdf8',
-            fontFamily: "'Cinzel', serif",
+            fontFamily: "'Cinzel', 'Georgia', serif",
             fontSize: 18,
             fontWeight: 800,
             letterSpacing: 2,
@@ -137,7 +150,7 @@ export const DopplerExpansionHUD: React.FC<DopplerExpansionHUDProps> = ({
         <span
           style={{
             color: '#ef4444',
-            fontFamily: "'Cinzel', serif",
+            fontFamily: "'Cinzel', 'Georgia', serif",
             fontSize: 16,
             fontWeight: 800,
             letterSpacing: 1,
@@ -157,9 +170,9 @@ export const DopplerExpansionHUD: React.FC<DopplerExpansionHUDProps> = ({
           </linearGradient>
         </defs>
 
-        {/* Sinusoidal Wave */}
+        {/* Sinusoidal Wave (extended range prevents right-edge clip during waveShift) */}
         <path
-          d={`M 0 45 Q ${40 * waveStretch} ${45 - 35} ${80 * waveStretch} 45 T ${160 * waveStretch} 45 T ${240 * waveStretch} 45 T ${320 * waveStretch} 45 T ${400 * waveStretch} 45 T ${480 * waveStretch} 45 T ${560 * waveStretch} 45 T ${640 * waveStretch} 45 T ${720 * waveStretch} 45 T ${800 * waveStretch} 45`}
+          d={`M 0 45 Q ${40 * waveStretch} ${45 - 35} ${80 * waveStretch} 45 T ${160 * waveStretch} 45 T ${240 * waveStretch} 45 T ${320 * waveStretch} 45 T ${400 * waveStretch} 45 T ${480 * waveStretch} 45 T ${560 * waveStretch} 45 T ${640 * waveStretch} 45 T ${720 * waveStretch} 45 T ${800 * waveStretch} 45 T ${880 * waveStretch} 45 T ${960 * waveStretch} 45`}
           fill="none"
           stroke="url(#dopplerGrad)"
           strokeWidth="4"
@@ -175,7 +188,7 @@ export const DopplerExpansionHUD: React.FC<DopplerExpansionHUDProps> = ({
           marginTop: 10,
           color: '#94a3b8',
           fontSize: 14,
-          fontFamily: "'Cinzel', serif",
+          fontFamily: "'Cinzel', 'Georgia', serif",
         }}
       >
         <span>YÜKSEK FREKANS (YAKLAŞMA)</span>

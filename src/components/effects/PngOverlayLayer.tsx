@@ -1,17 +1,31 @@
 import React from 'react';
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { OverlayImageItem } from '../../types';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 export interface PngOverlayLayerProps {
   overlayImages?: OverlayImageItem[];
 }
 
+const resolveSafeOverlayImageSrc = (rawUrl: unknown): string => {
+  if (typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.includes('\x00') || trimmed.includes('..')) return '';
+  if (/^(https?:|blob:|data:)/i.test(trimmed)) return trimmed;
+  const cleanPath = trimmed.replace(/^\/?(public\/)?/, '');
+  return staticFile(cleanPath);
+};
+
 export const PngOverlayLayer: React.FC<PngOverlayLayerProps> = ({ overlayImages = [] }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
   const currentTimeSec = frame / fps;
 
-  if (!overlayImages || overlayImages.length === 0) return null;
+  const safeOverlays = Array.isArray(overlayImages)
+    ? overlayImages.filter((ov): ov is OverlayImageItem => Boolean(ov && typeof ov === 'object'))
+    : [];
+  if (safeOverlays.length === 0) return null;
 
   return (
     <div
@@ -25,48 +39,60 @@ export const PngOverlayLayer: React.FC<PngOverlayLayerProps> = ({ overlayImages 
         zIndex: 42,
       }}
     >
-      {overlayImages.map((ov) => {
-        const startSec = ov.startTime ?? 0;
-        const endSec = ov.endTime ?? 9999;
+      {safeOverlays.map((ov) => {
+        const startSec = Math.max(0, finiteOr(ov.startTime ?? 0, 0));
+        const endSec = Math.max(startSec + 0.1, finiteOr(ov.endTime ?? 9999, 9999));
 
         if (currentTimeSec < startSec || currentTimeSec > endSec) {
           return null;
         }
 
+        const resolvedSrc = resolveSafeOverlayImageSrc(ov.imageUrl);
+        if (!resolvedSrc) return null;
+
         const startFrame = Math.round(startSec * fps);
-        const endFrame = Math.round(endSec * fps);
-        const localFrame = frame - startFrame;
+        const endFrame = Math.max(startFrame + 2, Math.round(endSec * fps));
+        const localFrame = Math.max(0, frame - startFrame);
 
         // Animations
         const anim = ov.animation || 'bounce';
         let scale = 1;
         let translateY = 0;
-        let rotate = ov.rotation || 0;
+        let rotate = finiteOr(ov.rotation ?? 0, 0);
 
         if (anim === 'bounce') {
-          scale = spring({
-            frame: localFrame,
-            fps,
-            config: { damping: 12, stiffness: 100 },
-          });
+          scale = clamp(
+            spring({
+              frame: localFrame,
+              fps,
+              config: { damping: 12, stiffness: 100 },
+            }),
+            0,
+            1.5
+          );
         } else if (anim === 'slide_up') {
-          const slideSpring = spring({
-            frame: localFrame,
-            fps,
-            config: { damping: 14, stiffness: 80 },
-          });
-          translateY = interpolate(slideSpring, [0, 1], [60, 0]);
+          const slideSpring = clamp(
+            spring({
+              frame: localFrame,
+              fps,
+              config: { damping: 14, stiffness: 80 },
+            }),
+            0,
+            1.5
+          );
+          translateY = interpolate(slideSpring, [0, 1], [60, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
         } else if (anim === 'spin') {
           rotate += localFrame * 1.5;
         }
 
-        // Fade in & out
-        const fadeIn = interpolate(localFrame, [0, 12], [0, 1], { extrapolateRight: 'clamp' });
-        const fadeOut = interpolate(frame, [endFrame - 12, endFrame], [1, 0], {
+        // Fade in & out with monotonic bounds
+        const fadeIn = interpolate(localFrame, [0, 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        const fadeStart = Math.min(endFrame - 1, Math.max(startFrame, endFrame - 12));
+        const fadeOut = interpolate(frame, [fadeStart, endFrame], [1, 0], {
           extrapolateLeft: 'clamp',
           extrapolateRight: 'clamp',
         });
-        const currentOpacity = (ov.opacity ?? 1.0) * fadeIn * fadeOut;
+        const currentOpacity = clamp(finiteOr(ov.opacity ?? 1.0, 1.0), 0, 1) * fadeIn * fadeOut;
 
         // Positioning
         let posStyle: React.CSSProperties = {};
@@ -74,8 +100,8 @@ export const PngOverlayLayer: React.FC<PngOverlayLayerProps> = ({ overlayImages 
 
         if (ov.x !== undefined || ov.y !== undefined) {
           posStyle = {
-            left: ov.x !== undefined ? `${ov.x}px` : undefined,
-            top: ov.y !== undefined ? `${ov.y}px` : undefined,
+            left: typeof ov.x === 'number' && Number.isFinite(ov.x) ? `${ov.x}px` : undefined,
+            top: typeof ov.y === 'number' && Number.isFinite(ov.y) ? `${ov.y}px` : undefined,
           };
         } else {
           switch (pos) {
@@ -104,20 +130,8 @@ export const PngOverlayLayer: React.FC<PngOverlayLayerProps> = ({ overlayImages 
           }
         }
 
-        const width = ov.width || 180;
-        const height = ov.height;
-
-        // Resolve image URL
-        let resolvedSrc = ov.imageUrl;
-        if (
-          !resolvedSrc.startsWith('http://') &&
-          !resolvedSrc.startsWith('https://') &&
-          !resolvedSrc.startsWith('blob:') &&
-          !resolvedSrc.startsWith('data:')
-        ) {
-          const cleanPath = resolvedSrc.replace(/^\/?(public\/)?/, '');
-          resolvedSrc = staticFile(cleanPath);
-        }
+        const width = clamp(finiteOr(ov.width ?? 180, 180), 20, 1920);
+        const height = typeof ov.height === 'number' && ov.height > 0 ? clamp(finiteOr(ov.height, 0), 20, 1920) : undefined;
 
         return (
           <div

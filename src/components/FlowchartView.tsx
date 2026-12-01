@@ -1,6 +1,7 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { FlowchartStep } from '../types';
+import { clamp, finiteOr } from '../templates/animations/mathUtils';
 
 interface FlowchartViewProps {
   steps: FlowchartStep[];
@@ -13,8 +14,15 @@ export const FlowchartView: React.FC<FlowchartViewProps> = ({
   theme = 'notebook',
   startFrame = 10,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeStartFrame = Math.max(0, finiteOr(startFrame, 10));
+  const safeSteps = Array.isArray(steps)
+    ? steps.filter((st): st is FlowchartStep => Boolean(st && typeof st === 'object'))
+    : [];
+
+  if (safeSteps.length === 0) return null;
 
   const isChalkboard = theme === 'chalkboard';
   const isBlueprint = theme === 'blueprint';
@@ -55,19 +63,23 @@ export const FlowchartView: React.FC<FlowchartViewProps> = ({
         gap: 16,
       }}
     >
-      {steps.map((st, idx) => {
-        const stepDelay = startFrame + idx * 24;
-        const scale = spring({
-          frame: frame - stepDelay,
-          fps,
-          config: { damping: 13, mass: 0.8 },
-        });
+      {safeSteps.map((st, idx) => {
+        const stepDelay = safeStartFrame + idx * 24;
+        const scale = finiteOr(
+          spring({
+            frame: Math.max(0, frame - stepDelay),
+            fps,
+            config: { damping: 13, mass: 0.8 },
+          }),
+          1
+        );
 
         // Arrow drawing animation
-        const arrowProgress = interpolate(frame, [stepDelay - 10, stepDelay], [0, 1], {
+        const arrowProgress = interpolate(frame, [Math.max(0, stepDelay - 10), Math.max(1, stepDelay)], [0, 1], {
           extrapolateLeft: 'clamp',
           extrapolateRight: 'clamp',
         });
+        const badgeText = typeof st.badge === 'string' && st.badge.trim() ? st.badge.toLocaleUpperCase('tr-TR') : '';
 
         return (
           <React.Fragment key={idx}>
@@ -107,26 +119,29 @@ export const FlowchartView: React.FC<FlowchartViewProps> = ({
               </div>
 
               {/* Text Content */}
-              <div style={{ flex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 4 }}>
-                  <span
-                    style={{
-                      fontSize: 20,
-                      fontWeight: 800,
-                      color: st.color || strokeColor,
-                      textTransform: 'uppercase',
-                      letterSpacing: 1,
-                    }}
-                  >
-                    {st.badge}
-                  </span>
-                </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                {badgeText && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 4 }}>
+                    <span
+                      style={{
+                        fontSize: 20,
+                        fontWeight: 800,
+                        color: st.color || strokeColor,
+                        letterSpacing: 1,
+                        overflowWrap: 'anywhere',
+                      }}
+                    >
+                      {badgeText}
+                    </span>
+                  </div>
+                )}
                 <div
                   style={{
                     fontSize: 32,
                     fontWeight: 900,
                     color: textPrimary,
                     lineHeight: 1.2,
+                    overflowWrap: 'anywhere',
                   }}
                 >
                   {st.title}
@@ -137,6 +152,7 @@ export const FlowchartView: React.FC<FlowchartViewProps> = ({
                     fontWeight: 600,
                     color: textMuted,
                     marginTop: 4,
+                    overflowWrap: 'anywhere',
                   }}
                 >
                   {st.desc}
@@ -145,7 +161,7 @@ export const FlowchartView: React.FC<FlowchartViewProps> = ({
             </div>
 
             {/* Handdrawn Arrow connecting to next step */}
-            {idx < steps.length - 1 && (
+            {idx < safeSteps.length - 1 && (
               <div
                 style={{
                   height: 48,

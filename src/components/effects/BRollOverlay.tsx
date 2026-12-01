@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, staticFile, useCurrentFrame, useVideoConfig, Video } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 export interface BRollOverlayProps {
   type?: 'none' | 'cosmic' | 'clouds' | 'waves' | 'ink' | 'gold_dust' | string;
@@ -8,14 +9,27 @@ export interface BRollOverlayProps {
   blendMode?: 'screen' | 'overlay' | 'soft-light' | 'normal';
 }
 
+const resolveSafeBrollSrc = (rawUrl: unknown): string => {
+  if (typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.includes('\x00') || trimmed.includes('..')) return '';
+  if (/^(https?:|blob:|data:)/i.test(trimmed)) return trimmed;
+  const clean = trimmed.replace(/^\/?(public\/)?/, '');
+  return staticFile(clean);
+};
+
 export const BRollOverlay: React.FC<BRollOverlayProps> = ({
   type = 'cosmic',
   brollUrl,
   opacity = 0.8,
   blendMode = 'normal',
 }) => {
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const rawCfg = useVideoConfig();
+  const safeDuration = Math.max(1, finiteOr(rawCfg.durationInFrames, 150));
+  const compWidth = Math.max(1, finiteOr(rawCfg.width, 1080));
+  const compHeight = Math.max(1, finiteOr(rawCfg.height, 1920));
+  const safeOpacity = clamp(finiteOr(opacity, 0.8), 0, 1);
 
   // If explicitly none and no url, render nothing
   if ((!type || type === 'none') && !brollUrl) {
@@ -23,7 +37,7 @@ export const BRollOverlay: React.FC<BRollOverlayProps> = ({
   }
 
   // Resolve video path
-  let videoPath = brollUrl;
+  let videoPath = typeof brollUrl === 'string' && brollUrl.trim() ? brollUrl.trim() : '';
   const validBrollList = ['cosmic', 'clouds', 'waves', 'ink', 'gold_dust'];
   if (!videoPath) {
     if (type && validBrollList.includes(type)) {
@@ -33,14 +47,12 @@ export const BRollOverlay: React.FC<BRollOverlayProps> = ({
     }
   }
 
-  if (!videoPath) return null;
+  const resolvedSrc = resolveSafeBrollSrc(videoPath);
+  if (!resolvedSrc) return null;
 
-  const resolvedSrc = staticFile(
-    videoPath.startsWith('/') ? videoPath.slice(1) : videoPath
-  );
-
-  // Subtle slow cinematic drift/zoom
-  const zoom = interpolate(frame, [0, durationInFrames], [1.0, 1.06], {
+  // Subtle slow cinematic drift/zoom with strict monotonic bounds
+  const zoom = interpolate(frame, [0, safeDuration], [1.0, 1.06], {
+    extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
@@ -50,8 +62,8 @@ export const BRollOverlay: React.FC<BRollOverlayProps> = ({
         position: 'absolute',
         top: 0,
         left: 0,
-        width: 1080,
-        height: 1920,
+        width: compWidth,
+        height: compHeight,
         zIndex: 1,
         pointerEvents: 'none',
         overflow: 'hidden',
@@ -65,7 +77,7 @@ export const BRollOverlay: React.FC<BRollOverlayProps> = ({
           position: 'absolute',
           top: 0,
           left: 0,
-          opacity,
+          opacity: safeOpacity,
           mixBlendMode: blendMode,
         }}
       >

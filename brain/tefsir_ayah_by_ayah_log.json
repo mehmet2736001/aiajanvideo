@@ -1,0 +1,3587 @@
+{
+  "mode": "strict_single_ayah_by_ayah",
+  "sources": [
+    "tr-elmalili-tam-tefsir (Hak Dini Kur'an Dili 9/10 Cilt)",
+    "tr-diyanet-kuran-yolu (Diyanet Kur'an Yolu)"
+  ],
+  "db_path": "E:\\tursovertitabanımgüncel\\kuran_master_fihrist_v2.db",
+  "completed_ordinal": 243,
+  "next_ordinal": 244,
+  "total_ayahs": 6236,
+  "last_workspace_bytes": 1464896883,
+  "last_updated": "2026-11-28T22:49:14+03:00",
+  "history": [
+    {
+      "ordinal": 1,
+      "verse_key": "1:1",
+      "surah_name": "Fatiha",
+      "ayah_no": 1,
+      "tafsir_insight": "Elmalili Hak Dini 1:1 (278.969 krk sure tefsiri) + Kuran Yolu: Besmele Hanefi mezhebinde sureleri ayiran, her hayirli isin basinda teberruk ile okunan mustakil ayettir; Rahman ve Rahim cifte rahmet nurudur.",
+      "deliverables": [
+        "core/tefsir_fihrist_service.py: get_elmalili_ayah_tefsir(), get_ayah_by_ordinal(), get_full_ayah_tefsir_bundle()",
+        "bg_elmalili_001_001_bismillah_teberruk + bismillah_teberruk_portal 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_1"
+      ],
+      "workspace_bytes": 554805035,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 2,
+      "verse_key": "1:2",
+      "surah_name": "Fatiha",
+      "ayah_no": 2,
+      "tafsir_insight": "Elmalili Hak Dini 1:2 (Meal-i Serifi + Hamd & Rabbil Alemin bolumu) + Kuran Yolu: Hamd zamana bagli olmayan surekli ovgu (isim cumlesi) ve 4 yukselen rutbedir (Hamidiyet, Mahmudiyet, Hamidiyet-Mahmudiyet, Mahmudiyet-Hamidiyet); Rabbil Alemin butun alemleri terbiye eden nizamdir.",
+      "deliverables": [
+        "core/tefsir_fihrist_service.py: Meal-i Serifi blok sinirli gercek Elmalili ayet cikarici",
+        "bg_elmalili_001_002_hamd_rabbil_alemin + hamd_four_ranks_cosmos 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_2"
+      ],
+      "workspace_bytes": 554812989,
+      "byte_delta": 7954,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 3,
+      "verse_key": "1:3",
+      "surah_name": "Fatiha",
+      "ayah_no": 3,
+      "tafsir_insight": "Elmalili Hak Dini 1:3 + Kuran Yolu: Allah'in rahmeti insanlardaki degisken etkilenme gibi degildir; kainatin sahidi ve nuru olan degismez ilahi iradeden belalari kaldirip kesintisiz nimet ve sifa yagdiran tecellidir.",
+      "deliverables": [
+        "bg_elmalili_001_003_rahman_rahim_rain + rahman_rahim_mercy_veil 2D Canvas arketipi",
+        "web/server.py: GET /api/tefsir/ayah/{ordinal} ve GET /api/tefsir/status",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_3"
+      ],
+      "workspace_bytes": 554828742,
+      "byte_delta": 15753,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 4,
+      "verse_key": "1:4",
+      "surah_name": "Fatiha",
+      "ayah_no": 4,
+      "tafsir_insight": "Elmalili Hak Dini 1:4 + Kuran Yolu: Allah katinda kaybolan ve bosa giden hicbir iyilik yoktur; hak bir oldugu gibi hak din de birdir, iyiligin mutlak karsiligini ahirette Allah'tan beklemek ihlasin ve adalet mizaninin en yuksek derecesidir.",
+      "deliverables": [
+        "bg_elmalili_001_004_maliki_yevmiddin_mizan + maliki_yevmiddin_mizan 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_4"
+      ],
+      "workspace_bytes": 554844816,
+      "byte_delta": 16074,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 5,
+      "verse_key": "1:5",
+      "surah_name": "Fatiha",
+      "ayah_no": 5,
+      "tafsir_insight": "Elmalili Hak Dini 1:5 + Kuran Yolu: Ibadet her seyden tecrid edilip yalniz Allah'a yonelmek, ubudiyet Allah'in yaptigina razi olmaktir; insan vazife suurunu korku (havf) ile umidin (reca) dengeli karsilasmasi ve yalniz Allah'tan istiane (yardim) dilemek kurar.",
+      "deliverables": [
+        "bg_elmalili_001_005_iyyake_havf_reca + iyyake_havf_reca_axis 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_5"
+      ],
+      "workspace_bytes": 554859965,
+      "byte_delta": 15149,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 6,
+      "verse_key": "1:6",
+      "surah_name": "Fatiha",
+      "ayah_no": 6,
+      "tafsir_insight": "Elmalili Hak Dini 1:6 + Kuran Yolu: Hidayet, istenilen hedefe lutuf (tatlilik/yumusaklik) ve letafet (incelik) ile kilavuzluk etmektir; hem yolu gosteren irsad feneri hem de sonuna kadar ulastiran tevfik yoludur.",
+      "deliverables": [
+        "bg_elmalili_001_006_hidayet_lutf_irshad + hidayet_lutf_irshad_path 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_6"
+      ],
+      "workspace_bytes": 554864750,
+      "byte_delta": 4785,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 7,
+      "verse_key": "1:7",
+      "surah_name": "Fatiha",
+      "ayah_no": 7,
+      "tafsir_insight": "Elmalili Hak Dini 1:7 + Kuran Yolu: Hikmette tesaduf yoktur; mustakim hicbir egriligi olmayan dumduz istikamet yoludur. Nimetine erdirilenlerin orta yolu, soldaki ifrat (gazap) ve sagdaki tefrit (dalalet) karanliklarindan uzak berrak itidal gecididir.",
+      "deliverables": [
+        "bg_elmalili_001_007_enamte_middle_path + enamte_middle_path 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_7"
+      ],
+      "workspace_bytes": 554878637,
+      "byte_delta": 13887,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 8,
+      "verse_key": "2:1",
+      "surah_name": "Bakara",
+      "ayah_no": 1,
+      "tafsir_insight": "Elmalili Hak Dini 2:1 (1.558.088 krk Bakara tefsiri basi) + Kuran Yolu: Huruf-i mukattaa (Elif-Lam-Mim) sozun esasini teskil eden basit seslerdir ve her nakis bizzat o seslerin bir cesit resmidir; yazilista bir kelime, okunusta uc ahenkli harftir.",
+      "deliverables": [
+        "bg_elmalili_002_001_elif_lam_mim_cipher + elif_lam_mim_harmonic 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_8"
+      ],
+      "workspace_bytes": 554893045,
+      "byte_delta": 14408,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 9,
+      "verse_key": "2:2",
+      "surah_name": "Bakara",
+      "ayah_no": 2,
+      "tafsir_insight": "Elmalili Hak Dini 2:2 + Kuran Yolu: Kitabin mahiyeti, nazim (lafiz/hat) ile mananin derin kenetlenmesidir; her turlu supheden arinmis (la raybe fih) ve muttakiler icin kesin rehber olan ilahi nurdur.",
+      "deliverables": [
+        "core/tefsir_fihrist_service.py: tum surelerin acilis bloklari icin 1..(ilk Meal-i Serifi - 1) otomatik kapsam duzeltmesi",
+        "bg_elmalili_002_002_kitab_la_raybe + kitab_la_raybe_pages 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_9"
+      ],
+      "workspace_bytes": 554909100,
+      "byte_delta": 16055,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 10,
+      "verse_key": "2:3",
+      "surah_name": "Bakara",
+      "ayah_no": 3,
+      "tafsir_insight": "Elmalili Hak Dini 2:3 (Gazali nakliyle) + Kuran Yolu: Isik, ses ve isi esire/atoma ait titresimlerdir; gorulen alem gorunmeyen gayb hakikatinin tecellisi ve yansimasidir. Gayba iman, namazi ikame ve infak ayni nur ekseninde birlesir.",
+      "deliverables": [
+        "bg_elmalili_002_003_gayb_vibration_tecelli + gayb_vibration_tecelli 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_10"
+      ],
+      "workspace_bytes": 554912364,
+      "byte_delta": 3264,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 11,
+      "verse_key": "2:4",
+      "surah_name": "Bakara",
+      "ayah_no": 4,
+      "tafsir_insight": "Elmalili Hak Dini 2:4 (Imam-i Azam Ebu Hanife'nin el-Alimu ve'l-Muteallim nakli) + Kuran Yolu: Iman kalp ile tasdik, dil ile ikrardir; onceki vahiylerden Kur'an'a uzanan kesintisiz vahiy zincirine iman ve ahirete sarsilmaz yakin.",
+      "deliverables": [
+        "bg_elmalili_002_004_revelation_chain_yakin + revelation_chain_yakin 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_11"
+      ],
+      "workspace_bytes": 554925293,
+      "byte_delta": 12929,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 12,
+      "verse_key": "2:5",
+      "surah_name": "Bakara",
+      "ayah_no": 5,
+      "tafsir_insight": "Elmalili Hak Dini 2:5 + Kuran Yolu: 'Felah' (kurtulus) aslinda 'felahat' gibi yarmak manasindandir — onundeki karanlik engelleri yarip gaybda gizlenen ebedi kurtulusa ermektir; Allah katinda imanin zerresi de kaybolmaz.",
+      "deliverables": [
+        "bg_elmalili_002_005_felah_breakthrough_dawn + felah_breakthrough_dawn 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_12"
+      ],
+      "workspace_bytes": 554939222,
+      "byte_delta": 13929,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 13,
+      "verse_key": "2:6",
+      "surah_name": "Bakara",
+      "ayah_no": 6,
+      "tafsir_insight": "Elmalili Hak Dini 2:6 + Kuran Yolu: 'Kufur/Kefr' lugatta ortmek (gecenin isigi ortmesi gibi hakikati ve nimeti ortmek) demektir; inzar isigi inse de karanlik ortuyle hakikati gizleyen kalplerin tezadi.",
+      "deliverables": [
+        "bg_elmalili_002_006_kefr_veiled_night + kefr_veiled_warning 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_13"
+      ],
+      "workspace_bytes": 554952752,
+      "byte_delta": 13530,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 14,
+      "verse_key": "2:7",
+      "surah_name": "Bakara",
+      "ayah_no": 7,
+      "tafsir_insight": "Elmalili Hak Dini 2:7 + Kuran Yolu: Asli kalp vardir, fakat kotu aliskanliklar onu orten ikinci bir tabaka (muhur/hatm) haline gelir; gishave (gaflet ve bencillik perdesi) kainattaki apacik delillerin gorulmesine engel olur.",
+      "deliverables": [
+        "bg_elmalili_002_007_gishave_sealed_veil + gishave_sealed_veil 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_14"
+      ],
+      "workspace_bytes": 554965818,
+      "byte_delta": 13066,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 15,
+      "verse_key": "2:8",
+      "surah_name": "Bakara",
+      "ayah_no": 8,
+      "tafsir_insight": "Elmalili Hak Dini 2:8 (Medine/Yesrib nuzul sebebi) + Kuran Yolu: Disaridan 'inandik' diyen yapay ve titrek parilti ile batindaki karanlik boslugun catlak nifak aynasindaki ayrismasi.",
+      "deliverables": [
+        "bg_elmalili_002_008_nifak_split_mirror + nifak_split_mirror 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_15"
+      ],
+      "workspace_bytes": 554970637,
+      "byte_delta": 4819,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 16,
+      "verse_key": "2:9",
+      "surah_name": "Bakara",
+      "ayah_no": 9,
+      "tafsir_insight": "Elmalili Hak Dini 2:9 + Kuran Yolu: Hud'a (hile) gorunuste dogruluk gosterip icinde zarar gizlemektir; aldatmaya kalkisan kendi hilesini kendine dondurur ve 5 katmanli suuru (suur, tasavvur, hifz, zikir, vicdan) yitirdiginden farkina varmaz.",
+      "deliverables": [
+        "bg_elmalili_002_009_shuur_rebound_spiral (250. 2D Canvas arkaplan!) + shuur_rebound_spiral arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_16"
+      ],
+      "workspace_bytes": 554984124,
+      "byte_delta": 13487,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 17,
+      "verse_key": "2:10",
+      "surah_name": "Bakara",
+      "ayah_no": 10,
+      "tafsir_insight": "Elmalili Hak Dini 2:10 + Kuran Yolu: Sihhat esas, hastalik ikinci derecedir; ilk yaratilista kalp saglamdir (fitrat-i selime), ancak yalan ve nifak (maraz) bu dengeyi bozar — murakabe-i nefs ile kalbin sihhatini korumak esastir.",
+      "deliverables": [
+        "bg_elmalili_002_010_kalp_maraz_shifa_pulse + kalp_maraz_shifa_pulse 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_17"
+      ],
+      "workspace_bytes": 554997962,
+      "byte_delta": 13838,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 18,
+      "verse_key": "2:11",
+      "surah_name": "Bakara",
+      "ayah_no": 11,
+      "tafsir_insight": "Elmalili Hak Dini 2:11 (Ebu's-Suud nakliyle) + Kuran Yolu: Yeryuzunde bozgunculuk yapip bunu islah diye sunmak hakikati ters yuz etmektir; gercek islah yeryuzunun duzenini ve dengesini korumaktir.",
+      "deliverables": [
+        "core/tefsir_fihrist_service.py: Meal-i Serifi sonrasi gercek ayet alt basligini (\n{ayah_no}-) nokta-atisi yakalayan cikarici",
+        "bg_elmalili_002_011_islah_vs_fesad_earth + islah_earth_harmony 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_18"
+      ],
+      "workspace_bytes": 555009665,
+      "byte_delta": 11703,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 19,
+      "verse_key": "2:12",
+      "surah_name": "Bakara",
+      "ayah_no": 12,
+      "tafsir_insight": "Elmalili Hak Dini 2:12 + Kuran Yolu: Tenbih (Ela!) ile iman ehli uyanikliga cagrilir; kalp ve suphe hastaligi her seyi ters gosterir (ters prizma yanilsamasi), gercek uyaniklik ilahi isikladir.",
+      "deliverables": [
+        "bg_elmalili_002_012_tenbih_inverted_prism + tenbih_inverted_prism 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_19"
+      ],
+      "workspace_bytes": 555022361,
+      "byte_delta": 12696,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 20,
+      "verse_key": "2:13",
+      "surah_name": "Bakara",
+      "ayah_no": 13,
+      "tafsir_insight": "Elmalili Hak Dini 2:13 + Kuran Yolu: 'Sefeh' gorus ve gidisatta hafiflik, temkinsizlik ve hevaya kapilip savrulmaktir; ziddi ise agirbaslilik, vakur temkin ve rusd (erginlik) sutunudur.",
+      "deliverables": [
+        "bg_elmalili_002_013_rushd_vs_sefeh_weight + rushd_vs_sefeh_weight 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_20"
+      ],
+      "workspace_bytes": 555034770,
+      "byte_delta": 12409,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 21,
+      "verse_key": "2:14",
+      "surah_name": "Bakara",
+      "ayah_no": 14,
+      "tafsir_insight": "Elmalili Hak Dini 2:14 (Sibeveyh nakliyle) + Kuran Yolu: Seytan kelimesi 'satana' (haktan uzaklasmak) ve 'sata' (yanip batil olarak kule donmek) koklerindendir; hak nurundan uzaklastikca sönen golge ve kor halkalari.",
+      "deliverables": [
+        "bg_elmalili_002_014_shatana_ember_shadow + shatana_ember_shadow 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_21"
+      ],
+      "workspace_bytes": 555047389,
+      "byte_delta": 12619,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 22,
+      "verse_key": "2:15",
+      "surah_name": "Bakara",
+      "ayah_no": 15,
+      "tafsir_insight": "Elmalili Hak Dini 2:15 + Kuran Yolu: Islami hassasiyetin ofkesini yatistirip sabir ve vakar veren ilahi muhlet; taskinlik (tugyan) ve saskinlik (ya'mehun) labirentinde bocalayis ustunde sarsilmaz ilahi denge.",
+      "deliverables": [
+        "core/tefsir_fihrist_service.py: bitisik tireli ('15-Suphe') ve parantezli ('15- (Asil)') Elmalili alt baslik eslestirme iyilestirmesi",
+        "bg_elmalili_002_015_tugyan_labyrinth_calm + tugyan_labyrinth_calm 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_22"
+      ],
+      "workspace_bytes": 555053846,
+      "byte_delta": 6457,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 23,
+      "verse_key": "2:16",
+      "surah_name": "Bakara",
+      "ayah_no": 16,
+      "tafsir_insight": "Elmalili Hak Dini 2:16 + Kuran Yolu: Ticarette iki maksat vardir — sermayenin selameti ve kar. Hidayet sermayelerin sermayesidir; hidayet cevherini verip dalalet dumanini alanlarin ticareti kar etmez.",
+      "deliverables": [
+        "bg_elmalili_002_016_hidayet_capital_trade + hidayet_capital_trade 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_23"
+      ],
+      "workspace_bytes": 555066670,
+      "byte_delta": 12824,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 24,
+      "verse_key": "2:17",
+      "surah_name": "Bakara",
+      "ayah_no": 17,
+      "tafsir_insight": "Elmalili Hak Dini 2:17 (Temsil felsefesi & tersim/tecsim uyarisi) + Kuran Yolu: Temsil, suret resmetmeden (tersim/tecsim olmadan) manayi isik ve sembolle idrake sunar; ates etrafini aydinlatir aydinlatmaz isigin cekilip zulumat kalmasi ibreti.",
+      "deliverables": [
+        "bg_elmalili_002_017_fading_fire_zulumat + fading_fire_zulumat 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_24"
+      ],
+      "workspace_bytes": 555076810,
+      "byte_delta": 10140,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 25,
+      "verse_key": "2:18",
+      "surah_name": "Bakara",
+      "ayah_no": 18,
+      "tafsir_insight": "Elmalili Hak Dini 2:18 + Kuran Yolu: Muhammedi davet ve irsad nuru ebedi olarak yanmaya devam eder; asil sonen sey ates degil, isik apacik dururken kapanan uc idrak kapisi (isitme, konusma, gorme: summun-bukmun-umyun) ve suurdur.",
+      "deliverables": [
+        "bg_elmalili_002_018_three_closed_senses_beacon + three_closed_senses_beacon 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_25"
+      ],
+      "workspace_bytes": 555080055,
+      "byte_delta": 3245,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 26,
+      "verse_key": "2:19",
+      "surah_name": "Bakara",
+      "ayah_no": 19,
+      "tafsir_insight": "Elmalili Hak Dini 2:19 + Kuran Yolu: Uc kat zulumat (gece, kara bulut, bardaktan bosanan sayyib yagmuru), gok gurlemesi (ra'd), su hazinelerinden cikan yildirim kamcilari (berk/savaik) ve her seyi cepecevre kusatan ilahi kudret cemberi (Muhit).",
+      "deliverables": [
+        "bg_elmalili_002_019_sayyib_thunder_lightning + sayyib_thunder_lightning 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_26"
+      ],
+      "workspace_bytes": 555091832,
+      "byte_delta": 11777,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 27,
+      "verse_key": "2:20",
+      "surah_name": "Bakara",
+      "ayah_no": 20,
+      "tafsir_insight": "Elmalili Hak Dini 2:20 + Kuran Yolu: Kuvvet tek bir yone mecburi akar, Kudret (Kadir) ise her yone bakan, secen ve dileyen mutlak ilahi iradedir; simsek parladikca acilip karanlikta duran yol ve her yone hakim Kadir gulu.",
+      "deliverables": [
+        "bg_elmalili_002_020_berk_pulse_kadir_rose + berk_pulse_kadir_rose 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_27"
+      ],
+      "workspace_bytes": 555104471,
+      "byte_delta": 12639,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 28,
+      "verse_key": "2:21",
+      "surah_name": "Bakara",
+      "ayah_no": 21,
+      "tafsir_insight": "Elmalili Hak Dini 2:21 + Kuran Yolu: Kur'an tertibindeki ilk acik emir — uluhiyetin rububiyete, rububiyetin yaraticiliga bagliligi; tum nesilleri kusatan yaratilis silsilesi ve rahmet-takva (leallekum tettekun) koruma kubbesi.",
+      "deliverables": [
+        "bg_elmalili_002_021_first_command_takva_shield + first_command_takva_shield 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_28"
+      ],
+      "workspace_bytes": 555116390,
+      "byte_delta": 11919,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 29,
+      "verse_key": "2:22",
+      "surah_name": "Bakara",
+      "ayah_no": 22,
+      "tafsir_insight": "Elmalili Hak Dini 2:22 + Kuran Yolu: Yeryuzu altimiza serilmis bereket dosegi (firas), gok ise butun yeryuzunu kusatan muhtesem bir bina (kubbe); gokten inen rahmet suyuyla topraktan fiskiran riziq ve semerat.",
+      "deliverables": [
+        "bg_elmalili_002_022_earth_firash_sky_bina + earth_firash_sky_bina 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_29"
+      ],
+      "workspace_bytes": 555120145,
+      "byte_delta": 3755,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 30,
+      "verse_key": "2:23",
+      "surah_name": "Bakara",
+      "ayah_no": 23,
+      "tafsir_insight": "Elmalili Hak Dini 2:23 + Kuran Yolu: Kur'an'in essiz I'caz ve Tehaddi (meydan okuma) ayeti — ayet ayet, sure sure indirilen ve asirlardir benzeri tek bir sure dahi getirilemeyen ilahi kelam burcu.",
+      "deliverables": [
+        "bg_elmalili_002_023_ijaz_unmatched_surah + ijaz_unmatched_surah 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_30"
+      ],
+      "workspace_bytes": 555132560,
+      "byte_delta": 12415,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 31,
+      "verse_key": "2:24",
+      "surah_name": "Bakara",
+      "ayah_no": 24,
+      "tafsir_insight": "Elmalili Hak Dini 2:24 (ve len tef'alu & vel-hicare fenni tahlili) + Kuran Yolu: Asirlardir tecrubeyle sabit ebedi icaz mucizesi ve atesi tutusturan tas komuru damarlari (vel-hicare) uzerinde serin takva koruma yayi.",
+      "deliverables": [
+        "bg_elmalili_002_024_burning_stone_takva_guard + burning_stone_takva_guard 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_31"
+      ],
+      "workspace_bytes": 555144845,
+      "byte_delta": 12285,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 32,
+      "verse_key": "2:25",
+      "surah_name": "Bakara",
+      "ayah_no": 25,
+      "tafsir_insight": "Elmalili Hak Dini 2:25 + Kuran Yolu: Salihat (kalbi, bedeni, mali guzel ameller) imanla birlesince mujdelenen 'cennet' (zemini girift zumrut agaclarla ortulu, altindan berrak irmaklar akan daru's-sevab).",
+      "deliverables": [
+        "bg_elmalili_002_025_cennat_canopy_rivers + cennat_canopy_rivers 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_32"
+      ],
+      "workspace_bytes": 555155265,
+      "byte_delta": 10420,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 33,
+      "verse_key": "2:26",
+      "surah_name": "Bakara",
+      "ayah_no": 26,
+      "tafsir_insight": "Elmalili Hak Dini 2:26 + Kuran Yolu: En kucuk zerre ve kanatcik misalinde bile en buyuk kainat sirri gizlidir; iman ehli en kucuk misalde dahi Rabbin hakkini gorur ve hidayetle nurlanir.",
+      "deliverables": [
+        "bg_elmalili_002_026_micro_macro_hikmet_lens + micro_macro_hikmet_lens 2D Canvas arketipi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_33"
+      ],
+      "workspace_bytes": 555157613,
+      "byte_delta": 2348,
+      "tests": "passed"
+    },
+    {
+      "ordinal": 34,
+      "surah": 2,
+      "ayah": 27,
+      "verse_key": "2:27",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Ahdullah & Misak, Vasl Edilmesi Emredilen Kutsal Baglar ve Yeryuzunde Islah / Fesattan Korunma",
+      "added_bg": "bg_elmalili_002_027_misak_sacred_bonds",
+      "added_archetype": "misak_sacred_bonds",
+      "test": "test_elmalili_single_ayah_ordinal_34",
+      "workspace_bytes": 554165631,
+      "byte_delta": -991982,
+      "timestamp": "2026-11-27T07:52:35.848346+00:00"
+    },
+    {
+      "ordinal": 35,
+      "surah": 2,
+      "ayah": 28,
+      "verse_key": "2:28",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Emvat, Ihya, Imate, Bas ve Ileyhi Turceun: Dort Merhaleli Hayat ve Ebedi Donus Yukselisi",
+      "added_bg": "bg_elmalili_002_028_life_death_return_cycle",
+      "added_archetype": "life_death_return_cycle",
+      "test": "test_elmalili_single_ayah_ordinal_35",
+      "workspace_bytes": 554177539,
+      "byte_delta": 11908,
+      "timestamp": "2026-11-27T07:57:28.286135+00:00"
+    },
+    {
+      "ordinal": 36,
+      "surah": 2,
+      "ayah": 29,
+      "verse_key": "2:29",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Ibaha-i Asliyye, Yeryuzunun Tum Nimetleri, Yedi Kat Sema Tesviyesi ve Alim Nuru",
+      "added_bg": "bg_elmalili_002_029_earth_bounty_seven_skies",
+      "added_archetype": "earth_bounty_seven_skies",
+      "test": "test_elmalili_single_ayah_ordinal_36",
+      "workspace_bytes": 554175808,
+      "byte_delta": -1731,
+      "timestamp": "2026-11-27T08:00:51.638249+00:00"
+    },
+    {
+      "ordinal": 37,
+      "surah": 2,
+      "ayah": 30,
+      "verse_key": "2:30",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Yeryuzunde Hilafet Emaneti, Din-Ilim-Dil-Hukuk Baslangici ve Inni Alemu Ma La Talemun",
+      "added_bg": "bg_elmalili_002_030_hilafet_trust_horizon",
+      "added_archetype": "hilafet_trust_horizon",
+      "test": "test_elmalili_single_ayah_ordinal_37",
+      "workspace_bytes": 554183651,
+      "byte_delta": 7843,
+      "timestamp": "2026-11-27T08:05:52.890429+00:00"
+    },
+    {
+      "ordinal": 38,
+      "surah": 2,
+      "ayah": 31,
+      "verse_key": "2:31",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Talim-i Esma: Butun Isimlerin Ogretilmesi, Ilim-Kelam-Lisan Cevheri ve Tedric Sirri",
+      "added_bg": "bg_elmalili_002_031_talim_esma_constellation",
+      "added_archetype": "talim_esma_constellation",
+      "test": "test_elmalili_single_ayah_ordinal_38",
+      "workspace_bytes": 554192341,
+      "byte_delta": 8690,
+      "timestamp": "2026-11-27T08:10:52.798978+00:00"
+    },
+    {
+      "ordinal": 39,
+      "surah": 2,
+      "ayah": 32,
+      "verse_key": "2:32",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Subhaneke Tenzihi, Ilmin Bizzat Inkisafi ve el-Alim el-Hakim Kemali",
+      "added_bg": "bg_elmalili_002_032_subhaneke_alim_hakim",
+      "added_archetype": "subhaneke_alim_hakim",
+      "test": "test_elmalili_single_ayah_ordinal_39",
+      "workspace_bytes": 554199973,
+      "byte_delta": 7632,
+      "timestamp": "2026-11-27T08:15:48.972082+00:00"
+    },
+    {
+      "ordinal": 40,
+      "surah": 2,
+      "ayah": 33,
+      "verse_key": "2:33",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Goklerin ve Yerin Gaybi, Icmal-Tafsil Birligi ve Zahir-Batin Aynasi",
+      "added_bg": "bg_elmalili_002_033_gayb_zahir_batin_mirror",
+      "added_archetype": "gayb_zahir_batin_mirror",
+      "test": "test_elmalili_single_ayah_ordinal_40",
+      "workspace_bytes": 554198592,
+      "byte_delta": -1381,
+      "timestamp": "2026-11-27T08:20:46.544883+00:00"
+    },
+    {
+      "ordinal": 41,
+      "surah": 2,
+      "ayah": 34,
+      "verse_key": "2:34",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Secde (Tevazu ve Itaat Kemerleri) vs Istikbar/Kibir Kirilmasi + Elmalili Kucuk Harfli Baslik Parser Iyilesmesi",
+      "added_bg": "bg_elmalili_002_034_tevazu_vs_kibir_arch",
+      "added_archetype": "tevazu_vs_kibir_arch",
+      "test": "test_elmalili_single_ayah_ordinal_41",
+      "workspace_bytes": 554206505,
+      "byte_delta": 7913,
+      "timestamp": "2026-11-27T08:26:37.490730+00:00"
+    },
+    {
+      "ordinal": 42,
+      "surah": 2,
+      "ayah": 35,
+      "verse_key": "2:35",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Cennet Genisligi (Ragaden), Hurriyet ve Zulmu Onleyen Mukaddes Hudud Siniri",
+      "added_bg": "bg_elmalili_002_035_cennet_hudud_sanctuary",
+      "added_archetype": "cennet_hudud_sanctuary",
+      "test": "test_elmalili_single_ayah_ordinal_42",
+      "workspace_bytes": 554214495,
+      "byte_delta": 7990,
+      "timestamp": "2026-11-27T08:30:48.717393+00:00"
+    },
+    {
+      "ordinal": 43,
+      "surah": 2,
+      "ayah": 36,
+      "verse_key": "2:36",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Hubut (Yeryuzune Inis), Gecici Iskan & Meta Lutfu (Ila Hin) ve Imtihan Ufku",
+      "added_bg": "bg_elmalili_002_036_hubut_temporary_earth",
+      "added_archetype": "hubut_temporary_earth",
+      "test": "test_elmalili_single_ayah_ordinal_43",
+      "workspace_bytes": 554222271,
+      "byte_delta": 7776,
+      "timestamp": "2026-11-27T08:35:49.237174+00:00"
+    },
+    {
+      "ordinal": 44,
+      "surah": 2,
+      "ayah": 37,
+      "verse_key": "2:37",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Telakki Kelimeleri, Tevbe ile Rucu ve et-Tevvabur-Rahim Sonsuz Iltifati",
+      "added_bg": "bg_elmalili_002_037_tevvab_mercy_words",
+      "added_archetype": "tevvab_mercy_words",
+      "test": "test_elmalili_single_ayah_ordinal_44",
+      "workspace_bytes": 554220547,
+      "byte_delta": -1724,
+      "timestamp": "2026-11-27T08:41:00.903694+00:00"
+    },
+    {
+      "ordinal": 45,
+      "surah": 2,
+      "ayah": 38,
+      "verse_key": "2:38",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Hidayet Rehberi ve Korkusuz-Huzunsuz Sekinet Siperi (La Havfun Aleyhim Ve La Hum Yahzenun)",
+      "added_bg": "bg_elmalili_002_038_hidayet_fearless_peace",
+      "added_archetype": "hidayet_fearless_peace",
+      "test": "test_elmalili_single_ayah_ordinal_45",
+      "workspace_bytes": 554228602,
+      "byte_delta": 8055,
+      "timestamp": "2026-11-27T08:45:46.267210+00:00"
+    },
+    {
+      "ordinal": 46,
+      "surah": 2,
+      "ayah": 39,
+      "verse_key": "2:39",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Enfusi-Afaki-Akli-Nakli Dort Delil Sahidi ve Tekzib Karsisi Vaid Ibret Ufku",
+      "added_bg": "bg_elmalili_002_039_afaki_enfusi_vaid_warning",
+      "added_archetype": "afaki_enfusi_vaid_warning",
+      "test": "test_elmalili_single_ayah_ordinal_46",
+      "workspace_bytes": 554236252,
+      "byte_delta": 7650,
+      "timestamp": "2026-11-27T08:50:43.641800+00:00"
+    },
+    {
+      "ordinal": 47,
+      "surah": 2,
+      "ayah": 40,
+      "verse_key": "2:40",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Nimet Zikri, Karsilikli Ahde Vefa (Evfu bi-Ahdi Ufi bi-Ahdikum) ve Iyyaye Ferhebun",
+      "added_bg": "bg_elmalili_002_040_ahde_vefa_nimet_zikri",
+      "added_archetype": "ahde_vefa_nimet_zikri",
+      "test": "test_elmalili_single_ayah_ordinal_47",
+      "workspace_bytes": 554243201,
+      "byte_delta": 6949,
+      "timestamp": "2026-11-27T08:55:48.547191+00:00"
+    },
+    {
+      "ordinal": 48,
+      "surah": 2,
+      "ayah": 41,
+      "verse_key": "2:41",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Musaddik Vahiy Uyumu, Paha Bicilmez Ayet Cevheri (Semenen Kalila Ibreti) ve Takva Himayesi",
+      "added_bg": "bg_elmalili_002_041_musaddik_priceless_ayat",
+      "added_archetype": "musaddik_priceless_ayat",
+      "test": "test_elmalili_single_ayah_ordinal_48",
+      "workspace_bytes": 554240313,
+      "byte_delta": -2888,
+      "timestamp": "2026-11-27T09:00:50.354184+00:00"
+    },
+    {
+      "ordinal": 49,
+      "surah": 2,
+      "ayah": 42,
+      "verse_key": "2:42",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Hakki Batil ile Karistirmamak (Tecrid Prizmasi), Hakki Gizlememek + Elmalili Tiresiz Baslik Parser Iyilesmesi",
+      "added_bg": "bg_elmalili_002_042_hak_batil_tecrid_filter",
+      "added_archetype": "hak_batil_tecrid_filter",
+      "test": "test_elmalili_single_ayah_ordinal_49",
+      "workspace_bytes": 554249257,
+      "byte_delta": 8944,
+      "timestamp": "2026-11-27T09:06:13.914224+00:00"
+    },
+    {
+      "ordinal": 50,
+      "surah": 2,
+      "ayah": 43,
+      "verse_key": "2:43",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Namazi Ikame (Kalbin Miraci & Dik Aci Ruku Itidali), Zekat Berekati ve Cemaat Saflari",
+      "added_bg": "bg_elmalili_002_043_salat_zekat_ruku_rows",
+      "added_archetype": "salat_zekat_ruku_rows",
+      "test": "test_elmalili_single_ayah_ordinal_50",
+      "workspace_bytes": 554257042,
+      "byte_delta": 7785,
+      "timestamp": "2026-11-27T09:10:51.220645+00:00"
+    },
+    {
+      "ordinal": 51,
+      "surah": 2,
+      "ayah": 44,
+      "verse_key": "2:44",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Soz-Amel Uyumu, Kitabi Okurken Kendini Unutmamak ve Once Ozunu Aydinlatan Hikmet Kandili",
+      "added_bg": "bg_elmalili_002_044_ilim_amel_candle_harmony",
+      "added_archetype": "ilim_amel_candle_harmony",
+      "test": "test_elmalili_single_ayah_ordinal_51",
+      "workspace_bytes": 554264955,
+      "byte_delta": 7913,
+      "timestamp": "2026-11-27T09:15:57.892510+00:00"
+    },
+    {
+      "ordinal": 52,
+      "surah": 2,
+      "ayah": 45,
+      "verse_key": "2:45",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Sabir ve Namaz ile Istiane, Zahir-Batin Intizami ve Husu Sahiplerine Ferahlik",
+      "added_bg": "bg_elmalili_002_045_sabr_salat_hushu_wings",
+      "added_archetype": "sabr_salat_hushu_wings",
+      "test": "test_elmalili_single_ayah_ordinal_52",
+      "workspace_bytes": 554263497,
+      "byte_delta": -1458,
+      "timestamp": "2026-11-27T09:21:47.343488+00:00"
+    },
+    {
+      "ordinal": 53,
+      "surah": 2,
+      "ayah": 46,
+      "verse_key": "2:46",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Likaullah (Rabbe Kavusma Sevki), Ileyhi Raciun ve Yakin Ile Ibadet Zevki",
+      "added_bg": "bg_elmalili_002_046_likaullah_return_horizon",
+      "added_archetype": "likaullah_return_horizon",
+      "test": "test_elmalili_single_ayah_ordinal_53",
+      "workspace_bytes": 554270955,
+      "byte_delta": 7458,
+      "timestamp": "2026-11-27T09:25:54.578061+00:00"
+    },
+    {
+      "ordinal": 54,
+      "surah": 2,
+      "ayah": 47,
+      "verse_key": "2:47",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Nimet Zirvesi Hatirlatmasi ve Tarih Muhasebesi Aynasi",
+      "added_bg": "bg_elmalili_002_047_nimet_legacy_reflection",
+      "added_archetype": "nimet_legacy_reflection",
+      "test": "test_elmalili_single_ayah_ordinal_54",
+      "workspace_bytes": 554278571,
+      "byte_delta": 7616,
+      "timestamp": "2026-11-27T09:30:38.321647+00:00"
+    },
+    {
+      "ordinal": 55,
+      "surah": 2,
+      "ayah": 48,
+      "verse_key": "2:48",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Bireysel Hesap Gunu (Yevm-i Hisab), Dort Sahte Dayanagin Kapanmasi ve Takva Hazirligi",
+      "added_bg": "bg_elmalili_002_048_yevm_hisab_solitary_account",
+      "added_archetype": "yevm_hisab_solitary_account",
+      "test": "test_elmalili_single_ayah_ordinal_55",
+      "workspace_bytes": 554285917,
+      "byte_delta": 7346,
+      "timestamp": "2026-11-27T09:36:06.730742+00:00"
+    },
+    {
+      "ordinal": 56,
+      "surah": 2,
+      "ayah": 49,
+      "verse_key": "2:49",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Esaretten Necat Safagi ve Cifte Bela Imtihani (Zorluk & Hurriyet Imtihani)",
+      "added_bg": "bg_elmalili_002_049_necat_broken_yoke_dawn",
+      "added_archetype": "necat_broken_yoke_dawn",
+      "test": "test_elmalili_single_ayah_ordinal_56",
+      "workspace_bytes": 554282421,
+      "byte_delta": -3496,
+      "timestamp": "2026-11-27T09:41:08.232153+00:00"
+    },
+    {
+      "ordinal": 57,
+      "surah": 2,
+      "ayah": 50,
+      "verse_key": "2:50",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Bahr-i Kulzum (Kizildeniz) Mucizesi: Iki Yana Yukselen Su Duvarlari ve Kurtulus Gecidi",
+      "added_bg": "bg_elmalili_002_050_bahr_kulzum_parted_walls",
+      "added_archetype": "bahr_kulzum_parted_walls",
+      "test": "test_elmalili_single_ayah_ordinal_57",
+      "workspace_bytes": 554290952,
+      "byte_delta": 8531,
+      "timestamp": "2026-11-27T09:45:50.839027+00:00"
+    },
+    {
+      "ordinal": 58,
+      "surah": 2,
+      "ayah": 51,
+      "verse_key": "2:51",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Tur-i Sina Kirk Gece Mikat ve Munacat Gokleri (Putsuz Saf Tabiat/Kozmos)",
+      "added_bg": "bg_elmalili_002_051_tur_forty_nights_mikat",
+      "added_archetype": "tur_forty_nights_mikat",
+      "test": "test_elmalili_single_ayah_ordinal_58",
+      "workspace_bytes": 554298528,
+      "byte_delta": 7576,
+      "timestamp": "2026-11-27T09:50:43.641876+00:00"
+    },
+    {
+      "ordinal": 59,
+      "surah": 2,
+      "ayah": 52,
+      "verse_key": "2:52",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Afiv (Gunahi Silip Arindiran Fecir Tecellisi) ve Sukur Iklimi",
+      "added_bg": "bg_elmalili_002_052_afiv_erasing_dawn_shukr",
+      "added_archetype": "afiv_erasing_dawn_shukr",
+      "test": "test_elmalili_single_ayah_ordinal_59",
+      "workspace_bytes": 554299119,
+      "byte_delta": 591,
+      "timestamp": "2026-11-27T09:56:46.761942+00:00"
+    },
+    {
+      "ordinal": 60,
+      "surah": 2,
+      "ayah": 53,
+      "verse_key": "2:53",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "el-Kitab ve el-Furkan: Hak ile Batili Kesin Ayiran Nuranî Olcut Ekseni",
+      "added_bg": "bg_elmalili_002_053_kitab_furkan_criterion",
+      "added_archetype": "kitab_furkan_criterion",
+      "test": "test_elmalili_single_ayah_ordinal_60",
+      "workspace_bytes": 554306967,
+      "byte_delta": 7848,
+      "timestamp": "2026-11-27T20:24:54.773297+00:00"
+    },
+    {
+      "ordinal": 61,
+      "surah": 2,
+      "ayah": 54,
+      "verse_key": "2:54",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "el-Bari Arinmasi & Tevvab Safagi (6 Katmanli Paralaks + p:0->1 Dramatik Akis) + TefekkurVideo Kesintisiz Sinema Kurgusu (12-kare Cross-Dissolve + Vignette/Scrim + SAHNE X/Y Temizligi)",
+      "added_bg": "bg_elmalili_002_054_bari_tezkiya_purification",
+      "added_archetype": "bari_tezkiya_purification",
+      "cinema_upgrade": "TefekkurVideo.tsx 12-frame cross-dissolve overlap + optical vignette/scrim + opening-only whisper title",
+      "test": "test_elmalili_single_ayah_ordinal_61",
+      "workspace_bytes": 577439653,
+      "byte_delta": 23132686,
+      "timestamp": "2026-11-27T21:37:56.169134+00:00"
+    },
+    {
+      "ordinal": 62,
+      "surah": 2,
+      "ayah": 55,
+      "verse_key": "2:55",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Sina Saikasi (3 Perdeli 6-Katmanli Paralaks Firtina-Yildirim-Aciklik Sinemasi) + scene_composer.py Sinematik Kurgu & Film Gecis Havuzu",
+      "added_bg": "bg_elmalili_002_055_sina_saika_thunder_awe",
+      "added_archetype": "sina_saika_thunder_awe",
+      "cinema_upgrade": "scene_composer.py filmic frameless typography priority (suppresses PowerPoint INFOGRAFIK/KINETIK clutter) + curated 16-transition movie pool",
+      "test": "test_elmalili_single_ayah_ordinal_62",
+      "workspace_bytes": 577445909,
+      "byte_delta": 6256,
+      "timestamp": "2026-11-27T21:41:01.826826+00:00"
+    },
+    {
+      "ordinal": 63,
+      "surah": 2,
+      "ayah": 56,
+      "verse_key": "2:56",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Basu Badel-Mevt & Gaybin Otesine Yukselis (3 Perdeli 6-Katmanli Dirilis Sinemasi) + TefekkurVideo Kutusuz Sinema Altyazi Motoru",
+      "added_bg": "bg_elmalili_002_056_bas_after_death_bloom",
+      "added_archetype": "bas_after_death_bloom",
+      "cinema_upgrade": "TefekkurVideo.tsx ZARIF subtitle group converted from opaque dark box to truly frameless film typography with blur-to-sharp & vertical lift",
+      "test": "test_elmalili_single_ayah_ordinal_63",
+      "workspace_bytes": 577455997,
+      "byte_delta": 10088,
+      "timestamp": "2026-11-27T21:44:53.466856+00:00"
+    },
+    {
+      "ordinal": 64,
+      "surah": 2,
+      "ayah": 57,
+      "verse_key": "2:57",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Tih Sahrasi: el-Gamam Golge Bulutu & el-Menn Kudret Helvasi Ciyi (6 Katmanli Paralaks Col Sinemasi) + TefekkurVideo Atmosferik Motif Harmanlama",
+      "added_bg": "bg_elmalili_002_057_tih_desert_shade_cloud",
+      "added_archetype": "tih_desert_shade_cloud",
+      "cinema_upgrade": "TefekkurVideo.tsx cinema-world atmospheric motif blending (prevents opaque sticker icon look over multi-plane parallax worlds)",
+      "test": "test_elmalili_single_ayah_ordinal_64",
+      "workspace_bytes": 577466852,
+      "byte_delta": 10855,
+      "timestamp": "2026-11-27T21:49:55.006752+00:00"
+    },
+    {
+      "ordinal": 65,
+      "surah": 2,
+      "ayah": 58,
+      "verse_key": "2:58",
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "theme": "Bab-i Hitta (Anitsal Tas Kapi Paralaks Gecisi & Muhsinlere Ihsan Avlusu) + mecca_571_streets 6-Katmanli Kisa Film Sinemasi Yukseltmesi",
+      "added_bg": "bg_elmalili_002_058_hitta_humble_city_gate",
+      "added_archetype": "hitta_humble_city_gate",
+      "cinema_upgrade": "Upgraded legacy mecca_571_streets from flat silhouettes to 6-plane parallax 571 dawn cinema with glowing arched windows & swaying street lanterns",
+      "test": "test_elmalili_single_ayah_ordinal_65",
+      "workspace_bytes": 577479700,
+      "byte_delta": 12848,
+      "timestamp": "2026-11-27T21:55:08.960987+00:00"
+    },
+    {
+      "ordinal": 66,
+      "verse_key": "2:59",
+      "surah_name": "Bakara",
+      "ayah_no": 59,
+      "tafsir_insight": "Elmalili Hak Dini 2:59 + Kuran Yolu: Hitta (magfiret) emrini dunya derdiyle ('hinta'/kirmizi bugday) alay ederek degistiren zalimler ve fisk icinde cigirdan cikmalari uzerine gokten inen korkunc rics azabi; asil ilahi emrin degismezligi ve ibret.",
+      "deliverables": [
+        "bg_elmalili_002_059_tahrif_rics_storm_warning + tahrif_rics_storm_warning 6-katmanli paralaks 3-perdeli firtina & ibret 2D Canvas sinema sahnesi (insan/canli figursuz)",
+        "Sinema Motoru Yukseltmesi #6 (backgroundEngines.ts): Legacy kaaba_sanctuary (5 Makkah/Kabe sahnesini besleyen) 27 satirlik duz kutudan 6-katmanli paralaks, 3D perspektif iki yuzlu Kabe-i Muazzama, altin Hizam/Bab-i Kabe/Mizab-i Rahmet/Hatim, revak kandilleri, ikiz minare ve mermer yansimali kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_66 (143 passed)"
+      ],
+      "workspace_bytes": 1460908961,
+      "byte_delta": 883429261,
+      "tests": "passed (143 passed)"
+    },
+    {
+      "ordinal": 67,
+      "verse_key": "2:60",
+      "surah_name": "Bakara",
+      "ayah_no": 60,
+      "tafsir_insight": "Elmalili Hak Dini 2:60 + Kuran Yolu: Hz. Musa'nin susuzlukta kavmi icin istiska (su/yagmur duasi), manevi sebep (dua) ile maddi sebep (asayi tasa vurma tesebbusu) birligi ve tastan on iki boyun her birine mahsus on iki pinar (isneta asrete ayna) fiskirmasi mucizesi; Allah'in rizkindan yiyip yeryuzunde fesat cikarmama emri.",
+      "deliverables": [
+        "bg_elmalili_002_060_twelve_springs_rock + twelve_springs_rock 6-katmanli paralaks 3-perdeli istiska ve 12 pinar 2D Canvas sinema sahnesi (insan/canli figursuz)",
+        "Sinema Motoru Yukseltmesi #7 (backgroundEngines.ts): Legacy cave_window (bg_hira_cave_horizon — Nur Dagi Hira Magarasi) 11 satirlik duz siyah kesikten 6-katmanli paralaks, dolly-in kaya kemerli, Hicaz daglari, vadi sisi, hacimsel safak huzmeleri ve altin toz zerreli kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_67 (144 passed)"
+      ],
+      "workspace_bytes": 1460932771,
+      "byte_delta": 23810,
+      "tests": "passed (144 passed)"
+    },
+    {
+      "ordinal": 68,
+      "verse_key": "2:61",
+      "surah_name": "Bakara",
+      "ayah_no": 61,
+      "tafsir_insight": "Elmalili Hak Dini 2:61 + Kuran Yolu: Ustun ve hayirli nimeti (hurriyet, izzet, ilahi lutf) nefsin sufli hevesiyle ('edna') degisme hatasi; 'ihbitu misran' uyarisi, zillet ve meskenet akibeti; ayetleri inkar, isyan ve haddi asmanin (i'tida) ibreti.",
+      "deliverables": [
+        "bg_elmalili_002_061_khayr_vs_adna_choice + khayr_vs_adna_choice 6-katmanli dikey tilt kamerali, pirinc tercih mizanli 3-perdeli 2D Canvas sinema sahnesi (insan/canli figursuz)",
+        "Sinema Motoru Yukseltmesi #8 (backgroundEngines.ts): Legacy green_dome_dawn (bg_medina_green_dome_dawn & bg_tevbe_quba_mosque_dawn) 37 satirlik sade siluetten 6-katmanli paralaks, Uhud ufku, salinan hurmaliklar, 3 serefeli ikiz minareler, 3D hacimli Kubbe-i Hadra, acilan avlu semsiyeleri ve mermer yansimali kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_68 (145 passed)"
+      ],
+      "workspace_bytes": 1460963042,
+      "byte_delta": 30271,
+      "tests": "passed (145 passed)"
+    },
+    {
+      "ordinal": 69,
+      "verse_key": "2:62",
+      "surah_name": "Bakara",
+      "ayah_no": 62,
+      "tafsir_insight": "Elmalili Hak Dini 2:62 + Kuran Yolu: Dis gorunus ve icyuzuyle (zahir-batin birligiyle) Allah'a ve ahiret gunune hakiki iman, son nefese kadar sebatla salih amel isleme ve son peygamber Hz. Muhammed'in (s.a.v.) hidayetine teslim olanlara Rableri katinda ecir, korkusuz ve huzunsuz ebedi huzur (la havfun aleyhim ve la hum yahzenun).",
+      "deliverables": [
+        "bg_elmalili_002_062_iman_salih_fearless_peace + iman_salih_fearless_peace 6-katmanli 3-perdeli zahir-batin ayna-su ve tek hidayet kemeri sinemasi (insan/canli figursuz)",
+        "Sinema Motoru Yukseltmesi #9 (TefekkurVideo.tsx): KATMAN D 35mm Optik Sinema Bitisi eklendi — tum videolardaki her sahne icin anamorfik ust isik halesi, sahne giris/cikis organik light-leak opucugu (cross-dissolve baglayici) ve renk bantlanmasini onleyen deterministik mikro film greni",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_69 (146 passed)"
+      ],
+      "workspace_bytes": 1460974410,
+      "byte_delta": 11368,
+      "tests": "passed (146 passed)"
+    },
+    {
+      "ordinal": 70,
+      "verse_key": "2:63",
+      "surah_name": "Bakara",
+      "ayah_no": 63,
+      "tafsir_insight": "Elmalili Hak Dini 2:63 + Kuran Yolu: Israilogullarindan alinan saglam misak, Tur-i Sina'nin heybetle uzerlerine kaldirilmasi, verilen kitabi kemal-i ciddiyet ve kuvvetle tutma ('huzu ma ateynakum bi-kuvveh'), icindeki manayi daima hatirlama ve iki dunya hayati icin takva korumasi.",
+      "deliverables": [
+        "bg_elmalili_002_063_tur_raised_misak_kuvvet + tur_raised_misak_kuvvet 6-katmanli 3-perdeli yukseltilen Tur-i Sina, misak sutunu ve takva kalkani 2D Canvas sinema sahnesi (insan/canli figursuz)",
+        "Sinema Motoru Yukseltmesi #10 (backgroundEngines.ts): 17 satirlik birlesik golden_rock_skyline/bosphorus_minarets motoru iki ayri 6-katmanli kisa film sahnesine ayrildi — (10a) Kudus Kubbetu's-Sahra & Mescid-i Aksa avlusu (sekizgen cini govde, 3D altin kubbe, Zeytin Dagi, serviler, tas kanatir), (10b) Istanbul Bogazi & Selatin Camii (4 kalem minare, mahya isiklari, Bogaz yakamozu)",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_70 (147 passed)"
+      ],
+      "workspace_bytes": 1461000392,
+      "byte_delta": 25982,
+      "tests": "passed (147 passed)"
+    },
+    {
+      "ordinal": 71,
+      "verse_key": "2:64",
+      "surah_name": "Bakara",
+      "ayah_no": 64,
+      "tafsir_insight": "Elmalili Hak Dini 2:64 + Kuran Yolu: Misakin ardindan yine yuz cevirme (tevelli), sozde durmama ve buna ragmen kullari busbutun husran icinde kalmaktan koruyan Allah'in lutuf, kerem ve kusatici rahmeti (fadlullah ve rahmetuhu).",
+      "deliverables": [
+        "bg_elmalili_002_064_fadlullah_mercy_canopy + fadlullah_mercy_canopy 6-katmanli 3-perdeli husran ucurumu ve kusatan Fadlullah rahmet kubbesi 2D Canvas sinema sahnesi (insan/canli figursuz)",
+        "Sinema Motoru Yukseltmesi #11a (backgroundEngines.ts): Legacy sirat_lightpath (26 satirlik duz yamuk) 6-katmanli dolly-forward kemerli nur taklari, sutun fenerleri ve ufuk safak huzmeli Sirat-i Mustakim kisa film sahnesine yukseltildi",
+        "Sinema Motoru Yukseltmesi #11b (backgroundEngines.ts): Tum 37 eksik BgArchetype birlesim tipi tamamlandi — tum TypeScript projesi artik 0 hata ile derleniyor (npx tsc --noEmit exit 0)",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_71 (148 passed)"
+      ],
+      "workspace_bytes": 1461022648,
+      "byte_delta": 22256,
+      "tests": "passed (148 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 72,
+      "verse_key": "2:65",
+      "surah_name": "Bakara",
+      "ayah_no": 65,
+      "tafsir_insight": "Elmalili Hak Dini 2:65 + Kuran Yolu: Deniz kiyisindaki kasabada Cumartesi (Sebt) gunu yasagina saygisizlik gosterip ilahi hududu cigneyenlerin (haddi asma / i'tida) ibretli akibeti; Hanefi fikhina tam uyumlu olarak canli/hayvan/insan figursuz yalnizca kiyi, deniz ve kirilan altin hudut sembolizmi.",
+      "deliverables": [
+        "bg_elmalili_002_065_sebt_boundary_shore + sebt_boundary_shore 6-katmanli 3-perdeli kiyi kasabasi, kabaran deniz ve kirilan Hududullah siniri 2D Canvas sinema sahnesi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #12 (backgroundEngines.ts): Legacy jannah_rivers_garden (15 satirlik 3 cizgi) 6-katmanli paralaks, uzak zumrut tepeler, inci-altin kasir kubbeleri (kusur), 3 berrak cennet irmagi, hacimsel seher huzmeleri ve suzulen bahce yaprakli kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_72 (149 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461045157,
+      "byte_delta": 22509,
+      "tests": "passed (149 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 73,
+      "verse_key": "2:66",
+      "surah_name": "Bakara",
+      "ayah_no": 66,
+      "tafsir_insight": "Elmalili Hak Dini 2:66 + Kuran Yolu: Bu hadiseyi hem cagdaslarina hem de gelecek nesillere tesirli ibret (ibret-i muessire / nekal), muttakilere de unutulmayacak bir ogut (mev'iza) kilmak; insanin serefinin kor taklit degil akil, mantik, idrak, marifet ve ahde vefa oldugu dersi.",
+      "deliverables": [
+        "bg_elmalili_002_066_ibret_meviza_chronicle + ibret_meviza_chronicle 6-katmanli 3-perdeli caglar koridoru, tas ibret sutunlari ve idrak kandili 2D Canvas sinema sahnesi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #13 (backgroundEngines.ts): Legacy sevr_cave_sekine (Tevbe 9:40 Sevr Magarasi, 25 satirlik basit daire) 6-katmanli paralaks, ay isikli Hicaz colu, dolly-in dogal kaya kemeri, ciy damlali ince isik agi ve sicak Sekine huzur havuzlu kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_73 (150 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461056259,
+      "byte_delta": 11102,
+      "tests": "passed (150 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 74,
+      "verse_key": "2:67",
+      "surah_name": "Bakara",
+      "ayah_no": 67,
+      "tafsir_insight": "Elmalili Hak Dini 2:67 + Kuran Yolu: Bakara suresine adini veren ayet — batil zihniyet ve tereddudu islah eden ilahi emrin ciddiyeti, hikmeti ve Hz. Musa'nin 'cahillerden olmaktan Allah'a siginirim (euzu billahi en ekune minel-cahilin)' vakari.",
+      "deliverables": [
+        "bg_elmalili_002_067_emr_hikmet_ciddiyet + emr_hikmet_ciddiyet 6-katmanli 3-perdeli ilahi emir nur sutunu, dagilan batil sisi ve sekizgen ilim-siginma avlusu sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #14 (backgroundEngines.ts): Legacy storm_lightning_rain (Bakara 2:19-20, Bedir yagmuru & Yunus firtinasi — 3 sahneyi besleyen 30 satirlik basit cizim) 6-katmanli paralaks, alttan aydinlanan firtina bulutlari, dallanan gercekci simsek, islak zemin yansimasi ve damla halkali 3 derinlikli saganak yagmur sinemasina yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_74 (151 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461077216,
+      "byte_delta": 20957,
+      "tests": "passed (151 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 75,
+      "verse_key": "2:68",
+      "surah_name": "Bakara",
+      "ayah_no": 68,
+      "tafsir_insight": "Elmalili Hak Dini 2:68 + Kuran Yolu: Ilahi emri zorlastirmadan itaat etmek yerine soru ve tereddutle isi buyutmenin dersi; ifrat (pek yasli) ve tefrit (pek taze) arasinda tam vasat ve itidal dengesi ('avanun beyne zalik') ve 'emrolundugunuzu hemen yapiniz (fef'alu ma tu'merun)' hikmeti.",
+      "deliverables": [
+        "bg_elmalili_002_068_itidal_beyne_zalik_balance + itidal_beyne_zalik_balance 6-katmanli 3-perdeli usturlab itidal ekseni ve tereddutsuz itaat yolu 2D Canvas sinema sahnesi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #15 (backgroundEngines.ts): Legacy parted_sea_corridor (Bakara 2:50 Kizildeniz'in yarilmasi, 18 satirlik basit cizgiler) 6-katmanli paralaks, dev yarim saydam turkuaz su duvarlari, kopuk taclari, kuru isikli deniz tabani ve Sina safak huzmeli kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_75 (152 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461098896,
+      "byte_delta": 21680,
+      "tests": "passed (152 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 76,
+      "verse_key": "2:69",
+      "surah_name": "Bakara",
+      "ayah_no": 69,
+      "tafsir_insight": "Elmalili Hak Dini 2:69 + Kuran Yolu: Rengi sarinin en halisi ve en parlagi ('fakiun levnuha'), bakanlara surur, nese ve gonul ferahligi veren ('tesurru'n-nazirin') saf ilahi guzellik ve bedii letafet.",
+      "deliverables": [
+        "bg_elmalili_002_069_fakiun_golden_joy_horizon + fakiun_golden_joy_horizon 6-katmanli 3-perdeli halis safran-altin safak, gonul acan berrak dere ve altin basakli sinema sahnesi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #16 (backgroundEngines.ts): Legacy mishkat_crystal_lamp (Nur 24:35 Ayetu'n-Nur, 20 satirlik basit cizim) 6-katmanli yavas push-in, 3 kademeli mukarnasli tas Miskat kemeri, salinan billur Zucace fanus, 8-uclu Kevkebun Durriyy isik kirilmasi ve canli Misbah alevli kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_76 (153 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461121110,
+      "byte_delta": 22214,
+      "tests": "passed (153 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 77,
+      "verse_key": "2:70",
+      "surah_name": "Bakara",
+      "ayah_no": 70,
+      "tafsir_insight": "Elmalili Hak Dini 2:70 + Kuran Yolu: Mutesabih (ustu kapali/karisik) gelen meselenin 'insaallah' diyerek ilahi mesiete baglanmasiyla ('ve inna insaallahu le-muhtedun') belirsizlik sisinden berrak hidayet yoluna acilmasi.",
+      "deliverables": [
+        "bg_elmalili_002_070_inshaallah_clarity_compass + inshaallah_clarity_compass 6-katmanli 3-perdeli tesabuh sisi, Insaallah kutup yildizi ve tek hidayet yolu sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #17 (backgroundEngines.ts): Legacy kursi_encompassing_cosmos (Bakara 2:255 Ayetel Kursi & Yunus Arsh — 13 satirlik duz elips) 6-katmanli kozmik ihtisam, 3 derinlikli yorunge yildizlari, 7 kademeli 3D egimli altin Kursi halkalari, Kayyumiyet nur sutunu ve atmosfer kemerli yeryuzu kavisi sinemasina yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_77 (154 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461132998,
+      "byte_delta": 11888,
+      "tests": "passed (154 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 78,
+      "verse_key": "2:71",
+      "surah_name": "Bakara",
+      "ayah_no": 71,
+      "tafsir_insight": "Elmalili Hak Dini 2:71 + Kuran Yolu: Her ayiptan ve lekeden salim 'muselleme' safligi, Allah'a emanet edilenin ilahi himayede zayi olmadan buyumesi ve sonunda tereddudun 'el-ane ci'te bi'l-hakk' diyerek hakikate teslim olmasi.",
+      "deliverables": [
+        "bg_elmalili_002_071_muselleme_pure_emanet_grove + muselleme_pure_emanet_grove 6-katmanli 3-perdeli ilahi himaye ormani, lekesiz inci nur kuresi ve tas pinar yansimali sinema sahnesi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #18 (textMotionEngines.tsx): Tum 10 ZARIF ekstra metin motoru (petal_drift_words, horizon_rise_blur, glass_prism_refract, halo_orbit_subtitle, mist_unveil_serif vb.) cercevesiz, adaptif puntolu, blur->net yukselisli film altyazisina yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_78 (155 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461149854,
+      "byte_delta": 16856,
+      "tests": "passed (155 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 79,
+      "verse_key": "2:72",
+      "surah_name": "Bakara",
+      "ayah_no": 72,
+      "tafsir_insight": "Elmalili Hak Dini 2:72 + Kuran Yolu: Sucu ortmeye ve birbirinin uzerine atmaya ('tedara'tum') calisan fitneye karsilik 'Allah sakladiginizi aciga cikaracaktir (vallahu muhricun ma kuntum tektumun)' ilahi hakikat ve adalet kanunu.",
+      "deliverables": [
+        "bg_elmalili_002_072_muhric_hidden_truth_unveiled + muhric_hidden_truth_unveiled 6-katmanli 3-perdeli acilan kitman tas perdeleri ve aciga cikan hakikat nuru sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #19 (textMotionEngines.tsx): Tum 5 SIIRSEL ekstra metin motoru (staircase_verse_cascade, pendulum_couplet, centered_halo_stanza, echo_shadow_couplet, rising_breath_lines) sahne merkezini kapatmaktan kurtarilip alt 1/3 cercevesiz, blur->net yukselisli ve adaptif satirli sinema dizesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_79 (156 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461167218,
+      "byte_delta": 17364,
+      "tests": "passed (156 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 80,
+      "verse_key": "2:73",
+      "surah_name": "Bakara",
+      "ayah_no": 73,
+      "tafsir_insight": "Elmalili Hak Dini 2:73 + Kuran Yolu: Bakara kissasinin mucizevi zirvesi — 'Iste Allah oluleri boyle diriltir ve akillariniz kemale ersin diye size ayetlerini gosterir (kezalike yuhyillahu'l-mevta ve yurikum ayatihi leallekum ta'kilun)'; ilk hayati misalsiz yaratan kudretin ikinci hayati (ba'su ba'delmevt) kolaylikla var etmesi.",
+      "deliverables": [
+        "bg_elmalili_002_073_yuhyil_mevta_resurrection_bloom + yuhyil_mevta_resurrection_bloom 6-katmanli 3-perdeli olu topraktan fiskiran ikinci hayat ve bahar dirilisi sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #20 (textMotionEngines.tsx): Tum 5 YAZIM ekstra metin motoru (calligraphy_ink_reveal, carved_stone_chisel, matrix_noor_decode, telegraph_dispatch, scroll_type_ribbon) opak kutu ve terminal basligindan arindirilip alt 1/3 cercevesiz, blur->net yukselisli sinema yazimina yukseltildi (tum 20 ZARIF+SIIRSEL+YAZIM motoru %100 sinema sinifina ulasti)",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_80 (157 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461183971,
+      "byte_delta": 16753,
+      "tests": "passed (157 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 81,
+      "verse_key": "2:74",
+      "surah_name": "Bakara",
+      "ayah_no": 74,
+      "tafsir_insight": "Elmalili Hak Dini 2:74 + Kuran Yolu: Katilasan kalplere ibret — taslarin uc hasyet hali: (1) icinden gurul gurul irmaklar fiskiran, (2) catlayip bagrindan berrak su sizdiran, (3) Allah korkusundan (hasyetullah) yuvarlanip dusen kayalar; Allah yapilanlardan asla gafil degildir.",
+      "deliverables": [
+        "bg_elmalili_002_074_three_humble_stones_hashyet + three_humble_stones_hashyet 6-katmanli 3-perdeli kanyon, selale, catlayan kaya ve yuvarlanan taslar 2D Canvas sinema sahnesi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #21 (backgroundEngines.ts): Legacy dhikr_tranquil_heart (Ra'd 13:28 'Ela bi-zikrillahi tatmeinnu'l-kulub', 12 satirlik 6 daire) 6-katmanli durgun gece golu, ince hilal, 5.5 sn tefekkur nefes ritimli genisleyen zikir halkalari, kiyi sazliklari ve sekinet huzmeli kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_81 (158 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461197512,
+      "byte_delta": 13541,
+      "tests": "passed (158 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 82,
+      "verse_key": "2:75",
+      "surah_name": "Bakara",
+      "ayah_no": 75,
+      "tafsir_insight": "Elmalili Hak Dini 2:75 + Kuran Yolu: Telvin-i hitap uslûbu ile muminlere uyari — Allah'in kelamini isitip iyice anladiktan sonra bile bile ve kasden tahrif edenlerin egri golgelerine karsilik semada bozulmadan mahfuz kalan saf Kelamullah.",
+      "deliverables": [
+        "bg_elmalili_002_075_kelam_tahrif_vs_mahfuz + kelam_tahrif_vs_mahfuz 6-katmanli 3-perdeli kubbe okulusu, bozulmayan ust nur satirlari ve asagidaki kirik tahrif prizmalari sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #22 (backgroundEngines.ts): Legacy two_seas_barrier (Furkan 25:53 & Rahman 55:19-20 Merece'l-Bahreyn, 24 satirlik duz cizgiler) 6-katmanli cift renkli gokyuzu, bogaz falezleri, karsit zumrut ve safir denizler, ortada altin-kopuklu Berzah hatti ('la yebgiyan') kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_82 (159 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461218280,
+      "byte_delta": 20768,
+      "tests": "passed (159 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 83,
+      "verse_key": "2:76",
+      "surah_name": "Bakara",
+      "ayah_no": 76,
+      "tafsir_insight": "Elmalili Hak Dini 2:76 + Kuran Yolu: Muminlerle bulusunca 'iman ettik' deyip tenhada basbasa kalinca 'Allah'in size actigi hakikatleri (ma fetahallahu aleykum) Rabbiniz katinda aleyhinizde delil (huccet) getirsinler diye mi anlatiyorsunuz?' diyen nifakin perdelerini yaran ilahi feth nuru.",
+      "deliverables": [
+        "bg_elmalili_002_076_nifaq_double_courtyard + nifaq_double_courtyard 6-katmanli 3-perdeli iki yuzlu avlu, kapali kafes panjurlar ve ustten tasan ilahi feth nuru sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #23 (backgroundEngines.ts): Legacy good_word_tree (Ibrahim 14:24 Kelime-i Tayyibe / Secere-i Tayyibe, 24 satirlik basit cizim) 6-katmanli paralaks, yeralti parlayan kok agi ('asluha sabitun'), semaya acilan heykelimsi govde ve 3 kademeli dallar, her mevsim parlayan nurlu meyve kureleri ('tu'ti ukuleha kulle hin') ve suzulen yaprakli kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_83 (160 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461239196,
+      "byte_delta": 20916,
+      "tests": "passed (160 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 84,
+      "verse_key": "2:77",
+      "surah_name": "Bakara",
+      "ayah_no": 77,
+      "tafsir_insight": "Elmalili Hak Dini 2:77 + Kuran Yolu: Allah'in gizlediklerini de aciga vurduklarini da eksiksiz bilmesi ('ya'lemu ma yusirrune ve ma yu'linun') ve vahiy yoluyla Peygamberine bildirmesi; El-Alim ilminde sirr ile alenin esit berraklikta olusu.",
+      "deliverables": [
+        "bg_elmalili_002_077_sirr_ve_alen_omniscience + sirr_ve_alen_omniscience 6-katmanli 3-perdeli seffaflasan esik, hem yerustunu hem yeraltini aydinlatan El-Alim ilim usturlabi sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #24 (backgroundEngines.ts): Legacy isra_haram_to_aqsa_night (Isra 17:1 Mescid-i Haram -> Mescid-i Aksa, 17 satirlik basit yay) 6-katmanli paralaks, sol ufukta Kabe-i Muazzama + ikiz minare, sag ufukta Kubbetu's-Sahra, yildizli Hicaz-Sam col gogu ve iki kutsal mescidi birlestiren Isra nur kavis koprusu sinemasina yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_84 (161 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461260600,
+      "byte_delta": 21404,
+      "tests": "passed (161 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 85,
+      "verse_key": "2:78",
+      "surah_name": "Bakara",
+      "ayah_no": 78,
+      "tafsir_insight": "Elmalili Hak Dini 2:78 + Kuran Yolu: Kitabi bilmeyip yalnizca emaniy (delilsiz kuruntu, bos temenni, batil hayal) ve kuru zan icinde yasayanlarin serabina karsilik ilim, kitap ve yakin hakikatinin sarsilmaz sabitligi.",
+      "deliverables": [
+        "bg_elmalili_002_078_emaniy_mirage_vs_kitab + emaniy_mirage_vs_kitab 6-katmanli 3-perdeli eriyen col serabi (emaniy) ve sabit yakin kutup yildizi sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #25 (backgroundEngines.ts): Legacy arafat_completion_dawn (Maide 5:3 Cebel-i Rahme & Arafat Safagi, 15 satirlik duz tepe) 6-katmanli paralaks, 7 hacimsel rahmet huzmesi, uzak Mescid-i Nemire minareleri, tas basamakli Cebel-i Rahme, parlayan beyaz Sahid dikilitasi ve seher sisli Arafat ovasi kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_85 (162 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461272726,
+      "byte_delta": 12126,
+      "tests": "passed (162 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 86,
+      "verse_key": "2:79",
+      "surah_name": "Bakara",
+      "ayah_no": 79,
+      "tafsir_insight": "Elmalili Hak Dini 2:79 + Kuran Yolu: Gecici oldugundan dolayi az bir bedel ('semenen kalilen') ugruna kendi elleriyle yazdiklarini 'bu Allah katindandir' diyerek tahrif edenlere uclu 'veyl' ihtari ve semada dokunulmaz kalan hakiki vahiy.",
+      "deliverables": [
+        "bg_elmalili_002_079_veyl_forged_scroll_warning + veyl_forged_scroll_warning 6-katmanli 3-perdeli uclu veyl ihtar dalgalari, kule donusen sahte yazim ve ustte dokunulmaz vahiy nuru sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #26 (backgroundEngines.ts): Legacy sinai_tecelli_light (A'raf 7:143 Tur-i Sina Tecelli Nuru, 22 satirlik basit ucgen) 6-katmanli paralaks, 5 hacimsel tecelli huzmesi, 5 esmerkezli isik dalgasi, parcalanip tozlasan Tur-i Sina zirvesi ('cealehu dekken') ve yukselen altin toz bulutlu kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_86 (163 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461293122,
+      "byte_delta": 20396,
+      "tests": "passed (163 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 87,
+      "verse_key": "2:80",
+      "surah_name": "Bakara",
+      "ayah_no": 80,
+      "tafsir_insight": "Elmalili Hak Dini 2:80 + Kuran Yolu: 'Sayili birkac gun disinda bize ates dokunmayacak (eyyamen ma'dude)' seklindeki delilsiz avuntularin bozulmasi ve 'Allah'tan bir ahit mi aldiniz? Allah ahdinden asla donmez (fe-len yuhlifallahu ahdeh)' ilahi sorusunun heybeti.",
+      "deliverables": [
+        "bg_elmalili_002_080_eyyamen_madude_false_illusion + eyyamen_madude_false_illusion 6-katmanli 3-perdeli catlayan kum saati avuntusu ve ustte bozulmaz Ahdullah muhru sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #27 (backgroundEngines.ts): Legacy kaaba_foundations_rise (Bakara 2:127 Beytullah'in yukselen temelleri, 15 satirlik duz kutular) 6-katmanli paralaks, kadim Mekke vadisi daglari, kurs kurs yukselen 3D perspektif iki yuzlu tas siralari, Rukn-i Haceru'l-Esved kivilcimi ve 'Rabbena tekabbel minna' kabul huzmeli kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_87 (164 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461314218,
+      "byte_delta": 21096,
+      "tests": "passed (164 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 88,
+      "verse_key": "2:81",
+      "surah_name": "Bakara",
+      "ayah_no": 81,
+      "tafsir_insight": "Elmalili Hak Dini 2:81 + Kuran Yolu: Gunahin insani cepecevre kusatmasi ('ve ehatat bihi hatietuhu') ve kotulugu aliskanlik/helal haline getirmenin ebedi husran tehlikesi; Hanefi-Maturidi inceligiyle kalbinde zerre kadar imani kalabilenler ve gunahi gunah bilenler icin ebedi azap (hulud) olmadigi kurtulus umidi.",
+      "deliverables": [
+        "bg_elmalili_002_081_ihata_dark_vortex_vs_spark + ihata_dark_vortex_vs_spark 6-katmanli 3-perdeli ic ice sikisan kusatma halkalari ve merkezde sonmeyen Zerre-i Iman kivilcimi sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #28 (backgroundEngines.ts): Legacy seven_heavens_layers (Bakara 2:29 & Mulk 67:3 Seb'a Semavat Tibaka, 12 satirlik basit yaylar) 6-katmanli kozmik yukselis, 7 ayri renk atmosfer kusakli gok kubbe katmani, yorungeli yildiz dugumleri, Arsh-i A'la zirve nuru ve yeryuzu ufkulu kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_88 (165 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461332579,
+      "byte_delta": 18361,
+      "tests": "passed (165 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 89,
+      "verse_key": "2:82",
+      "surah_name": "Bakara",
+      "ayah_no": 82,
+      "tafsir_insight": "Elmalili Hak Dini 2:82 + Kuran Yolu: Iman edip salih amel isleyenlerin cennet ashabi ve orada ebedi kalici olusu ('ashabu'l-cenneti hum fiha halidun'); ahiretin ikinci bir olus oldugu ve o ebedi cennetin tohumunun bu dunya hayatindan gittigi hikmeti.",
+      "deliverables": [
+        "bg_elmalili_002_082_salih_seed_eternal_jannah + salih_seed_eternal_jannah 6-katmanli 3-perdeli dunya topragi tohumu, yukselen ikinci olus kemerleri, kusur kubbeleri ve cennet akarsuyu sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #29 (backgroundEngines.ts): Legacy night_into_day_cycle (Al-i Imran 3:27 Gece-Gunduz gecisi, 17 satirlik duz daire) 6-katmanli yildizli safir gece -> altin fecir gogu, kainat yorunge carki, batan gumus hilal, yukselen gunes huzmesi ve cift yakamozlu ayna deniz kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_89 (166 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461344308,
+      "byte_delta": 11729,
+      "tests": "passed (166 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 90,
+      "verse_key": "2:83",
+      "surah_name": "Bakara",
+      "ayah_no": 83,
+      "tafsir_insight": "Elmalili Hak Dini 2:83 (8 esasli misak maddesi) + Kuran Yolu: Yalniz Allah'a kulluk, ana-babaya ihsan, akrabaya-yetimlere-yoksullara iyilik, insanlara guzel soz soyleme ('ve kulu li'n-nasi husna'), namazi ikame ve zekati verme ahdi; pek az mustesna disinda yuz cevirenlerin ibreti.",
+      "deliverables": [
+        "bg_elmalili_002_083_eight_covenant_pillars_ihsan + eight_covenant_pillars_ihsan 6-katmanli 3-perdeli 8 simetrik ihsan sutunu, sirayla yanan kandiller, kemer seritleri ve sadirvan havuzu sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #30 (backgroundEngines.ts): Legacy five_prayer_horizons (Nisa 4:103 Bes Namaz Vakti, 9 satirlik 5 duz serit) 6-katmanli zaman akisli Fecir->Ogle->Ikindi->Aksam->Yatsi gokyuzu senfonisi, 5 durakli gok yayi, aksam/yatsida yanan mescid kandilleri ve mermer avlu yansimali kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_90 (167 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461365644,
+      "byte_delta": 21336,
+      "tests": "passed (167 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 91,
+      "verse_key": "2:84",
+      "surah_name": "Bakara",
+      "ayah_no": 84,
+      "tafsir_insight": "Elmalili Hak Dini 2:84 (9. & 10. misak ilkesi) + Kuran Yolu: Birbirinin kanini dokmeme ('la tesfikune dimaekum') ve birbirini yurdundan/vatanindan surup cikarmama ('ve la tuhricune enfusekum min diyarikum') uzere alinan can-yurt emniyeti ahdi, ikrar ve sahitlik ('summe akrartum ve entum teshedun').",
+      "deliverables": [
+        "bg_elmalili_002_084_homeland_sanctuary_covenant + homeland_sanctuary_covenant 6-katmanli 3-perdeli sicak ocak isikli huzurlu tas yurt evleri, ikili can-yurt emniyeti kalkani ve sahit yildizlar sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #31 (backgroundEngines.ts): Legacy seven_ears_grain_gold (Bakara 2:261 Yedi Basak / 700 Kat Infak Bereketi, 23 satirlik basit cizim) 6-katmanli paralaks, altin hasat gunesi, 5 bereket huzmesi, dalgalanan ekin denizi, tek kokten acilan 7 buyuk altin basak ('seb'a senabil') ve polen zerreli kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_91 (168 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461385578,
+      "byte_delta": 19934,
+      "tests": "passed (168 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 92,
+      "verse_key": "2:85",
+      "surah_name": "Bakara",
+      "ayah_no": 85,
+      "tafsir_insight": "Elmalili Hak Dini 2:85 + Kuran Yolu: 'Kitabin bir kismina iman edip diger kismini inkar mi edersiniz (e-fe-tu'minune bi-ba'di'l-kitabi ve tekfurune bi-ba'd)?' uyarisi; secici itaatin dunya perisanligi (hizy) ve ahiret azabina yol actigi, ilahi vahyin bolunmez bir butun oldugu hakikati.",
+      "deliverables": [
+        "bg_elmalili_002_085_whole_kitab_no_fragment + whole_kitab_no_fragment 6-katmanli 3-perdeli ikiye bolunen secici iman aynasi ve kamil butunluge kaynayan sekizgen nur sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #32 (backgroundEngines.ts): Legacy sailing_ships_cosmos (Bakara 2:164 & Yunus 10:22 Denizde Suzulen Gemiler, 32 satirlik basit ucgen) 6-katmanli yildizli okyanus gogu, ruzgar seritleri ('tasrifi'r-riyah'), 7 perspektif dalga, ruzgarla sisen ikili Latin yelkenli 2 kadim kadirga, bas fenerleri ve suda altin izli kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_92 (169 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461406396,
+      "byte_delta": 20818,
+      "tests": "passed (169 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 93,
+      "verse_key": "2:86",
+      "surah_name": "Bakara",
+      "ayah_no": 86,
+      "tafsir_insight": "Elmalili Hak Dini 2:86 + Kuran Yolu: Ahireti verip en yakin ve gecici dunya hayatini ('hayatu'd-dunya') satin alanlarin ziyani; ebediyyen satilmis saadetin mahrumiyeti, azabin hafifletilmemesi ve baki ahiret ufkunun sonsuz kiymeti.",
+      "deliverables": [
+        "bg_elmalili_002_086_dunya_vs_ahiret_barter + dunya_vs_ahiret_barter 6-katmanli 3-perdeli dokulen gecici yaldiz duvar ve yukselerek acilan sonsuz ahiret okyanusu sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #33 (backgroundEngines.ts): Legacy amenerrasulu_night_shield (Bakara 2:285-286 Amenerrasulu, 18 satirlik 4 sekizgen) 6-katmanli yildizli gece semasi, 4 kademeli Selcuklu 8-koseli koruyucu yildiz kubbesi, hifz yayi, uyuyan siradaglar ve mermer avlu yansimali kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_93 (170 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461414833,
+      "byte_delta": 8437,
+      "tests": "passed (170 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 94,
+      "verse_key": "2:87",
+      "surah_name": "Bakara",
+      "ayah_no": 87,
+      "tafsir_insight": "Elmalili Hak Dini 2:87 + Kuran Yolu: Hz. Musa'ya kitap verilmesi, ardindan kesintisiz peygamberler silsilesi ('ve kaffeyna min ba'dihi bi'r-rusul'), Hz. Isa'ya gun gibi acik beyyinat (mucizeler) ve Ruhu'l-Kudus destegi; nefsin hoslanmadigi hakikat karsisinda kibirlenmenin ibreti.",
+      "deliverables": [
+        "core/tefsir_fihrist_service.py: OCR bosluklu 'Meâl-i Şer ifi' baslik eslestirmesi + iki gecisli tam ayet numarasi arama + liste maddesi (1-,2-,3-) parazit filtresi ile 6236 ayetlik Elmalili parser iyilestirildi",
+        "bg_elmalili_002_087_prophetic_chain_beyyinat + prophetic_chain_beyyinat 6-katmanli 3-perdeli 7 vahiy feneri silsilesi ve Beyyinat/Ruhu'l-Kudus safagi sinemasi (canli/insan/melek figursuz)",
+        "Sinema Motoru Yukseltmesi #34 (backgroundEngines.ts): Legacy ibrahim_star_moon_sun (En'am 6:76-78 Hz. Ibrahim'in Yildiz-Ay-Gunes tefekkuru, 16 satirlik 3 nokta) 6-katmanli 3-perdeli batan yildiz -> batan dolunay -> batan gunes -> batmayan ebedi Tevhid nur sutunu ('La uhibbu'l-afilin') kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_94 (171 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461435225,
+      "byte_delta": 20392,
+      "tests": "passed (171 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 95,
+      "verse_key": "2:88",
+      "surah_name": "Bakara",
+      "ayah_no": 88,
+      "tafsir_insight": "Elmalili Hak Dini 2:88 + Kuran Yolu: 'Kalplerimiz kiliflidir/kabukludur (kulubuna gulf)' diyerek hidayete kapanan ve kufurleri sebebiyle rahmetten uzaklasanlarin ibreti ile rahmet yagmuruna acik duran azinligin ('fe-kalilen ma yu'minun') bereketi.",
+      "deliverables": [
+        "bg_elmalili_002_088_gulf_hardened_shell_vs_rain + gulf_hardened_shell_vs_rain 6-katmanli 3-perdeli kapali kabuklu tas kubbe vs. rahmet yagmuruna acik berrak canak sinemasi (canli/insan figursuz)",
+        "Sinema Motoru Yukseltmesi #35 (backgroundEngines.ts): Legacy hablullah_light_cord (Al-i Imran 3:103 Hablullah & Vahdet, 15 satirlik 2 cizgi) 6-katmanli 3 orgulu sarmal altin-beyaz nur halati, 12 yonden merkeze kavusan kardeslik isik akintilari ve genisleyen vahdet avlusu kisa film sahnesine yukseltildi",
+        "tests/test_tefsir_fihrist.py::test_elmalili_single_ayah_ordinal_95 (172 passed, tsc 0 errors)"
+      ],
+      "workspace_bytes": 1461455071,
+      "byte_delta": 19846,
+      "tests": "passed (172 passed, tsc 0 errors)"
+    },
+    {
+      "ordinal": 96,
+      "ayah_key": "2:89",
+      "surah": "Bakara",
+      "ayah": 89,
+      "theme": "Beklenen Hakikat Şafağına Kapanan Kepenkler (İstiftâh · Kendi İçinde Kapanan Gözetleme Kulesi)",
+      "deliverables": [
+        "bg_elmalili_002_089_awaited_dawn_rejected_door",
+        "Cinema Engine Upgrade #36: eleven_stars_well_light 6-plane Yûsuf (12:4) well-looking-upward celestial rewrite",
+        "test_elmalili_single_ayah_ordinal_96"
+      ],
+      "workspace_bytes": 1461475626,
+      "bytes_delta": 20555,
+      "timestamp": "2026-11-28T00:31:01.034785+00:00"
+    },
+    {
+      "ordinal": 97,
+      "ayah_key": "2:90",
+      "surah": "Bakara",
+      "ayah": 90,
+      "theme": "Bağy (Haset) Üzerine Çift Gazap Bulutu (Ğadabin Alâ Ğadab) & Engellenemeyen Fadlullah Nuru",
+      "deliverables": [
+        "bg_elmalili_002_090_bagyen_envy_vs_fadlullah",
+        "Cinema Engine Upgrade #37: ocean_of_ink_words 6-plane Kehf (18:109) lapis-gold ink sea & infinite calligraphy light arcs rewrite",
+        "test_elmalili_single_ayah_ordinal_97"
+      ],
+      "workspace_bytes": 1461487414,
+      "bytes_delta": 11788,
+      "timestamp": "2026-11-28T00:35:03.008870+00:00"
+    },
+    {
+      "ordinal": 98,
+      "ayah_key": "2:91",
+      "surah": "Bakara",
+      "ayah": 91,
+      "theme": "Gerçek İmanın Hedefi Haktır — Hak Nerede Bulunsa Yine Haktır & Müsaddık Kur'ân Nuru",
+      "deliverables": [
+        "bg_elmalili_002_091_universal_haqq_musaddik",
+        "Cinema Engine Upgrade #38: big_bang_separation 6-plane Enbiyâ (21:30) Ratk->Fetk singularity, 3D shock shells & oceanic Earth limb rewrite",
+        "test_elmalili_single_ayah_ordinal_98"
+      ],
+      "workspace_bytes": 1461510421,
+      "bytes_delta": 23007,
+      "timestamp": "2026-11-28T00:39:44.321525+00:00"
+    },
+    {
+      "ordinal": 99,
+      "ayah_key": "2:92",
+      "surah": "Bakara",
+      "ayah": 92,
+      "theme": "Hz. Mûsâ'nın Apaçık 9 Beyyinâtı & Vadide Sönen Sahte Parıltı (Put/Figürsüz)",
+      "deliverables": [
+        "bg_elmalili_002_092_musa_beyyinat_vs_false_gold",
+        "Cinema Engine Upgrade #39: falling_leaf_omniscience 6-plane En'âm (6:59) forest sunbeams, veined leaf physics & stream ripples rewrite + Elmalılı short-entry parser fix (>=100 chars)",
+        "test_elmalili_single_ayah_ordinal_99"
+      ],
+      "workspace_bytes": 1461531210,
+      "bytes_delta": 20789,
+      "timestamp": "2026-11-28T00:49:22.796269+00:00"
+    },
+    {
+      "ordinal": 100,
+      "ayah_key": "2:93",
+      "surah": "Bakara",
+      "ayah": 93,
+      "theme": "100. Âyet Kilometre Taşı: Şemsiye Gibi Tepede Yükselen Tûr Heybeti & Samimi İtaat Mîsakı",
+      "deliverables": [
+        "bg_elmalili_002_093_tur_canopy_semina_taahhud",
+        "Cinema Engine Upgrade #40: mercy_winds_clouds 6-plane A'râf (7:57) herald winds, heavy rain clouds, rainfall & revived botanical valley rewrite",
+        "test_elmalili_single_ayah_ordinal_100"
+      ],
+      "workspace_bytes": 1461553258,
+      "bytes_delta": 22048,
+      "timestamp": "2026-11-28T00:54:41.026202+00:00"
+    },
+    {
+      "ordinal": 101,
+      "ayah_key": "2:94",
+      "surah": "Bakara",
+      "ayah": 94,
+      "theme": "Dârü'l-Karâr (Ebedî Âhiret Yurdu) Kapısı & Samimiyet (Sıdk) Eşiği",
+      "deliverables": [
+        "bg_elmalili_002_094_darul_karar_sincerity_gate",
+        "Cinema Engine Upgrade #41: lunar_mansions_orbit 6-plane Yûnus (10:5) 28-mansion astrolabe ring & true 8-phase shaded lunar cycle rewrite",
+        "test_elmalili_single_ayah_ordinal_101"
+      ],
+      "workspace_bytes": 1461564837,
+      "bytes_delta": 11579,
+      "timestamp": "2026-11-28T01:29:45.343476+00:00"
+    },
+    {
+      "ordinal": 102,
+      "ayah_key": "2:95",
+      "surah": "Bakara",
+      "ayah": 95,
+      "theme": "Vicdan Aynası (Bimâ Kaddemet Eydîhim) & Hiçbir Zulmü Gizli Bırakmayan El-Alîm Işığı",
+      "deliverables": [
+        "bg_elmalili_002_095_conscience_mirror_deeds",
+        "Cinema Engine Upgrade #42: seven_seas_reed_pens 6-plane Lokmân (31:27) 7 tiered ink seas, cypress-pen grove & golden calligraphic arcs rewrite",
+        "test_elmalili_single_ayah_ordinal_102"
+      ],
+      "workspace_bytes": 1461585943,
+      "bytes_delta": 21106,
+      "timestamp": "2026-11-28T01:34:43.802379+00:00"
+    },
+    {
+      "ordinal": 103,
+      "ayah_key": "2:96",
+      "surah": "Bakara",
+      "ayah": 96,
+      "theme": "Bin Sene Yaşama Hırsı Değil Bâkî Sâlih Amel Kıymeti & Her Şeyi Kuşatan El-Basîr Nuru",
+      "deliverables": [
+        "bg_elmalili_002_096_thousand_years_vs_amal",
+        "Cinema Engine Upgrade #43: yasin_celestial_orbits 6-plane Yâsîn (36:38-40) day/night balance, 5 tilted felek rings, solar corona & shaded crescent moon rewrite",
+        "test_elmalili_single_ayah_ordinal_103"
+      ],
+      "workspace_bytes": 1461608456,
+      "bytes_delta": 22513,
+      "timestamp": "2026-11-28T01:39:59.711983+00:00"
+    },
+    {
+      "ordinal": 104,
+      "ayah_key": "2:97",
+      "surah": "Bakara",
+      "ayah": 97,
+      "theme": "Bi-İznillâh İnen Kur'ân Vahyi — Müsaddık, Hüden ve Büşrâ (Hidayet & Müjde) Şafağı",
+      "deliverables": [
+        "bg_elmalili_002_097_wahy_descent_huda_bushra",
+        "Cinema Engine Upgrade #44: kun_feyekun_burst 6-plane Yâsîn (36:82) Kün spark, 24-ray anamorphic burst, 12-point sacred geometry & 76 star-birth rewrite",
+        "test_elmalili_single_ayah_ordinal_104"
+      ],
+      "workspace_bytes": 1461628686,
+      "bytes_delta": 20230,
+      "timestamp": "2026-11-28T01:44:37.944946+00:00"
+    },
+    {
+      "ordinal": 105,
+      "ayah_key": "2:98",
+      "surah": "Bakara",
+      "ayah": 98,
+      "theme": "Bölünmez İlahî Nizam — Vahiy Kesinliği & Rahmet Bereketi Tek Kaynaktan Akar",
+      "deliverables": [
+        "bg_elmalili_002_098_indivisible_divine_harmony",
+        "Cinema Engine Upgrade #45: zumer_mercy_horizon 6-plane Zümer (39:53) parting night clouds, 7 volumetric mercy dawn rays & shimmering lake yakamoz rewrite",
+        "test_elmalili_single_ayah_ordinal_105"
+      ],
+      "workspace_bytes": 1461649280,
+      "bytes_delta": 20594,
+      "timestamp": "2026-11-28T01:49:43.527787+00:00"
+    },
+    {
+      "ordinal": 106,
+      "ayah_key": "2:99",
+      "surah": "Bakara",
+      "ayah": 99,
+      "theme": "Âyâtin Beyyinât — Eğrisiz Büğrüsüz, Şeksiz Şüphesiz Apaçık Deliller & Kristal Fenerli Dosdoğru Yol",
+      "deliverables": [
+        "bg_elmalili_002_099_ayatin_beyyinat_crystal_way",
+        "Cinema Engine Upgrade #46: afak_enfus_rings 6-plane Fussilet (41:53) macro outer cosmos, 8 convergence rays & breathing 12-point inner enfus geometry rewrite",
+        "test_elmalili_single_ayah_ordinal_106"
+      ],
+      "workspace_bytes": 1461661776,
+      "bytes_delta": 12496,
+      "timestamp": "2026-11-28T01:54:39.365334+00:00"
+    },
+    {
+      "ordinal": 107,
+      "ayah_key": "2:100",
+      "surah": "Bakara",
+      "ayah": 100,
+      "theme": "Bakara 100. Âyet: Bozulup Atılan Ahitler (Nebezehû) vs. Sarsılmaz Vefâ Köprüsü",
+      "deliverables": [
+        "bg_elmalili_002_100_broken_oath_vs_steadfast_cord",
+        "Cinema Engine Upgrade #47: expanding_cosmos_grid 6-plane Zâriyât (51:47) curved spacetime meridians, 16 receding spiral galaxies & 64-star fly-through rewrite",
+        "test_elmalili_single_ayah_ordinal_107"
+      ],
+      "workspace_bytes": 1461681492,
+      "bytes_delta": 19716,
+      "timestamp": "2026-11-28T01:59:44.400667+00:00"
+    },
+    {
+      "ordinal": 108,
+      "ayah_key": "2:101",
+      "surah": "Bakara",
+      "ayah": 101,
+      "theme": "Allah'ın Kitabını Arkalarına Atıp Terk Etmek (Verâe Zuhûrihim) vs. Yüceltilen Tasdik Rahlesi",
+      "deliverables": [
+        "bg_elmalili_002_101_book_cast_behind_vs_elevated_wahy",
+        "Cinema Engine Upgrade #48: sidretul_munteha_glow 6-plane Necm (53:14-16) luminous Sidre tree, 32 glowing leaf lanterns & 7 hicâb-ı nûr veils rewrite",
+        "test_elmalili_single_ayah_ordinal_108"
+      ],
+      "workspace_bytes": 1461702903,
+      "bytes_delta": 21411,
+      "timestamp": "2026-11-28T02:04:48.104836+00:00"
+    },
+    {
+      "ordinal": 109,
+      "ayah_key": "2:102",
+      "surah": "Bakara",
+      "ayah": 102,
+      "theme": "Bâbil İmtihanı, Dağılan Hurafe Sisi & \"İllâ Bi-İznillâh\" Sarsılmaz Tevhid Koruma Kubbesi",
+      "deliverables": [
+        "bg_elmalili_002_102_babil_fitne_vs_biiznillah_shield",
+        "Cinema Engine Upgrade #49: humbled_mountain_glow 6-plane Haşr (59:21) revelation pillar, glowing golden awe fissures (hâşian mütesaddian) & reverence shock-rings rewrite",
+        "test_elmalili_single_ayah_ordinal_109"
+      ],
+      "workspace_bytes": 1461723043,
+      "bytes_delta": 20140,
+      "timestamp": "2026-11-28T02:09:53.045243+00:00"
+    },
+    {
+      "ordinal": 110,
+      "ayah_key": "2:103",
+      "surah": "Bakara",
+      "ayah": 103,
+      "theme": "Allah'ın Rahmetinin Enginliği: İman & Takvâ ile Açılan Mesûbe (En Hayırlı Sevap) Şafağı",
+      "deliverables": [
+        "bg_elmalili_002_103_iman_takva_mesube_mercy",
+        "Cinema Engine Upgrade #50 (50th Milestone!): mulk_lamp_skies 6-plane Mülk (67:3-5) 7 stratified heavens, 24 diamond lamp-stars & 3 shooting stars rewrite",
+        "test_elmalili_single_ayah_ordinal_110"
+      ],
+      "workspace_bytes": 1461733178,
+      "bytes_delta": 10135,
+      "timestamp": "2026-11-28T02:14:46.279419+00:00"
+    },
+    {
+      "ordinal": 111,
+      "ayah_key": "2:104",
+      "surah": "Bakara",
+      "ayah": 104,
+      "theme": "İlk \"Ey İman Edenler!\" Hitabı, İnce Edep Öğretimi (\"Unzurnâ\") & Huzurlu Dinleme (\"Ve'Smeû\") Meclisi",
+      "deliverables": [
+        "bg_elmalili_002_104_edeb_unzurna_listening_hall",
+        "Cinema Engine Upgrade #51: sems_sun_moon_arc 6-plane Şems (91:1-4) dual day/night hemisphere, volumetric solar duhâ rays, sculpted crescent moon & twin lake yakamoz rewrite",
+        "test_elmalili_single_ayah_ordinal_111"
+      ],
+      "workspace_bytes": 1461753544,
+      "bytes_delta": 20366,
+      "timestamp": "2026-11-28T02:19:49.471082+00:00"
+    },
+    {
+      "ordinal": 112,
+      "ayah_key": "2:105",
+      "surah": "Bakara",
+      "ayah": 105,
+      "theme": "Vallâhu Zü'l-Fadli'l-Azîm — Sınırsız İlahî Lütuf & Dilediğine Tahsis Edilen Rahmet Çağlayanı",
+      "deliverables": [
+        "bg_elmalili_002_105_zulfadlil_azim_boundless_grace",
+        "Cinema Engine Upgrade #52: insirah_dual_ease 6-plane İnşirâh (94:5-6) parting canyon walls, twin ease light wings & breathing şerh-i sadr rings rewrite",
+        "test_elmalili_single_ayah_ordinal_112"
+      ],
+      "workspace_bytes": 1461773783,
+      "bytes_delta": 20239,
+      "timestamp": "2026-11-28T02:24:51.418972+00:00"
+    },
+    {
+      "ordinal": 113,
+      "ayah_key": "2:106",
+      "surah": "Bakara",
+      "ayah": 106,
+      "theme": "Güneşin Gölgeyi Neshetmesi — Daha Hayırlı & Daha Nurlu Bir Şafağa Yükselen İlahî Hikmet (Bi-Hayrin Minhâ)",
+      "deliverables": [
+        "bg_elmalili_002_106_sun_abrogates_shadow_better_dawn",
+        "Cinema Engine Upgrade #53: kadir_peace_descent 6-plane Kadir (97:1-5) starry crescent night, 9 peace shafts, mosque silhouette & fecr-i sâdık sunrise rewrite",
+        "test_elmalili_single_ayah_ordinal_113"
+      ],
+      "workspace_bytes": 1461793756,
+      "bytes_delta": 19973,
+      "timestamp": "2026-11-28T02:29:59.490210+00:00"
+    },
+    {
+      "ordinal": 114,
+      "ayah_key": "2:107",
+      "surah": "Bakara",
+      "ayah": 107,
+      "theme": "Göklerin & Yerin Tek Hükümdarı, Yegâne Velî ve Nasîr (\"Mülk O'nun, Kâinat O'nun, Söz O'nundur\")",
+      "deliverables": [
+        "bg_elmalili_002_107_mulkus_semavat_veli_nasir",
+        "Cinema Engine Upgrade #54: ihlas_unity_sphere 6-plane İhlâs (112:1-4) 16 Samediyet convergence filaments, rotating 16-fold tezhip şemse & pure Ehad core rewrite",
+        "test_elmalili_single_ayah_ordinal_114"
+      ],
+      "workspace_bytes": 1461804175,
+      "bytes_delta": 10419,
+      "timestamp": "2026-11-28T02:34:56.915362+00:00"
+    },
+    {
+      "ordinal": 115,
+      "ayah_key": "2:108",
+      "surah": "Bakara",
+      "ayah": 108,
+      "theme": "Sevâe's-Sebîl (Dosdoğru Aydınlık Orta Yol) vs. İnatçı Sorularla Sürüklenilen Şaşkınlık Vadileri",
+      "deliverables": [
+        "bg_elmalili_002_108_sevaes_sebil_vs_bewilderment_valleys",
+        "Cinema Engine Upgrade #55: zulkarneyn_iron_wall 6-plane Kehf (18:96) twin mountain pass, glowing 8-course forged iron blocks, molten copper cascades & mercy dawn rewrite",
+        "test_elmalili_single_ayah_ordinal_115"
+      ],
+      "workspace_bytes": 1461825411,
+      "bytes_delta": 21236,
+      "timestamp": "2026-11-28T02:40:02.304566+00:00"
+    },
+    {
+      "ordinal": 116,
+      "ayah_key": "2:109",
+      "surah": "Bakara",
+      "ayah": 109,
+      "theme": "Fa'fû va'Sfehû — Haset Rüzgârlarına Karşı Sabır, Sükûnet, Affedici Hoşgörü & Ayna Koy",
+      "deliverables": [
+        "bg_elmalili_002_109_fafu_vasfehu_forgiving_calm",
+        "Cinema Engine Upgrade #56 (4 Shared Architectural Scenes): arches_colonnade / striped_arches / stone_bridge / cistern_columns 6-plane 3-tier parallax colonnade, ablaq arches, swaying lanterns & mirror water floor rewrite",
+        "test_elmalili_single_ayah_ordinal_116"
+      ],
+      "workspace_bytes": 1461845678,
+      "bytes_delta": 20267,
+      "timestamp": "2026-11-28T02:45:06.711834+00:00"
+    },
+    {
+      "ordinal": 117,
+      "ayah_key": "2:110",
+      "surah": "Bakara",
+      "ayah": 110,
+      "theme": "Namaz & Zekât İki Temeli, \"İyiliği At Denize Hâlik Bilir\" & Allah Katında Bulunan Bâkî Hayır Hazinesi",
+      "deliverables": [
+        "bg_elmalili_002_110_salat_zekat_good_deeds_stored",
+        "Cinema Engine Upgrade #57 (4 Shared Light-Shaft Scenes): canyon_shaft / cenote_beam / souq_shafts / mashrabiya_rays 6-plane overhead oculus, 7 dual-layer volumetric beams, rim-lit walls, caustic pool & 30 dust motes rewrite",
+        "test_elmalili_single_ayah_ordinal_117"
+      ],
+      "workspace_bytes": 1461865283,
+      "bytes_delta": 19605,
+      "timestamp": "2026-11-28T02:50:00.944757+00:00"
+    },
+    {
+      "ordinal": 118,
+      "ayah_key": "2:111",
+      "surah": "Bakara",
+      "ayah": 111,
+      "theme": "Hâtû Burhâneküm — Delilsiz Kuruntuların (Ümniye) Dağılması & Kesin Burhan Kristal Prizması",
+      "deliverables": [
+        "bg_elmalili_002_111_hatu_burhanekum_crystal_proof",
+        "Cinema Engine Upgrade #58 (3 Shared Mirror-Water Nature Scenes): oasis_mirror / salt_mirror / bio_shore 6-plane starry mirror sky, desert hills, upside-down water starlight & glowing shore ribbons rewrite",
+        "test_elmalili_single_ayah_ordinal_118"
+      ],
+      "workspace_bytes": 1461876299,
+      "bytes_delta": 11016,
+      "timestamp": "2026-11-28T02:54:59.986473+00:00"
+    },
+    {
+      "ordinal": 119,
+      "ayah_key": "2:112",
+      "surah": "Bakara",
+      "ayah": 112,
+      "theme": "İslâm (Silm & Selâmet Teslimiyeti) + İhsan Güzelliği = Korkusuz & Hüzünsüz Ebedî Şafak",
+      "deliverables": [
+        "bg_elmalili_002_112_esleme_vechehu_ihsan_selamet",
+        "Cinema Engine Upgrade #59 (2 Shared Landscape Scenes): meadow_waves / sand_dunes 6-plane golden-hour sunbeams, 6 parallax sunlit ridges, aerial haze & drifting wind sparkles rewrite",
+        "test_elmalili_single_ayah_ordinal_119"
+      ],
+      "workspace_bytes": 1461895344,
+      "bytes_delta": 19045,
+      "timestamp": "2026-11-28T02:59:54.125292+00:00"
+    },
+    {
+      "ordinal": 120,
+      "ayah_key": "2:113",
+      "surah": "Bakara",
+      "ayah": 113,
+      "theme": "120. Âyet & 60. Sinema Yükseltmesi: İhtilâfları Kaldıran Kitap Hakikati & Kıyamet Günü El-Hakem Hükmü",
+      "deliverables": [
+        "bg_elmalili_002_113_dispute_resolved_yevm_kiyamet",
+        "Cinema Engine Upgrade #60 (60th Milestone!): lighthouse_sea 6-plane rocky headland, sculpted stone lighthouse, dual Fresnel searchlight sweep & 5 parallax midnight waves rewrite",
+        "test_elmalili_single_ayah_ordinal_120"
+      ],
+      "workspace_bytes": 1461916448,
+      "bytes_delta": 21104,
+      "timestamp": "2026-11-28T03:04:58.157292+00:00"
+    },
+    {
+      "ordinal": 121,
+      "ayah_key": "2:114",
+      "surah": "Bakara",
+      "ayah": 114,
+      "theme": "Mesâcidullâh — Allah'ın Mescidlerinin Dokunulmaz Hürmeti & Zulmün Asla Söndüremeyeceği Zikir Nuru",
+      "deliverables": [
+        "bg_elmalili_002_114_mesacidullah_dhikr_sanctuary",
+        "Cinema Engine Upgrade #61 (2 Shared Lantern Scenes): harbor_lanterns / lamp_gallery 6-plane starlit harbor, 3-depth sculpted hexagonal brass lanterns, downward cones & shimmering reflections rewrite",
+        "test_elmalili_single_ayah_ordinal_121"
+      ],
+      "workspace_bytes": 1461938044,
+      "bytes_delta": 21596,
+      "timestamp": "2026-11-28T03:10:01.679176+00:00"
+    },
+    {
+      "ordinal": 122,
+      "ayah_key": "2:115",
+      "surah": "Bakara",
+      "ayah": 115,
+      "theme": "Ve Lillâhi'l-Meşriku ve'l-Mağrib — Doğu da Batı da Allah'ındır, Yeryüzü Mescidi & El-Vâsi' · El-Alîm Ufku",
+      "deliverables": [
+        "bg_elmalili_002_115_east_west_vasi_alim_horizon",
+        "Cinema Engine Upgrade #62 (2 Shared Water/Valley Scenes): abyss_rays / winding_river 6-plane misty canyon pass, 5 volumetric shafts & perspective S-curved luminous river rewrite",
+        "test_elmalili_single_ayah_ordinal_122"
+      ],
+      "workspace_bytes": 1461949016,
+      "bytes_delta": 10972,
+      "timestamp": "2026-11-28T03:15:12.730134+00:00"
+    },
+    {
+      "ordinal": 123,
+      "ayah_key": "2:116",
+      "surah": "Bakara",
+      "ayah": 116,
+      "theme": "Sübhânehû — Bütün Gökler & Yer O'nundur, Her Şey O'na Boyun Eğmiştir (Küllün Lehû Kânitûn)",
+      "deliverables": [
+        "bg_elmalili_002_116_subhanehu_kullun_lehu_kanitun",
+        "Cinema Engine Upgrade #63 (4 Shared Sacred Geometry Scenes): zellij_shadow / girih_lattice / kufic_relief / honeycomb_hex 6-plane raking spotlight, cast-shadow 8-point Rub-el-Hizb lattice & 12-point gilded rosette rewrite",
+        "test_elmalili_single_ayah_ordinal_123 (200-test milestone!)"
+      ],
+      "workspace_bytes": 1461969048,
+      "bytes_delta": 20032,
+      "timestamp": "2026-11-28T03:20:17.725000+00:00"
+    },
+    {
+      "ordinal": 124,
+      "ayah_key": "2:117",
+      "surah": "Bakara",
+      "ayah": 117,
+      "theme": "Bedîu's-Semâvâti ve'l-Ard — Örneksiz & Benzersiz Yaratılış, İlliyetin Başlangıcı & \"Kün Fe-Yekûn\"",
+      "deliverables": [
+        "bg_elmalili_002_117_bedius_semavat_kun_feyekun",
+        "Cinema Engine Upgrade #64 (2 Shared Sanctuary Scenes): tower_window / mihrab_candles 6-plane starlit crescent arch, slanted moonlight, twin Ottoman brass candlesticks & flickering candle flames rewrite",
+        "test_elmalili_single_ayah_ordinal_124"
+      ],
+      "workspace_bytes": 1461990957,
+      "bytes_delta": 21909,
+      "timestamp": "2026-11-28T03:25:09.103263+00:00"
+    },
+    {
+      "ordinal": 125,
+      "ayah_key": "2:118",
+      "surah": "Bakara",
+      "ayah": 118,
+      "theme": "Yakîn Ehli İçin Apaçık Kılınan Âyetler (Kad Beyyenne'l-Âyâti li-Kavmin Yûkınûn) & İlm-i Yakîn Rasathanesi",
+      "deliverables": [
+        "bg_elmalili_002_118_yakin_signs_constellation_clarity",
+        "Cinema Engine Upgrade #65 (3 Shared Library/Manuscript Scenes): scriptorium_desk / amber_shelves / parchment_border 6-plane candlelit scriptorium, 4-tier manuscript shelves, gilded tezhip border & brass inkwell rewrite",
+        "test_elmalili_single_ayah_ordinal_125"
+      ],
+      "workspace_bytes": 1462011441,
+      "bytes_delta": 20484,
+      "timestamp": "2026-11-28T03:30:11.871200+00:00"
+    },
+    {
+      "ordinal": 126,
+      "ayah_key": "2:119",
+      "surah": "Bakara",
+      "ayah": 119,
+      "theme": "Bi'l-Hakk Beşîran ve Nezîrâ — Müjde Şafağı & İhtâr Ufku Ortasında Hakikat Tebliğ Feneri",
+      "deliverables": [
+        "bg_elmalili_002_119_besir_nezir_dual_beacon",
+        "Cinema Engine Upgrade #66 (4 Shared Ebru/Texture Scenes): ink_water / jade_veins / incense_veil / damask_velvet 6-plane Turkish Ebru silk bands, gilded mineral veins, marbling swirls & satin shafts rewrite",
+        "test_elmalili_single_ayah_ordinal_126"
+      ],
+      "workspace_bytes": 1462020266,
+      "bytes_delta": 8825,
+      "timestamp": "2026-11-28T03:35:01.448547+00:00"
+    },
+    {
+      "ordinal": 146,
+      "verseKey": "2:139",
+      "surahNo": 2,
+      "ayahNo": 139,
+      "sceneId": "bg_elmalili_002_139_ve_nahnu_lehu_muhlisun_ihlas_hall",
+      "upgrade": "Upgrade #86 (MILESTONE: 100% of ALL 254 backgroundEngines.ts cases now cinema-grade — 0 short stubs <=42 lines remaining! Rewrote final 3 legacy stubs subhaneke_alim_hakim 2:32, necat_broken_yoke_dawn 2:49, afiv_erasing_dawn_shukr 2:52 to full 6-plane 3-act cinema; 100% of particleEngines.ts 28/28 modes also cinema-grade)",
+      "testsPassed": 223,
+      "tscExit": 0,
+      "workspaceBytes": 1462516470,
+      "bytesDelta": 31338,
+      "timestamp": "2026-11-28T08:17:24+03:00"
+    },
+    {
+      "ordinal": 147,
+      "verseKey": "2:140",
+      "surahNo": 2,
+      "ayahNo": 140,
+      "sceneId": "bg_elmalili_002_140_ketm_sehadet_allahu_alem_truth",
+      "upgrade": "Upgrade #87 (visualMotionEngines.ts Hanefi Compliance + Cinema Overhaul #1: eliminated all legacy flapping wing/bird draws in anim_butterfly_metamorphosis, anim_phoenix_ember_rise & anim_migrating_v_flock -> pure abstract luminous silk ribbons & V-formation guiding star-comets; upgraded anim_scales_feather_vs_gold, anim_lighthouse_rotating_beam, anim_qibla_mihrab_projection/anim_dome_blueprint_draft, anim_crown_of_wisdom_rays to multi-layer volumetric additive cinema)",
+      "testsPassed": 224,
+      "tscExit": 0,
+      "workspaceBytes": 1462531613,
+      "bytesDelta": 15143,
+      "timestamp": "2026-11-28T08:20:35+03:00"
+    },
+    {
+      "ordinal": 148,
+      "verseKey": "2:141",
+      "surahNo": 2,
+      "ayahNo": 141,
+      "sceneId": "bg_elmalili_002_141_juz1_finale_new_era_harvest",
+      "upgrade": "Upgrade #88 (JUZ 1 COMPLETE - 148/148 Ayahs! + visualMotionEngines.ts Section 10 100% Cinema Overhaul: upgraded remaining 11 nature/architecture focal engines - ocean/river swells, whirlpool vortex, rain/waterfall mist, branched lightning, snow crystal dendrite, wheat/olive stalks, mountain mist ridges, minaret light, roots mycelium network - to volumetric multi-layer additive cinema)",
+      "testsPassed": 225,
+      "tscExit": 0,
+      "workspaceBytes": 1462556414,
+      "bytesDelta": 24801,
+      "timestamp": "2026-11-28T08:25:10+03:00"
+    },
+    {
+      "ordinal": 149,
+      "verseKey": "2:142",
+      "surahNo": 2,
+      "ayahNo": 142,
+      "sceneId": "bg_elmalili_002_142_qibla_east_west_sirat_mustakim",
+      "upgrade": "Upgrade #89 (JUZ 2 START! + core/tefsir_fihrist_service.py OCR-duplicate Meâl-i Şerifi block selector & spaced-ayah-number `1 42-` parser fix unlocking real 19KB Elmalılı 2:142-145 Kıble Değişimi tafsir + visualMotionEngines.ts Section 4B/9 Cinema Overhaul: upgraded 12 focal engines including veiled_truth_reveal, tear_drop_shimmer, inner_mirror_reflection, soul_ascension_stream, ink_drop_bloom/wax_seal, reed_pen/quill, scroll_unfurl_seal, key_unlock_light_gate, lantern_caravan_row & bridge_arch_build)",
+      "testsPassed": 226,
+      "tscExit": 0,
+      "workspaceBytes": 1462577358,
+      "bytesDelta": 20944,
+      "timestamp": "2026-11-28T08:32:26+03:00"
+    },
+    {
+      "ordinal": 150,
+      "verseKey": "2:143",
+      "surahNo": 2,
+      "ayahNo": 143,
+      "sceneId": "bg_elmalili_002_143_ummeten_vasatan_justice_mercy_center",
+      "upgrade": "Upgrade #90 (DOUBLE MILESTONE: 150 AYAHS + 90 ENGINE UPGRADES! visualMotionEngines.ts Section 1B & 3B/6B 100% Cinema Overhaul: upgraded 16 time/mechanics/heart/acoustic focal engines - escapement gears, pendulum arc, clepsydra water clock, tourbillon/orrery, calendar flutter, candle flame, sand dunes, tree rings, hourglass, dhikr rings, breathing tori, heart aura petals, circular audio radar, freq silk ribbons & ney flute soundwaves - to volumetric additive cinema)",
+      "testsPassed": 227,
+      "tscExit": 0,
+      "workspaceBytes": 1462603831,
+      "bytesDelta": 26473,
+      "timestamp": "2026-11-28T08:35:24+03:00"
+    },
+    {
+      "ordinal": 151,
+      "verseKey": "2:144",
+      "surahNo": 2,
+      "ayahNo": 144,
+      "sceneId": "bg_elmalili_002_144_qiblateyn_shatral_mescidil_haram",
+      "upgrade": "Upgrade #91 (visualMotionEngines.ts Section 9 Optics/Light/Resonance 100% Cinema Overhaul: upgraded all 16 focal engines - caustic_light_web/chladni, double_slit/doppler, laser_crystal_bounce, diffraction/halo_coronas, kaleidoscope_facets, standing_wave/harmonic_chords, hologram_scan_sphere, bioluminescent_spores, fresnel_lens_focus, aurora_ribbon_weave, ember_tornado_rise, plasma_arc_discharge & polarized_light_cross - to volumetric additive cinema)",
+      "testsPassed": 228,
+      "tscExit": 0,
+      "workspaceBytes": 1462627910,
+      "bytesDelta": 24079,
+      "timestamp": "2026-11-28T08:40:18+03:00"
+    },
+    {
+      "ordinal": 152,
+      "verseKey": "2:145",
+      "surahNo": 2,
+      "ayahNo": 145,
+      "sceneId": "bg_elmalili_002_145_ilm_steadfast_vs_ehva_winds",
+      "upgrade": "Upgrade #92 (visualMotionEngines.ts Section 8 Sacred Islamic Geometry & Tezhip 100% Cinema Overhaul: upgraded all 18 focal engines - girih_tenfold_star, octagram_interlock_spin, penrose_tiling_morph, seljuk_eight_star_bloom, shamsa_sunburst_rotate, mandala_petal_breathing, kufic_maze_construct, zellij_mosaic_assemble, flower_of_life_unfold, fibonacci_nautilus_spiral, metatron_cube/icosahedron/tesseract, arabesque_vine/spirograph/lissajous, muqarnas_tiers_project & sacred_vesica_piscis - to gilded volumetric additive cinema)",
+      "testsPassed": 229,
+      "tscExit": 0,
+      "workspaceBytes": 1462649023,
+      "bytesDelta": 21113,
+      "timestamp": "2026-11-28T08:45:05+03:00"
+    },
+    {
+      "ordinal": 153,
+      "verseKey": "2:146",
+      "surahNo": 2,
+      "ayahNo": 146,
+      "sceneId": "bg_elmalili_002_146_recognition_ikrar_unveiled_lamp",
+      "upgrade": "Upgrade #93 (TRIPLE-ENGINE 100% CINEMA MILESTONE! visualMotionEngines.ts Section 7 Cosmology & Astrophysics 18/18 Cinema Overhaul -> ALL 108/108 focal visualMotionEngines + ALL 28/28 particleEngines + ALL backgroundEngines now 100% Hanefi-compliant volumetric cinema!)",
+      "testsPassed": 230,
+      "tscExit": 0,
+      "workspaceBytes": 1462660436,
+      "bytesDelta": 11413,
+      "timestamp": "2026-11-28T08:50:37+03:00"
+    },
+    {
+      "ordinal": 154,
+      "verseKey": "2:147",
+      "surahNo": 2,
+      "ayahNo": 147,
+      "sceneId": "bg_elmalili_002_147_el_hakku_min_rabbike_unity_qibla_soul",
+      "upgrade": "Upgrade #94 (textMotionEngines.tsx Cinema Overhaul: eliminated opaque PowerPoint boxes & center-screen canvas obstructions in Group 4B 7 editorial/documentary engines & Group 6B 3 insight/wisdom engines -> sleek lower-third film-documentary translucent overlays with blur->sharp rack-focus entrance & warm active-word cinema glow)",
+      "testsPassed": 231,
+      "tscExit": 0,
+      "workspaceBytes": 1462680238,
+      "bytesDelta": 19802,
+      "timestamp": "2026-11-28T08:55:08+03:00"
+    },
+    {
+      "ordinal": 155,
+      "verseKey": "2:148",
+      "surahNo": 2,
+      "ayahNo": 148,
+      "sceneId": "bg_elmalili_002_148_festebikul_hayrat_global_saf_rings",
+      "upgrade": "Upgrade #95 (TefekkurVideo.tsx Real Film-Editing & Post-Grading Overhaul: fixed black-dip overlap bug by passing seqDuration to computeSceneTransition for true 14-frame seamless cross-dissolves, added sweeping screen-blend anamorphic color-grade bloom, added sleek 3px cinema film-reel progress hairline at top, and upgraded bottom subtitle bar from opaque box to translucent film scrim)",
+      "testsPassed": 232,
+      "tscExit": 0,
+      "workspaceBytes": 1462699420,
+      "bytesDelta": 19182,
+      "timestamp": "2026-11-28T08:59:54+03:00"
+    },
+    {
+      "ordinal": 156,
+      "verseKey": "2:149",
+      "surahNo": 2,
+      "ayahNo": 149,
+      "sceneId": "bg_elmalili_002_149_sefer_qibla_caravan_compass_horizon",
+      "upgrade": "Upgrade #96 (TefekkurVideo.tsx SceneTextEngineOverlay Overhaul: eliminated ALL 4 remaining legacy center-screen opaque PowerPoint boxes - two_column_compare, 3-step infographic stack, vertical_poem/wave_serif_flow/dual_horizon_split, and lower_third/editorial_keyword/karaoke_underline/calligraphy_ribbon/golden_bracket_frame -> sleek lower-third translucent/frameless cinema typography with blur->sharp rack-focus)",
+      "testsPassed": 233,
+      "tscExit": 0,
+      "workspaceBytes": 1462719738,
+      "bytesDelta": 20318,
+      "timestamp": "2026-11-28T09:05:15+03:00"
+    },
+    {
+      "ordinal": 157,
+      "verseKey": "2:150",
+      "surahNo": 2,
+      "ayahNo": 150,
+      "sceneId": "bg_elmalili_002_150_fela_tahsevhum_itmam_nimet_dome",
+      "upgrade": "Upgrade #97 (TefekkurVideo.tsx 100% Hanefi Compliance + Zero Slide Boxes Milestone: eliminated legacy flapping bird draw in anim_birds_flock -> pure V-formation guiding star-comets; converted final 2 opaque center-screen text groups - typewriter/reed_pen/handwritten/gold_etch/ink_wash & timeline_milestone -> sleek lower-third translucent film overlays! ALL 75/75 text engines now cinema-grade with zero center-screen obstructions!)",
+      "testsPassed": 234,
+      "tscExit": 0,
+      "workspaceBytes": 1462728166,
+      "bytesDelta": 8428,
+      "timestamp": "2026-11-28T09:10:13+03:00"
+    },
+    {
+      "ordinal": 158,
+      "verseKey": "2:151",
+      "surahNo": 2,
+      "ayahNo": 151,
+      "sceneId": "bg_elmalili_002_151_risalet_four_pillars_tilavet_tezkiye_hikmet",
+      "upgrade": "Upgrade #98 (TefekkurVideo.tsx Flagship Sacred Venues 6-Plane Cinema Overhaul: upgraded built-in bg_mosque_skyline/bg_minaret_closeup, bg_arch_colonnade/bg_courtyard_fountain/bg_medina_alley/bg_candle_room, bg_kaaba_courtyard & bg_prophets_green_dome from 11-19 line flat stubs to 3D-shaded, lantern-lit, reflective-marble 6-plane cinema!)",
+      "testsPassed": 235,
+      "tscExit": 0,
+      "workspaceBytes": 1462756197,
+      "bytesDelta": 28031,
+      "timestamp": "2026-11-28T09:18:20+03:00"
+    },
+    {
+      "ordinal": 159,
+      "verseKey": "2:152",
+      "surahNo": 2,
+      "ayahNo": 152,
+      "sceneId": "bg_elmalili_002_152_fezkuruni_mirror_atom_cosmos_shukr",
+      "upgrade": "Upgrade #99 (TefekkurVideo.tsx Built-in Venues Cinema Overhaul #2: upgraded bg_olive_terrace_moon/bg_autumn_forest_path, bg_caravanserai_arch/bg_ottoman_calligraphy_hall/bg_starry_observatory, bg_bamboo_zen_stream & bg_frozen_fiord_aurora/bg_horizon_infinity_mirror from 9-14 line flat stubs to multi-layer volumetric cinema)",
+      "testsPassed": 236,
+      "tscExit": 0,
+      "workspaceBytes": 1462778957,
+      "bytesDelta": 22760,
+      "timestamp": "2026-11-28T09:29:41+03:00"
+    },
+    {
+      "ordinal": 160,
+      "verseKey": "2:153",
+      "surahNo": 2,
+      "ayahNo": 153,
+      "sceneId": "bg_elmalili_002_153_sabr_ve_salah_innallahe_meas_sabirin",
+      "upgrade": "Upgrade #100 (CENTURY MILESTONE! 100 Core Cinema Engine Upgrades + 160 Single Ayahs Completed! Finished remaining built-in TefekkurVideo.tsx backgrounds - bg_library, bg_bridge_river, bg_forest_cypress/bg_wheat_field, bg_canyon_stars/bg_waterfall/bg_cave_light & bg_desert_camp -> 100% of ALL background engines, 100% of ALL 28 particle engines, 100% of ALL 108 visualMotionEngines, and 100% of ALL 75 text engines are now Hanefi-compliant volumetric cinema!)",
+      "testsPassed": 237,
+      "tscExit": 0,
+      "workspaceBytes": 1462802102,
+      "bytesDelta": 23145,
+      "timestamp": "2026-11-28T09:35:06+03:00"
+    },
+    {
+      "ordinal": 161,
+      "verseKey": "2:154",
+      "surahNo": 2,
+      "ayahNo": 154,
+      "sceneId": "bg_elmalili_002_154_bel_ahyaun_berzah_eternal_green_lanterns",
+      "upgrade": "Upgrade #101 (TefekkurVideo.tsx Built-in Focal Animations Cinema Overhaul #1: upgraded 9 legacy wireframe/flat anim_* cases - anim_clock_hands/sundial_shadow, anim_falling_leaves, anim_sand_wind_dissipation, anim_prism_rainbow, anim_light_path, anim_smoke_dissolve, anim_prayer_beads (3D 33-bead amber tesbih), anim_chains_break & anim_footsteps -> volumetric additive cinema)",
+      "testsPassed": 238,
+      "tscExit": 0,
+      "workspaceBytes": 1462813994,
+      "bytesDelta": 11892,
+      "timestamp": "2026-11-28T09:40:26+03:00"
+    },
+    {
+      "ordinal": 162,
+      "verseKey": "2:155",
+      "surahNo": 2,
+      "ayahNo": 155,
+      "sceneId": "bg_elmalili_002_155_five_trials_bessiris_sabirin_dawn",
+      "upgrade": "Upgrade #102 (TefekkurVideo.tsx Built-in Focal Animations 100% Cinema Overhaul #2: upgraded remaining 15 built-in anim_* engines - spectrum_bars, compass, shield_arrows/door_opening, open_book_glow/open_mushaf_rahle, ship_waves, tree_growth, drop_ripples, kaaba_tawaf_orbits, calligraphy_pen_stroke, astrolabe_celestial_rings, lotus_bloom_water, arch_light_corridor, mountain_echo_rings, rain_umbrella_shield & infinity_light_loop -> full volumetric additive cinema!)",
+      "testsPassed": 239,
+      "tscExit": 0,
+      "workspaceBytes": 1462836799,
+      "bytesDelta": 22805,
+      "timestamp": "2026-11-28T09:45:47+03:00"
+    },
+    {
+      "ordinal": 163,
+      "verseKey": "2:156",
+      "surahNo": 2,
+      "ayahNo": 156,
+      "sceneId": "bg_elmalili_002_156_inna_lillahi_five_maqams_rida_return",
+      "upgrade": "Upgrade #103 (MILESTONE — 100% Built-in TefekkurVideo.tsx Focal anim_* Cinema Completion: upgraded final 10 legacy anim_* blocks — hourglass, lantern_swing, candle_flame, scale_balance, heart_ecg/kintsugi, rising_lanterns/fireflies, feather_float_ink, constellation_connect, calligraphy_sweep_bar, ayet_rosette_glow & crescent/eclipse fallback -> full volumetric additive cinema!)",
+      "testsPassed": 240,
+      "tscExit": 0,
+      "workspaceBytes": 1462865518,
+      "bytesDelta": 28719,
+      "timestamp": "2026-11-28T09:52:46+03:00"
+    },
+    {
+      "ordinal": 164,
+      "verseKey": "2:157",
+      "surahNo": 2,
+      "ayahNo": 157,
+      "sceneId": "bg_elmalili_002_157_salavat_rahmet_muhtedun_paradise_gate",
+      "upgrade": "Upgrade #104 (35mm Cinema Transitions & Camera Curves Overhaul in cameraAndTransitions.ts: synced smootherstep 14-frame cross-dissolve fadeOut, organic 35mm lens micro-breathing on base camera modes, eliminated harsh slide/3D-card-flip/squash-blind mechanical artifacts in favor of optical zoom-settle, depth blur & luminous edge-kiss light leaks across all 36 transitions!)",
+      "testsPassed": 241,
+      "tscExit": 0,
+      "workspaceBytes": 1462879657,
+      "bytesDelta": 14139,
+      "timestamp": "2026-11-28T09:55:55+03:00"
+    },
+    {
+      "ordinal": 165,
+      "verseKey": "2:158",
+      "surahNo": 2,
+      "ayahNo": 158,
+      "sceneId": "bg_elmalili_002_158_safa_merve_seair_seven_shavt_corridor",
+      "upgrade": "Upgrade #105 (Film-Director Semantic Scene Composer & Emotional-Beat Transition Choreography in core/scene_composer.py: Turkish stem matching against scene names/descriptions, 6-plane Elmalili cinema preference, 3-act visual category rhythm, tighter random jitter 1.8->0.55, and role/emotion-driven _select_emotional_transition instead of random roulette!)",
+      "testsPassed": 242,
+      "tscExit": 0,
+      "workspaceBytes": 1462908296,
+      "bytesDelta": 28639,
+      "timestamp": "2026-11-28T10:00:28+03:00"
+    },
+    {
+      "ordinal": 166,
+      "verseKey": "2:159",
+      "surahNo": 2,
+      "ayahNo": 159,
+      "sceneId": "bg_elmalili_002_159_beyyinat_unveiled_truth_not_concealed",
+      "upgrade": "Upgrade #106 (3-Act Cinema Color Grading Arc + Role-Driven Camera & Atmosphere Particle Choreography in core/orchestrator.py: replaced random rainbow hue hashing with cohesive 3-act color grading progression, added _select_cinematic_camera preventing random shake on sacred quotes, and _select_cinematic_particles matching particle layer to background world!)",
+      "testsPassed": 243,
+      "tscExit": 0,
+      "workspaceBytes": 1462936225,
+      "bytesDelta": 27929,
+      "timestamp": "2026-11-28T10:05:04+03:00"
+    },
+    {
+      "ordinal": 167,
+      "verseKey": "2:160",
+      "surahNo": 2,
+      "ayahNo": 160,
+      "sceneId": "bg_elmalili_002_160_tevvab_rahim_three_steps_tawbah_islah_bayan",
+      "upgrade": "Upgrade #107 (Rich Tafsir & Siyer Semantic TAG_KEYWORDS Expansion with Turkish consonant-softening stems in core/visual_skills_library.py + 4 Cinema Director Regression Tests in tests/test_cinema_director.py verifying semantic Elmalili selection, emotional transitions, 3-act color grading arc & zero shake on sacred quotes!)",
+      "testsPassed": 248,
+      "tscExit": 0,
+      "workspaceBytes": 1462981327,
+      "bytesDelta": 45102,
+      "timestamp": "2026-11-28T10:10:48+03:00"
+    },
+    {
+      "ordinal": 168,
+      "verseKey": "2:161",
+      "surahNo": 2,
+      "ayahNo": 161,
+      "sceneId": "bg_elmalili_002_161_kufr_insistence_closed_horizon_caution",
+      "upgrade": "Upgrade #108 (Web Studio API Cinema Catalog & Pydantic V2 Hygiene in web/server.py: migrated all req.dict() -> req.model_dump() eliminating Pydantic warnings + added GET /api/tefsir/cinema-catalog live search/filter endpoint across all 168+ Elmalili 6-plane cinema scenes with TestClient test!)",
+      "testsPassed": 250,
+      "tscExit": 0,
+      "workspaceBytes": 1463009715,
+      "bytesDelta": 28388,
+      "timestamp": "2026-11-28T10:14:53+03:00"
+    },
+    {
+      "ordinal": 169,
+      "verseKey": "2:162",
+      "surahNo": 2,
+      "ayahNo": 162,
+      "sceneId": "bg_elmalili_002_162_kalbi_iman_call_to_tawhid_circle",
+      "upgrade": "Upgrade #109 (48-Frame Cinema Telemetry & Overexposure Guard in core/vision_critic.py + Short-Film Director Prompt & Locked 0069/10kalp Memory Defaults in core/director_brain.py + unit test!)",
+      "testsPassed": 252,
+      "tscExit": 0,
+      "workspaceBytes": 1463035973,
+      "bytesDelta": 26258,
+      "timestamp": "2026-11-28T10:20:02+03:00"
+    },
+    {
+      "ordinal": 170,
+      "verseKey": "2:163",
+      "surahNo": 2,
+      "ayahNo": 163,
+      "sceneId": "bg_elmalili_002_163_ilahun_vahid_rahman_rahim_tawhid_sea",
+      "upgrade": "Upgrade #110 (DOUBLE MILESTONE — 170 Ayahs & 110th Engine Upgrade! Fixed orphaned KOZMOS / MEKKE_MEDINE / SIYER_MEKAN categories in core/visual_skills_library.py so 100% of all 170+ Elmalili & Siyer 6-plane scenes now surface in visual_catalog() & Web Studio /api/scene_skills + exposed total_elmalili_scenes in core/scene_skills_library.py + zero-orphan invariant test!)",
+      "testsPassed": 254,
+      "tscExit": 0,
+      "workspaceBytes": 1463052981,
+      "bytesDelta": 17008,
+      "timestamp": "2026-11-28T10:25:08+03:00"
+    },
+    {
+      "ordinal": 171,
+      "verseKey": "2:164",
+      "surahNo": 2,
+      "ayahNo": 164,
+      "sceneId": "bg_elmalili_002_164_eight_cosmic_signs_heavens_ships_rain_winds",
+      "upgrade": "Upgrade #111 (Web Studio Live Searchable Elmalili 6-Plane Cinema Archive UI in web/index.html: added live Hak Dini progress banner via /api/tefsir/status + real-time keyword search input + quick filter buttons for Tümü / Elmalılı Tefsir / Mekke & Medine across all 450+ visual/text engines!)",
+      "testsPassed": 255,
+      "tscExit": 0,
+      "workspaceBytes": 1463077963,
+      "bytesDelta": 24982,
+      "timestamp": "2026-11-28T10:30:30+03:00"
+    },
+    {
+      "ordinal": 172,
+      "verseKey": "2:165",
+      "surahNo": 2,
+      "ayahNo": 165,
+      "sceneId": "bg_elmalili_002_165_eseddu_hubben_lillah_supreme_love_radiance",
+      "upgrade": "Upgrade #112 (Bakara & Siyer Verse Enrichment + Offline Phrase Mapping in core/quran_verse_service.py: added 11 key Bakara verses incl. 2:152..165 to _TEXT_PHRASE_MAP and propagated tefsirSummary/tefsirSource/suggestedBg metadata directly into enrich_scene_quote + verified unit tests!)",
+      "testsPassed": 257,
+      "tscExit": 0,
+      "workspaceBytes": 1463104442,
+      "bytesDelta": 26479,
+      "timestamp": "2026-11-28T13:00:17+03:00"
+    },
+    {
+      "ordinal": 173,
+      "verseKey": "2:166",
+      "surahNo": 2,
+      "ayahNo": 166,
+      "sceneId": "bg_elmalili_002_166_tekattaat_esbab_severed_ties_tawhid_anchor",
+      "upgrade": "Upgrade #113 (True 3-Plane Optical Multiplane Camera Rig in src/templates/TefekkurVideo.tsx: separated camera motion into Far Background 1.0x -> Midground Focal Object 1.22x -> Foreground Particle Atmosphere 1.42x pan + 1.35x zoom parallax across every single scene!)",
+      "testsPassed": 258,
+      "tscExit": 0,
+      "workspaceBytes": 1463124062,
+      "bytesDelta": 19620,
+      "timestamp": "2026-11-28T13:04:44+03:00"
+    },
+    {
+      "ordinal": 174,
+      "verseKey": "2:167",
+      "surahNo": 2,
+      "ayahNo": 167,
+      "sceneId": "bg_elmalili_002_167_kerraten_regret_mirrors_tevhid_call",
+      "upgrade": "Upgrade #114 (Particle Atmosphere Volumetric Glow & Hanefî Metadata Hygiene in src/templates/animations/particleEngines.ts & core/visual_skills_library.py: upgraded remaining 6 flat particle modes — ink_motes, halo_rings_drift, bokeh_spheres, rising_bubbles, feather_down -> silky light-ribbons, wave_spray -> 3-depth volumetric droplets & glow!)",
+      "testsPassed": 259,
+      "tscExit": 0,
+      "workspaceBytes": 1463136218,
+      "bytesDelta": 12156,
+      "timestamp": "2026-11-28T13:09:46+03:00"
+    },
+    {
+      "ordinal": 175,
+      "verseKey": "2:168",
+      "surahNo": 2,
+      "ayahNo": 168,
+      "sceneId": "bg_elmalili_002_168_halal_tayyib_harvest_path_clarity",
+      "upgrade": "Upgrade #115 (175-Ayah & 115th Engine Upgrade Milestone! Fixed stale camera/particle IDs across ALL 5 Narration Styles in core/narration_styles_library.py so style-authentic camera & particle choreography actually activates in orchestrator.py + converted opaque center quote plaques in textMotionEngines.tsx to frosted translucent crystal overlays + regression invariant test!)",
+      "testsPassed": 261,
+      "tscExit": 0,
+      "workspaceBytes": 1463160605,
+      "bytesDelta": 24387,
+      "timestamp": "2026-11-28T13:15:02+03:00"
+    },
+    {
+      "ordinal": 176,
+      "verseKey": "2:169",
+      "surahNo": 2,
+      "ayahNo": 169,
+      "sceneId": "bg_elmalili_002_169_burhan_vs_kuruntu_whisper_mirror",
+      "upgrade": "Upgrade #116 (Sacred Ayah/Hadith Plaque Frosted-Crystal Cinema Overhaul in src/templates/TefekkurVideo.tsx: replaced 0.95 opaque slabs across ayet_window, hadis_window, ayet_nur_mihrab, ayet_gunun_ayeti, ayet_site_temasi, ayet_kisa_lacivert & ayet_ebru_levha with translucent frosted crystal glass so 6-plane backgrounds breathe through + purged mock web UI buttons from ayet_site_temasi!)",
+      "testsPassed": 262,
+      "tscExit": 0,
+      "workspaceBytes": 1463173256,
+      "bytesDelta": 12651,
+      "timestamp": "2026-11-28T13:20:15+03:00"
+    },
+    {
+      "ordinal": 177,
+      "verseKey": "2:170",
+      "surahNo": 2,
+      "ayahNo": 170,
+      "sceneId": "bg_elmalili_002_170_delil_vs_blind_taqlid_ruins",
+      "upgrade": "Upgrade #117 (Acoustic SFX Film Choreography & Smooth Remotion Envelope): added _select_scene_sfx() in core/orchestrator.py mapping dramatic editor roles, Mushaf/calligraphy engines, sacred quotes, and key transitions across 12 distinct public/sfx/*.wav accents with anti-repeat rotation and quiet breathing scenes; upgraded <Audio> in src/templates/TefekkurVideo.tsx to a smooth monotonic fade-in/fade-out frame envelope; added test_acoustic_sfx_choreography_valid_and_role_diverse in tests/test_cinema_director.py.",
+      "testsPassed": 264,
+      "tscExit": 0,
+      "workspaceBytes": 1463204775,
+      "bytesDelta": 31519,
+      "timestamp": "2026-11-28T13:26:13+03:00"
+    },
+    {
+      "ordinal": 178,
+      "verseKey": "2:171",
+      "surahNo": 2,
+      "ayahNo": 171,
+      "sceneId": "bg_elmalili_002_171_hollow_echo_vs_akil_nur_resonance",
+      "upgrade": "Upgrade #118 (Cinematic Ambient Underscore Bed with Real Speech-Ducking + Frameless Film Subtitles): added _select_ambient_music_file() in core/orchestrator.py wiring public/sfx/ambient_*.wav tracks to props; added seamless tiled ambient <Audio> playback with a moving-average speech-ducking volume curve (ducks to ~0.042 during spoken words, swells to ~0.11 in pauses, smooth intro/outro & tile crossfades) in src/templates/TefekkurVideo.tsx; removed UI top progress-bar glow and converted bottom CapCut subtitles from rounded bordered boxes to clean frameless film subtitles; added test_ambient_music_track_selection_valid in tests/test_cinema_director.py.",
+      "testsPassed": 266,
+      "tscExit": 0,
+      "workspaceBytes": 1463237344,
+      "bytesDelta": 32569,
+      "timestamp": "2026-11-28T13:31:22+03:00"
+    },
+    {
+      "ordinal": 179,
+      "verseKey": "2:172",
+      "surahNo": 2,
+      "ayahNo": 172,
+      "sceneId": "bg_elmalili_002_172_tayyibat_shukr_orchard_fountain",
+      "upgrade": "Upgrade #119 (PowerPoint Transition Purge + Optical Cut Refinement + Spoken Key-Light Pulse): constrained _select_emotional_transition() fallback pool in core/scene_composer.py to 28 genuine optical transitions (excluding flip_3d_x/y, horizontal/vertical blinds, elastic_snap_zoom, diamond_iris, kaleido_twist_in, swing_door_left); softened legacy 3D/blinds cases in src/templates/animations/cameraAndTransitions.ts into calm optical focus dissolves; added subtle speaking-cadence anamorphic key-light glow breathing in SceneVisualCanvas2D (src/templates/TefekkurVideo.tsx); added test_director_never_picks_powerpoint_slide_transitions in tests/test_cinema_director.py.",
+      "testsPassed": 268,
+      "tscExit": 0,
+      "workspaceBytes": 1463254178,
+      "bytesDelta": 16834,
+      "timestamp": "2026-11-28T13:35:41+03:00"
+    },
+    {
+      "ordinal": 180,
+      "verseKey": "2:173",
+      "surahNo": 2,
+      "ayahNo": 173,
+      "sceneId": "bg_elmalili_002_173_hudud_mizan_zaruret_gafur_rahim",
+      "upgrade": "Upgrade #120 (Milestone — Cinematic J-Cut Vocal-Breath Pre-Roll Choreography & Line-Index Preservation): added shared compute_jcut_cut_time() helper in core/scene_composer.py and wired it across both segmentation paths in smart_editor_segment_scenes() and build_scene_specs() in core/orchestrator.py so scene cuts lead spoken phrases by up to 160ms during breathing pauses instead of colliding on the first spoken syllable; fixed original line index preservation before mutating word scene indices; added test_jcut_breath_preroll_cuts_before_speech_onset in tests/test_cinema_director.py.",
+      "testsPassed": 270,
+      "tscExit": 0,
+      "workspaceBytes": 1463277492,
+      "bytesDelta": 23314,
+      "timestamp": "2026-11-28T13:40:42+03:00"
+    },
+    {
+      "ordinal": 181,
+      "verseKey": "2:174",
+      "surahNo": 2,
+      "ayahNo": 174,
+      "sceneId": "bg_elmalili_002_174_kitman_hollow_ember_vs_tezkiye_light",
+      "upgrade": "Upgrade #121 (Total Hanefî Skill-Card Purification + Progressive p:0->1 Botanical Sprout Engine): purified the last 3 stale animal-named ANIMATION_SKILLS cards (anim_birds_flock, anim_butterfly_metamorphosis, anim_migrating_v_flock) in core/visual_skills_library.py into 100% Hanefî-compliant starlight/ribbon descriptions backed by test_hanefi_compliance_no_animal_or_human_figure_cards in tests/test_cinema_director.py; upgraded anim_tree_growth & anim_seed_sprout in src/templates/TefekkurVideo.tsx from static sticks to dynamic 3-stage p:0->1 trunk/branch sprouting and additive canopy blossoms.",
+      "testsPassed": 272,
+      "tscExit": 0,
+      "workspaceBytes": 1463302203,
+      "bytesDelta": 24711,
+      "timestamp": "2026-11-28T13:45:28+03:00"
+    },
+    {
+      "ordinal": 182,
+      "verseKey": "2:175",
+      "surahNo": 2,
+      "ayahNo": 175,
+      "sceneId": "bg_elmalili_002_175_hidayet_vs_dalalet_barter_awakening",
+      "upgrade": "Upgrade #122 (Progressive Sanctuary Door Reveal & Concentric Shield Deflection Split in src/templates/TefekkurVideo.tsx): separated previously merged anim_door_opening and anim_shield_arrows branches into distinct p:0->1 cinematic focal animations: anim_door_opening now slides twin mercy doors apart to spill glowing volumetric shafts across the courtyard, while anim_shield_arrows renders a 3-ring additive protective dome deflecting incoming crimson hazard bolts into harmless golden sparks.",
+      "testsPassed": 273,
+      "tscExit": 0,
+      "workspaceBytes": 1463325330,
+      "bytesDelta": 23127,
+      "timestamp": "2026-11-28T13:50:04+03:00"
+    },
+    {
+      "ordinal": 183,
+      "verseKey": "2:176",
+      "surahNo": 2,
+      "ayahNo": 176,
+      "sceneId": "bg_elmalili_002_176_kitab_bil_haqq_unity_over_shiqaq",
+      "upgrade": "Upgrade #123 (Frameless Cinema Typography Conversion for Motor Grubu 2 & 3 in src/templates/TefekkurVideo.tsx): removed rounded dark cards, emoji nibs ('✒'), terminal block cursors ('▌'), and PowerPoint pill badges ('MENZİL 01', 'I. BAKIŞ / II. HAKİKAT', '01/02/03' rows) from typewriter_mono, reed_pen, gold_etch_script, timeline_milestone, two_column_compare, and infographic_steps so all overlay text floats cleanly in the scene atmosphere.",
+      "testsPassed": 274,
+      "tscExit": 0,
+      "workspaceBytes": 1463343217,
+      "bytesDelta": 17887,
+      "timestamp": "2026-11-28T13:55:11+03:00"
+    },
+    {
+      "ordinal": 184,
+      "verseKey": "2:177",
+      "surahNo": 2,
+      "ayahNo": 177,
+      "sceneId": "bg_elmalili_002_177_birr_five_pillars_eastern_western_unity",
+      "upgrade": "Upgrade #124 (Frameless Editorial Overlay & Glow-Underline CapCut Refinement in src/templates/TefekkurVideo.tsx): removed remaining rounded dark box wrappers, star prefixes ('✦'), and yellow plastic highlighter pill backgrounds from Motor Grubu 6 (lower_third, editorial_keyword, karaoke_underline, calligraphy_ribbon, golden_bracket_frame) and capcut_highlighter so every single text group across TefekkurVideo sits seamlessly over the 2D film canvas.",
+      "testsPassed": 275,
+      "tscExit": 0,
+      "workspaceBytes": 1463355410,
+      "bytesDelta": 12193,
+      "timestamp": "2026-11-28T13:59:56+03:00"
+    },
+    {
+      "ordinal": 185,
+      "verseKey": "2:178",
+      "surahNo": 2,
+      "ayahNo": 178,
+      "sceneId": "bg_elmalili_002_178_qisas_human_equality_afw_mercy",
+      "upgrade": "Upgrade #125 (Fallback Nature Skyline Atmospheric Depth + Bakara 2:168-178 Verse Recognition): upgraded built-in fallback landscapes (bg_snow_night, bg_desert_dunes, bg_mountain_mist) in src/templates/TefekkurVideo.tsx with horizon radial aura, 38 twinkling stars, 4-plane ridge/dune depth, and drifting snow depth; enriched _TEXT_PHRASE_MAP in core/quran_verse_service.py with 6 new Bakara phrases (2:168..2:178) including 2:177 Ayetu'l-Birr and 2:178 Qisas/Rahmet.",
+      "testsPassed": 276,
+      "tscExit": 0,
+      "workspaceBytes": 1463379091,
+      "bytesDelta": 23681,
+      "timestamp": "2026-11-28T14:05:16+03:00"
+    },
+    {
+      "ordinal": 186,
+      "verseKey": "2:179",
+      "surahNo": 2,
+      "ayahNo": 179,
+      "sceneId": "bg_elmalili_002_179_fil_qisasi_hayat_sanctuary_pulse",
+      "upgrade": "Upgrade #126 (Film Lighting-Arc & Underlit Exposure Critic in core/vision_critic.py): added underlit frame detection (5 <= mean < 12), dynamic exposure arc calculation (brightness_arc = max - min) penalising flat monotonous brightness (< 3.5 across >= 12 tiles), and required brightness_arc >= 6.0 for the 'SİNEMA USTASI' rating; added test_underlit_and_flat_arc_penalised in tests/test_vision.py.",
+      "testsPassed": 278,
+      "tscExit": 0,
+      "workspaceBytes": 1463401912,
+      "bytesDelta": 22821,
+      "timestamp": "2026-11-28T14:10:13+03:00"
+    },
+    {
+      "ordinal": 187,
+      "verseKey": "2:180",
+      "surahNo": 2,
+      "ayahNo": 180,
+      "sceneId": "bg_elmalili_002_180_vasiyyet_maruf_kinship_seal",
+      "upgrade": "Upgrade #127 (Ocean Horizon Moonlight + Coastal Lighthouse Sweep & Observatory Oculus Armillary in src/templates/TefekkurVideo.tsx): enriched bg_rain_lake, bg_coastal_lighthouse & bg_underwater with additive moonlight/aurora horizon glow, animated lighthouse beam sweep, and additive caustic wave shimmer; upgraded bg_caravanserai_arch, bg_ottoman_calligraphy_hall & bg_starry_observatory with rotating dome oculus armillary ellipses and marble courtyard light reflections.",
+      "testsPassed": 279,
+      "tscExit": 0,
+      "workspaceBytes": 1463412936,
+      "bytesDelta": 11024,
+      "timestamp": "2026-11-28T14:15:10+03:00"
+    },
+    {
+      "ordinal": 188,
+      "verseKey": "2:181",
+      "surahNo": 2,
+      "ayahNo": 181,
+      "sceneId": "bg_elmalili_002_181_unbreakable_emanet_semi_alim_watch",
+      "upgrade": "Upgrade #128 (Atmospheric Storm Horizon & Selâtin Mosque Alem/Crescent Crowns in src/templates/TefekkurVideo.tsx): enriched bg_storm & bg_rain_city with volumetric rolling storm cloud silhouettes, calm distant sky-flash aura, and multi-depth rain streaks; added golden alem spire and crescent crowns atop the Selâtin main dome and twin minarets on bg_mosque_skyline & bg_minaret_closeup.",
+      "testsPassed": 280,
+      "tscExit": 0,
+      "workspaceBytes": 1463434819,
+      "bytesDelta": 21883,
+      "timestamp": "2026-11-28T14:19:54+03:00"
+    },
+    {
+      "ordinal": 189,
+      "verseKey": "2:182",
+      "surahNo": 2,
+      "ayahNo": 182,
+      "sceneId": "bg_elmalili_002_182_islah_tilt_restored_waqf_peace",
+      "upgrade": "Upgrade #129 (Direct 1-to-1 Elmalılı Scene Matching in quran_verse_service.py + Additive Aurora/MilkyWay Depth): wired lookup_verse() in core/quran_verse_service.py to match handcrafted bg_elmalili_{surah:03d}_{ayah:03d}_* background scenes directly into suggestedBg; upgraded bg_aurora and bg_milkyway/bg_nebula in src/templates/TefekkurVideo.tsx with additive volumetric glow and 42 twinkling cosmic stars.",
+      "testsPassed": 281,
+      "tscExit": 0,
+      "workspaceBytes": 1463458555,
+      "bytesDelta": 23736,
+      "timestamp": "2026-11-28T14:25:10+03:00"
+    },
+    {
+      "ordinal": 190,
+      "verseKey": "2:183",
+      "surahNo": 2,
+      "ayahNo": 183,
+      "sceneId": "bg_elmalili_002_183_siyam_fecr_to_iftar_hilal_takva",
+      "upgrade": "Upgrade #130 (Milestone — 1-to-1 Sacred Quote Semantic Scene Lock Across Quote Pipeline): extended detect_quote_and_source() in core/orchestrator.py to parse explicit 'Surah S:A' citations (e.g. 'Bakara 2:183'), enriched core/quran_verse_service.py _TEXT_PHRASE_MAP with 2:179 & 2:183 triggers, and updated compose_scene_plan() in core/scene_composer.py to prioritize the exact suggestedBg from quote enrichment when unused in the film; verified with test_sacred_quote_suggested_bg_locks_exact_elmalili_scene in tests/test_cinema_director.py.",
+      "testsPassed": 283,
+      "tscExit": 0,
+      "workspaceBytes": 1463475856,
+      "bytesDelta": 17301,
+      "timestamp": "2026-11-28T14:30:54+03:00"
+    },
+    {
+      "ordinal": 191,
+      "verseKey": "2:184",
+      "surahNo": 2,
+      "ayahNo": 184,
+      "sceneId": "bg_elmalili_002_184_eyyamen_madudat_ruhsat_bridge_healing",
+      "upgrade": "Upgrade #131 (Fasting/Journey Palette Mood Harmony + Text Skill Catalog Cleanse + 2:184 Phrase Wiring): added turquoise-sapphire & crescent-gold fasting/journey/ruhsat palette mood to _generate_unique_palette() in core/orchestrator.py; cleaned stale UI/emoji descriptions (Dinle/Sûreyi Oku, (▌), (✒)) from core/text_skills_library.py backed by test_text_skills_no_stale_ui_or_emoji_artifacts in tests/test_cinema_director.py; added 2:184 phrases to core/quran_verse_service.py.",
+      "testsPassed": 285,
+      "tscExit": 0,
+      "workspaceBytes": 1463499261,
+      "bytesDelta": 23405,
+      "timestamp": "2026-11-28T14:35:04+03:00"
+    },
+    {
+      "ordinal": 192,
+      "verseKey": "2:185",
+      "surahNo": 2,
+      "ayahNo": 185,
+      "sceneId": "bg_elmalili_002_185_sehru_ramazan_quran_nuzul_furqan",
+      "upgrade": "Upgrade #132 (Early Optical Text-Exit Dissolve Across 75 Text Engines in src/templates/TefekkurVideo.tsx)",
+      "testsPassed": 286,
+      "tscExit": 0,
+      "workspaceBytes": 1463520104,
+      "bytesDelta": 20843,
+      "timestamp": "2026-11-28T14:40:44+03:00"
+    },
+    {
+      "ordinal": 193,
+      "verseKey": "2:186",
+      "surahNo": 2,
+      "ayahNo": 186,
+      "sceneId": "bg_elmalili_002_186_fe_inni_qarib_dua_icabet_whisper_nur",
+      "upgrade": "Upgrade #133 (Frameless Optical-Scrim Sacred Verse Typography in Motor Grubu 1 & 1B + Automatic Meâl-Phrase Quote Detection): removed frosted glass card walls, borderRadius:999 pill badges, Instagram carousel dots, inline progress bars, and CapCut highlighter word pills across Motor Grubu 1 & 1B in src/templates/TefekkurVideo.tsx; extracted _norm_ascii_tr & match_verse_phrase_ref in core/quran_verse_service.py and wired automatic verse detection into detect_quote_and_source() in core/orchestrator.py.",
+      "testsPassed": 288,
+      "tscExit": 0,
+      "workspaceBytes": 1463537136,
+      "bytesDelta": 17032,
+      "timestamp": "2026-11-28T14:47:31+03:00"
+    },
+    {
+      "ordinal": 194,
+      "verseKey": "2:187",
+      "surahNo": 2,
+      "ayahNo": 187,
+      "sceneId": "bg_elmalili_002_187_haytu_abyad_fecri_sadik_hudud_itikaf",
+      "upgrade": "Upgrade #134 (Feathered Anamorphic Letterbox Matte & Pill-Free Opening Film Title Epigraph): replaced hard 1.5px solid rectangle borders in Motor Grubu 5 (cinematic_letterbox) with feathered optical matte vignettes and hairline epigraph rules, and stripped the rounded borderRadius:999 pill container from the opening film title in src/templates/TefekkurVideo.tsx; added 2:187 triggers to core/quran_verse_service.py.",
+      "testsPassed": 290,
+      "tscExit": 0,
+      "workspaceBytes": 1463565067,
+      "bytesDelta": 27931,
+      "timestamp": "2026-11-28T14:50:32+03:00"
+    },
+    {
+      "ordinal": 195,
+      "verseKey": "2:188",
+      "surahNo": 2,
+      "ayahNo": 188,
+      "sceneId": "bg_elmalili_002_188_batil_rusvet_ates_mizan_helal_riza",
+      "upgrade": "Upgrade #135 (Milestone — Palette-Adaptive Katman-D 35mm Lens Finish + Future-Quote Scene Reservation + Director Sermon Guard): made Katman-D voiceBloom and edgeKiss light-leak/anamorphic flare palette-adaptive in src/templates/TefekkurVideo.tsx; added future_reserved suggestedBg protection in compose_scene_plan() (core/scene_composer.py) so earlier scenes never steal an upcoming sacred verse scene; added sermon cliché check and synced frameless verse typography instructions in core/director_brain.py.",
+      "testsPassed": 292,
+      "tscExit": 0,
+      "workspaceBytes": 1463589335,
+      "bytesDelta": 24268,
+      "timestamp": "2026-11-28T14:56:08+03:00"
+    },
+    {
+      "ordinal": 196,
+      "verseKey": "2:189",
+      "surahNo": 2,
+      "ayahNo": 189,
+      "sceneId": "bg_elmalili_002_189_ehille_mevakit_hajj_true_gate",
+      "upgrade": "Upgrade #136 (Mood-Matched Particle Pool Repair in _select_cinematic_particles): eliminated 17 nonexistent particle names (e.g. golden_dust, celestial_sparkles, rain_streaks, starfield_drift) in core/orchestrator.py so every SACRED_QUOTE, SU, KOZMOS, DOGA, and desert/architectural scene selects only authentic PARTICLE_MODES engines from visual_skills_library instead of falling back to random modulo noise.",
+      "testsPassed": 294,
+      "tscExit": 0,
+      "workspaceBytes": 1463612470,
+      "bytesDelta": 23135,
+      "timestamp": "2026-11-28T15:00:37+03:00"
+    },
+    {
+      "ordinal": 197,
+      "verseKey": "2:190",
+      "surahNo": 2,
+      "ayahNo": 190,
+      "sceneId": "bg_elmalili_002_190_mudafaa_kalkani_la_tatedu_hudud",
+      "upgrade": "Upgrade #137 (Authentic Dramatic-Transition SFX Mapping & Turkish Capital İ Fix): replaced 5 nonexistent ghost transition names in _select_scene_sfx() with real emotional optical transitions (flash_gold, flash_white_nur, mihrab_arch_reveal, octagram_iris, shimmer_dissolve, etc.) and expanded category routing for MEKKE_MEDINE/SIYER_MEKAN/KOZMOS_DERIN/ATMOSFER_SOYUT; added shared _tr_upper() in core/orchestrator.py so scene captions and power words preserve Turkish 'İ' instead of ASCII 'I'.",
+      "testsPassed": 296,
+      "tscExit": 0,
+      "workspaceBytes": 1463639579,
+      "bytesDelta": 27109,
+      "timestamp": "2026-11-28T15:05:29+03:00"
+    },
+    {
+      "ordinal": 198,
+      "verseKey": "2:191",
+      "surahNo": 2,
+      "ayahNo": 191,
+      "sceneId": "bg_elmalili_002_191_mescidi_haram_hurmet_fitne_vs_eman",
+      "upgrade": "Upgrade #138 (Purifying All Extra Text Engines in textMotionEngines.tsx): removed frosted glass card walls (backdropFilter), borderRadius:999 pill capsules, ARŞİV NOTU/FASIL/01 slide badges, inline progress ticker bars, and solid CapCut highlighter blocks across groups 1B, 4B, 6B, and 7B in src/templates/animations/textMotionEngines.tsx; enforced Turkish locale uppercasing via toLocaleUpperCase('tr-TR').",
+      "testsPassed": 298,
+      "tscExit": 0,
+      "workspaceBytes": 1463660150,
+      "bytesDelta": 20571,
+      "timestamp": "2026-11-28T15:11:10+03:00"
+    },
+    {
+      "ordinal": 199,
+      "verseKey": "2:192",
+      "surahNo": 2,
+      "ayahNo": 192,
+      "sceneId": "bg_elmalili_002_192_intehev_gafur_rahim_mercy_dawn",
+      "upgrade": "Upgrade #139 (Full 11-Category Cinema & Siyer Background/Particle Routing): expanded pref_bg_cats in compose_scene_plan() (core/scene_composer.py) to prioritize MEKKE_MEDINE, SIYER_MEKAN, and TARIH_MEKANI for holy-place/Siyer narratives and unlock KOZMOS_DERIN, GOKYUZU, IC_MEKAN, ATMOSFER_SOYUT across the 3-act arc; updated _select_cinematic_particles() in core/orchestrator.py to route all 11 categories intentionally.",
+      "testsPassed": 300,
+      "tscExit": 0,
+      "workspaceBytes": 1463686338,
+      "bytesDelta": 26188,
+      "timestamp": "2026-11-28T15:14:49+03:00"
+    },
+    {
+      "ordinal": 200,
+      "verseKey": "2:193",
+      "surahNo": 2,
+      "ayahNo": 193,
+      "sceneId": "bg_elmalili_002_193_fitne_kalkar_tevhid_dini_lillah_sulh",
+      "upgrade": "Upgrade #140 (200th-Ayah Milestone — Circular Film Color-Grade Anchor & Non-Repeating Steadicam Camera Flow): added _blend_hue_deg() circular vector hue blending and _compute_film_anchor_hue() into _generate_unique_palette() (core/orchestrator.py) so every scene maintains unified cinema LUT continuity across the film while preserving scene emotion; upgraded _select_cinematic_camera() to prevent consecutive identical or whiplash opposite camera moves.",
+      "testsPassed": 302,
+      "tscExit": 0,
+      "workspaceBytes": 1463709573,
+      "bytesDelta": 23235,
+      "timestamp": "2026-11-28T15:20:40+03:00"
+    },
+    {
+      "ordinal": 201,
+      "verseKey": "2:194",
+      "surahNo": 2,
+      "ayahNo": 194,
+      "sceneId": "bg_elmalili_002_194_hurumat_kisas_zilkade_kaza_umresi_takva",
+      "upgrade": "Upgrade #141 (Dramatic Variant Intensity/TimeOfDay Alignment + Full J-Cut Segmentation Unification): wired compute_jcut_cut_time() into segment_words_into_scenes() in core/scene_composer.py so all three word segmentation paths share consistent J-Cut breath lead-ins; upgraded _choose() variant selection to align intensity and dawn/night timeOfDay with HOOK_OPENING, SACRED_QUOTE, and FINALE_SEAL dramatic roles.",
+      "testsPassed": 304,
+      "tscExit": 0,
+      "workspaceBytes": 1463738937,
+      "bytesDelta": 29364,
+      "timestamp": "2026-11-28T15:25:25+03:00"
+    },
+    {
+      "ordinal": 202,
+      "verseKey": "2:195",
+      "surahNo": 2,
+      "ayahNo": 195,
+      "sceneId": "bg_elmalili_002_195_infak_ihsan_tehlikeden_kurtulus_sur_nuru",
+      "upgrade": "Upgrade #142 (Volumetric Deep-Sea Anchor & Optical Truth-Lens Cinema Engines): replaced flat stick-line wireframes in anim_anchor_deep_sea and anim_magnifying_truth_glass (src/templates/animations/visualMotionEngines.ts) with 3-act smootherstep descent/scan motion, additive volumetric drawGlowHalo blooms, braided chain rings, clipped luminous star refraction, and curved lens reflections.",
+      "testsPassed": 306,
+      "tscExit": 0,
+      "workspaceBytes": 1463769247,
+      "bytesDelta": 30310,
+      "timestamp": "2026-11-28T15:30:10+03:00"
+    },
+    {
+      "ordinal": 203,
+      "verseKey": "2:196",
+      "surahNo": 2,
+      "ayahNo": 196,
+      "sceneId": "bg_elmalili_002_196_hac_umre_ihram_arafat_tavaf_say_itmam",
+      "upgrade": "Upgrade #143 (Organic 35mm Steadicam Lens Breathing Across Remaining Camera Modes): added breathX/breathY/breathRot lens float to crane_descend, crane_ascend, horizon_glide, focus_pull_zoom, contemplative_still_breathe, macro_creep_in, and majestic_pullback in src/templates/animations/cameraAndTransitions.ts so opening hooks, sacred verse quotes, and finales avoid rigid zero-axis locking.",
+      "testsPassed": 308,
+      "tscExit": 0,
+      "workspaceBytes": 1463792404,
+      "bytesDelta": 23157,
+      "timestamp": "2026-11-28T15:36:05+03:00"
+    },
+    {
+      "ordinal": 204,
+      "verseKey": "2:197",
+      "surahNo": 2,
+      "ayahNo": 197,
+      "sceneId": "bg_elmalili_002_197_hac_bilinen_aylar_takva_azigi_iki_yolculuk",
+      "upgrade": "Upgrade #144 (35mm Optical Scene Transition Purity + Punctuation-Free Verse Phrase Matching & Dramatic Intensity Priority): eliminated all remaining clipPath inset/polygon cuts and diagonal repeating-linear-gradient stripes from wipe/iris/curtain_split/shimmer_dissolve/mihrab_arch_reveal in src/templates/animations/cameraAndTransitions.ts; updated _norm_ascii_tr in core/quran_verse_service.py to strip punctuation cleanly; preserved preferred_intensity=1.25 over lower-intensity combo exhaustion in core/scene_composer.py.",
+      "testsPassed": 310,
+      "tscExit": 0,
+      "workspaceBytes": 1463850909,
+      "bytesDelta": 58505,
+      "timestamp": "2026-11-28T18:05:48+03:00"
+    },
+    {
+      "ordinal": 205,
+      "verseKey": "2:198",
+      "surahNo": 2,
+      "ayahNo": 198,
+      "sceneId": "bg_elmalili_002_198_arafat_mescari_haram_helal_kazanc_zikir",
+      "upgrade": "Upgrade #145 (Multiplane Horizon Atmospheric Haze Bridge & 35mm Optical Perimeter Vignette Breathing in TefekkurVideo.tsx): blended Katman B focal animations into Katman A landscape depth with a parallax haze band + luminous bridge glow, and added a speaking-adaptive optical perimeter lens vignette (vigGrad) before 35mm film grain in Katman D.",
+      "testsPassed": 312,
+      "tscExit": 0,
+      "workspaceBytes": 1463890767,
+      "bytesDelta": 39858,
+      "timestamp": "2026-11-28T18:10:25+03:00"
+    },
+    {
+      "ordinal": 206,
+      "verseKey": "2:199",
+      "surahNo": 2,
+      "ayahNo": 199,
+      "sceneId": "bg_elmalili_002_199_arafat_esitlik_humus_istigfar_gafur",
+      "upgrade": "Upgrade #146 (Photochemical Screen Transition Overlay Blending & Volumetric Stonework/Kiswah Motif Upgrades): added optical screen blend mode on trOut.overlayStyle, layered shaded Silk Kiswah + Hatim arc on anim_kaaba_tawaf_orbits, contoured twin ridge silhouette on anim_mountain_echo_rings in TefekkurVideo.tsx, and stone piers + glowing keystone + rippling water glow on anim_bridge_arch_build in visualMotionEngines.ts.",
+      "testsPassed": 314,
+      "tscExit": 0,
+      "workspaceBytes": 1463915227,
+      "bytesDelta": 24460,
+      "timestamp": "2026-11-28T18:15:05+03:00"
+    },
+    {
+      "ordinal": 207,
+      "verseKey": "2:200",
+      "surahNo": 2,
+      "ayahNo": 200,
+      "sceneId": "bg_elmalili_002_200_mina_zikir_tevhid_dunya_ahiret_ayrimi",
+      "upgrade": "Upgrade #147 (Volumetric Mist Veils, Contoured Ridge Depth & Sacred Minaret Architecture in visualMotionEngines.ts): replaced rectangular veil curtains in anim_whisper_echo_dissolve/anim_veiled_truth_reveal with parting atmospheric clouds, upgraded anim_mountain_mist_drift from zigzags to softly contoured ridges, and rebuilt anim_minaret_rise_light with tapered pedestal stonework, dual sherefe rings, crescent alem, and courtyard ground glow.",
+      "testsPassed": 316,
+      "tscExit": 0,
+      "workspaceBytes": 1463953232,
+      "bytesDelta": 38005,
+      "timestamp": "2026-11-28T18:20:02+03:00"
+    },
+    {
+      "ordinal": 208,
+      "verseKey": "2:201",
+      "surahNo": 2,
+      "ayahNo": 201,
+      "sceneId": "bg_elmalili_002_201_dunya_ahiret_hasene_basiret_kalkan",
+      "upgrade": "Upgrade #148 (Illuminated Scroll Manuscript, Candle Wax Subsurface Glow & Feathered Epigraphy Shimmer): upgraded anim_candle_time_marks with subsurface wax glow and rounded melt rim, upgraded anim_scroll_unfurl_seal to translucent rounded manuscript parchment with arched illumination lines in visualMotionEngines.ts, and feathered gold_shimmer_sweep hairline in textMotionEngines.tsx.",
+      "testsPassed": 318,
+      "tscExit": 0,
+      "workspaceBytes": 1463974702,
+      "bytesDelta": 21470,
+      "timestamp": "2026-11-28T18:25:02+03:00"
+    },
+    {
+      "ordinal": 209,
+      "verseKey": "2:202",
+      "surahNo": 2,
+      "ayahNo": 202,
+      "sceneId": "bg_elmalili_002_202_kesb_iki_nasib_seriul_hisab_mizan",
+      "upgrade": "Upgrade #149 (Voice-Reactive Focal Lens Breath & Sculptural Clepsydra/Leaf Manuscripts): added speaking-reactive voiceFocalBreath scaling to Katman B in TefekkurVideo.tsx, rebuilt anim_water_clock_clepsydra with rounded glass vessels + ctx.clip() wave meniscus, and replaced rectangular cards in anim_calendar_pages_flutter with curled parchment leaves in visualMotionEngines.ts.",
+      "testsPassed": 320,
+      "tscExit": 0,
+      "workspaceBytes": 1464009061,
+      "bytesDelta": 34359,
+      "timestamp": "2026-11-28T18:29:54+03:00"
+    },
+    {
+      "ordinal": 210,
+      "verseKey": "2:203",
+      "surahNo": 2,
+      "ayahNo": 203,
+      "sceneId": "bg_elmalili_002_203_tesrik_gunleri_mina_tekbir_hasir",
+      "upgrade": "Upgrade #150 Milestone (Elmalili Gap-Block Single-Ayah Heading Parser Fix & Box-Free Zellige Ceramic Tiles): added pass-3 gap-adjacent enclosing block resolution + single-body heading lookup in core/tefsir_fihrist_service.py (fixing Bakara 203-212 matchedExactHeading resolution cleanly from misplaced proportional text), and upgraded the last square grid boxes in anim_kufic_maze_construct/anim_zellij_mosaic_assemble (visualMotionEngines.ts) to chamfered glazed Zellige tiles.",
+      "testsPassed": 322,
+      "tscExit": 0,
+      "workspaceBytes": 1464033115,
+      "bytesDelta": 24054,
+      "timestamp": "2026-11-28T18:35:55+03:00"
+    },
+    {
+      "ordinal": 211,
+      "verseKey": "2:204",
+      "surahNo": 2,
+      "ayahNo": 204,
+      "sceneId": "bg_elmalili_002_204_suslu_soz_riyakarlik_gercek_nur",
+      "upgrade": "Upgrade #151 (Optical Halo Ring Bokeh, Curved Desert Sand Streamlines & 3-Plane Parallax Fog Wisps): added radial optical halo fill behind halo_rings_drift rings, replaced fillRect bars in sand_wind_grains with curved quadratic sand streamlines, and converted mist_wisps into 3-plane parallax elliptical breathing fog clouds in src/templates/animations/particleEngines.ts.",
+      "testsPassed": 324,
+      "tscExit": 0,
+      "workspaceBytes": 1464056482,
+      "bytesDelta": 23367,
+      "timestamp": "2026-11-28T18:39:55+03:00"
+    },
+    {
+      "ordinal": 212,
+      "verseKey": "2:205",
+      "surahNo": 2,
+      "ayahNo": 205,
+      "sceneId": "bg_elmalili_002_205_fesad_hars_ekini_koruyan_rahmet",
+      "upgrade": "Upgrade #152 (Cinema-Score Multi-Phrase Ambient Ducking, Optical SplitMask Focus & Full Ken Burns Steadicam Breathing): updated ambientEnvelope in TefekkurVideo.tsx to merge speaking phrases (<0.55s gaps) and swell music only during dramatic pauses with 12-frame smoothing, replaced sharp clipPath splitMask with optical blur focus, and added breathX/breathY/breathRot lens float to pan_left/pan_right/float_up/float_down/ken_burns_* in cameraAndTransitions.ts.",
+      "testsPassed": 326,
+      "tscExit": 0,
+      "workspaceBytes": 1464086677,
+      "bytesDelta": 30195,
+      "timestamp": "2026-11-28T18:44:52+03:00"
+    },
+    {
+      "ordinal": 213,
+      "verseKey": "2:206",
+      "surahNo": 2,
+      "ayahNo": 206,
+      "sceneId": "bg_elmalili_002_206_kibir_izzeti_nefis_cehennem_tevazu",
+      "upgrade": "Upgrade #153 (Zero-Pill Timeline Epigraphy Hairline & Carved Sanctuary Gate Panels in TefekkurVideo.tsx): replaced the last borderRadius: 99 progress pill bars in timeline_milestone with a slender horizontal horizon hairline, and upgraded flat fillRect/strokeRect doors in anim_door_of_hope to beveled arched panels with brass ring knockers.",
+      "testsPassed": 328,
+      "tscExit": 0,
+      "workspaceBytes": 1464105554,
+      "bytesDelta": 18877,
+      "timestamp": "2026-11-28T18:49:55+03:00"
+    },
+    {
+      "ordinal": 214,
+      "verseKey": "2:207",
+      "surahNo": 2,
+      "ayahNo": 207,
+      "sceneId": "bg_elmalili_002_207_riza_yolunda_hicret_suheyb_rauf",
+      "upgrade": "Upgrade #154 (Director Sermon Cliché & Repetitive-Opener Guard + Tapered Luminous Calligraphy Sweep & Scalloped Lantern Cap): added extra presentation-cliché phrases and repetitive multi-scene opener detection to find_script_flaws() in core/director_brain.py, and replaced flat fillRect cuts in anim_lantern and anim_calligraphy_sweep_bar (TefekkurVideo.tsx) with rounded brass crown + feathered elliptical radial aura.",
+      "testsPassed": 330,
+      "tscExit": 0,
+      "workspaceBytes": 1464133306,
+      "bytesDelta": 27752,
+      "timestamp": "2026-11-28T18:55:28+03:00"
+    },
+    {
+      "ordinal": 215,
+      "verseKey": "2:208",
+      "surahNo": 2,
+      "ayahNo": 208,
+      "sceneId": "bg_elmalili_002_208_silm_butuncul_baris_islami_huzur",
+      "upgrade": "Upgrade #155 (Turkish-Aware Complementary Film Color Grading & Multi-Axis Anti-Whiplash Camera Continuity): updated _generate_unique_palette() in core/orchestrator.py for İ/I-safe lowercasing and true teal-amber/sapphire-gold/emerald-pearl secondary highlight separation, and expanded opposite-pair whiplash guards to crane_ascend/descend, float_up/down, and all ken_burns diagonals in _select_cinematic_camera().",
+      "testsPassed": 332,
+      "tscExit": 0,
+      "workspaceBytes": 1464154254,
+      "bytesDelta": 20948,
+      "timestamp": "2026-11-28T18:59:45+03:00"
+    },
+    {
+      "ordinal": 216,
+      "verseKey": "2:209",
+      "surahNo": 2,
+      "ayahNo": 209,
+      "sceneId": "bg_elmalili_002_209_beyyinat_sonrasi_zellet_aziz_hakim",
+      "upgrade": "Upgrade #156 (Turkish-Locale Typography & Conceptual Caption Integrity): added _tr_lower() and expanded grammatical stopwords in core/orchestrator.py (_select_ambient_music_file, _extract_scene_caption, _select_semantic_modes) so uppercase Turkish İ/I never leaks filler words like İÇİN/İŞTE into sceneCaptions, and switched TefekkurVideo.tsx tracked caption display to .toLocaleUpperCase(\"tr-TR\").",
+      "workspaceBytes": 1464186872,
+      "testsPassed": 334,
+      "tscExit": 0,
+      "bytesDelta": 32618,
+      "timestamp": "2026-11-28T19:05:53+03:00"
+    },
+    {
+      "ordinal": 217,
+      "verseKey": "2:210",
+      "surahNo": 2,
+      "ayahNo": 210,
+      "sceneId": "bg_elmalili_002_210_gamam_bulut_golgeleri_ve_ilellahi_rucu",
+      "upgrade": "Upgrade #157 (Layered Desert Dust / Multi-Lobe Dawn Prism Cloud Dissolve & Sacred Quote Preservation): upgraded anim_sand_wind_dissipation (radial desert mirage aura + 10 tapered golden wind ribbons + 38 motion dust streaks) and anim_smoke_dissolve (multi-lobe parting clouds revealing 6-ray additive dawn prism + rising bokeh motes) in TefekkurVideo.tsx, and prioritized Qur'an/Hadith quote lines when enforce_nexus_video_constraints() downsamples oversized scripts in core/director_brain.py.",
+      "workspaceBytes": 1464211668,
+      "testsPassed": 336,
+      "tscExit": 0,
+      "bytesDelta": 24796,
+      "timestamp": "2026-11-28T19:11:04+03:00"
+    },
+    {
+      "ordinal": 218,
+      "verseKey": "2:211",
+      "surahNo": 2,
+      "ayahNo": 211,
+      "sceneId": "bg_elmalili_002_211_ayat_beyyinat_tebdil_ve_takva_ustunlugu",
+      "upgrade": "Upgrade #158 (Moonlit Crescent Kadırga Vessel & Montage Conjunction/Orphan-Cut Guard): upgraded anim_ship_waves in TefekkurVideo.tsx from flat 4-vertex trapezoid into arched planked oak hull + twin billowing lateen sails + glowing prow lantern + 5 caustic wake waves; stripped punctuation before _TURKISH_CONJUNCTIONS check and prevented orphan 1-word final scene cuts in smart_editor_segment_scenes() (core/scene_composer.py).",
+      "workspaceBytes": 1464244386,
+      "testsPassed": 338,
+      "tscExit": 0,
+      "bytesDelta": 32718,
+      "timestamp": "2026-11-28T19:15:02+03:00"
+    },
+    {
+      "ordinal": 219,
+      "verseKey": "2:212",
+      "surahNo": 2,
+      "ayahNo": 212,
+      "sceneId": "bg_elmalili_002_212_dunya_suslenisi_aldatisi_takva_ustunlugu",
+      "upgrade": "Upgrade #159 (Elmalılı OCR Duplicate-Number Body Fix, Mercy Raindrop Ripples & Optical Transition Priority): fixed core/tefsir_fihrist_service.py to resolve OCR-misprinted consecutive verse numbers inside enclosing blocks (Bakara 2:212 misprinted as `2 11-`, unlocking matchedExactHeading=True and stopping 2:211 cleanly at the boundary); upgraded anim_drop_ripples in TefekkurVideo.tsx (falling pearlescent teardrop + impact spark + 6 reflective ripples); prioritized the 16 optical/iris transitions before mechanical wipes in _select_emotional_transition() (core/scene_composer.py).",
+      "workspaceBytes": 1464267871,
+      "testsPassed": 340,
+      "tscExit": 0,
+      "bytesDelta": 23485,
+      "timestamp": "2026-11-28T19:21:01+03:00"
+    },
+    {
+      "ordinal": 220,
+      "verseKey": "2:213",
+      "surahNo": 2,
+      "ayahNo": 213,
+      "sceneId": "bg_elmalili_002_213_ummet_vahide_kitab_bil_haqq_sirat_mustakim",
+      "upgrade": "Milestone Upgrade #160 (Turkish Power-Word Locale Guard & 3D Perspective Faceted Kaaba Architecture): fixed _extract_power_words() in core/orchestrator.py to use _tr_lower(w) and expanded Turkish filler/conjunction stopwords so CapCut KINETIK overlays never highlight words like İÇİN/İŞTE/BÖYLECE; upgraded anim_kaaba_tawaf_orbits in TefekkurVideo.tsx from flat fillRect/strokeRect into a dual-facade perspective Kâbe-i Muazzama with silk kiswah folds, wrap-around gold Hizam belt, rounded Bâbü'l-Kâbe portal, and curved Hicr-i İsmâîl Hatîm arch.",
+      "workspaceBytes": 1464303894,
+      "testsPassed": 342,
+      "tscExit": 0,
+      "bytesDelta": 36023,
+      "timestamp": "2026-11-28T19:24:57+03:00"
+    },
+    {
+      "ordinal": 221,
+      "verseKey": "2:214",
+      "surahNo": 2,
+      "ayahNo": 214,
+      "sceneId": "bg_elmalili_002_214_imtihan_sarsintisi_ve_nasrullahi_karib",
+      "upgrade": "Upgrade #161 (Multi-Rib Sanctuary Dome Shield & Dramatic Tension Pacing): upgraded anim_rain_umbrella_shield in TefekkurVideo.tsx with 4 concentric filigree dome arches, alem pinnacle, vaulted ribs, and 14 luminous raindrops sparking on impact; upgraded compose_scene_plan() in core/scene_composer.py so QUESTION_TENSION scenes receive high-contrast night lighting/intensity (1.25) and mid-arc contemplation includes KOZMOS scenes.",
+      "workspaceBytes": 1464328388,
+      "testsPassed": 344,
+      "tscExit": 0,
+      "bytesDelta": 24494,
+      "timestamp": "2026-11-28T19:29:57+03:00"
+    },
+    {
+      "ordinal": 222,
+      "verseKey": "2:215",
+      "surahNo": 2,
+      "ayahNo": 215,
+      "sceneId": "bg_elmalili_002_215_infak_bes_halka_el_akreb_ve_alim",
+      "upgrade": "Upgrade #162 (Word-Boundary Turkish Semantic Routing, 14-Node Infinity Light Ribbon & Dual-Pass ECG Pulse): fixed substring false matches ('su' inside 'sonsuz/kusur/masum' triggering deep_ocean_abyss) via regex word boundaries in _select_semantic_modes() (core/orchestrator.py); upgraded anim_infinity_light_loop (center aura + 2-pass lemniscate curve + 14-node fading comet tail) and anim_heart_ecg (2-pass additive ECG pulse + sweeping cursor spark) in TefekkurVideo.tsx.",
+      "workspaceBytes": 1464351175,
+      "testsPassed": 346,
+      "tscExit": 0,
+      "bytesDelta": 22787,
+      "timestamp": "2026-11-28T19:35:01+03:00"
+    },
+    {
+      "ordinal": 223,
+      "verseKey": "2:216",
+      "surahNo": 2,
+      "ayahNo": 216,
+      "sceneId": "bg_elmalili_002_216_hayir_ser_hikmet_ve_ilahi_ilim",
+      "upgrade": "Upgrade #163 (Chamfered Rub el Hizb Octagram, Non-Occluding Curved Crescent Silhouette & Mystic Underscore/Caption Polish): replaced sharp strokeRect calls in anim_ayet_rosette_glow with chamfered roundRect medallions and upgraded anim_crescent_moon from an opaque dark circle punch-out into a true shaded Bezier crescent arc path in TefekkurVideo.tsx; expanded Qur'anic ambient_mystic.wav routing keywords and participle stopwords in core/orchestrator.py.",
+      "workspaceBytes": 1464374886,
+      "testsPassed": 348,
+      "tscExit": 0,
+      "bytesDelta": 23711,
+      "timestamp": "2026-11-28T19:40:00+03:00"
+    },
+    {
+      "ordinal": 224,
+      "verseKey": "2:217",
+      "surahNo": 2,
+      "ayahNo": 217,
+      "sceneId": "bg_elmalili_002_217_sehr_i_haram_mescidi_haram_ve_sebat",
+      "upgrade": "Upgrade #164 (Unclipped Full-Frame Katman D Optical Glow & Staggered Sacred Calligraphy Panel): eliminated H*0.55 horizontal clip cutoff on anamorphicGlow in Katman D and added rhythmic opticalBreath in TefekkurVideo.tsx; added diamond filigree nodes and staggered arabicLead calligraphy reveal spring in Sacred Panels of src/templates/animations/textMotionEngines.tsx.",
+      "workspaceBytes": 1464406234,
+      "testsPassed": 350,
+      "tscExit": 0,
+      "bytesDelta": 31348,
+      "timestamp": "2026-11-28T19:45:31+03:00"
+    },
+    {
+      "ordinal": 225,
+      "verseKey": "2:218",
+      "surahNo": 2,
+      "ayahNo": 218,
+      "sceneId": "bg_elmalili_002_218_iman_hicret_cihad_ve_gafur_rahim_umidi",
+      "upgrade": "Upgrade #165 (Elmalılı Group-Boundary Leak Fix, Editorial Turkish Locale Uppercase & Curved Flowing Sandglass): bounded Meâl-i Şerifi fallback slices in core/tefsir_fihrist_service.py before max(nums)+1- (fixing Bakara 2:218 from leaking into 2:219 hamr commentary); replaced CSS textTransform:uppercase with .toLocaleUpperCase(\"tr-TR\") across all 7 editorial text engines in textMotionEngines.tsx; upgraded anim_hourglass_flip_eternal in visualMotionEngines.ts from bare triangles into curved glass bulbs, gold wooden caps, soft mound & 7 falling golden sand grains.",
+      "workspaceBytes": 1464429891,
+      "testsPassed": 352,
+      "tscExit": 0,
+      "bytesDelta": 23657,
+      "timestamp": "2026-11-28T19:51:53+03:00"
+    },
+    {
+      "ordinal": 226,
+      "verseKey": "2:219",
+      "surahNo": 2,
+      "ayahNo": 219,
+      "sceneId": "bg_elmalili_002_219_akli_orten_humar_vs_el_afv_tefekkur",
+      "upgrade": "Upgrade #166 (Cumulative Word-Group Highlight Sync & Ottoman Stepped Lighthouse Gallery): fixed uneven word-chunk active highlighting bug in radial_insight_ring / stat_callout_pillar / cause_effect_bridge via cumulative cursor offsets in textMotionEngines.tsx; upgraded anim_lighthouse_rotating_beam in visualMotionEngines.ts with stepped plinth masonry, balcony cornice, glass cupola dome & rippling water sheen.",
+      "workspaceBytes": 1464453724,
+      "testsPassed": 354,
+      "tscExit": 0,
+      "bytesDelta": 23833,
+      "timestamp": "2026-11-28T19:55:06+03:00"
+    },
+    {
+      "ordinal": 227,
+      "verseKey": "2:220",
+      "surahNo": 2,
+      "ayahNo": 220,
+      "sceneId": "bg_elmalili_002_220_dunya_ahiret_yetim_islahi_ve_ihvan",
+      "upgrade": "Upgrade #167 (Director Scene-Label & Markdown TTS Guard, Dynamic Lightning Storm Crown & Wheat Awn/Olive Differentiation): stripped accidental 'Sahne N:'/'N.' and markdown '**' prefixes from nexus-video lines in enforce_nexus_video_constraints() (core/director_brain.py); upgraded anim_lightning_branch_fork (storm cloud corona + electric jitter + ground impact flash) and differentiated anim_wheat_stalks_sway (curved awns + harvest horizon mist) vs anim_olive_branch_growth (emerald-gold olive sheen) in visualMotionEngines.ts.",
+      "workspaceBytes": 1464488968,
+      "testsPassed": 356,
+      "tscExit": 0,
+      "bytesDelta": 35244,
+      "timestamp": "2026-11-28T20:00:11+03:00"
+    },
+    {
+      "ordinal": 228,
+      "verseKey": "2:221",
+      "surahNo": 2,
+      "ayahNo": 221,
+      "sceneId": "bg_elmalili_002_221_tevhid_iffet_ve_cennete_magfirete_davet",
+      "upgrade": "Upgrade #168 (Relativistic 3-Pass Black Hole Accretion Disk & Camera Locale/Shake-Rock Continuity): split anim_black_hole_accretion in visualMotionEngines.ts into back-half disk -> photon-ring shadow event horizon -> bright front-half relativistic accretion arc; switched _select_cinematic_camera() in core/orchestrator.py to _tr_lower() and added micro_shake_impact <-> tilt_shift_rock back-to-back guard.",
+      "workspaceBytes": 1464510562,
+      "testsPassed": 358,
+      "tscExit": 0,
+      "bytesDelta": 21594,
+      "timestamp": "2026-11-28T20:05:07+03:00"
+    },
+    {
+      "ordinal": 229,
+      "verseKey": "2:222",
+      "surahNo": 2,
+      "ayahNo": 222,
+      "sceneId": "bg_elmalili_002_222_fitri_temizlik_tevbe_ve_taharet",
+      "upgrade": "Upgrade #169 (Elmalılı No-Space Heading Fallback, Opening Title Turkish Uppercase & Clipped Lunar Umbra Gradient): added fallback Meâl-i Şerifi header extractor for no-space uppercase headings like '222-Ey' in core/tefsir_fihrist_service.py (unlocking 2:222 & 2:223 with zero regressions); switched TefekkurVideo.tsx opening film title from CSS uppercase to (title || \"\").toLocaleUpperCase(\"tr-TR\"); upgraded anim_lunar_phases_cycle in visualMotionEngines.ts from opaque cutout disks to ctx.clip() spherical radial umbra gradients.",
+      "workspaceBytes": 1464529225,
+      "testsPassed": 360,
+      "tscExit": 0,
+      "bytesDelta": 18663,
+      "timestamp": "2026-11-28T20:11:10+03:00"
+    },
+    {
+      "ordinal": 230,
+      "verseKey": "2:223",
+      "surahNo": 2,
+      "ayahNo": 223,
+      "sceneId": "bg_elmalili_002_223_hars_salih_nesil_likai_ilahi_ve_mujde",
+      "upgrade": "Milestone Upgrade #170 (Clipped 3D Spherical Meridians & Boxless Editorial Typography Pool): clipped anim_hologram_scan_sphere inside r=178 circular ctx.clip() path with 3 rotating longitudinal meridian ellipses in visualMotionEngines.ts; added boxless 4B EDITORYAL category to _filmic_cats in core/scene_composer.py alongside ZARIF/SIIRSEL/YAZIM.",
+      "workspaceBytes": 1464564784,
+      "testsPassed": 362,
+      "tscExit": 0,
+      "bytesDelta": 35559,
+      "timestamp": "2026-11-28T20:16:49+03:00"
+    },
+    {
+      "ordinal": 231,
+      "verseKey": "2:224",
+      "surahNo": 2,
+      "ayahNo": 224,
+      "sceneId": "bg_elmalili_002_224_yemini_iyilige_sed_kilmama_birr_takva_islah",
+      "upgrade": "Upgrade #171 (Elmalılı Mixed-Spacing Header Merge, Bioluminescent Light-Web & Silk Aurora Curtains): merged earlier sentence-case no-space Meâl-i Şerifi headers (e.g. '224-Sözünüzde') without duplicating commentary entries in core/tefsir_fihrist_service.py (unlocking exact 2:224..2:230 while keeping 2:141 intact); added gossamer connecting light filaments in anim_bioluminescent_spores and vertical shimmering gradient curtains in anim_aurora_ribbon_weave (visualMotionEngines.ts).",
+      "workspaceBytes": 1464590704,
+      "testsPassed": 364,
+      "tscExit": 0,
+      "bytesDelta": 25920,
+      "timestamp": "2026-11-28T20:22:37+03:00"
+    },
+    {
+      "ordinal": 232,
+      "verseKey": "2:225",
+      "surahNo": 2,
+      "ayahNo": 225,
+      "sceneId": "bg_elmalili_002_225_lagv_kalbin_kazanci_ve_gafur_halim",
+      "upgrade": "Upgrade #172 (Multi-Octave Envelope Plasma Arc & Clipped Optical Prism Polarizer): upgraded anim_plasma_arc_discharge with Math.sin(frac * Math.PI) endpoint tapering, two-octave harmonic jitter, polar containment rings and center sparks; wrapped anim_polarized_light_cross inside r=182 circular aperture ctx.clip() with soft transparent-fading linear gradient beams (visualMotionEngines.ts).",
+      "workspaceBytes": 1464614702,
+      "testsPassed": 366,
+      "tscExit": 0,
+      "bytesDelta": 23998,
+      "timestamp": "2026-11-28T20:24:44+03:00"
+    },
+    {
+      "ordinal": 233,
+      "verseKey": "2:226",
+      "surahNo": 2,
+      "ayahNo": 226,
+      "sceneId": "bg_elmalili_002_226_terabbus_dort_ay_fey_ve_gafur_rahim",
+      "upgrade": "Upgrade #173 (Smooth Cut Entry/Exit Camera Envelope, Horological Escapement Tick Cadence & Pendulum Motion Trail): wrapped orbit_sway and tilt_shift_rock with Math.sin(p * Math.PI) entry/exit damping in cameraAndTransitions.ts to eliminate cut-edge rotation snaps; added discrete escapement tick cadence + brass pinion bezels to anim_escapement_gear_train and a 5-sample motion trail + brass bezel ring to anim_pendulum_metronome/anim_foucalt_pendulum_arc in visualMotionEngines.ts.",
+      "workspaceBytes": 1464640425,
+      "testsPassed": 368,
+      "tscExit": 0,
+      "bytesDelta": 25723,
+      "timestamp": "2026-11-28T20:29:58+03:00"
+    },
+    {
+      "ordinal": 234,
+      "verseKey": "2:227",
+      "surahNo": 2,
+      "ayahNo": 227,
+      "sceneId": "bg_elmalili_002_227_azimet_talak_niyeti_ve_semi_alim",
+      "upgrade": "Upgrade #174 (Longest-Phrase Qur'an Matcher, Slide Overscan Black-Edge Fix & 24-Tick Astrolabe Orrery): updated match_verse_phrase_ref in core/quran_verse_service.py to select the longest matching phrase instead of first-match (eliminating short suffix collisions like 2:224 overriding 2:227); increased slide_up/down/left/right entrance scale to 1.085 and bounded translate offsets in cameraAndTransitions.ts so frame borders never clip dark; added 24-tick bezel graduations, orbital wake arcs and dual indicator hands to anim_orrery_clockwork_planets/anim_pocket_watch_tourbillon/anim_seasonal_wheel_turn in visualMotionEngines.ts.",
+      "workspaceBytes": 1464663454,
+      "testsPassed": 370,
+      "tscExit": 0,
+      "bytesDelta": 23029,
+      "timestamp": "2026-11-28T20:35:21+03:00"
+    },
+    {
+      "ordinal": 235,
+      "verseKey": "2:228",
+      "surahNo": 2,
+      "ayahNo": 228,
+      "sceneId": "bg_elmalili_002_228_iddet_uc_kuru_ma_ruf_ve_aziz_hakim",
+      "upgrade": "Upgrade #175 (Fused Interior Body Heading Recovery & Wipe Transition Overscan Bleed Fix): recovered OCR hyphenless interior verse headings like '\\n228Şimdi' in core/tefsir_fihrist_service.py when a_int < max(nums) without disturbing group-end slices such as 2:98; increased wipe_right/left/down/up entrance scale to 1.085 and bounded translate offsets in cameraAndTransitions.ts to eliminate black edge exposure on wipes.",
+      "workspaceBytes": 1464696030,
+      "testsPassed": 372,
+      "tscExit": 0,
+      "bytesDelta": 32576,
+      "timestamp": "2026-11-28T20:41:18+03:00"
+    },
+    {
+      "ordinal": 236,
+      "verseKey": "2:229",
+      "surahNo": 2,
+      "ayahNo": 229,
+      "sceneId": "bg_elmalili_002_229_talak_merretan_imsak_maruf_tesrih_ihsan_hudud",
+      "upgrade": "Upgrade #176 (Eliminate Sub-Unity Shrink Borders on Zoom/Iris/Elastic Transitions & Acoustic Corona Tip-Fading): replaced <1.0 transition scales in zoom_out ([1.055, 1]), iris_open/diamond_iris/octagram_iris ([1.036, 1]), and elastic_snap_zoom ([1.048, 1]) in cameraAndTransitions.ts so frames never shrink inside black margins; upgraded anim_circular_audio_radar with a resonant base ring + radial gradient fade bars and anim_freq_ribbon_mesh/anim_voice_waveform_silk with horizontal edge transparency gradients in visualMotionEngines.ts.",
+      "workspaceBytes": 1464719881,
+      "testsPassed": 374,
+      "tscExit": 0,
+      "bytesDelta": 23851,
+      "timestamp": "2026-11-28T20:44:56+03:00"
+    },
+    {
+      "ordinal": 237,
+      "verseKey": "2:230",
+      "surahNo": 2,
+      "ayahNo": 230,
+      "sceneId": "bg_elmalili_002_230_ucuncu_talak_kesin_hudud_ve_kavm_i_yalemun",
+      "upgrade": "Upgrade #177 (Sculpted Bamboo Ney Internodes & Impact-Synced Pearlescent Teardrop Ripples): upgraded anim_ney_flute_soundwaves with 5 bamboo internode collars, glowing mouthpiece (başpâre), and 6 finger holes; upgraded anim_tear_drop_shimmer so water ripple rings expand coherently on droplet impact in visualMotionEngines.ts.",
+      "workspaceBytes": 1464743694,
+      "testsPassed": 376,
+      "tscExit": 0,
+      "bytesDelta": 23813,
+      "timestamp": "2026-11-28T20:50:01+03:00"
+    },
+    {
+      "ordinal": 238,
+      "verseKey": "2:231",
+      "surahNo": 2,
+      "ayahNo": 231,
+      "sceneId": "bg_elmalili_002_231_dirar_yasagi_maruf_kitap_hikmet_ve_alim",
+      "upgrade": "Upgrade #178 (Clipped Specular Mirror Sweep & Top/Bottom-Dissolving Vertical Ascension Ribbons): clipped anim_inner_mirror_reflection specular light band and inner halo cleanly inside the oval mirror glass ellipse via ctx.clip(); added createLinearGradient(0, -205, 0, 205) top-and-bottom edge fading to anim_soul_ascension_stream so vertical ribbons never terminate abruptly (visualMotionEngines.ts).",
+      "workspaceBytes": 1464768405,
+      "testsPassed": 378,
+      "tscExit": 0,
+      "bytesDelta": 24711,
+      "timestamp": "2026-11-28T20:54:48+03:00"
+    },
+    {
+      "ordinal": 239,
+      "verseKey": "2:232",
+      "surahNo": 2,
+      "ayahNo": 232,
+      "sceneId": "bg_elmalili_002_232_izdivac_engeli_kaldirma_tezkir_ezka_ather",
+      "upgrade": "Upgrade #179 (Sculpted Beveled Qalam Nib & Ornate 4-Petaled Gold Key Unlock Rays): upgraded anim_reed_pen_bismillah_arc/anim_quill_signature_flourish with an animated walnut/gold beveled reed pen nib riding the live stroke tangent; upgraded anim_key_unlock_light_gate from plain wireframe arcs into a metallic gold linear-gradient key with a 4-lobed Ottoman rosette bow and 8 radiating gate-opening light beams in visualMotionEngines.ts.",
+      "workspaceBytes": 1464793095,
+      "testsPassed": 380,
+      "tscExit": 0,
+      "bytesDelta": 24690,
+      "timestamp": "2026-11-28T21:00:05+03:00"
+    },
+    {
+      "ordinal": 240,
+      "verseKey": "2:233",
+      "surahNo": 2,
+      "ayahNo": 233,
+      "sceneId": "bg_elmalili_002_233_havleyn_merhamet_tesavur_teradi_ve_basir",
+      "upgrade": "Milestone Upgrade #180 (Turkish-Aware Director Opener Streak Detector & Brass-Filled Jewelled Mîzân Scales): updated find_script_flaws in core/director_brain.py with Turkish İ-safe _tr_l helper and 3-consecutive same-word scene opener streak detection; upgraded anim_scales_feather_vs_gold with a jeweled column finial, glowing fulcrum crest, and linear-gradient brass/pearl scale pan dishes in visualMotionEngines.ts.",
+      "workspaceBytes": 1464818596,
+      "testsPassed": 382,
+      "tscExit": 0,
+      "bytesDelta": 25501,
+      "timestamp": "2026-11-28T21:05:29+03:00"
+    },
+    {
+      "ordinal": 241,
+      "verseKey": "2:234",
+      "surahNo": 2,
+      "ayahNo": 234,
+      "sceneId": "bg_elmalili_002_234_vefat_iddeti_dort_ay_on_gun_vefa_ve_habir",
+      "upgrade": "Upgrade #181 (Calligraphic Arabic Reveal in Motor Group 1 & Hexagonal Lattice Snow Crystal): rendered spec.arabicText in boxless Amiri/Scheherazade calligraphy inside TefekkurVideo.tsx Motor Group 1 (ayet_window, hadis_window, glass_card_quote, parchment_scroll, emerald_kitabe, floating_arabic_badge); upgraded anim_snow_crystal_dendrite with concentric hex crystalline lattices and prismatic arm-tip halos in visualMotionEngines.ts.",
+      "workspaceBytes": 1464844575,
+      "testsPassed": 384,
+      "tscExit": 0,
+      "bytesDelta": 25979,
+      "timestamp": "2026-11-28T21:10:28+03:00"
+    },
+    {
+      "ordinal": 242,
+      "verseKey": "2:235",
+      "surahNo": 2,
+      "ayahNo": 235,
+      "sceneId": "bg_elmalili_002_235_tariz_kavl_i_maruf_ukde_edebi_gafur_halim",
+      "upgrade": "Upgrade #182 (Boxless Illuminated ayet_mushaf_kelime & Living Nutrient-Pulse Root Network): stripped the opaque beige parchment PowerPoint box and inner card from ayet_mushaf_kelime in TefekkurVideo.tsx in favor of a subtle translucent radial scrim and ivory/gold calligraphy so the 2D cinema background stays visible; added subterranean horizon gradient, tertiary capillary root branches, and Bezier-tracked nutrient light pulses to anim_roots_mycelium_network in visualMotionEngines.ts.",
+      "workspaceBytes": 1464872257,
+      "testsPassed": 386,
+      "tscExit": 0,
+      "bytesDelta": 27682,
+      "timestamp": "2026-11-28T21:15:11+03:00"
+    },
+    {
+      "ordinal": 243,
+      "verseKey": "2:236",
+      "surahNo": 2,
+      "ayahNo": 236,
+      "sceneId": "bg_elmalili_002_236_muta_gonul_alma_musi_muktir_ve_muhsinin",
+      "upgrade": "Upgrade #183 (Boxless ayet_acik_mushaf Optical Display & Sculpted Fluked Deep-Sea Anchor): replaced the remaining opaque double-page beige PowerPoint slab in ayet_acik_mushaf (TefekkurVideo.tsx) with a translucent radial scrim, thin gold divider hairline, and ivory-gold calligraphy; added twin barbed spade flukes and crown boss illumination to anim_anchor_deep_sea in visualMotionEngines.ts.",
+      "workspaceBytes": 1464896883,
+      "testsPassed": 388,
+      "tscExit": 0,
+      "bytesDelta": 24626,
+      "timestamp": "2026-11-28T22:49:14+03:00"
+    }
+  ],
+  "last_byte_delta": 24626,
+  "updated_at": "2026-11-28T08:10:50",
+  "entries": [
+    {
+      "ordinal": 127,
+      "verse_key": "2:120",
+      "surah_name": "Bakara",
+      "ayah_no": 120,
+      "completed_at": "2026-11-28T06:41:13",
+      "workspace_bytes": 1462038956,
+      "bytes_delta": 18690,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_120_hudallahi_huvel_huda_beacon",
+      "engine_upgrade": "Upgrade #67: Rewrote caustic_silk & veil_folds in backgroundEngines.ts into 6-plane backlit 8-pleat silk curtains with additive dancing water-caustic arcs, diagonal satin sheen beams & 24 pearlescent motes.",
+      "tests_passed": 204,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 128,
+      "verse_key": "2:121",
+      "surah_name": "Bakara",
+      "ayah_no": 121,
+      "completed_at": "2026-11-28T06:46:15",
+      "workspace_bytes": 1462072694,
+      "bytes_delta": 33738,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_121_hakka_tilavetihi_rahle_light",
+      "engine_upgrade": "Upgrade #68: Rewrote prism_hall (6-plane crystal prism cathedral, 7 chromatic additive light-sheets & marble caustic floor) AND obsidian_rings (6-plane basalt amphitheater, dual floating/pool resonance rings & molten-gold core) in backgroundEngines.ts.",
+      "tests_passed": 205,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 129,
+      "verse_key": "2:122",
+      "surah_name": "Bakara",
+      "ayah_no": 122,
+      "completed_at": "2026-11-28T06:50:11",
+      "workspace_bytes": 1462104409,
+      "bytes_delta": 31715,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_122_uzkuru_nimeti_memory_arch",
+      "engine_upgrade": "Upgrade #69: Rewrote 3 legacy nature stubs (bamboo_grove: 3-depth jointed misty bamboo forest + god rays & mossy stream; ice_cracks: arctic aurora frozen lake + branching 3-act luminous ice fractures & light pillars; terraces: 7 stepped golden-hour travertine water pools + waterfall threads) in backgroundEngines.ts.",
+      "tests_passed": 206,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 130,
+      "verse_key": "2:123",
+      "surah_name": "Bakara",
+      "ayah_no": 123,
+      "completed_at": "2026-11-28T06:56:02",
+      "workspace_bytes": 1462126857,
+      "bytes_delta": 22448,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_123_vetteku_yevmen_solemn_mizan",
+      "engine_upgrade": "Upgrade #70 (Milestone — 4 Scenes Elevated + Orchestrator Anti-Reuse Fix): Rewrote astrolabe_sky/observatory_sextant (6-plane Samarkand brass planispheric astrolabe) & mountain_ridge/glacier_peaks (6-plane 4-depth alpine chains & valley mist) in backgroundEngines.ts; fixed unordered-set recency wraparound bug in core/orchestrator.py used_world_Signatures.",
+      "tests_passed": 207,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 131,
+      "verse_key": "2:124",
+      "surah_name": "Bakara",
+      "ayah_no": 124,
+      "completed_at": "2026-11-28T07:00:41",
+      "workspace_bytes": 1462159690,
+      "bytes_delta": 32833,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_124_ibrahim_kelimat_imamet_covenant",
+      "engine_upgrade": "Upgrade #71 (3 Cosmic Sky Scenes Elevated): Rewrote nebula_cloud (6-plane star-forming nebula, Pillars of Creation gas columns & 4-point protostar diffraction spikes), comet_sky (6-plane twin ion+dust tailed great comet over 3-layer twilight mountains), and eclipse_sky (6-plane total solar eclipse, 12 plasma corona plumes, crimson chromosphere & Act 3 Diamond Ring flare) in backgroundEngines.ts.",
+      "tests_passed": 208,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 132,
+      "verse_key": "2:125",
+      "surah_name": "Bakara",
+      "ayah_no": 125,
+      "completed_at": "2026-11-28T07:06:04",
+      "workspace_bytes": 1462180640,
+      "bytes_delta": 20950,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_125_beytullah_mesabe_makam_ibrahim",
+      "engine_upgrade": "Upgrade #72 (3 Sky/Cosmos Engines + Elmalılı OCR-Duplicate Guard): Rewrote meteor_ridge (11 ionization-tailed meteors over 3-layer canyon ridges), pulsar_void (magnetized dipole arcs, tilted accretion rings & bipolar plasma jets), and cirrus_dusk (7-layer feathered twilight cirrus, 5 crepuscular rays & 3 highland silhouettes) in backgroundEngines.ts; added OCR-duplicate heading guard in core/tefsir_fihrist_service.py (fixes Bakara 125).",
+      "tests_passed": 209,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 133,
+      "verse_key": "2:126",
+      "surah_name": "Bakara",
+      "ayah_no": 126,
+      "completed_at": "2026-11-28T07:10:09",
+      "workspace_bytes": 1462210040,
+      "bytes_delta": 29400,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_126_beleden_aminen_mekke_valley_rizq",
+      "engine_upgrade": "Upgrade #73 (3 Celestial/Atmospheric Engines Elevated): Rewrote star_trails (6-plane Polaris diffraction beacon, 36 colorful long-exposure arcs & desert canyon mirror), solar_flare (6-plane blazing photosphere limb, 7 arching magnetic plasma prominence loops & solar wind embers), and moon_halo (6-plane 22-deg ice-crystal lunar halo, twin paraselene moondogs, maria-shaded full moon & vertical lake yakamoz) in backgroundEngines.ts.",
+      "tests_passed": 210,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 134,
+      "verse_key": "2:127",
+      "surah_name": "Bakara",
+      "ayah_no": 127,
+      "completed_at": "2026-11-28T07:15:12",
+      "workspace_bytes": 1462243473,
+      "bytes_delta": 33433,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_127_kavaidel_beyt_rabbena_tekabbel",
+      "engine_upgrade": "Upgrade #74 (ALL Top-Section Nature/Weather Legacy Stubs Completed — 3 Scenes Elevated): Rewrote storm_anvil (6-plane supercell cumulonimbus anvil, forked additive lightning, rain curtains & amber horizon break), tree_silhouette (6-plane twilight olive/plane grove, valley mist & botanical foliage silhouettes), and volcanic_mist (6-plane basalt caldera, 5 pulsing lava fissures, backlit sulfur mist & rising embers) in backgroundEngines.ts.",
+      "tests_passed": 211,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 135,
+      "verse_key": "2:128",
+      "surah_name": "Bakara",
+      "ayah_no": 128,
+      "completed_at": "2026-11-28T07:20:20",
+      "workspace_bytes": 1462260845,
+      "bytes_delta": 17372,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_128_ummeten_muslimeten_menasik_tevvab",
+      "engine_upgrade": "Upgrade #75 (Milestone — 3 Crown-Jewel Scenes Elevated to 6-Plane Cinema): Rewrote heavenly_blessing_rain (Maide 5:114 cloud-parting & 9 blessing shafts), bismillah_teberruk_portal (Fatiha 1:1 3 nested Ottoman-Seljuk serlevha portals & dual Rahman/Rahim beams), and rahman_rahim_mercy_veil (Fatiha 1:3 cosmic mercy belt, 11 healing curtains & mirror lake) in backgroundEngines.ts.",
+      "tests_passed": 212,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 136,
+      "verse_key": "2:129",
+      "surah_name": "Bakara",
+      "ayah_no": 129,
+      "completed_at": "2026-11-28T07:25:14",
+      "workspace_bytes": 1462289743,
+      "bytes_delta": 28898,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_129_duau_ibrahim_resul_hikmet_tezkiye",
+      "engine_upgrade": "Upgrade #76 (3 Iconic Quranic Scenes Elevated): Rewrote twelve_springs_rock (Bakara 2:60 12 foaming parabolic Sinai oasis springs & ripples), atom_scale_justice (Nisa 4:40 quantum orbits, 0-deg settling balance & blazing miskal-i zerre core), and hamd_four_ranks_cosmos (Fatiha 1:2 4 ascending Hamd arches & 8 orbiting multi-world spheres) in backgroundEngines.ts.",
+      "tests_passed": 213,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 137,
+      "verse_key": "2:130",
+      "surah_name": "Bakara",
+      "ayah_no": 130,
+      "completed_at": "2026-11-28T07:30:40",
+      "workspace_bytes": 1462315907,
+      "bytes_delta": 26164,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_130_milleti_ibrahim_istifa_salihin",
+      "engine_upgrade": "Upgrade #77 (100% of Surah Al-Fatiha 1:1-1:7 Now Full 6-Plane Cinema + Elmalılı Long-Block Header Fix): Rewrote maliki_yevmiddin_mizan (1:4), iyyake_havf_reca_axis (1:5), hidayet_lutf_irshad_path (1:6), and enamte_middle_path (1:7) in backgroundEngines.ts; widened Elmalılı Meâl-i Şerifi header window from 1800 to 4200 chars in core/tefsir_fihrist_service.py (fixes 2:130-133 & all long multi-ayah blocks).",
+      "tests_passed": 214,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 138,
+      "verse_key": "2:131",
+      "surah_name": "Bakara",
+      "ayah_no": 131,
+      "completed_at": "2026-11-28T07:35:06",
+      "workspace_bytes": 1462341224,
+      "bytes_delta": 25317,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_131_eslemtu_hudus_star_moon_sun",
+      "engine_upgrade": "Upgrade #78 (Opening Surah Al-Baqarah 2:1-2:3 Elevated to 6-Plane Cinema): Rewrote elif_lam_mim_harmonic (2:1 acoustic sanctuary arch, 3-phase harmonic waves & Elif-Lam-Mim light geometry), kitab_la_raybe_pages (2:2 marble rahle, dual Nazim/Mana open illuminated pages & vertical certainty pillar), and gayb_vibration_tecelli (2:3 7 ethereal waves, vertical Ikame-i Salat beam & 6 generous Infak ripples) in backgroundEngines.ts.",
+      "tests_passed": 215,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 139,
+      "verse_key": "2:132",
+      "surah_name": "Bakara",
+      "ayah_no": 132,
+      "completed_at": "2026-11-28T07:40:09",
+      "workspace_bytes": 1462353472,
+      "bytes_delta": 12248,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_132_vasiyyet_ibrahim_yakub_steadfast_lantern",
+      "engine_upgrade": "Upgrade #79 (Bakara 2:4-2:6 Elevated to 6-Plane Cinema): Rewrote revelation_chain_yakin (2:4 6 perspective revelation arches & unshakable ahiret yakin beacon), felah_breakthrough_dawn (2:5 dynamically parting dark canyon walls & 5 dawn shafts), and kefr_veiled_warning (2:6 6 parallax obsidian veil ridges & 5 inzar warning rays) in backgroundEngines.ts.",
+      "tests_passed": 216,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 140,
+      "verse_key": "2:133",
+      "surah_name": "Bakara",
+      "ayah_no": 133,
+      "completed_at": "2026-11-28T07:45:37",
+      "workspace_bytes": 1462377806,
+      "bytes_delta": 24334,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_133_yakub_vefat_ilahen_vahiden_covenant",
+      "engine_upgrade": "Upgrade #80 (140-Ayah Milestone — Bakara 2:7-2:9 + Core Particle Engine Bokeh/Additive Upgrade): Rewrote gishave_sealed_veil (2:7), nifak_split_mirror (2:8), and shuur_rebound_spiral (2:9) in backgroundEngines.ts; upgraded orbital_dust, inward_shield, outward_pulse & falling_rain in particleEngines.ts with 3-depth radial bokeh halos, motion streaks & gradient rain streaks.",
+      "tests_passed": 217,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 141,
+      "verse_key": "2:134",
+      "surah_name": "Bakara",
+      "ayah_no": 134,
+      "completed_at": "2026-11-28T07:51:06",
+      "workspace_bytes": 1462401214,
+      "bytes_delta": 23408,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_134_tilke_ummetun_kesb_personal_deed",
+      "engine_upgrade": "Upgrade #81 (Bakara 2:10-2:12 + Particle Engine 3-Depth Optical Bokeh + Elmalılı Escaped-Dot Parser Fix): Rewrote kalp_maraz_shifa_pulse (2:10), islah_earth_harmony (2:11), and tenbih_inverted_prism (2:12) in backgroundEngines.ts; upgraded spiral_vortex, nur_fireflies, gentle_snow, rose_petals_drift/autumn_leaves_drift & starlight_twinkle/diamond_dust in particleEngines.ts; added Markdown-escaped dot (\\.) heading support in core/tefsir_fihrist_service.py (fixes 2:134 & all escaped headings).",
+      "tests_passed": 218,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 142,
+      "verse_key": "2:135",
+      "surah_name": "Bakara",
+      "ayah_no": 135,
+      "completed_at": "2026-11-28T07:55:39",
+      "workspace_bytes": 1462423356,
+      "bytes_delta": 22142,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_135_bel_millete_ibrahime_hanifa",
+      "engine_upgrade": "Upgrade #82 (Bakara 2:13-2:15 + Particle Engine Additive Embers/Comets/Bokeh/Bubbles): Rewrote rushd_vs_sefeh_weight (2:13), shatana_ember_shadow (2:14), and tugyan_labyrinth_calm (2:15) in backgroundEngines.ts; upgraded golden_embers/lantern_sparks, shooting_stars/cosmic_comets, bokeh_spheres/halo_rings_drift & rising_bubbles in particleEngines.ts.",
+      "tests_passed": 219,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 143,
+      "verse_key": "2:136",
+      "surah_name": "Bakara",
+      "ayah_no": 136,
+      "completed_at": "2026-11-28T08:00:48",
+      "workspace_bytes": 1462438243,
+      "bytes_delta": 14887,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_136_amenna_billah_all_prophets_unity_dome",
+      "engine_upgrade": "Upgrade #83 (100% of ALL 28 Particle Engine Modes Now Cinema-Grade + Bakara 2:16-2:18): Rewrote hidayet_capital_trade (2:16), fading_fire_zulumat (2:17), and three_closed_senses_beacon (2:18) in backgroundEngines.ts; finished upgrading sand_wind_grains, prism_shards/rune_glints, sunbeam_motes, emerald_spores, feather_down, wave_spray & rising_sparks in particleEngines.ts.",
+      "tests_passed": 220,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 144,
+      "verse_key": "2:137",
+      "surah_name": "Bakara",
+      "ayah_no": 137,
+      "completed_at": "2026-11-28T08:05:28",
+      "workspace_bytes": 1462461070,
+      "bytes_delta": 22827,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_137_feseyekfikehumullah_shield_unity",
+      "engine_upgrade": "Upgrade #84 (4 Bakara Scenes 2:19-2:22 Elevated to 6-Plane Cinema): Rewrote sayyib_thunder_lightning (2:19), berk_pulse_kadir_rose (2:20), first_command_takva_shield (2:21), and earth_firash_sky_bina (2:22) in backgroundEngines.ts.",
+      "tests_passed": 221,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    },
+    {
+      "ordinal": 145,
+      "verse_key": "2:138",
+      "surah_name": "Bakara",
+      "ayah_no": 138,
+      "completed_at": "2026-11-28T08:10:50",
+      "workspace_bytes": 1462485132,
+      "bytes_delta": 24062,
+      "tafsir_sources": [
+        "tr-elmalili-tam-tefsir",
+        "tr-diyanet-kuran-yolu"
+      ],
+      "scene_id": "bg_elmalili_002_138_sibgatallah_fitrat_palette_cosmos",
+      "engine_upgrade": "Upgrade #85 (Milestone — 5 Bakara Scenes 2:23-2:27 Elevated to 6-Plane Cinema): Rewrote ijaz_unmatched_surah (2:23), burning_stone_takva_guard (2:24), cennat_canopy_rivers (2:25), micro_macro_hikmet_lens (2:26), and misak_sacred_bonds (2:27) in backgroundEngines.ts.",
+      "tests_passed": 222,
+      "tsc_errors": 0,
+      "hanefi_compliant": true,
+      "gemini_quota_used": 0
+    }
+  ]
+}

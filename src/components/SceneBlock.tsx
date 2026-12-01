@@ -1,5 +1,6 @@
 import React from 'react';
-import { interpolate, staticFile, useCurrentFrame, useVideoConfig, Video } from 'remotion';
+import { interpolate, staticFile, useCurrentFrame, Video } from 'remotion';
+import { finiteOr } from '../templates/animations/mathUtils';
 import { VideoScene } from '../types';
 import { CardGrid } from './CardGrid';
 import { FlowchartView } from './FlowchartView';
@@ -30,22 +31,26 @@ export const SceneBlock: React.FC<SceneBlockProps> = ({
   scene,
   theme,
   isDarkMotion,
-  sceneIndex,
-  totalScenes,
+  sceneIndex: rawSceneIndex,
+  totalScenes: rawTotalScenes,
   isRTL = false,
 }) => {
+  const sceneIndex = Math.max(0, Math.floor(finiteOr(rawSceneIndex, 0)));
+  const totalScenes = Math.max(1, Math.floor(finiteOr(rawTotalScenes, 1)));
   const activeRTL = isRTL || scene.isRTL || scene.direction === 'rtl' || scene.language === 'ar';
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
 
   // Smooth entrance transition from previous scene (frame 0-12)
   const sceneOpacity = interpolate(frame, [0, 9], [0, 1], {
+    extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
   const sceneTranslateY = interpolate(frame, [0, 12], [24, 0], {
+    extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
   const sceneScale = interpolate(frame, [0, 12], [0.98, 1.0], {
+    extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
@@ -58,12 +63,17 @@ export const SceneBlock: React.FC<SceneBlockProps> = ({
 
   const animVideo = scene.animationVideoUrl || scene.videoUrl;
   let resolvedAnimSrc = '';
-  if (animVideo) {
-    const cleanPath = animVideo.replace(/^\/?public\//, '').replace(/^\//, '');
-    try {
-      resolvedAnimSrc = staticFile(cleanPath);
-    } catch (e) {
-      resolvedAnimSrc = animVideo;
+  if (typeof animVideo === 'string' && animVideo.trim() && !animVideo.includes('\x00') && !animVideo.includes('..')) {
+    const trimmed = animVideo.trim();
+    if (/^(https?:|data:|blob:)/i.test(trimmed)) {
+      resolvedAnimSrc = trimmed;
+    } else {
+      const cleanPath = trimmed.replace(/^\/?public\//, '').replace(/^\//, '');
+      try {
+        resolvedAnimSrc = staticFile(cleanPath);
+      } catch (e) {
+        resolvedAnimSrc = trimmed;
+      }
     }
   }
 
@@ -142,7 +152,6 @@ export const SceneBlock: React.FC<SceneBlockProps> = ({
             fontSize: 16,
             fontWeight: 800,
             letterSpacing: '1.5px',
-            textTransform: 'uppercase',
             color: isDarkMotion ? '#38bdf8' : '#1e3a8a',
             opacity: 0.85,
           }}
@@ -165,12 +174,11 @@ export const SceneBlock: React.FC<SceneBlockProps> = ({
               fontSize: 22,
               fontWeight: 800,
               letterSpacing: '2.5px',
-              textTransform: 'uppercase',
               backdropFilter: 'blur(12px)',
               boxShadow: '0 4px 20px rgba(0,0,0,0.35)',
             }}
           >
-            {scene.headerSubtitle || 'HİKMET VE MANEVİYAT'}
+            {(scene.headerSubtitle || 'HİKMET VE MANEVİYAT').toLocaleUpperCase('tr-TR')}
           </div>
         </div>
       ) : (isCinematicAmbient || layout === 'modern_islamic') ? (
@@ -199,12 +207,11 @@ export const SceneBlock: React.FC<SceneBlockProps> = ({
                 fontSize: 19,
                 fontWeight: 800,
                 letterSpacing: '2px',
-                textTransform: 'uppercase',
                 color: '#facc15',
                 marginBottom: 6,
               }}
             >
-              {scene.headerSubtitle}
+              {scene.headerSubtitle.toLocaleUpperCase('tr-TR')}
             </div>
           )}
           {title1 && (
@@ -264,7 +271,7 @@ export const SceneBlock: React.FC<SceneBlockProps> = ({
               <HanddrawnDoodle
                 type={scene.doodleType as any}
                 size={135}
-                theme={theme}
+                theme={theme as any}
                 startFrame={10}
                 durationInFrames={35}
               />
@@ -313,13 +320,13 @@ export const SceneBlock: React.FC<SceneBlockProps> = ({
           ) : layout === 'flowchart' && scene.flowchartSteps ? (
             <FlowchartView steps={scene.flowchartSteps} theme={theme} startFrame={10} />
           ) : layout === 'quote_spotlight' ? (
-            <QuoteSpotlightView quoteSpotlight={scene.quoteSpotlight || { speaker: 'HİKMET', quoteText: scene.narration || '' }} theme={theme} startFrame={10} />
+            <QuoteSpotlightView quoteSpotlight={scene.quoteSpotlight || { speaker: 'HİKMET', title: scene.headerLine1 || 'HİKMET', quoteText: scene.narration || '' }} theme={theme as any} startFrame={10} />
           ) : layout === 'metric_impact' && scene.metricImpact ? (
-            <MetricImpactView metricImpact={scene.metricImpact} theme={theme} startFrame={10} />
+            <MetricImpactView metricImpact={scene.metricImpact} theme={theme as any} startFrame={10} />
           ) : layout === 'timeline' && scene.timeline ? (
             <TimelineView timeline={scene.timeline} startFrame={10} />
           ) : (
-            <CardGrid cards={scene.cards || []} startFrame={10} theme={theme} />
+            <CardGrid cards={scene.cards || []} startFrame={10} theme={theme as any} />
           )}
 
           {/* Optional Handdrawn Accent (curved arrow, highlighter, burst, zigzag) */}

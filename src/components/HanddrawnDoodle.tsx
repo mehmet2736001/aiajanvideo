@@ -1,8 +1,9 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { PenCursor } from './PenCursor';
+import { clamp, finiteOr } from '../templates/animations/mathUtils';
 
-export type DoodleType = 'galaxy' | 'hourglass' | 'book' | 'lightbulb' | 'compass';
+export type DoodleType = 'galaxy' | 'hourglass' | 'book' | 'lightbulb' | 'compass' | 'fingerprint' | 'dna' | 'none';
 
 interface HanddrawnDoodleProps {
   type: DoodleType;
@@ -21,8 +22,15 @@ export const HanddrawnDoodle: React.FC<HanddrawnDoodleProps> = ({
   theme = 'notebook',
   style,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+
+  if (type === 'none') return null;
+
+  const safeStartFrame = Math.max(0, finiteOr(startFrame, 20));
+  const safeDuration = Math.max(1, finiteOr(durationInFrames, 40));
+  const safeSize = clamp(finiteOr(size, 200), 32, 1200);
 
   const isChalkboard = theme === 'chalkboard';
   const isBlueprint = theme === 'blueprint';
@@ -50,50 +58,53 @@ export const HanddrawnDoodle: React.FC<HanddrawnDoodleProps> = ({
     : '#dc2626';
 
   // Overall scale spring
-  const scale = spring({
-    frame: frame - startFrame,
-    fps,
-    config: { damping: 15, mass: 0.8 },
-  });
+  const scale = finiteOr(
+    spring({
+      frame: Math.max(0, frame - safeStartFrame),
+      fps,
+      config: { damping: 15, mass: 0.8 },
+    }),
+    1
+  );
 
-  // Stroke drawing progress (0 to 1)
+  // Stroke drawing progress (0 to 1) with monotonic range
   const drawProgress = interpolate(
     frame,
-    [startFrame, startFrame + durationInFrames],
+    [safeStartFrame, safeStartFrame + safeDuration],
     [0, 1],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
 
   // Pen cursor visibility: visible only during active drawing
-  const penVisible = frame >= startFrame && frame <= startFrame + durationInFrames;
+  const penVisible = frame >= safeStartFrame && frame <= safeStartFrame + safeDuration;
 
   // Approximate pen tip position based on type and progress
   const getPenCoords = () => {
     const p = drawProgress;
     if (type === 'galaxy') {
       const angle = p * Math.PI * 4;
-      const r = (1 - p * 0.7) * (size * 0.4);
+      const r = (1 - p * 0.7) * (safeSize * 0.4);
       return {
-        x: size / 2 + r * Math.cos(angle),
-        y: size / 2 + r * Math.sin(angle),
+        x: safeSize / 2 + r * Math.cos(angle),
+        y: safeSize / 2 + r * Math.sin(angle),
       };
     }
     if (type === 'hourglass') {
       return {
-        x: size * (0.2 + p * 0.6),
-        y: size * (0.15 + p * 0.7),
+        x: safeSize * (0.2 + p * 0.6),
+        y: safeSize * (0.15 + p * 0.7),
       };
     }
     if (type === 'lightbulb') {
       return {
-        x: size / 2 + Math.sin(p * Math.PI * 2) * (size * 0.3),
-        y: size * (0.2 + p * 0.6),
+        x: safeSize / 2 + Math.sin(p * Math.PI * 2) * (safeSize * 0.3),
+        y: safeSize * (0.2 + p * 0.6),
       };
     }
     // Default book / compass
     return {
-      x: size * (0.2 + p * 0.6),
-      y: size * (0.3 + Math.sin(p * Math.PI) * 0.3),
+      x: safeSize * (0.2 + p * 0.6),
+      y: safeSize * (0.3 + Math.sin(p * Math.PI) * 0.3),
     };
   };
 
@@ -107,8 +118,8 @@ export const HanddrawnDoodle: React.FC<HanddrawnDoodleProps> = ({
     <div
       style={{
         position: 'relative',
-        width: size,
-        height: size,
+        width: safeSize,
+        height: safeSize,
         transform: `scale(${Math.max(0, scale)})`,
         display: 'flex',
         alignItems: 'center',
@@ -117,8 +128,8 @@ export const HanddrawnDoodle: React.FC<HanddrawnDoodleProps> = ({
       }}
     >
       <svg
-        width={size}
-        height={size}
+        width={safeSize}
+        height={safeSize}
         viewBox="0 0 200 200"
         fill="none"
         strokeLinecap="round"

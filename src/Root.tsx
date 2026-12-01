@@ -1,14 +1,17 @@
 import React from 'react';
-import { Composition } from 'remotion';
+import { Composition, staticFile } from 'remotion';
 import { NotebookVideo } from './NotebookVideo';
 import { IslamicMotionVideo } from './IslamicMotionVideo';
 import { OlumSonMuVideo, sure as OLUM_FRAMES } from './olum-son-mu/Video';
 import { Hud112Video, sureKare as HUD112_FRAMES } from './hud-112/Video';
 import { TefekkurVideo, TefekkurProps, computeDurationFrames } from './templates/TefekkurVideo';
+import { finiteOr } from './templates/animations/mathUtils';
 import generatedJson from './generatedData.json';
-import olumWords from '../public/olum-son-mu/kelimeler.json';
+import olumWords from './olum-son-mu/kelimeler.json';
 import type { VideoData } from './types';
 import { CanvasStoryVideo, TOTAL_FRAMES as CANVAS_STORY_FRAMES } from './canvas-story-demo/CanvasStoryVideo';
+import { GunesDogmadigindaCanvas, TOTAL_FRAMES as GUNES_CANVAS_FRAMES } from './canvas-story-demo/GunesDogmadigindaCanvas';
+import { MedineBatanGunesCanvas, TOTAL_FRAMES as MEDINE_CANVAS_FRAMES } from './canvas-story-demo/MedineBatanGunesCanvas';
 
 const FPS = 30;
 const activeProps = generatedJson as unknown as VideoData;
@@ -17,23 +20,45 @@ const activeProps = generatedJson as unknown as VideoData;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const notebookSeconds = (p: any): number => {
   let max = 5.0;
-  for (const s of p?.scenes ?? []) if (typeof s.endTime === 'number') max = Math.max(max, s.endTime);
-  for (const q of p?.quoteVideos ?? []) {
-    const start = q.timelineStart || 0;
-    max = Math.max(max, start + (q.duration || Math.max(1, (q.trimEnd || 6) - (q.trimStart || 0))));
+  for (const s of Array.isArray(p?.scenes) ? p.scenes : []) {
+    if (typeof s?.endTime === 'number' && Number.isFinite(s.endTime)) max = Math.max(max, s.endTime);
   }
-  for (const v of p?.pipVideos ?? []) {
-    const start = v.timelineStart || 0;
-    max = Math.max(max, start + (v.duration || Math.max(1, (v.trimEnd || 5) - (v.trimStart || 0))));
+  for (const q of Array.isArray(p?.quoteVideos) ? p.quoteVideos : []) {
+    const start = finiteOr(q?.timelineStart, 0);
+    const dur = finiteOr(q?.duration, Math.max(1, finiteOr(q?.trimEnd, 6) - finiteOr(q?.trimStart, 0)));
+    max = Math.max(max, Math.max(0, start) + Math.max(0.1, dur));
   }
-  for (const sub of p?.subtitles ?? []) if (typeof sub.end === 'number') max = Math.max(max, sub.end);
-  if (typeof p?.totalDuration === 'number') max = Math.max(max, p.totalDuration);
-  return max;
+  for (const v of Array.isArray(p?.pipVideos) ? p.pipVideos : []) {
+    const start = finiteOr(v?.timelineStart, 0);
+    const dur = finiteOr(v?.duration, Math.max(1, finiteOr(v?.trimEnd, 5) - finiteOr(v?.trimStart, 0)));
+    max = Math.max(max, Math.max(0, start) + Math.max(0.1, dur));
+  }
+  for (const sub of Array.isArray(p?.subtitles) ? p.subtitles : []) {
+    if (typeof sub?.end === 'number' && Number.isFinite(sub.end)) max = Math.max(max, sub.end);
+  }
+  if (typeof p?.totalDuration === 'number' && Number.isFinite(p.totalDuration)) max = Math.max(max, p.totalDuration);
+  return finiteOr(max, 5.0);
 };
 
 const notebookFrames = (p: unknown): number => Math.max(150, Math.ceil((notebookSeconds(p) + 0.5) * FPS));
 
-const notebookMeta = ({ props }: { props: VideoData }) => ({ durationInFrames: notebookFrames(props) });
+const sanitizeTefekkurProps = (raw: TefekkurProps | undefined): TefekkurProps => ({
+  ...(raw || tefekkurDefaults),
+  useCharacter: false,
+  characterImageUrl: undefined,
+});
+
+const sanitizeNotebookProps = (raw: VideoData | undefined): VideoData => {
+  const clean = { ...(raw || activeProps) } as VideoData & Record<string, unknown>;
+  delete clean.useCharacter;
+  delete clean.characterImageUrl;
+  return clean;
+};
+
+const notebookMeta = ({ props }: { props: VideoData }) => {
+  const safe = sanitizeNotebookProps(props);
+  return { durationInFrames: notebookFrames(safe), props: safe };
+};
 
 const tefekkurDefaults: TefekkurProps = {
   slug: 'olum-son-mu',
@@ -45,52 +70,59 @@ const tefekkurDefaults: TefekkurProps = {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <style>{`@font-face { font-family: 'Zakirun'; src: local('Zakirun-Regular'), url('${staticFile("fonts/Zakirun-Regular.ttf")}') format('truetype'), url('${staticFile("fonts/Zakirun.ttf")}') format('truetype'); font-weight: normal; font-style: normal; font-display: swap; } @font-face { font-family: 'Zakirun-Regular'; src: url('${staticFile("fonts/Zakirun-Regular.ttf")}') format('truetype'), url('${staticFile("fonts/Zakirun.ttf")}') format('truetype'); font-weight: normal; font-style: normal; font-display: swap; }`}</style>
       {/* 0. Veri güdümlü genel şablon: orkestratör yeni senaryoları bununla render eder */}
       <Composition
         id="TefekkurVideo"
-        component={TefekkurVideo}
+        component={TefekkurVideo as unknown as React.FC<Record<string, unknown>>}
         durationInFrames={computeDurationFrames(tefekkurDefaults, FPS)}
         fps={FPS}
         width={1080}
         height={1920}
-        defaultProps={tefekkurDefaults}
-        calculateMetadata={({ props }) => ({ durationInFrames: computeDurationFrames(props, FPS) })}
+        defaultProps={tefekkurDefaults as unknown as Record<string, unknown>}
+        calculateMetadata={({ props }) => {
+          const safe = sanitizeTefekkurProps(props as unknown as TefekkurProps);
+          return {
+            durationInFrames: computeDurationFrames(safe, FPS),
+            props: safe as unknown as Record<string, unknown>,
+          };
+        }}
       />
 
       {/* 1. 9:16 Dikey (TikTok, Reels, Shorts) */}
       <Composition
         id="NotebookVideo"
-        component={NotebookVideo}
+        component={NotebookVideo as unknown as React.FC<Record<string, unknown>>}
         durationInFrames={notebookFrames(activeProps)}
         fps={FPS}
         width={1080}
         height={1920}
-        defaultProps={activeProps}
-        calculateMetadata={notebookMeta}
+        defaultProps={activeProps as unknown as Record<string, unknown>}
+        calculateMetadata={notebookMeta as any}
       />
 
       {/* 2. 16:9 Yatay */}
       <Composition
         id="NotebookVideo-Horizontal"
-        component={NotebookVideo}
+        component={NotebookVideo as unknown as React.FC<Record<string, unknown>>}
         durationInFrames={notebookFrames(activeProps)}
         fps={FPS}
         width={1920}
         height={1080}
-        defaultProps={activeProps}
-        calculateMetadata={notebookMeta}
+        defaultProps={activeProps as unknown as Record<string, unknown>}
+        calculateMetadata={notebookMeta as any}
       />
 
       {/* 3. 1:1 Kare */}
       <Composition
         id="NotebookVideo-Square"
-        component={NotebookVideo}
+        component={NotebookVideo as unknown as React.FC<Record<string, unknown>>}
         durationInFrames={notebookFrames(activeProps)}
         fps={FPS}
         width={1080}
         height={1080}
-        defaultProps={activeProps}
-        calculateMetadata={notebookMeta}
+        defaultProps={activeProps as unknown as Record<string, unknown>}
+        calculateMetadata={notebookMeta as any}
       />
 
       {/* 4. İslami hareket tasarımı */}
@@ -106,7 +138,9 @@ export const RemotionRoot: React.FC = () => {
           try {
             // eslint-disable-next-line @typescript-eslint/no-var-requires
             const c = require('./activeConcept.json');
-            if (c?.totalFrames) frames = c.totalFrames;
+            if (typeof c?.totalFrames === 'number' && Number.isFinite(c.totalFrames)) {
+              frames = Math.max(30, Math.round(c.totalFrames));
+            }
           } catch (e) {
             // varsayılan süre
           }
@@ -118,6 +152,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="OlumSonMu" component={OlumSonMuVideo} durationInFrames={OLUM_FRAMES} fps={FPS} width={1080} height={1920} />
       <Composition id="Hud112" component={Hud112Video} durationInFrames={HUD112_FRAMES} fps={FPS} width={1080} height={1920} />
       <Composition id="CanvasStoryDemo" component={CanvasStoryVideo} durationInFrames={CANVAS_STORY_FRAMES} fps={FPS} width={1080} height={1920} />
+      <Composition id="GunesDogmadigindaCanvas" component={GunesDogmadigindaCanvas} durationInFrames={GUNES_CANVAS_FRAMES} fps={FPS} width={1080} height={1920} />
+      <Composition id="MedineBatanGunesCanvas" component={MedineBatanGunesCanvas} durationInFrames={MEDINE_CANVAS_FRAMES} fps={FPS} width={1080} height={1920} />
     </>
   );
 };

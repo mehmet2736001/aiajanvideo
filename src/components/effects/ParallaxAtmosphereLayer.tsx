@@ -1,5 +1,6 @@
 import React from 'react';
 import { useCurrentFrame, interpolate, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface ParallaxAtmosphereLayerProps {
   children?: React.ReactNode;
@@ -25,23 +26,32 @@ export const ParallaxAtmosphereLayer: React.FC<ParallaxAtmosphereLayerProps> = (
   panDirection = 'up',
   showGoldDust = true,
 }) => {
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const rawCfg = useVideoConfig();
+  const safeDuration = Math.max(1, finiteOr(rawCfg.durationInFrames, 180));
+  const compWidth = Math.max(1, finiteOr(rawCfg.width, 1080));
+  const compHeight = Math.max(1, finiteOr(rawCfg.height, 1920));
+  const safeZoomSpeed = clamp(finiteOr(zoomSpeed, 0.06), -0.5, 0.8);
 
   // Slow, smooth cinematic push-in (Zoom-In)
-  const currentProgress = frame / (durationInFrames || 180);
-  const cameraZoom = 1.0 + currentProgress * zoomSpeed;
+  const currentProgress = clamp(frame / safeDuration, 0, 1);
+  const cameraZoom = Math.max(0.2, 1.0 + currentProgress * safeZoomSpeed);
 
-  // Parallax offsets
-  const bgPan = interpolate(currentProgress, [0, 1], [0, panDirection === 'up' ? -25 : 25]);
-  const midPan = interpolate(currentProgress, [0, 1], [0, panDirection === 'up' ? -60 : 60]);
-  const fgPan = interpolate(currentProgress, [0, 1], [0, panDirection === 'up' ? -120 : 120]);
+  // Parallax offsets honoring vertical, horizontal, and 'none' modes
+  const signY = panDirection === 'up' ? -1 : panDirection === 'down' ? 1 : 0;
+  const signX = panDirection === 'left' ? -1 : panDirection === 'right' ? 1 : 0;
+  const bgPanY = interpolate(currentProgress, [0, 1], [0, signY * 25], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const midPanY = interpolate(currentProgress, [0, 1], [0, signY * 60], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const fgPanY = interpolate(currentProgress, [0, 1], [0, signY * 120], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const bgPanX = interpolate(currentProgress, [0, 1], [0, signX * 25], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const midPanX = interpolate(currentProgress, [0, 1], [0, signX * 60], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const fgPanX = interpolate(currentProgress, [0, 1], [0, signX * 120], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   // Floating gold dust particles for the foreground layer
   const dustParticles = Array.from({ length: 24 }).map((_, i) => {
-    const seedX = (i * 97) % 1080;
+    const seedX = (i * 97) % compWidth;
     const speed = 0.5 + (i % 6) * 0.25;
-    const posY = 1920 - ((frame * speed * 2 + i * 80) % 1920);
+    const posY = compHeight - ((frame * speed * 2 + i * 80) % compHeight);
     const alpha = 0.2 + Math.sin(frame * 0.04 + i) * 0.3;
     const r = 1.5 + (i % 3);
 
@@ -57,7 +67,7 @@ export const ParallaxAtmosphereLayer: React.FC<ParallaxAtmosphereLayerProps> = (
           borderRadius: '50%',
           backgroundColor: '#f3d081',
           boxShadow: '0 0 8px #f3d081',
-          opacity: Math.max(0, alpha),
+          opacity: clamp(alpha, 0, 1),
           pointerEvents: 'none',
         }}
       />
@@ -68,8 +78,8 @@ export const ParallaxAtmosphereLayer: React.FC<ParallaxAtmosphereLayerProps> = (
     <div
       style={{
         position: 'relative',
-        width: 1080,
-        height: 1920,
+        width: compWidth,
+        height: compHeight,
         overflow: 'hidden',
         backgroundColor: '#050814',
       }}
@@ -82,7 +92,7 @@ export const ParallaxAtmosphereLayer: React.FC<ParallaxAtmosphereLayerProps> = (
           left: 0,
           width: '100%',
           height: '100%',
-          transform: `scale(${cameraZoom * 1.02}) translateY(${bgPan}px)`,
+          transform: `scale(${cameraZoom * 1.02}) translate(${bgPanX}px, ${bgPanY}px)`,
           transformOrigin: 'center center',
           zIndex: 1,
         }}
@@ -90,7 +100,7 @@ export const ParallaxAtmosphereLayer: React.FC<ParallaxAtmosphereLayerProps> = (
         {backgroundContent}
       </div>
 
-      {/* 2. LAYER: Midground (Halal Silhouette / Quran Calligraphy) */}
+      {/* 2. LAYER: Midground (Sacred Geometry / Quran Calligraphy) */}
       <div
         style={{
           position: 'absolute',
@@ -98,7 +108,7 @@ export const ParallaxAtmosphereLayer: React.FC<ParallaxAtmosphereLayerProps> = (
           left: 0,
           width: '100%',
           height: '100%',
-          transform: `scale(${cameraZoom * 1.05}) translateY(${midPan}px)`,
+          transform: `scale(${cameraZoom * 1.05}) translate(${midPanX}px, ${midPanY}px)`,
           transformOrigin: 'bottom center',
           zIndex: 5,
         }}
@@ -129,7 +139,7 @@ export const ParallaxAtmosphereLayer: React.FC<ParallaxAtmosphereLayerProps> = (
             left: 0,
             width: '100%',
             height: '100%',
-            transform: `translateY(${fgPan}px)`,
+            transform: `translate(${fgPanX}px, ${fgPanY}px)`,
             pointerEvents: 'none',
             zIndex: 30,
           }}

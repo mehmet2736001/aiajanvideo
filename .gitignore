@@ -4,7 +4,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Build and Render Outputs (Videos & Bundles)
+# Runtime Cache, Renders, Archives, Uploads & Tool Caches
+cache/*
+!cache/.gitkeep
+!cache/test_ciktilari/
+cache/test_ciktilari/*
+!cache/test_ciktilari/.gitkeep
 out/
 dist/
 build/
@@ -21,6 +26,7 @@ data/api_keys.json
 data/api_keys.csv
 data/keys.json
 data/*secret*.json
+!data/*example*.json
 data/token.json
 data/analyzed_audio.mp3
 data/analyzed_video.webm
@@ -39,12 +45,14 @@ public/test_frame_*.png
 public/test_zariyat_*.png
 public/*/temp_voice/
 
-# SQLite & Databases (>100MB cannot be pushed to GitHub)
+# SQLite & Databases (>100MB cannot be pushed to GitHub; 13 MB katalog DB dahil)
 *.db
+*.db-shm
+*.db-wal
+!katalog/veri/nexus_katalog.db
 *.sqlite
 *.sqlite3
 web/index.legacy.html
-
 
 # Python cache & virtual environments
 __pycache__/
@@ -56,6 +64,8 @@ __pycache__/
 env/
 venv/
 ENV/
+.pytest_cache/
+.ruff_cache/
 
 # System and IDE
 .DS_Store
@@ -68,8 +78,4 @@ Thumbs.db
 # Local Chat Sessions & Archives
 brain/chat_archives/
 brain/director_chat_history.json
-
-# Üretim çıktıları ve yerel durum
-turso_credentials.json
 props.json
-.pytest_cache/

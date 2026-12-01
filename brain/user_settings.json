@@ -1,8 +1,14 @@
 {
-  "voice": "0001",
-  "voice_name": "fav_003",
-  "speed": "-4%",
-  "pitch": "-1Hz",
-  "model": "gemini-3.8-flash",
-  "voice_title": "fav_003 (Enceladus)"
+  "voice": "deneme_77",
+  "voice_ses_id": "0069",
+  "voice_name": "10kalp",
+  "voice_recipe_fingerprint": "VA1-D2D65CDC",
+  "model": "gemini-3.5-flash",
+  "narration_style": "hasbihal_gurup",
+  "narration_style_name": "Gurup & Hasbihâl",
+  "cloud_tts_url": "https://aiseslendirmeg-ncel.asliortabakan40.workers.dev",
+  "voice_title": "Oto Ses Dizayn · 77. Karakter: Belgesel · İçli, Buğulu & Hüzünlü Siyer Kıssa Anlatıcısı (Arapça & Türkçe Hakim · Umbriel)",
+  "use_character": false,
+  "character_image_url": null,
+  "character_filename": null
 }

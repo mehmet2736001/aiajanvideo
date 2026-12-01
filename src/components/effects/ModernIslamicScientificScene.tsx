@@ -3,6 +3,8 @@ import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { loadFont as loadCinzel } from '@remotion/google-fonts/Cinzel';
 import { loadFont as loadCormorantGaramond } from '@remotion/google-fonts/CormorantGaramond';
 import { loadFont as loadAmiri } from '@remotion/google-fonts/Amiri';
+import { loadGoogleFontSafe, OFFLINE_ARABIC_FALLBACK, OFFLINE_SERIF_FALLBACK, ZAKIRUN_ARABIC_FONT } from '../../fonts';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 import { VideoScene } from '../../types';
 import { StardustConstellation } from './StardustConstellation';
 import { ScientificPieChart } from './ScientificPieChart';
@@ -19,18 +21,27 @@ interface ModernIslamicScientificSceneProps {
   sceneIndex: number;
 }
 
+const _MISC_CINZEL = loadGoogleFontSafe(
+  () => loadCinzel("normal", { weights: ["600", "700", "800"], subsets: ["latin", "latin-ext"] }),
+  OFFLINE_SERIF_FALLBACK,
+);
+const _MISC_CORMORANT = loadGoogleFontSafe(
+  () => loadCormorantGaramond("normal", { weights: ["600", "700"], subsets: ["latin", "latin-ext"] }),
+  OFFLINE_SERIF_FALLBACK,
+);
+const _MISC_AMIRI = loadGoogleFontSafe(
+  () => loadAmiri("normal", { weights: ["400", "700"], subsets: ["arabic", "latin"] }),
+  OFFLINE_ARABIC_FALLBACK,
+);
+
 export const ModernIslamicScientificScene: React.FC<ModernIslamicScientificSceneProps> = ({
   scene,
-  theme = 'gold_luxury',
+  theme: _theme = 'gold_luxury',
   sceneIndex,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  // Load Google Fonts
-  loadCinzel();
-  loadCormorantGaramond();
-  loadAmiri();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const fps = clamp(useVideoConfig().fps, 1, 120);
+  void (_MISC_CINZEL || _MISC_CORMORANT || _MISC_AMIRI);
 
   // Gentle cinematic spring entrance
   const entrance = spring({
@@ -99,6 +110,7 @@ export const ModernIslamicScientificScene: React.FC<ModernIslamicScientificScene
 
   // Function to highlight key spiritual keywords in classical serif translation
   const formatSpiritualText = (text: string) => {
+    if (!text) return null;
     const keywords = [
       'üç yüz altmış', '360', 'taş put', 'Hak geldi', 'bâtıl yok oldu',
       'mahvoldur', 'parlayan ekranlar', 'secdeye', 'heba edilen',
@@ -107,11 +119,13 @@ export const ModernIslamicScientificScene: React.FC<ModernIslamicScientificScene
       'Su ateşi söndürür', '1200', '1200°C', 'Mescûr', 'el-mescûr', 'Secr',
       'tutuşturulmuş deniz', 'fırın', 'okyanus tabanı', '%80'
     ];
+    const escaped = keywords.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const re = new RegExp(`(${escaped.join('|')})`, 'gi');
 
     return (
       <span>
-        {text.split(new RegExp(`(${keywords.join('|')})`, 'gi')).map((part, i) => {
-          const isMatch = keywords.some(k => k.toLowerCase() === part.toLowerCase());
+        {text.split(re).map((part, i) => {
+          const isMatch = keywords.some((k) => k.toLocaleLowerCase('tr-TR') === part.toLocaleLowerCase('tr-TR'));
           if (isMatch) {
             return (
               <span
@@ -171,10 +185,9 @@ export const ModernIslamicScientificScene: React.FC<ModernIslamicScientificScene
             letterSpacing: '3px',
             color: '#facc15',
             textShadow: '0 0 15px rgba(250, 204, 21, 0.6)',
-            textTransform: 'uppercase',
           }}
         >
-          {citationHeader}
+          {citationHeader.toLocaleUpperCase('tr-TR')}
         </span>
       </div>
 
@@ -208,15 +221,27 @@ export const ModernIslamicScientificScene: React.FC<ModernIslamicScientificScene
       {/* 3. Authentic Celi Sülüs / Uthmani Arabic Calligraphy (If Ayet is present and not an etymology card) */}
       {arabicText && graphicType !== 'etymology_card' ? (
         <div
+          dir="rtl"
           style={{
             transform: `scale(${entrance})`,
-            fontFamily: '"Amiri", "Scheherazade New", serif',
-            fontSize: arabicText.length > 50 ? 38 : 46,
+            fontFamily: ZAKIRUN_ARABIC_FONT,
+            fontSize:
+              arabicText.length > 380
+                ? 22
+                : arabicText.length > 240
+                  ? 26
+                  : arabicText.length > 120
+                    ? 32
+                    : arabicText.length > 50
+                      ? 38
+                      : 46,
             fontWeight: 700,
             direction: 'rtl',
+            unicodeBidi: 'plaintext',
+            overflowWrap: 'anywhere',
             color: '#fef08a',
             textAlign: 'center',
-            lineHeight: 1.55,
+            lineHeight: arabicText.length > 240 ? 1.42 : 1.55,
             marginTop: 14,
             marginBottom: 16,
             padding: '16px 36px',

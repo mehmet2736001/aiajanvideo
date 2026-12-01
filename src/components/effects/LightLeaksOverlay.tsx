@@ -1,7 +1,7 @@
 import React from 'react';
 import { interpolate, useCurrentFrame } from 'remotion';
 
-export type LightLeakType = 'none' | 'golden_hour' | 'cyan_dream' | 'anamorphic' | 'auto';
+export type LightLeakType = 'none' | 'golden' | 'golden_hour' | 'cyan_dream' | 'anamorphic' | 'auto';
 
 interface LightLeaksOverlayProps {
   type?: LightLeakType;
@@ -48,7 +48,7 @@ export const LightLeaksOverlay: React.FC<LightLeaksOverlayProps> = ({
     [-20, 20]
   );
 
-  const isGolden = effectiveType === 'golden_hour';
+  const isGolden = effectiveType === 'golden_hour' || effectiveType === 'golden';
   const isCyan = effectiveType === 'cyan_dream';
   const isAnamorphic = effectiveType === 'anamorphic';
 

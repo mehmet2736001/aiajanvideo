@@ -114,7 +114,7 @@
   <div class="flex-1 flex overflow-hidden relative">
 
     <!-- Left Sidebar (Skills & Video Gallery) -->
-    <aside id="sidebar" class="w-80 md:w-88 flex flex-col bg-dark-900 border-r border-white/5 z-20 flex-shrink-0 transition-all duration-300">
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-80 max-w-[85vw] -translate-x-full md:translate-x-0 flex flex-col bg-dark-900 border-r border-white/5 z-30 flex-shrink-0 transition-transform duration-300">
       
       <!-- Studio Header -->
       <div class="p-4 border-b border-white/5 flex items-center justify-between">
@@ -158,50 +158,24 @@
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold flex items-center space-x-2 text-brand-300">
                   <i data-lucide="palette" class="w-4 h-4 text-brand-400"></i>
-                  <span>2D Canvas Animasyon</span>
+                  <span>2D Canvas & Skills Kütüphanesi</span>
                 </span>
-                <span id="badge-2d" class="text-[9px] px-2 py-0.5 rounded-full bg-brand-500/30 text-white font-mono font-bold">✓ Aktif</span>
+                <span id="badge-2d" class="text-[9px] px-2 py-0.5 rounded-full bg-brand-500/30 text-white font-mono font-bold">15 Sahne/Dk</span>
               </div>
-              <p class="text-[11px] text-slate-300 leading-snug">Kutsal Geometri · Usturlap Mandalas· Mizan Terazisi · Altın Tozlar</p>
-              <div class="flex items-center gap-1.5 pt-0.5">
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">Parçacıklar</span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">Kinetik Hat</span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">Mizan</span>
+              <p id="skills-summary-line" class="text-[11px] text-slate-300 leading-snug">110 Arkaplan · 150 Görsel Animasyon · 75 Metin · 36 Geçiş · 52 Kamera/Parçacık</p>
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <span id="pill-bg-count" class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">110 Arkaplan</span>
+                <span id="pill-anim-count" class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">150 Görsel Animasyon</span>
+                <span id="pill-txt-count" class="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">75 Text Skill</span>
               </div>
             </button>
 
-            <!-- 3D Stories Canvas Animasyon Kartı -->
-            <button id="skill-card-3d" onclick="setAnimationStyle('3d_motion')" class="w-full text-left p-3 rounded-xl transition border bg-white/[0.02] hover:bg-white/[0.06] border-white/5 text-slate-300 flex flex-col space-y-1.5 group relative">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold flex items-center space-x-2 text-slate-200 group-hover:text-purple-300">
-                  <i data-lucide="box" class="w-4 h-4 text-purple-400"></i>
-                  <span>3D Stories Canvas Animasyon</span>
-                </span>
-                <span id="badge-3d" class="text-[9px] px-2 py-0.5 rounded-full bg-white/5 text-slate-500 font-mono">Seç</span>
-              </div>
-              <p class="text-[11px] text-slate-400 leading-snug">3D Perspektif Kamera · 3D Holo Atom Fe-26 · Jiroskop Mizan · Warp Tüneli</p>
-              <div class="flex items-center gap-1.5 pt-0.5">
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/25">3D Canvas</span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">Perspektif</span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">3D Holo</span>
-              </div>
-            </button>
-
-            <!-- 3D Clay Karakter Animasyon Kartı -->
-            <button id="skill-card-clay" onclick="setAnimationStyle('3d_character')" class="w-full text-left p-3 rounded-xl transition border bg-white/[0.02] hover:bg-white/[0.06] border-white/5 text-slate-300 flex flex-col space-y-1.5 group relative">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold flex items-center space-x-2 text-slate-200 group-hover:text-amber-300">
-                  <i data-lucide="user" class="w-4 h-4 text-amber-400"></i>
-                  <span>3D Clay Karakter Animasyon</span>
-                </span>
-                <span id="badge-clay" class="text-[9px] px-2 py-0.5 rounded-full bg-white/5 text-slate-500 font-mono">Seç</span>
-              </div>
-              <p class="text-[11px] text-slate-400 leading-snug">Normal Haritası Gölgelendirme · Beyaz Vinil Karakter · 2 Kemikli IK · Secde & Tevbe</p>
-              <div class="flex items-center gap-1.5 pt-0.5">
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">Clay / Vinil</span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">İbretlik Hikaye</span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">Ters Kinematik</span>
-              </div>
+            <button onclick="openSkillsLibraryModal()" class="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 hover:text-amber-200 text-xs font-semibold flex items-center justify-between transition">
+              <span class="flex items-center space-x-2">
+                <i data-lucide="layers" class="w-4 h-4 text-amber-400"></i>
+                <span>Görsel & Text Skills Kataloğu</span>
+              </span>
+              <span id="pill-total-motors" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono">423 Motor</span>
             </button>
           </div>
         </div>
@@ -468,20 +442,36 @@
           </div>
         </div>
 
+        <!-- HAZIR BECERİLER (SKILLS) SECTION (Açılır Kapanır) -->
+        <div class="rounded-xl border border-white/5 bg-white/[0.02] overflow-hidden">
+          <button onclick="toggleAccordion('acc-skills-list')" class="w-full p-2.5 flex items-center justify-between hover:bg-white/[0.04] transition text-left">
+            <div class="flex items-center space-x-2">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5 text-purple-400"></i>
+              <span class="text-xs font-semibold text-slate-200">Hazır Beceriler</span>
+            </div>
+            <i id="icon-acc-skills-list" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div id="acc-skills-list" class="hidden p-2 pt-0 space-y-2 border-t border-white/5">
+            <div id="skills-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
         <!-- RECENT VIDEOS SECTION (Açılır Kapanır) -->
         <div class="rounded-xl border border-white/5 bg-white/[0.02] overflow-hidden">
-          <button onclick="toggleAccordion('acc-recent-videos')" class="w-full p-2.5 flex items-center justify-between hover:bg-white/[0.04] transition text-left">
-            <div class="flex items-center space-x-2">
+          <div class="w-full p-2.5 flex items-center justify-between hover:bg-white/[0.04] transition">
+            <button type="button" onclick="toggleAccordion('acc-recent-videos')" class="flex-1 flex items-center space-x-2 text-left">
               <i data-lucide="video" class="w-3.5 h-3.5 text-slate-400"></i>
               <span class="text-xs font-semibold text-slate-200">Üretilen Videolar</span>
-            </div>
+            </button>
             <div class="flex items-center space-x-1.5">
-              <span onclick="event.stopPropagation(); loadVideos();" title="Yenile" class="p-1 hover:text-white text-slate-500 transition">
+              <button type="button" onclick="loadVideos()" title="Yenile" class="p-1 hover:text-white text-slate-500 transition">
                 <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-              </span>
-              <i id="icon-acc-recent-videos" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200"></i>
+              </button>
+              <button type="button" onclick="toggleAccordion('acc-recent-videos')" title="Aç/Kapat" class="p-1 text-slate-400">
+                <i id="icon-acc-recent-videos" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+              </button>
             </div>
-          </button>
+          </div>
           <div id="acc-recent-videos" class="hidden p-2 pt-0 space-y-2 border-t border-white/5">
             <div id="videos-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
               <div class="text-xs text-slate-500 text-center py-2">Henüz video yok</div>
@@ -500,13 +490,34 @@
             <span class="text-[11px] text-slate-300 font-medium">Ayarlar</span>
           </button>
 
+          <!-- Hanefî %100 Figürsüzlük Kalıcı Anayasa Kilidi Rozeti -->
+          <span title="Anayasa Madde 1: %100 Hanefî figürsüzlük kalıcı kilitlidir" class="px-2 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 flex items-center space-x-1.5 select-none">
+            <span id="sidebar-char-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="sidebar-char-text" class="text-[10px] font-mono font-semibold">HANEFÎ FİGÜRSÜZ KİLİT</span>
+          </span>
+
+          <!-- K-12: Canlı FTS5 Katalog, Storyboard & Miks Paneli Hızlı Erişim -->
+          <button onclick="openSettingsModal('katalog')" title="FTS5 Katalog Arama, Storyboard ve Ses Miks Dengesi" class="p-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-300 hover:text-emerald-200 transition flex items-center space-x-1">
+            <i data-lucide="database" class="w-3.5 h-3.5"></i>
+            <span class="text-[11px] font-medium">Katalog &amp; Miks</span>
+          </button>
+
+          <!-- Canlı Stüdyo Kanunları & Terminoloji Hızlı Erişim -->
+          <button onclick="openSettingsModal('rules')" title="Canlı Kanunlar ve Yasaklı Kelime / İkame Yönetimi" class="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-300 hover:text-rose-200 transition flex items-center space-x-1">
+            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+            <span class="text-[11px] font-medium">Kanunlar</span>
+          </button>
+
           <div class="flex items-center space-x-1.5 text-emerald-400 text-[11px]">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span id="key-pool-count">136 Anahtar</span>
+            <span id="key-pool-count">...</span>
           </div>
         </div>
 
-        <span id="footer-voice-badge" class="px-2 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20 font-mono text-[10px] max-w-[120px] truncate" title="Aktif Ses">Derviş (Charon 114 Hz)</span>
+        <div class="flex items-center space-x-1.5">
+          <button onclick="openSettingsModal('styles')" id="footer-style-badge" class="px-2 py-0.5 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/25 font-mono text-[10px] max-w-[115px] truncate transition cursor-pointer" title="Aktif Konuşma Üslubu">Gurup & Hasbihâl</button>
+          <button onclick="openSettingsModal('voices')" id="footer-voice-badge" class="px-2 py-0.5 rounded bg-brand-500/10 hover:bg-brand-500/20 text-brand-300 border border-brand-500/20 font-mono text-[10px] max-w-[115px] truncate transition cursor-pointer" title="Aktif Ses">Derviş (Charon 114 Hz)</button>
+        </div>
       </div>
     </aside>
 
@@ -545,11 +556,18 @@
             <span id="live-render-text">Render: %0</span>
           </div>
 
+          <!-- Direct Narration Style Library Button in Top Header -->
+          <button onclick="openSettingsModal('styles')" title="Konuşma Üslubu Kitaplığı & Anlatım Tarzı Seç" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 text-amber-200 border border-amber-500/30 text-xs font-semibold flex items-center space-x-1.5 transition shadow-sm">
+            <i data-lucide="feather" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span id="header-style-label" class="hidden md:inline max-w-[130px] truncate">Gurup & Hasbihâl</span>
+            <span id="header-style-count" class="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-500/30 text-white font-mono">5</span>
+          </button>
+
           <!-- Direct Voice Studio Button in Top Header -->
-          <button onclick="openSettingsModal()" title="153 Ses Kütüphanesi & Önizleme" class="px-3 py-1.5 rounded-xl bg-brand-600/20 hover:bg-brand-600/40 text-brand-300 border border-brand-500/30 text-xs font-semibold flex items-center space-x-1.5 transition shadow-sm">
+          <button onclick="openSettingsModal('voices')" title="Web Ses Kütüphanesi & Önizleme" class="px-3 py-1.5 rounded-xl bg-brand-600/20 hover:bg-brand-600/40 text-brand-300 border border-brand-500/30 text-xs font-semibold flex items-center space-x-1.5 transition shadow-sm">
             <i data-lucide="mic-2" class="w-3.5 h-3.5 text-brand-400"></i>
             <span class="hidden sm:inline">Ses Kütüphanesi</span>
-            <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-brand-500/30 text-white font-mono">153</span>
+            <span id="header-voice-count" class="text-[10px] px-1.5 py-0.2 rounded-full bg-brand-500/30 text-white font-mono">...</span>
           </button>
 
           <button onclick="clearChat()" title="Sohbeti Temizle" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs transition flex items-center space-x-1.5">
@@ -578,7 +596,7 @@
           </h1>
 
           <!-- Big Center Gemini Input Capsule (Image 2 Match) -->
-          <div class="w-full max-w-2xl bg-dark-800/90 hover:bg-dark-800 border border-white/15 focus-within:border-brand-500/60 rounded-3xl p-2.5 shadow-2xl transition duration-300 mb-4">
+          <div class="w-full max-w-2xl bg-dark-800/90 hover:bg-dark-800 border border-white/15 focus-within:border-brand-500/60 rounded-3xl p-2.5 shadow-2xl transition duration-300 mb-6">
             <div class="flex items-center space-x-2">
               <button onclick="focusMainInput()" class="p-2 text-slate-400 hover:text-white transition">
                 <i data-lucide="plus" class="w-5 h-5"></i>
@@ -592,11 +610,11 @@
                 onkeydown="if(event.key==='Enter') sendHeroMessage()"
               >
 
-              <!-- Model Selector Dropdown inside Capsule -->
-              <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300">
-                <span id="hero-model-badge">Argon</span>
+              <!-- Model Selector Button inside Capsule -->
+              <button type="button" onclick="openSettingsModal('voices')" title="Aktif Gemini Modelini Değiştir" class="flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 transition">
+                <span id="hero-model-badge">Gemini 3.5 Flash</span>
                 <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
-              </div>
+              </button>
 
               <!-- Microphone Icon Button -->
               <button onclick="toggleSpeechRecognition()" id="mic-btn" title="Sesle Yaz" class="p-2 rounded-xl text-slate-400 hover:text-brand-300 hover:bg-white/5 transition">
@@ -608,16 +626,6 @@
                 <i data-lucide="arrow-up" class="w-4 h-4"></i>
               </button>
             </div>
-          </div>
-
-          <!-- Mode Pill Buttons (Image 2 Match: Sohbet / Görev) -->
-          <div class="flex items-center justify-center space-x-2 mb-8">
-            <button onclick="setMode('chat')" id="mode-chat-btn" class="px-5 py-1.5 rounded-full bg-dark-800 border border-brand-500/40 text-brand-300 text-xs font-semibold shadow-sm transition">
-              Sohbet
-            </button>
-            <button onclick="setMode('task')" id="mode-task-btn" class="px-5 py-1.5 rounded-full bg-dark-900 border border-white/10 text-slate-400 hover:text-white text-xs font-medium transition">
-              Görev
-            </button>
           </div>
 
           <!-- Quick Starter Suggestion Cards -->
@@ -728,18 +736,41 @@
     <div class="relative w-full max-w-5xl bg-dark-900 rounded-3xl border border-white/10 shadow-2xl flex flex-col h-[94vh] overflow-hidden">
       
       <!-- Top Modal Header -->
-      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between bg-dark-950/80">
+      <div class="p-4 sm:p-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-dark-950/80">
         <div class="flex items-center space-x-3">
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 text-white flex items-center justify-center shadow-lg shadow-brand-600/30">
-            <i data-lucide="mic-2" class="w-5 h-5"></i>
+            <i data-lucide="sliders" class="w-5 h-5"></i>
           </div>
           <div>
             <div class="flex items-center space-x-2">
-              <h3 class="text-base font-bold text-white tracking-wide">VoxAtelier Ses Stüdyosu & Kütüphanesi</h3>
-              <span id="voice-count-badge" class="px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 text-[10px] font-mono">153 Ses Hazır</span>
+              <h3 class="text-base font-bold text-white tracking-wide">Nexus Stüdyo & Prodüksiyon Ayarları</h3>
             </div>
-            <p class="text-xs text-slate-400">Tüm yaş grupları, İslami çizgi film, aile, tefekkür ve kurumsal ses profilleri (0 ms yerel ses)</p>
+            <p class="text-xs text-slate-400">Ses kütüphanesi (#0069), konuşma üslubu &amp; Turso meâl, FTS5 katalog &amp; miks ve canlı kanunlar</p>
           </div>
+        </div>
+
+        <!-- TAB NAVIGATION (4 Saf Sekme) -->
+        <div class="flex items-center space-x-1.5 bg-dark-850 p-1 rounded-2xl border border-white/10">
+          <button id="tab-btn-voices" onclick="switchSettingsTab('voices')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-2 transition bg-brand-600 text-white shadow-sm">
+            <i data-lucide="mic-2" class="w-3.5 h-3.5"></i>
+            <span>Ses Stüdyosu</span>
+            <span id="voice-count-badge" class="px-1.5 py-0.2 rounded-full bg-white/20 text-white text-[10px] font-mono">...</span>
+          </button>
+          <button id="tab-btn-styles" onclick="switchSettingsTab('styles')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-white/5">
+            <i data-lucide="feather" class="w-3.5 h-3.5"></i>
+            <span>Üslup &amp; Meâl</span>
+            <span id="style-count-badge" class="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-200 text-[10px] font-mono">5</span>
+          </button>
+          <button id="tab-btn-katalog" onclick="switchSettingsTab('katalog')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-white/5">
+            <i data-lucide="database" class="w-3.5 h-3.5"></i>
+            <span>Katalog &amp; Miks</span>
+            <span id="katalog-count-badge" class="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 font-mono">2749</span>
+          </button>
+          <button id="tab-btn-rules" onclick="switchSettingsTab('rules')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-white/5">
+            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+            <span>Kanunlar</span>
+            <span id="rules-count-badge" class="text-[9px] px-1.5 py-0.2 rounded-full bg-rose-500/20 text-rose-300 font-mono">0</span>
+          </button>
         </div>
 
         <div class="flex items-center space-x-2">
@@ -749,92 +780,376 @@
         </div>
       </div>
 
-      <!-- STICKY ACTIVE VOICE PLAYER BANNER -->
-      <div class="px-4 py-3 bg-gradient-to-r from-dark-850 via-dark-800 to-dark-850 border-b border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-inner">
-        <!-- Currently Playing / Selected Voice Info -->
-        <div class="flex items-center space-x-3 w-full sm:w-auto">
-          <button id="player-main-play-btn" onclick="toggleMainPlayer()" class="w-11 h-11 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-dark-950 flex items-center justify-center flex-shrink-0 shadow-lg shadow-emerald-500/30 transition transform active:scale-95">
-            <i id="player-main-icon" data-lucide="play" class="w-5 h-5 fill-current"></i>
-          </button>
-          <div class="flex flex-col min-w-0">
-            <div class="flex items-center space-x-2">
-              <span id="player-voice-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-brand-500/20 text-brand-300 font-bold">#0001</span>
-              <span id="player-voice-title" class="text-xs font-bold text-white truncate max-w-[280px] sm:max-w-[340px]">derviş (Charon · 114 Hz)</span>
-              <span id="player-playing-pill" class="hidden text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold animate-pulse">Çalıyor</span>
-            </div>
-            <span id="player-voice-desc" class="text-[11px] text-slate-400 truncate max-w-[320px] sm:max-w-[420px]">114 Hz derin, vakur dervişane tefekkür tonu</span>
-          </div>
-        </div>
-
-        <!-- Audio Progress Bar & Time -->
-        <div class="flex items-center space-x-3 w-full sm:w-80">
-          <span id="player-cur-time" class="text-[10px] text-slate-400 font-mono w-8 text-right">0:00</span>
-          <div class="flex-1 relative flex items-center cursor-pointer py-1" onclick="seekAudio(event)">
-            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-              <div id="player-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full w-0 transition-all duration-100"></div>
+      <!-- TAB 1: VOICES STUDIO -->
+      <div id="settings-tab-voices" class="flex-1 flex flex-col overflow-hidden">
+        <!-- STICKY ACTIVE VOICE PLAYER BANNER -->
+        <div class="px-4 py-3 bg-gradient-to-r from-dark-850 via-dark-800 to-dark-850 border-b border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-inner">
+          <!-- Currently Playing / Selected Voice Info -->
+          <div class="flex items-center space-x-3 w-full sm:w-auto">
+            <button id="player-main-play-btn" onclick="toggleMainPlayer()" class="w-11 h-11 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-dark-950 flex items-center justify-center flex-shrink-0 shadow-lg shadow-emerald-500/30 transition transform active:scale-95">
+              <i id="player-main-icon" data-lucide="play" class="w-5 h-5 fill-current"></i>
+            </button>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center space-x-2">
+                <span id="player-voice-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-brand-500/20 text-brand-300 font-bold">#0001</span>
+                <span id="player-voice-title" class="text-xs font-bold text-white truncate max-w-[280px] sm:max-w-[340px]">derviş (Charon · 114 Hz)</span>
+                <span id="player-playing-pill" class="hidden text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold animate-pulse">Çalıyor</span>
+              </div>
+              <span id="player-voice-desc" class="text-[11px] text-slate-400 truncate max-w-[320px] sm:max-w-[420px]">114 Hz derin, vakur dervişane tefekkür tonu</span>
             </div>
           </div>
-          <span id="player-total-time" class="text-[10px] text-slate-400 font-mono w-8">0:25</span>
-          
-          <button onclick="toggleAudioMute()" id="player-mute-btn" class="p-1 text-slate-400 hover:text-white transition">
-            <i id="player-volume-icon" data-lucide="volume-2" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
 
-      <!-- FILTER CONTROLS & SEARCH BAR -->
-      <div class="p-3 sm:p-4 bg-dark-900 border-b border-white/5 space-y-2.5">
-        <!-- Search Input -->
-        <div class="relative flex items-center">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5"></i>
-          <input 
-            type="text" 
-            id="voice-search-input" 
-            oninput="handleVoiceSearch(this.value)" 
-            placeholder="Ses ara... (örn: #0001, derviş, bebek, 6 yaş, siyer, puck, charon, dede, anne, fısıltılı, 114 hz)"
-            class="w-full bg-dark-800 border border-white/10 rounded-xl pl-10 pr-24 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"
-          >
-          <div class="absolute right-2.5 flex items-center space-x-1.5">
-            <span id="filter-result-count" class="text-[10px] text-slate-400 font-mono">153 Ses</span>
-            <button onclick="clearVoiceSearch()" id="btn-clear-search" class="hidden text-slate-400 hover:text-white text-xs p-1">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          <!-- Audio Progress Bar & Time -->
+          <div class="flex items-center space-x-3 w-full sm:w-80">
+            <span id="player-cur-time" class="text-[10px] text-slate-400 font-mono w-8 text-right">0:00</span>
+            <div class="flex-1 relative flex items-center cursor-pointer py-1" onclick="seekAudio(event)">
+              <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="player-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full w-0 transition-all duration-100"></div>
+              </div>
+            </div>
+            <span id="player-total-time" class="text-[10px] text-slate-400 font-mono w-8">0:25</span>
+            
+            <button onclick="toggleAudioMute()" id="player-mute-btn" class="p-1 text-slate-400 hover:text-white transition">
+              <i id="player-volume-icon" data-lucide="volume-2" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
 
-        <!-- CATEGORIES PILLS (Horizontally Scrollable) -->
-        <div class="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs scrollbar-none" id="category-pills-bar">
-          <!-- Filled dynamically via JS -->
+        <!-- FILTER CONTROLS & SEARCH BAR -->
+        <div class="p-3 sm:p-4 bg-dark-900 border-b border-white/5 space-y-2.5">
+          <!-- Search Input -->
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5"></i>
+            <input 
+              type="text" 
+              id="voice-search-input" 
+              oninput="handleVoiceSearch(this.value)" 
+              placeholder="Ses ara... (örn: #0001, derviş, bebek, 6 yaş, siyer, puck, charon, dede, anne, fısıltılı, 114 hz)"
+              class="w-full bg-dark-800 border border-white/10 rounded-xl pl-10 pr-24 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition"
+            >
+            <div class="absolute right-2.5 flex items-center space-x-1.5">
+              <span id="filter-result-count" class="text-[10px] text-slate-400 font-mono">0 Ses</span>
+              <button onclick="clearVoiceSearch()" id="btn-clear-search" class="hidden text-slate-400 hover:text-white text-xs p-1">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- CATEGORIES PILLS (Horizontally Scrollable) -->
+          <div class="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs scrollbar-none" id="category-pills-bar">
+            <!-- Filled dynamically via JS -->
+          </div>
+
+          <!-- SECONDARY FILTERS: Yaş Grubu & Cinsiyet -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/5 text-[11px]">
+            <!-- Yaş Grubu Filtreleri -->
+            <div class="flex items-center space-x-1 overflow-x-auto">
+              <span class="text-slate-400 text-[10px] font-semibold mr-1">Yaş:</span>
+              <div id="age-pills-bar" class="flex items-center space-x-1">
+                <!-- Filled via JS -->
+              </div>
+            </div>
+
+            <!-- Cinsiyet Filtreleri -->
+            <div class="flex items-center space-x-1">
+              <span class="text-slate-400 text-[10px] font-semibold mr-1">Cinsiyet:</span>
+              <div id="gender-pills-bar" class="flex items-center space-x-1">
+                <!-- Filled via JS -->
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- SECONDARY FILTERS: Yaş Grubu & Cinsiyet -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/5 text-[11px]">
-          <!-- Yaş Grubu Filtreleri -->
-          <div class="flex items-center space-x-1 overflow-x-auto">
-            <span class="text-slate-400 text-[10px] font-semibold mr-1">Yaş:</span>
-            <div id="age-pills-bar" class="flex items-center space-x-1">
-              <!-- Filled via JS -->
-            </div>
-          </div>
-
-          <!-- Cinsiyet Filtreleri -->
-          <div class="flex items-center space-x-1">
-            <span class="text-slate-400 text-[10px] font-semibold mr-1">Cinsiyet:</span>
-            <div id="gender-pills-bar" class="flex items-center space-x-1">
-              <!-- Filled via JS -->
-            </div>
-          </div>
+        <!-- SCROLLABLE VOICES LIST -->
+        <div id="voices-cards-container" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2 bg-dark-950/40">
+          <!-- Rendered dynamically via JS -->
         </div>
       </div>
 
-      <!-- SCROLLABLE VOICES LIST -->
-      <div id="voices-cards-container" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2 bg-dark-950/40">
-        <!-- Rendered dynamically via JS -->
+      <!-- TAB 2: NARRATION STYLES LIBRARY (KONUŞMA ÜSLUBU KİTAPLIĞI) -->
+      <div id="settings-tab-styles" class="flex-1 flex flex-col overflow-hidden hidden">
+        <!-- STICKY ACTIVE NARRATION STYLE BANNER -->
+        <div class="px-4 py-3 bg-gradient-to-r from-dark-850 via-amber-950/20 to-dark-850 border-b border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/30 text-amber-300 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="feather" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center space-x-2">
+                <span id="active-style-code" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold">USLUP-01</span>
+                <span id="active-style-title" class="text-xs font-bold text-white truncate">Gurup & Hasbihâl</span>
+                <span id="active-style-badge" class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 font-mono">Aktif Tarz</span>
+              </div>
+              <p id="active-style-desc" class="text-[11px] text-slate-400 truncate max-w-xl mt-0.5">~85 WPM · 4 Perde · %20 Kalp Es'i · Önerilen: #0069 10kalp</p>
+            </div>
+          </div>
+
+          <button onclick="toggleNewStyleForm()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/30 text-xs font-semibold flex items-center space-x-1.5 transition self-end sm:self-center flex-shrink-0">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Yeni Üslup Ekle</span>
+          </button>
+        </div>
+
+        <!-- COLLAPSIBLE NEW NARRATION STYLE FORM -->
+        <div id="new-style-form-panel" class="hidden p-4 bg-dark-900/95 border-b border-amber-500/20 space-y-3 overflow-y-auto max-h-72">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-amber-200">Kitaplığa Yeni Konuşma Üslubu Ekle</h4>
+            <button onclick="toggleNewStyleForm(false)" class="text-[11px] text-slate-400 hover:text-white">Kapat ✕</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <input id="new-style-name" type="text" placeholder="Üslup Adı (örn: Şehadet & Destan)" class="bg-dark-800 border border-white/10 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+            <input id="new-style-category" type="text" placeholder="Kategori (örn: Siyer & Tarih)" value="Özel Üslup" class="bg-dark-800 border border-white/10 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+            <input id="new-style-wpm" type="number" min="60" max="160" value="90" placeholder="Hedef WPM (60-160)" class="bg-dark-800 border border-white/10 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+          </div>
+          <textarea id="new-style-desc" rows="2" placeholder="Anlatım tarzı açıklaması (açılış, duygu tonu, kapanış mührü)" class="w-full bg-dark-800 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"></textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <textarea id="new-style-acts" rows="3" placeholder="Perde / Sahne Kuralları (her satır 1 perde)&#10;1. Mekân/Vakit kapısı&#10;2. Vurucu cümle + '...' es'i&#10;3. Ortak dua mührü" class="w-full bg-dark-800 border border-white/10 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"></textarea>
+            <textarea id="new-style-sample" rows="3" placeholder="Örnek Senaryo Satırları (opsiyonel, her satır 1 sahne)" class="w-full bg-dark-800 border border-white/10 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"></textarea>
+          </div>
+          <div class="flex justify-end space-x-2">
+            <button onclick="toggleNewStyleForm(false)" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300">İptal</button>
+            <button onclick="submitNewNarrationStyle()" class="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white transition">Kitaplığa Kaydet ve Aktif Et</button>
+          </div>
+        </div>
+
+        <!-- SEARCH & CATEGORY FILTER BAR -->
+        <div class="p-3 sm:p-4 bg-dark-900 border-b border-white/5 space-y-2.5">
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5"></i>
+            <input
+              type="text"
+              id="style-search-input"
+              oninput="handleStyleSearch(this.value)"
+              placeholder="Üslup ara... (örn: Gurup, Hasbihâl, Münâcat, 85 WPM, Kıssa, Âyet)"
+              class="w-full bg-dark-800 border border-white/10 rounded-xl pl-10 pr-24 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition"
+            >
+            <span id="style-filter-count" class="absolute right-3 text-[10px] text-slate-400 font-mono">0 Üslup</span>
+          </div>
+          <div id="style-category-pills" class="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs scrollbar-none">
+            <!-- Filled dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- SCROLLABLE NARRATION STYLES CARDS -->
+        <div id="styles-cards-container" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 bg-dark-950/40">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- TAB 3: K-12 FTS5 KATALOG ARAMA, STORYBOARD ÖN İZLEME & SES/ZEMİN/SFX DENGE PANELİ -->
+      <div id="settings-tab-katalog" class="hidden flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+
+        <!-- 1. SES / ZEMİN / SFX DENGE PANELİ -->
+        <div class="bg-dark-850 border border-emerald-500/20 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-white flex items-center space-x-2">
+                <i data-lucide="sliders" class="w-4 h-4 text-emerald-400"></i>
+                <span>Ses · Zemin · 3-Katman Melodisiz SFX Denge Paneli</span>
+              </h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                Kilitli #0069 (10kalp · VA1-D2D65CDC) bayt-bayt korunur · Konuşmada -8 dB ducking · 0.40 sn sessizlik · -0.9 dBFS limiter
+              </p>
+            </div>
+            <div class="flex items-center space-x-2">
+              <label class="flex items-center space-x-2 text-xs text-slate-200 bg-dark-900 border border-white/10 px-2.5 py-1.5 rounded-xl cursor-pointer">
+                <input id="mix-enable-sfx-toggle" type="checkbox" class="accent-emerald-500 w-3.5 h-3.5" onchange="updateMixLabels()" checked>
+                <span>1.953 CC0 SFX Miks Açık</span>
+              </label>
+              <button onclick="saveAudioMixSettings()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                Dengeyi Kaydet
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-dark-900/90 border border-white/5 rounded-xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-300 font-semibold">Anlatıcı (#0069 10kalp)</span>
+                <span id="mix-voice-val" class="font-mono text-emerald-300 font-bold">1.00x</span>
+              </div>
+              <input id="mix-voice-slider" type="range" min="0.20" max="1.60" step="0.05" value="1.00" oninput="updateMixLabels()" class="w-full accent-emerald-500">
+            </div>
+            <div class="bg-dark-900/90 border border-white/5 rounded-xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-300 font-semibold">Zemin Atmosferi</span>
+                <span id="mix-ambient-val" class="font-mono text-amber-300 font-bold">1.00x</span>
+              </div>
+              <input id="mix-ambient-slider" type="range" min="0.00" max="2.00" step="0.05" value="1.00" oninput="updateMixLabels()" class="w-full accent-amber-500">
+            </div>
+            <div class="bg-dark-900/90 border border-white/5 rounded-xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-300 font-semibold">Geçiş &amp; Vurgu SFX</span>
+                <span id="mix-sfx-val" class="font-mono text-cyan-300 font-bold">1.00x</span>
+              </div>
+              <input id="mix-sfx-slider" type="range" min="0.00" max="2.00" step="0.05" value="1.00" oninput="updateMixLabels()" class="w-full accent-cyan-500">
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. CANLI FTS5 KATALOG ARAMA & REÇETE ÇÖZÜMLEYİCİ -->
+        <div class="bg-dark-850 border border-white/10 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-white flex items-center space-x-2">
+                <i data-lucide="search" class="w-4 h-4 text-brand-400"></i>
+                <span>Canlı FTS5 Katalog Arama &amp; Tam Reçete (2.749 Varlık · Melodisiz Kilitli)</span>
+              </h4>
+              <p id="katalog-stats-line" class="text-[11px] text-slate-400 mt-0.5">
+                478 BG (56 Faz 2) · 150 Animasyon · 75 Metin · 36 Geçiş · 28 Parçacık · 24 Kamera · 1.953 CC0 Ses
+              </p>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-mono">
+              %100 Hanefî Figürsüz · Melodisiz Kilit
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="katalog-search-input" type="text" value="Nur Suresi 34. ayet" placeholder="Örn: Nur Suresi 34. ayet, 571 Mekke, Kisra, Hira..." class="flex-1 bg-dark-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+            <select id="katalog-tur-select" class="bg-dark-900 border border-white/10 rounded-xl px-2.5 py-2 text-xs text-slate-200 focus:outline-none">
+              <option value="">Tüm Türler</option>
+              <option value="bg">Arkaplan (478)</option>
+              <option value="anim">Görsel Animasyon (150)</option>
+              <option value="sfx">CC0 SFX (1.864 Melodisiz)</option>
+              <option value="text">Tipografi (75)</option>
+              <option value="camera">Kamera (24)</option>
+              <option value="transition">Geçiş (36)</option>
+              <option value="particle">Parçacık (28)</option>
+              <option value="style">Üslup (5)</option>
+            </select>
+            <select id="katalog-meal-select" onchange="onPreferredMealChange(this.value)" title="Turso Meâl Kaynağı" class="bg-dark-900 border border-amber-500/25 rounded-xl px-2.5 py-2 text-xs text-amber-200 focus:outline-none">
+              <option value="diyanet_vakfi">Diyanet Vakfı (Referans)</option>
+              <option value="kuran_yolu">Kur'an Yolu (Diyanet Yeni)</option>
+              <option value="hayrat_nesriyat">Hayrat Neşriyat</option>
+              <option value="omer_nasuhi">Ömer Nasuhi Bilmen</option>
+              <option value="suleyman_ates">Süleyman Ateş</option>
+              <option value="elmalili">Elmalılı Hamdi Yazır</option>
+            </select>
+            <button onclick="fetchKatalogRecipe()" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition whitespace-nowrap">
+              Tam Reçete Al
+            </button>
+            <button onclick="runKatalogSearch()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition whitespace-nowrap">
+              FTS5 Ara
+            </button>
+          </div>
+
+          <div id="katalog-results-box" class="bg-dark-900/90 border border-white/5 rounded-xl p-3 text-xs text-slate-300 space-y-2 max-h-60 overflow-y-auto">
+            Arama kutusundan sorgu girip <strong class="text-white">Tam Reçete Al</strong> veya <strong class="text-white">FTS5 Ara</strong> butonuna tıklayın.
+          </div>
+        </div>
+
+        <!-- 3. CANLI STORYBOARD & 0-3SN KANCA / 8-10SN RİTİM ÖN İZLEME -->
+        <div class="bg-dark-850 border border-amber-500/20 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-white flex items-center space-x-2">
+                <i data-lucide="film" class="w-4 h-4 text-amber-400"></i>
+                <span>Canlı Storyboard Ön İzleme (5 Perde · 0-3 sn Kanca · 8-10 sn Ritim · Reels Güvenli Alan)</span>
+              </h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                TTS kotası harcamadan her sahnenin arkaplanı, çekim ölçeği ve 3-katmanlı melodisiz SFX dağılımını gösterir.
+              </p>
+            </div>
+            <button onclick="previewKatalogStoryboard()" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition">
+              Storyboard Ön İzle
+            </button>
+          </div>
+
+          <textarea id="katalog-storyboard-lines" rows="3" placeholder="Her satıra 1 sahne cümlesi yazın (boş bırakılırsa örnek Kutlu Doğum 571 açılır)..." class="w-full bg-dark-900 border border-white/10 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:border-amber-500"></textarea>
+
+          <div id="katalog-storyboard-output" class="bg-dark-900/90 border border-white/5 rounded-xl p-3 text-xs text-slate-300 space-y-2 max-h-64 overflow-y-auto">
+            Ön izleme için <strong class="text-amber-300">Storyboard Ön İzle</strong> butonuna tıklayın.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 4: CANLI KANUNLAR & YASAKLI KELİME / İKAME YÖNETİMİ -->
+      <div id="settings-tab-rules" class="hidden flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+
+        <!-- 1. Yasaklı Kelime / İkame -->
+        <div class="bg-dark-850 border border-rose-500/25 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-white flex items-center space-x-2">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-rose-400"></i>
+                <span>Canlı Yasaklı Kelime &amp; Anlık Terim İkamesi</span>
+              </h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                Buraya eklenen kurallar anında <code class="text-rose-200">brain/studio_rules.json</code> ve <code class="text-rose-200">yol_haritasi/02_KANUNLAR_TERMINOLOJI_VE_SOZLESME.md</code> dosyalarına işlenir; yeniden başlatmadan ilk videoda uygulanır.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <input id="rule-forbidden-input" type="text" placeholder="Yasaklı kelime (ör. tanrı)" class="sm:col-span-4 bg-dark-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500">
+            <input id="rule-replacement-input" type="text" placeholder="Yerine geçecek (ör. ilâh)" class="sm:col-span-4 bg-dark-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <label class="sm:col-span-2 flex items-center space-x-1.5 text-[11px] text-slate-300 bg-dark-900 border border-white/10 px-2.5 py-2 rounded-xl cursor-pointer">
+              <input id="rule-meals-checkbox" type="checkbox" checked class="accent-emerald-500">
+              <span>Meâlde Uygula</span>
+            </label>
+            <button type="button" onclick="submitTerminologyRule()" class="sm:col-span-2 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+              Anlık Ekle
+            </button>
+          </div>
+
+          <div id="rules-terminology-list" class="space-y-1.5 text-xs text-slate-300"></div>
+        </div>
+
+        <!-- 2. Genel Stüdyo Kuralları -->
+        <div class="bg-dark-850 border border-white/10 rounded-2xl p-4 space-y-3">
+          <div>
+            <h4 class="text-sm font-bold text-white flex items-center space-x-2">
+              <i data-lucide="book-open-check" class="w-4 h-4 text-amber-400"></i>
+              <span>Genel Editoryal &amp; Üretim Kuralları</span>
+            </h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">Tüm AI yönetmen istemlerine ve proje belgelerine anlık enjekte edilen kalıcı kurallar.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="rule-gen-title" type="text" placeholder="Başlık (ör. Başlık Üslubu)" class="sm:col-span-3 bg-dark-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+            <input id="rule-gen-cat" type="text" value="Üslup" placeholder="Kategori" class="sm:col-span-2 bg-dark-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none">
+            <input id="rule-gen-text" type="text" placeholder="Kural metni (en az 3 karakter)..." class="sm:col-span-5 bg-dark-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+            <button type="button" onclick="submitGeneralRule()" class="sm:col-span-2 px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition">
+              Kural Ekle
+            </button>
+          </div>
+
+          <div id="rules-general-list" class="space-y-1.5 text-xs text-slate-300"></div>
+        </div>
+
+        <!-- 3. Değişmez Çekirdek Kilitler -->
+        <div class="bg-dark-900 border border-emerald-500/20 rounded-2xl p-4 space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Değişmez Stüdyo Kilitleri</h4>
+          <div id="rules-immutable-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"></div>
+        </div>
+
       </div>
 
       <!-- FOOTER & QUICK SETTINGS -->
       <div class="p-3 sm:p-4 bg-dark-950 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-        <div class="flex items-center space-x-3 w-full sm:w-auto">
+        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          <!-- Narration Style Quick Select -->
+          <div class="flex items-center space-x-1.5">
+            <span class="text-slate-400 text-[11px]">Üslup:</span>
+            <select id="modal-setting-style" class="bg-dark-800 border border-amber-500/25 rounded-lg px-2.5 py-1 text-amber-200 text-xs focus:outline-none max-w-[180px]">
+              <option value="hasbihal_gurup">Gurup & Hasbihâl</option>
+            </select>
+          </div>
+
+          <!-- Preferred Meal Select (Turso 5+1) -->
+          <div class="flex items-center space-x-1.5">
+            <span class="text-slate-400 text-[11px]">Meâl:</span>
+            <select id="modal-setting-meal" class="bg-dark-800 border border-amber-500/25 rounded-lg px-2 py-1 text-amber-200 text-xs focus:outline-none max-w-[165px]">
+              <option value="diyanet_vakfi">Diyanet Vakfı (Referans)</option>
+              <option value="kuran_yolu">Kur'an Yolu</option>
+              <option value="hayrat_nesriyat">Hayrat Neşriyat</option>
+              <option value="omer_nasuhi">Ömer Nasuhi Bilmen</option>
+              <option value="suleyman_ates">Süleyman Ateş</option>
+              <option value="elmalili">Elmalılı Hamdi Yazır</option>
+            </select>
+          </div>
+
           <!-- Model Select -->
           <div class="flex items-center space-x-1.5">
             <span class="text-slate-400 text-[11px]">Model:</span>
@@ -854,6 +1169,12 @@
               <option value="0%">Standart (0%)</option>
               <option value="+4%">Dinamik (+4%)</option>
             </select>
+          </div>
+
+          <!-- Cloud TTS Worker URL -->
+          <div class="flex items-center space-x-1.5">
+            <span class="text-slate-400 text-[11px]">Bulut TTS:</span>
+            <input id="modal-setting-cloud-url" type="url" placeholder="https://....workers.dev" class="bg-dark-800 border border-emerald-500/25 rounded-lg px-2.5 py-1 text-emerald-200 text-[11px] font-mono focus:outline-none w-[210px]" title="Cloudflare VoxAtelier Ses Sunucusu Adresi" />
           </div>
         </div>
 
@@ -935,6 +1256,60 @@
     </div>
   </div>
 
+  <!-- Clear Chat & Cache Confirmation Modal -->
+  <div id="clear-chat-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="relative w-full max-w-md bg-dark-900 rounded-3xl border border-rose-500/30 p-6 shadow-2xl flex flex-col space-y-4">
+      <div class="flex items-start justify-between pb-3 border-b border-white/10">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="trash-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white">Sohbeti ve Önbelleği Temizle</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Tertemiz yeni bir sohbet ve proje sayfası açılır</p>
+          </div>
+        </div>
+        <button onclick="closeClearChatModal()" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Mevcut sohbet geçmişiniz sıfırlanacak ve yeni bir konuşma başlatılacaktır. Aşağıdaki seçenekle stüdyo ve tarayıcı önbelleğini de tamamen temizleyebilirsiniz:
+      </p>
+
+      <!-- Cache Clear Checkbox Card -->
+      <label for="clear-cache-checkbox" class="p-3.5 rounded-2xl bg-rose-950/30 hover:bg-rose-950/50 border border-rose-500/30 cursor-pointer transition flex items-start space-x-3 select-none">
+        <input
+          id="clear-cache-checkbox"
+          type="checkbox"
+          checked
+          onchange="updateClearModalBtnLabel()"
+          class="mt-0.5 w-4 h-4 rounded accent-rose-500 cursor-pointer flex-shrink-0"
+        >
+        <div class="text-xs space-y-1">
+          <div class="font-bold text-rose-200 flex items-center space-x-1.5">
+            <span>Önbelleği de tamamen temizle</span>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono">Önerilen</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-snug">
+            Geçici ses parçalarını, yarım kalan senaryo/render paketlerini, eski oturum arşivlerini ve tarayıcı önbelleğini tamamen sıfırlar.
+          </p>
+        </div>
+      </label>
+
+      <div class="pt-2 flex items-center justify-end space-x-2.5">
+        <button onclick="closeClearChatModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white text-xs font-semibold transition">
+          Vazgeç
+        </button>
+        <button id="confirm-clear-btn" onclick="executeClearChat()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white text-xs font-bold shadow-lg shadow-rose-600/30 flex items-center justify-center space-x-2 transition">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span id="confirm-clear-btn-text">Sohbeti ve Önbelleği Temizle</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-20 right-6 z-50 hidden transform transition-all duration-300">
     <div id="toast-body" class="px-4 py-2.5 rounded-xl bg-dark-800 border border-white/10 text-xs text-white shadow-2xl flex items-center space-x-2">
@@ -968,18 +1343,36 @@
       if (inp) inp.focus();
     }
 
-    let activeMode = 'chat';
-    function setMode(mode) {
-      activeMode = mode;
-      const chatBtn = document.getElementById('mode-chat-btn');
-      const taskBtn = document.getElementById('mode-task-btn');
-      if (mode === 'chat') {
-        if (chatBtn) chatBtn.className = "px-5 py-1.5 rounded-full bg-dark-800 border border-brand-500/40 text-brand-300 text-xs font-semibold shadow-sm transition";
-        if (taskBtn) taskBtn.className = "px-5 py-1.5 rounded-full bg-dark-900 border border-white/10 text-slate-400 hover:text-white text-xs font-medium transition";
-      } else {
-        if (chatBtn) chatBtn.className = "px-5 py-1.5 rounded-full bg-dark-900 border border-white/10 text-slate-400 hover:text-white text-xs font-medium transition";
-        if (taskBtn) taskBtn.className = "px-5 py-1.5 rounded-full bg-dark-800 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-sm transition";
-        selectSkill('hizli_uretim');
+    let selectedVoiceId = null;
+    function _foldTrLower(val) {
+      return String(val ?? '')
+        .replace(/\u0130/g, 'i')
+        .replace(/İ/g, 'i')
+        .replace(/I/g, 'ı')
+        .toLowerCase()
+        .normalize('NFKC')
+        .replace(/\u0307/g, '');
+    }
+    function _sanitizeMarkdownHtml(rawHtml) {
+      try {
+        const doc = new DOMParser().parseFromString(String(rawHtml || ''), 'text/html');
+        const blocked = new Set(['SCRIPT', 'IFRAME', 'OBJECT', 'EMBED', 'LINK', 'META', 'STYLE', 'BASE', 'FORM']);
+        doc.body.querySelectorAll('*').forEach(el => {
+          if (blocked.has(el.tagName)) {
+            el.remove();
+            return;
+          }
+          [...el.attributes].forEach(attr => {
+            const name = attr.name.toLowerCase();
+            const val = (attr.value || '').trim().toLowerCase();
+            if (name.startsWith('on') || ((name === 'href' || name === 'src') && (val.startsWith('javascript:') || val.startsWith('data:text/html')))) {
+              el.removeAttribute(attr.name);
+            }
+          });
+        });
+        return doc.body.innerHTML;
+      } catch (_) {
+        return escapeHtml(String(rawHtml || ''));
       }
     }
 
@@ -1040,12 +1433,43 @@
       if (micBtn) micBtn.classList.remove('text-rose-400', 'animate-pulse');
     }
 
+    let allNarrationStyles = [];
+    let selectedStyleCategory = 'all';
+    let styleSearchQuery = '';
+
     let appSettings = {
-      voice: 'dervis',
-      voice_title: 'Derviş (114 Hz)',
-      speed: '-4%',
-      model: 'gemini-3.8-flash'
+      voice: 'deneme_77',
+      voice_title: '#0069 10kalp (Kilitli)',
+      narration_style: 'hasbihal_gurup',
+      narration_style_name: 'Gurup & Hasbihâl',
+      preferred_meal: 'diyanet_vakfi',
+      model: 'gemini-3.5-flash',
+      use_character: false,
+      character_image_url: null,
+      character_filename: null,
+      mix_voice_gain: 1.0,
+      mix_ambient_gain: 1.0,
+      mix_sfx_gain: 1.0,
+      enable_sfx: true
     };
+
+    function updateFooterStyleBadge(styleId, styleName) {
+      const curId = styleId || appSettings.narration_style || 'hasbihal_gurup';
+      const st = allNarrationStyles.find(s => s.id === curId || s.code === curId);
+      const label = st ? st.name : (styleName || appSettings.narration_style_name || 'Gurup & Hasbihâl');
+      const footerBadge = document.getElementById('footer-style-badge');
+      if (footerBadge) {
+        footerBadge.innerText = label;
+        footerBadge.title = st ? `${st.code} · ${st.name} (~${st.target_wpm} WPM)` : 'Aktif Konuşma Üslubu';
+      }
+      const headerLabel = document.getElementById('header-style-label');
+      if (headerLabel) headerLabel.innerText = label;
+      const modalSel = document.getElementById('modal-setting-style');
+      if (modalSel && allNarrationStyles.length > 0) {
+        modalSel.value = st ? st.id : curId;
+      }
+    }
+    window.updateFooterStyleBadge = updateFooterStyleBadge;
 
     function updateFooterVoiceBadge(voiceId, voiceTitle) {
       const badge = document.getElementById('footer-voice-badge');
@@ -1072,9 +1496,22 @@
         const data = await res.json();
         if (data.status === 'success' && data.settings) {
           appSettings = { ...appSettings, ...data.settings };
+          const heroBadge = document.getElementById('hero-model-badge');
+          if (heroBadge && appSettings.model) heroBadge.innerText = appSettings.model;
+          const katMealSel = document.getElementById('katalog-meal-select');
+          if (katMealSel) katMealSel.value = appSettings.preferred_meal || 'diyanet_vakfi';
+          const modalMealSel = document.getElementById('modal-setting-meal');
+          if (modalMealSel) modalMealSel.value = appSettings.preferred_meal || 'diyanet_vakfi';
           updateFooterVoiceBadge();
+          updateFooterStyleBadge();
           if (typeof updateActiveVoiceDisplay === 'function') {
             updateActiveVoiceDisplay();
+          }
+          if (typeof updateActiveStyleDisplay === 'function') {
+            updateActiveStyleDisplay();
+          }
+          if (typeof updateCharacterUI === 'function') {
+            updateCharacterUI();
           }
         }
       } catch (e) {
@@ -1090,14 +1527,46 @@
           body: JSON.stringify(appSettings)
         });
         const data = await res.json();
-        if (data.status === 'success') {
+        if (res.ok && data.status === 'success') {
+          if (data.settings) appSettings = { ...appSettings, ...data.settings };
+          const heroBadge = document.getElementById('hero-model-badge');
+          if (heroBadge && appSettings.model) heroBadge.innerText = appSettings.model;
           if (typeof updateFooterVoiceBadge === 'function') updateFooterVoiceBadge();
           return true;
         }
+        showToast(data.detail || data.message || 'Ayarlar kaydedilemedi', true);
       } catch (e) {
         console.error("Error saving app settings:", e);
+        showToast('Ayar kayıt hatası: ' + e.message, true);
       }
       return false;
+    }
+
+    async function loadKeyPoolStatus() {
+      const el = document.getElementById('key-pool-count');
+      if (!el) return;
+      try {
+        const res = await fetch('/api/key_pool');
+        const d = await res.json();
+        if (res.ok) {
+          const n = Number(d.key_count ?? d.total_keys ?? (Array.isArray(d.keys) ? d.keys.length : 0) ?? 0);
+          el.innerText = `${n} Anahtar`;
+        }
+      } catch (_) {}
+    }
+
+    async function onPreferredMealChange(mealKey) {
+      appSettings.preferred_meal = mealKey || 'diyanet_vakfi';
+      const modalSel = document.getElementById('modal-setting-meal');
+      if (modalSel) modalSel.value = appSettings.preferred_meal;
+      const ok = await saveAppSettings();
+      if (ok) {
+        showToast(`📖 Birincil meâl güncellendi: ${appSettings.preferred_meal}`);
+        const box = document.getElementById('katalog-results-box');
+        if (box && box.dataset && box.dataset.lastMode === 'recipe') {
+          await fetchKatalogRecipe();
+        }
+      }
     }
 
     // Initialize App
@@ -1105,69 +1574,28 @@
     // --- ANIMATION STYLE & ACCORDION SYSTEM ---
     let currentAnimationStyle = '2d_canvas';
 
-    window.userManualStyleSelected = false;
+    window.userManualStyleSelected = true;
 
     function setAnimationStyle(style, isManual = true) {
-      if (isManual) window.userManualStyleSelected = true;
-      currentAnimationStyle = style;
+      currentAnimationStyle = '2d_canvas';
       updateAnimationStyleUI();
-      const styleNames = {
-        '2d_canvas': '2D Canvas Animasyon (Kutsal Geometri / Mizan)',
-        '3d_motion': '3D Stories Canvas Animasyon (Holo / Warp / Jiroskop)',
-        '3d_character': '3D Clay Karakter Animasyon (Clay / Vinil / Secde)'
-      };
-      showToast(`🎬 Animasyon Motoru: ${styleNames[style] || style} seçildi!`);
+      showToast('🎬 Animasyon Motoru: 2D Canvas Animasyon (Kutsal Geometri / Daktilo Ayet Çerçevesi) devrede!');
     }
 
     function updateAnimationStyleUI() {
+      currentAnimationStyle = '2d_canvas';
       const card2d = document.getElementById('skill-card-2d');
-      const card3d = document.getElementById('skill-card-3d');
-      const cardClay = document.getElementById('skill-card-clay');
       const badge2d = document.getElementById('badge-2d');
-      const badge3d = document.getElementById('badge-3d');
-      const badgeClay = document.getElementById('badge-clay');
       const activeBadge = document.getElementById('active-style-badge');
 
-      const normalClass = 'w-full text-left p-3 rounded-xl transition border bg-white/[0.02] hover:bg-white/[0.06] border-white/5 text-slate-300 flex flex-col space-y-1.5 group relative';
-      const normalBadgeClass = 'text-[9px] px-2 py-0.5 rounded-full bg-white/5 text-slate-500 font-mono';
-
-      if (card2d) card2d.className = normalClass;
-      if (card3d) card3d.className = normalClass;
-      if (cardClay) cardClay.className = normalClass;
-      if (badge2d) { badge2d.className = normalBadgeClass; badge2d.innerText = 'Seç'; }
-      if (badge3d) { badge3d.className = normalBadgeClass; badge3d.innerText = 'Seç'; }
-      if (badgeClay) { badgeClay.className = normalBadgeClass; badgeClay.innerText = 'Seç'; }
-
-      if (currentAnimationStyle === '2d_canvas') {
-        if (card2d) card2d.className = 'w-full text-left p-3 rounded-xl transition border bg-brand-600/15 border-brand-500/40 text-white shadow-lg shadow-brand-500/10 flex flex-col space-y-1.5 group relative';
-        if (badge2d) {
-          badge2d.className = 'text-[9px] px-2 py-0.5 rounded-full bg-brand-500/30 text-white font-mono font-bold';
-          badge2d.innerText = '✓ Aktif';
-        }
-        if (activeBadge) {
-          activeBadge.innerText = '2D Canvas';
-          activeBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-medium';
-        }
-      } else if (currentAnimationStyle === '3d_motion') {
-        if (card3d) card3d.className = 'w-full text-left p-3 rounded-xl transition border bg-purple-600/15 border-purple-500/40 text-white shadow-lg shadow-purple-500/10 flex flex-col space-y-1.5 group relative';
-        if (badge3d) {
-          badge3d.className = 'text-[9px] px-2 py-0.5 rounded-full bg-purple-500/30 text-white font-mono font-bold';
-          badge3d.innerText = '✓ Aktif';
-        }
-        if (activeBadge) {
-          activeBadge.innerText = '3D Canvas Story';
-          activeBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30 font-medium';
-        }
-      } else if (currentAnimationStyle === '3d_character') {
-        if (cardClay) cardClay.className = 'w-full text-left p-3 rounded-xl transition border bg-amber-600/15 border-amber-500/40 text-white shadow-lg shadow-amber-500/10 flex flex-col space-y-1.5 group relative';
-        if (badgeClay) {
-          badgeClay.className = 'text-[9px] px-2 py-0.5 rounded-full bg-amber-500/30 text-white font-mono font-bold';
-          badgeClay.innerText = '✓ Aktif';
-        }
-        if (activeBadge) {
-          activeBadge.innerText = '3D Clay Karakter';
-          activeBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-medium';
-        }
+      if (card2d) card2d.className = 'w-full text-left p-3 rounded-xl transition border bg-brand-600/15 border-brand-500/40 text-white shadow-lg shadow-brand-500/10 flex flex-col space-y-1.5 group relative';
+      if (badge2d) {
+        badge2d.className = 'text-[9px] px-2 py-0.5 rounded-full bg-brand-500/30 text-white font-mono font-bold';
+        badge2d.innerText = '✓ Aktif';
+      }
+      if (activeBadge) {
+        activeBadge.innerText = '2D Canvas';
+        activeBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-medium';
       }
     }
 
@@ -1189,33 +1617,43 @@
       if (style) {
         setAnimationStyle(style);
       }
-      if (voiceId) {
+      if (voiceId && voiceId !== '0001') {
         selectedVoiceId = voiceId;
         appSettings.voice = voiceId;
         if (typeof updateFooterVoiceBadge === 'function') {
-          updateFooterVoiceBadge(voiceId, 'Derviş (Charon 114 Hz)');
+          updateFooterVoiceBadge(voiceId, appSettings.voice_title || '#0069 10kalp');
         }
         if (typeof updateActiveVoiceDisplay === 'function') {
           updateActiveVoiceDisplay();
         }
         saveAppSettings();
       }
-      const chatInput = document.getElementById('chat-input');
-      if (chatInput) {
-        chatInput.value = promptText;
-        autoResize(chatInput);
-        chatInput.focus();
+      const userInput = document.getElementById('user-input');
+      const heroInput = document.getElementById('hero-input');
+      if (heroInput && heroInput.offsetParent !== null) {
+        heroInput.value = promptText;
+        heroInput.focus();
+      } else if (userInput) {
+        userInput.value = promptText;
+        autoResize(userInput);
+        userInput.focus();
       }
-      showToast(`✦ "${title}" kurgusu yüklendi! (${style === '3d_motion' ? '3D Stories Canvas Animasyon' : '2D Canvas Animasyon'})`);
+      showToast(`✦ "${title}" kurgusu yüklendi! (2D Canvas Animasyon)`);
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      lucide.createIcons();
-      await fetchAudioLibrary();
+      if (window.lucide) window.lucide.createIcons();
       await loadAppSettings();
-      await fetchSkills();
-      await loadVideos();
-      await loadChatHistory();
+      await Promise.all([
+        fetchAudioLibrary(),
+        fetchNarrationStyles(),
+        fetchSkills(),
+        loadVideos(),
+        loadChatHistory(),
+        loadKatalogStats(),
+        loadKeyPoolStatus(),
+        fetchStudioRules(),
+      ]);
       checkProductionStatus();
     });
 
@@ -1253,7 +1691,7 @@
         icon.className = "w-4 h-4 text-emerald-400";
         icon.setAttribute('data-lucide', 'check');
       }
-      lucide.createIcons();
+      if (window.lucide) window.lucide.createIcons();
       toast.classList.remove('hidden');
       setTimeout(() => toast.classList.add('hidden'), 4000);
     }
@@ -1304,22 +1742,32 @@
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    async function fetchAudioLibrary() {
+    async function fetchAudioLibrary(refresh = false) {
       try {
-        const res = await fetch('/api/audio_library');
+        const res = await fetch(refresh ? '/api/audio_library?refresh=true' : '/api/audio_library');
         const data = await res.json();
+        if (!res.ok || data.error) {
+          showToast('Ses kütüphanesi uyarısı: ' + (data.error || ('HTTP ' + res.status)), true);
+        }
         allVoices = data.voices || [];
+        const total = allVoices.length;
+        const headerBadge = document.getElementById('header-voice-count');
+        if (headerBadge) headerBadge.innerText = String(total);
+        const modalBadge = document.getElementById('voice-count-badge');
+        if (modalBadge) modalBadge.innerText = String(total);
         setupVoiceFilters();
         renderVoicesCards();
         updateActiveVoiceDisplay();
+        updateFooterVoiceBadge();
       } catch (e) {
         console.error("Audio library fetch error:", e);
+        showToast("Ses kütüphanesi yüklenemedi: " + e.message, true);
       }
     }
 
     const STUDIO_CATEGORIES = [
-      { id: 'all', label: 'Tüm Sesler (153)', icon: 'layers' },
-      { id: '3hearts', label: '⭐⭐⭐ 3 Kalpli VIP (24)', icon: 'heart' },
+      { id: 'all', label: 'Tüm Sesler', icon: 'layers' },
+      { id: '3hearts', label: '⭐⭐⭐ 3 Kalpli VIP', icon: 'heart' },
       { id: 'Bebek (2-3 Yaş)', label: '👶 Bebek (2-3 Yaş)', icon: 'smile' },
       { id: 'Kız Çocuk 5 Yaş', label: '👧 Kız Çocuk 5 Yaş', icon: 'sparkles' },
       { id: 'Erkek Çocuk 6 Yaş', label: '👦 Erkek Çocuk 6 Yaş', icon: 'zap' },
@@ -1357,17 +1805,22 @@
     ];
 
     function setupVoiceFilters() {
-      // Category Pills
+      const vipCount = allVoices.filter(v => Number(v.heart_rating) >= 3).length;
       const catBar = document.getElementById('category-pills-bar');
       if (catBar) {
-        catBar.innerHTML = STUDIO_CATEGORIES.map(c => `
+        catBar.innerHTML = STUDIO_CATEGORIES.map(c => {
+          let label = c.label;
+          if (c.id === 'all') label = `Tüm Sesler (${allVoices.length})`;
+          else if (c.id === '3hearts') label = `⭐⭐⭐ 3 Kalpli VIP (${vipCount})`;
+          return `
           <button 
             onclick="selectCategoryFilter('${c.id}')" 
             class="px-2.5 py-1 rounded-xl text-[11px] font-medium whitespace-nowrap transition flex items-center space-x-1.5 flex-shrink-0 ${selectedCategory === c.id ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30 font-bold' : 'bg-dark-800 text-slate-300 hover:bg-white/10'}"
           >
-            <span>${c.label}</span>
+            <span>${label}</span>
           </button>
-        `).join('');
+        `;
+        }).join('');
       }
 
       // Age Pills
@@ -1416,7 +1869,7 @@
     }
 
     function handleVoiceSearch(val) {
-      voiceSearchQuery = (val || '').trim().toLowerCase();
+      voiceSearchQuery = _foldTrLower(val || '').trim();
       const clearBtn = document.getElementById('btn-clear-search');
       if (clearBtn) {
         if (voiceSearchQuery) clearBtn.classList.remove('hidden');
@@ -1439,14 +1892,14 @@
         // 1. Search Query Filter
         if (voiceSearchQuery) {
           const q = voiceSearchQuery;
-          const matchNo = (v.ses_id && v.ses_id.toLowerCase().includes(q)) || (q.startsWith('#') && v.ses_id && v.ses_id.includes(q.replace('#', '')));
-          const matchName = (v.display_name && v.display_name.toLowerCase().includes(q));
-          const matchTitle = (v.turkish_title && v.turkish_title.toLowerCase().includes(q));
-          const matchUnvan = (v.unvan && v.unvan.toLowerCase().includes(q));
-          const matchCat = (v.category && v.category.toLowerCase().includes(q));
-          const matchYas = (v.yas && v.yas.toLowerCase().includes(q));
-          const matchGen = (v.cinsiyet && v.cinsiyet.toLowerCase().includes(q));
-          const matchCore = (v.api_voice_name && v.api_voice_name.toLowerCase().includes(q));
+          const matchNo = (v.ses_id && _foldTrLower(v.ses_id).includes(q)) || (q.startsWith('#') && v.ses_id && v.ses_id.includes(q.replace('#', '')));
+          const matchName = (v.display_name && _foldTrLower(v.display_name).includes(q));
+          const matchTitle = (v.turkish_title && _foldTrLower(v.turkish_title).includes(q));
+          const matchUnvan = (v.unvan && _foldTrLower(v.unvan).includes(q));
+          const matchCat = (v.category && _foldTrLower(v.category).includes(q));
+          const matchYas = (v.yas && _foldTrLower(v.yas).includes(q));
+          const matchGen = (v.cinsiyet && _foldTrLower(v.cinsiyet).includes(q));
+          const matchCore = (v.api_voice_name && _foldTrLower(v.api_voice_name).includes(q));
           const matchHz = (v.pitch_hz && String(v.pitch_hz).includes(q));
           if (!matchNo && !matchName && !matchTitle && !matchUnvan && !matchCat && !matchYas && !matchGen && !matchCore && !matchHz) {
             return false;
@@ -1523,7 +1976,8 @@
             <div class="flex items-start space-x-3 flex-1 min-w-0">
               <!-- Play Button on Card -->
               <button 
-                onclick="toggleCardAudio('${v.id}')" 
+                data-voice-id="${_escHtml(v.id)}"
+                onclick="toggleCardAudio(this.dataset.voiceId)" 
                 class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition transform active:scale-95 ${isPlayingThis ? 'bg-emerald-500 text-dark-950 shadow-lg shadow-emerald-500/40 animate-pulse' : 'bg-white/5 hover:bg-brand-600/30 text-white hover:text-brand-300 border border-white/10'}"
                 title="${isPlayingThis ? 'Durdur' : 'Dinle'}"
               >
@@ -1532,22 +1986,22 @@
 
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-brand-500/20 text-brand-300 font-bold">#${v.ses_id || '0000'}</span>
-                  <span class="text-xs font-bold text-white truncate">${v.display_name}</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-brand-500/20 text-brand-300 font-bold">#${_escHtml(v.ses_id || '0000')}</span>
+                  <span class="text-xs font-bold text-white truncate">${_escHtml(v.display_name)}</span>
                   ${heartBadge}
-                  <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/5 text-slate-300 font-medium">${v.api_voice_name || 'Gemini'}</span>
-                  ${pitchText ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 font-mono font-medium">${pitchText}</span>` : ''}
-                  <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 font-medium">${v.cinsiyet || 'Erkek'}</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-purple-500/10 text-purple-300 font-medium">${v.yas || 'Genç'}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/5 text-slate-300 font-medium">${_escHtml(v.api_voice_name || 'Gemini')}</span>
+                  ${pitchText ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 font-mono font-medium">${_escHtml(pitchText)}</span>` : ''}
+                  <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 font-medium">${_escHtml(v.cinsiyet || 'Erkek')}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-purple-500/10 text-purple-300 font-medium">${_escHtml(v.yas || 'Genç')}</span>
                 </div>
                 
-                <p class="text-[11px] text-slate-400 truncate mb-1" title="${v.unvan || v.turkish_title || ''}">
-                  ${v.unvan || v.turkish_title || v.category || ''}
+                <p class="text-[11px] text-slate-400 truncate mb-1" title="${_escHtml(v.unvan || v.turkish_title || '')}">
+                  ${_escHtml(v.unvan || v.turkish_title || v.category || '')}
                 </p>
 
                 <div class="flex items-center space-x-2 text-[10px] text-slate-500">
-                  <span class="text-brand-400/80 font-medium">${v.category || 'Genel'}</span>
-                  ${v.duration_sec ? `<span>• ${v.duration_sec} sn stüdyo kaydı</span>` : ''}
+                  <span class="text-brand-400/80 font-medium">${_escHtml(v.category || 'Genel')}</span>
+                  ${v.duration_sec ? `<span>• ${_escHtml(v.duration_sec)} sn stüdyo kaydı</span>` : ''}
                 </div>
               </div>
             </div>
@@ -1561,7 +2015,8 @@
                 </span>
               ` : `
                 <button 
-                  onclick="selectVoiceAsDefault('${v.id}')" 
+                  data-voice-id="${_escHtml(v.id)}"
+                  onclick="selectVoiceAsDefault(this.dataset.voiceId)" 
                   class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-brand-600/30 border border-white/10 hover:border-brand-500/40 text-slate-300 hover:text-brand-200 text-xs font-semibold flex items-center space-x-1.5 transition active:scale-95"
                 >
                   <i data-lucide="check" class="w-3.5 h-3.5"></i>
@@ -1613,6 +2068,10 @@
           const v = allVoices.find(x => x.id === currentPlayingVoiceId);
           if (v) updateMainPlayerUI(v);
           renderVoicesCards();
+        }).catch(e => {
+          showToast("Ses çalınamadı: " + e.message, true);
+          stopMainPlayerUI();
+          renderVoicesCards();
         });
       } else {
         stopMainPlayer();
@@ -1626,10 +2085,11 @@
     }
 
     function stopMainPlayerUI() {
+      currentPlayingVoiceId = null;
       const icon = document.getElementById('player-main-icon');
       if (icon) {
         icon.setAttribute('data-lucide', 'play');
-        lucide.createIcons();
+        if (window.lucide) window.lucide.createIcons();
       }
       const pill = document.getElementById('player-playing-pill');
       if (pill) pill.classList.add('hidden');
@@ -1708,15 +2168,663 @@
       }
     }
 
-    function openSettingsModal() {
+    // ==========================================
+    // NARRATION STYLES LIBRARY (KONUŞMA ÜSLUBU KİTAPLIĞI)
+    // ==========================================
+    async function fetchNarrationStyles() {
+      try {
+        const res = await fetch('/api/narration_styles');
+        const data = await res.json();
+        allNarrationStyles = data.styles || [];
+        if (data.active_style_id) {
+          appSettings.narration_style = data.active_style_id;
+          if (data.active_style && data.active_style.name) {
+            appSettings.narration_style_name = data.active_style.name;
+          }
+        }
+        const totalStr = String(allNarrationStyles.length);
+        const hCount = document.getElementById('header-style-count');
+        if (hCount) hCount.innerText = totalStr;
+        const tCount = document.getElementById('style-count-badge');
+        if (tCount) tCount.innerText = totalStr;
+
+        const modalSel = document.getElementById('modal-setting-style');
+        if (modalSel) {
+          modalSel.innerHTML = allNarrationStyles.map(s =>
+            `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (~${s.target_wpm} WPM)</option>`
+          ).join('');
+        }
+        updateFooterStyleBadge();
+        setupNarrationStyleFilters();
+        updateActiveStyleDisplay();
+        renderNarrationStyleCards();
+      } catch (e) {
+        console.error('Narration styles fetch error:', e);
+      }
+    }
+
+    function setupNarrationStyleFilters() {
+      const bar = document.getElementById('style-category-pills');
+      if (!bar) return;
+      const cats = ['all', ...new Set(allNarrationStyles.map(s => s.category || 'Genel'))];
+      bar.innerHTML = cats.map(c => {
+        const label = c === 'all' ? `Tüm Üsluplar (${allNarrationStyles.length})` : c;
+        const active = selectedStyleCategory === c;
+        return `<button data-style-cat="${_escHtml(c)}" onclick="selectStyleCategory(this.dataset.styleCat)" class="px-2.5 py-1 rounded-xl text-[11px] font-medium whitespace-nowrap transition flex-shrink-0 ${active ? 'bg-amber-600 text-white font-bold shadow-sm' : 'bg-dark-800 text-slate-300 hover:bg-white/10'}">${escapeHtml(label)}</button>`;
+      }).join('');
+    }
+
+    function selectStyleCategory(cat) {
+      selectedStyleCategory = cat || 'all';
+      setupNarrationStyleFilters();
+      renderNarrationStyleCards();
+    }
+
+    function handleStyleSearch(val) {
+      styleSearchQuery = _foldTrLower(val || '').trim();
+      renderNarrationStyleCards();
+    }
+
+    function updateActiveStyleDisplay() {
+      const curId = appSettings.narration_style || 'hasbihal_gurup';
+      const st = allNarrationStyles.find(s => s.id === curId || s.code === curId) || allNarrationStyles[0];
+      if (!st) return;
+      const c = document.getElementById('active-style-code');
+      if (c) c.innerText = st.code || 'USLUP';
+      const t = document.getElementById('active-style-title');
+      if (t) t.innerText = st.name;
+      const d = document.getElementById('active-style-desc');
+      if (d) d.innerText = `~${st.target_wpm} WPM · ${st.words_per_20s} (20sn) · ${st.silence_ratio} · Önerilen: ${st.recommended_voice_labels}`;
+      const modalSel = document.getElementById('modal-setting-style');
+      if (modalSel) modalSel.value = st.id;
+    }
+
+    function renderNarrationStyleCards() {
+      const container = document.getElementById('styles-cards-container');
+      if (!container) return;
+      const curId = appSettings.narration_style || 'hasbihal_gurup';
+      const filtered = allNarrationStyles.filter(s => {
+        if (selectedStyleCategory !== 'all' && s.category !== selectedStyleCategory) return false;
+        if (styleSearchQuery) {
+          const blob = _foldTrLower([s.code, s.name, s.subtitle, s.category, s.description, ...(s.structure_acts || []), String(s.target_wpm)].join(' '));
+          if (!blob.includes(styleSearchQuery)) return false;
+        }
+        return true;
+      });
+      const countEl = document.getElementById('style-filter-count');
+      if (countEl) countEl.innerText = `${filtered.length} Üslup`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs text-slate-500 py-10">Aramanıza uygun konuşma üslubu bulunamadı.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => {
+        const isActive = s.id === curId;
+        const actsHtml = (s.structure_acts || []).map(a =>
+          `<div class="text-[11px] text-slate-300 leading-relaxed"><span class="text-amber-400 mr-1">•</span>${escapeHtml(a)}</div>`
+        ).join('');
+        const sampleHtml = (s.sample_lines && s.sample_lines.length > 0)
+          ? `<details class="mt-2 text-[11px] bg-dark-950/70 rounded-xl p-2.5 border border-white/5">
+               <summary class="cursor-pointer text-amber-300 font-semibold hover:text-amber-200">Örnek Akış & Ritim (${s.sample_lines.length} sahne · ${escapeHtml(s.words_per_20s)})</summary>
+               <div class="mt-2 space-y-1 pl-2 border-l border-amber-500/30 italic text-slate-300">
+                 ${s.sample_lines.map(l => `<div>“${escapeHtml(l)}”</div>`).join('')}
+               </div>
+             </details>`
+          : '';
+        const deleteBtn = !s.is_builtin
+          ? `<button data-style-id="${_escHtml(s.id)}" onclick="deleteCustomNarrationStyle(this.dataset.styleId)" class="px-2.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 text-[11px] font-semibold transition" title="Özel üslubu sil">Sil</button>`
+          : '';
+        return `
+          <div class="p-4 rounded-2xl border transition ${isActive ? 'bg-amber-500/10 border-amber-500/50 shadow-lg shadow-amber-500/10' : 'bg-dark-900/90 border-white/10 hover:border-white/20'}">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="space-y-1 flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono text-[10px] font-bold">${escapeHtml(s.code || 'USLUP')}</span>
+                  <h4 class="text-sm font-bold text-white">${escapeHtml(s.name)}</h4>
+                  <span class="px-2 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10 text-[10px]">${escapeHtml(s.category || 'Genel')}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 font-mono text-[10px]">~${s.target_wpm} WPM · ${escapeHtml(s.words_per_20s)}</span>
+                </div>
+                <p class="text-[11px] text-amber-200/80 font-medium">${escapeHtml(s.subtitle || '')}</p>
+                <p class="text-xs text-slate-300 leading-relaxed pt-0.5">${escapeHtml(s.description || '')}</p>
+              </div>
+              <div class="flex items-center space-x-2 flex-shrink-0">
+                ${deleteBtn}
+                <button data-style-id="${_escHtml(s.id)}" onclick="selectNarrationStyle(this.dataset.styleId)" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${isActive ? 'bg-emerald-500 text-dark-950 shadow-md shadow-emerald-500/20' : 'bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-500/35'}">
+                  <span>${isActive ? '✓ Aktif Üslup' : 'Bu Üslubu Seç'}</span>
+                </button>
+              </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-white/5 grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Dramaturjik Perde Yapısı</div>
+                ${actsHtml}
+              </div>
+              <div class="space-y-1.5 text-[11px]">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Prozodi & Ses Uyumu</div>
+                <div class="text-slate-300"><strong class="text-slate-200">Akustik İz:</strong> ${escapeHtml(s.acoustic_signature || '')}</div>
+                <div class="text-slate-400"><strong class="text-slate-300">Noktalama & Es:</strong> ${escapeHtml(s.punctuation_rules || '')}</div>
+                <div class="text-emerald-300/90"><strong class="text-emerald-200">Önerilen Ses:</strong> ${escapeHtml(s.recommended_voice_labels || '')}</div>
+              </div>
+            </div>
+            ${sampleHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function selectNarrationStyle(styleId) {
+      try {
+        const res = await fetch('/api/narration_styles/select', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ style_id: styleId })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+          appSettings.narration_style = data.active_style_id;
+          appSettings.narration_style_name = data.style?.name || styleId;
+          updateFooterStyleBadge();
+          updateActiveStyleDisplay();
+          renderNarrationStyleCards();
+          showToast(`🪶 Konuşma üslubu aktif edildi: "${appSettings.narration_style_name}"`);
+        } else {
+          showToast(data.detail || data.message || 'Üslup seçilemedi', true);
+        }
+      } catch (e) {
+        showToast('Üslup seçim hatası: ' + e.message, true);
+      }
+    }
+
+    function toggleNewStyleForm(forceState = null) {
+      const panel = document.getElementById('new-style-form-panel');
+      if (!panel) return;
+      const shouldShow = forceState === null ? panel.classList.contains('hidden') : !!forceState;
+      if (shouldShow) panel.classList.remove('hidden');
+      else panel.classList.add('hidden');
+    }
+
+    async function submitNewNarrationStyle() {
+      const name = (document.getElementById('new-style-name')?.value || '').trim();
+      const category = (document.getElementById('new-style-category')?.value || 'Özel Üslup').trim();
+      const wpm = parseInt(document.getElementById('new-style-wpm')?.value || '90', 10) || 90;
+      const description = (document.getElementById('new-style-desc')?.value || '').trim();
+      const acts = (document.getElementById('new-style-acts')?.value || '').trim();
+      const sample = (document.getElementById('new-style-sample')?.value || '').trim();
+      if (name.length < 2) {
+        showToast('Lütfen en az 2 karakterlik bir üslup adı girin.', true);
+        return;
+      }
+      try {
+        const res = await fetch('/api/narration_styles', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name, category, target_wpm: wpm, description: description || name,
+            structure_acts: acts, sample_lines: sample, activate: true
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+          toggleNewStyleForm(false);
+          document.getElementById('new-style-name').value = '';
+          document.getElementById('new-style-desc').value = '';
+          document.getElementById('new-style-acts').value = '';
+          document.getElementById('new-style-sample').value = '';
+          await fetchNarrationStyles();
+          showToast(`✨ "${name}" konuşma üslubu kitaplığa eklendi ve aktif edildi!`);
+        } else {
+          showToast(data.detail || data.message || 'Üslup eklenemedi', true);
+        }
+      } catch (e) {
+        showToast('Üslup kayıt hatası: ' + e.message, true);
+      }
+    }
+
+    async function deleteCustomNarrationStyle(styleId) {
+      if (!confirm('Bu özel konuşma üslubunu kitaplıktan silmek istiyor musunuz?')) return;
+      try {
+        const res = await fetch(`/api/narration_styles/${encodeURIComponent(styleId)}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+          await loadAppSettings();
+          await fetchNarrationStyles();
+          showToast('🗑️ Özel üslup silindi.');
+        } else {
+          showToast(data.detail || data.message || 'Silinemedi', true);
+        }
+      } catch (e) {
+        showToast('Silme hatası: ' + e.message, true);
+      }
+    }
+
+    // ==========================================
+    // AYARLAR SEKME GEÇİŞİ (4 SAF SEKME)
+    // ==========================================
+    let currentSettingsTab = 'voices';
+
+    function switchSettingsTab(tab) {
+      currentSettingsTab = tab === 'character' ? 'voices' : tab;
+      const tabVoices = document.getElementById('settings-tab-voices');
+      const tabStyles = document.getElementById('settings-tab-styles');
+      const tabKatalog = document.getElementById('settings-tab-katalog');
+      const tabRules = document.getElementById('settings-tab-rules');
+      const btnVoices = document.getElementById('tab-btn-voices');
+      const btnStyles = document.getElementById('tab-btn-styles');
+      const btnKatalog = document.getElementById('tab-btn-katalog');
+      const btnRules = document.getElementById('tab-btn-rules');
+
+      const inactiveCls = "px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-white/5";
+      if (tabVoices) tabVoices.classList.toggle('hidden', currentSettingsTab !== 'voices');
+      if (tabStyles) tabStyles.classList.toggle('hidden', currentSettingsTab !== 'styles');
+      if (tabKatalog) tabKatalog.classList.toggle('hidden', currentSettingsTab !== 'katalog');
+      if (tabRules) tabRules.classList.toggle('hidden', currentSettingsTab !== 'rules');
+
+      if (btnVoices) btnVoices.className = currentSettingsTab === 'voices'
+        ? "px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-2 transition bg-brand-600 text-white shadow-sm"
+        : inactiveCls;
+      if (btnStyles) btnStyles.className = currentSettingsTab === 'styles'
+        ? "px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-2 transition bg-amber-600 text-white shadow-sm"
+        : inactiveCls;
+      if (btnKatalog) btnKatalog.className = currentSettingsTab === 'katalog'
+        ? "px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-2 transition bg-emerald-600 text-white shadow-sm"
+        : inactiveCls;
+      if (btnRules) btnRules.className = currentSettingsTab === 'rules'
+        ? "px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-2 transition bg-rose-600 text-white shadow-sm"
+        : inactiveCls;
+
+      if (currentSettingsTab === 'styles') {
+        setupNarrationStyleFilters();
+        updateActiveStyleDisplay();
+        renderNarrationStyleCards();
+      }
+      if (currentSettingsTab === 'katalog') {
+        syncMixSlidersFromSettings();
+        loadKatalogStats();
+      }
+      if (currentSettingsTab === 'rules') {
+        fetchStudioRules();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function fetchStudioRules() {
+      try {
+        const res = await fetch('/api/rules');
+        const d = await res.json();
+        if (!res.ok || d.status === 'error') return;
+        const terms = d.terminology_replacements || [];
+        const generals = d.general_rules || [];
+        const locks = d.immutable_locks || [];
+        const badge = document.getElementById('rules-count-badge');
+        if (badge) badge.innerText = String(terms.length + generals.length);
+
+        const tBox = document.getElementById('rules-terminology-list');
+        if (tBox) {
+          tBox.innerHTML = terms.length
+            ? terms.map(t => `
+                <div class="p-2.5 rounded-xl bg-dark-900 border border-rose-500/20 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="text-rose-300 line-through">${_escHtml(t.forbidden)}</span>
+                    <span class="text-slate-500 mx-1.5">→</span>
+                    <strong class="text-emerald-300">${_escHtml(t.replacement)}</strong>
+                    <span class="ml-2 text-[10px] font-mono text-slate-400">${t.apply_to_meals !== false ? 'Senaryo + Meâl' : 'Yalnızca Senaryo'}</span>
+                  </div>
+                  <button type="button" data-forbidden="${_escHtml(t.forbidden)}" onclick="deleteTerminologyRule(this.dataset.forbidden)" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-200 text-[11px]">Sil</button>
+                </div>
+              `).join('')
+            : '<div class="text-slate-500 py-2">Henüz özel yasaklı kelime ikamesi eklenmedi.</div>';
+        }
+
+        const gBox = document.getElementById('rules-general-list');
+        if (gBox) {
+          gBox.innerHTML = generals.length
+            ? generals.map(g => `
+                <div class="p-2.5 rounded-xl bg-dark-900 border border-white/10 flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-semibold text-white">[${_escHtml(g.category || 'Genel')}] ${_escHtml(g.title || g.id)}</div>
+                    <div class="text-[11px] text-slate-300 mt-0.5">${_escHtml(g.rule)}</div>
+                  </div>
+                  <button type="button" data-rule-id="${_escHtml(g.id)}" onclick="deleteGeneralRule(this.dataset.ruleId)" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-rose-500/25 text-slate-300 hover:text-rose-200 text-[11px] flex-shrink-0">Sil</button>
+                </div>
+              `).join('')
+            : '<div class="text-slate-500 py-2">Genel kural yok.</div>';
+        }
+
+        const lBox = document.getElementById('rules-immutable-list');
+        if (lBox) {
+          lBox.innerHTML = locks.map(lk => `
+            <div class="p-2.5 rounded-xl bg-dark-950/70 border border-emerald-500/15">
+              <div class="font-bold text-emerald-300">${_escHtml(lk.title)}</div>
+              <div class="text-slate-400 mt-0.5">${_escHtml(lk.description)}</div>
+            </div>
+          `).join('');
+        }
+      } catch (_) {}
+    }
+
+    async function submitTerminologyRule() {
+      const fInp = document.getElementById('rule-forbidden-input');
+      const rInp = document.getElementById('rule-replacement-input');
+      const mCb = document.getElementById('rule-meals-checkbox');
+      const forbidden = (fInp?.value || '').trim();
+      const replacement = (rInp?.value || '').trim();
+      if (!forbidden || !replacement) {
+        showToast('Yasaklı kelime ve yerine geçecek kelime zorunludur.', true);
+        return;
+      }
+      try {
+        const res = await fetch('/api/rules/terminology', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ forbidden, replacement, whole_word: true, apply_to_meals: mCb ? !!mCb.checked : true })
+        });
+        const d = await res.json();
+        if (!res.ok || d.status === 'error') {
+          showToast(d.detail || d.message || 'Kural kaydedilemedi', true);
+          return;
+        }
+        if (fInp) fInp.value = '';
+        if (rInp) rInp.value = '';
+        await fetchStudioRules();
+        showToast(`✓ Canlı ikame eklendi: "${forbidden}" → "${replacement}"`);
+      } catch (e) {
+        showToast('Kural hatası: ' + e.message, true);
+      }
+    }
+
+    async function deleteTerminologyRule(forbidden) {
+      try {
+        const res = await fetch(`/api/rules/terminology?forbidden=${encodeURIComponent(forbidden)}`, { method: 'DELETE' });
+        const d = await res.json();
+        if (!res.ok || d.status === 'error') {
+          showToast(d.detail || d.message || 'Silinemedi', true);
+          return;
+        }
+        await fetchStudioRules();
+        showToast(`🗑️ İkame kaldırıldı: "${forbidden}"`);
+      } catch (e) {
+        showToast('Silme hatası: ' + e.message, true);
+      }
+    }
+
+    async function submitGeneralRule() {
+      const tInp = document.getElementById('rule-gen-title');
+      const cInp = document.getElementById('rule-gen-cat');
+      const xInp = document.getElementById('rule-gen-text');
+      const rule = (xInp?.value || '').trim();
+      if (rule.length < 3) {
+        showToast('Kural metni en az 3 karakter olmalıdır.', true);
+        return;
+      }
+      try {
+        const res = await fetch('/api/rules/general', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: (tInp?.value || '').trim(),
+            category: (cInp?.value || 'Genel').trim(),
+            rule
+          })
+        });
+        const d = await res.json();
+        if (!res.ok || d.status === 'error') {
+          showToast(d.detail || d.message || 'Kural eklenemedi', true);
+          return;
+        }
+        if (tInp) tInp.value = '';
+        if (xInp) xInp.value = '';
+        await fetchStudioRules();
+        showToast('✓ Genel stüdyo kuralı diske & yol_haritasi/02_KANUNLAR_TERMINOLOJI_VE_SOZLESME.md belgesine eklendi.');
+      } catch (e) {
+        showToast('Kural kayıt hatası: ' + e.message, true);
+      }
+    }
+
+    async function deleteGeneralRule(ruleId) {
+      try {
+        const res = await fetch(`/api/rules/general/${encodeURIComponent(ruleId)}`, { method: 'DELETE' });
+        const d = await res.json();
+        if (!res.ok || d.status === 'error') {
+          showToast(d.detail || d.message || 'Kural silinemedi', true);
+          return;
+        }
+        await fetchStudioRules();
+        showToast('🗑️ Genel kural silindi.');
+      } catch (e) {
+        showToast('Silme hatası: ' + e.message, true);
+      }
+    }
+
+    function syncMixSlidersFromSettings() {
+      const vg = document.getElementById('mix-voice-slider');
+      const ag = document.getElementById('mix-ambient-slider');
+      const sg = document.getElementById('mix-sfx-slider');
+      const tg = document.getElementById('mix-enable-sfx-toggle');
+      if (vg) vg.value = Number(appSettings.mix_voice_gain ?? 1.0).toFixed(2);
+      if (ag) ag.value = Number(appSettings.mix_ambient_gain ?? 1.0).toFixed(2);
+      if (sg) sg.value = Number(appSettings.mix_sfx_gain ?? 1.0).toFixed(2);
+      if (tg) tg.checked = appSettings.enable_sfx !== false;
+      updateMixLabels();
+    }
+
+    function updateMixLabels() {
+      const vg = document.getElementById('mix-voice-slider');
+      const ag = document.getElementById('mix-ambient-slider');
+      const sg = document.getElementById('mix-sfx-slider');
+      if (vg) document.getElementById('mix-voice-val').innerText = Number(vg.value).toFixed(2) + 'x';
+      if (ag) document.getElementById('mix-ambient-val').innerText = Number(ag.value).toFixed(2) + 'x';
+      if (sg) document.getElementById('mix-sfx-val').innerText = Number(sg.value).toFixed(2) + 'x';
+    }
+
+    async function saveAudioMixSettings() {
+      const vg = document.getElementById('mix-voice-slider');
+      const ag = document.getElementById('mix-ambient-slider');
+      const sg = document.getElementById('mix-sfx-slider');
+      const tg = document.getElementById('mix-enable-sfx-toggle');
+      if (vg) appSettings.mix_voice_gain = parseFloat(vg.value);
+      if (ag) appSettings.mix_ambient_gain = parseFloat(ag.value);
+      if (sg) appSettings.mix_sfx_gain = parseFloat(sg.value);
+      if (tg) appSettings.enable_sfx = !!tg.checked;
+      const ok = await saveAppSettings();
+      if (ok) showToast('🎚️ Ses, Zemin ve Melodisiz SFX dengesi kaydedildi!');
+    }
+
+    function _escHtml(v) {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function loadKatalogStats() {
+      try {
+        const res = await fetch('/api/katalog/stats');
+        const d = await res.json();
+        if (res.ok && d.status === 'success') {
+          const badge = document.getElementById('katalog-count-badge');
+          if (badge) badge.innerText = String(d.total_varliklar || 2749);
+          const line = document.getElementById('katalog-stats-line');
+          if (line) {
+            line.innerText = `${d.total_varliklar} Toplam Varlık · ${d.flagship_faz2_count} Flagship Sahne · ${d.non_melodic_sfx_count} Melodisiz CC0 Ses · ${d.sure_ayet_eslesmeleri_count} Sûre/Âyet Köprüsü · ${d.rules_count} Zorunlu Kural`;
+          }
+        }
+      } catch (e) {
+        console.warn('Katalog stats err:', e);
+      }
+    }
+
+    async function runKatalogSearch() {
+      const q = (document.getElementById('katalog-search-input')?.value || '').trim();
+      const tur = document.getElementById('katalog-tur-select')?.value || '';
+      const box = document.getElementById('katalog-results-box');
+      if (!box) return;
+      box.innerHTML = '<div class="text-slate-400">FTS5 sorgulanıyor...</div>';
+      try {
+        const res = await fetch(`/api/katalog/search?q=${encodeURIComponent(q)}&tur=${encodeURIComponent(tur)}&limit=10`);
+        const d = await res.json();
+        if (!res.ok || d.status === 'error') throw new Error(d.detail || d.message || ('HTTP ' + res.status));
+        const items = d.items || [];
+        if (!items.length) {
+          box.innerHTML = '<div class="text-slate-400">Sonuç bulunamadı.</div>';
+          return;
+        }
+        box.innerHTML = `
+          <div class="text-[11px] text-emerald-300 font-mono mb-2">${items.length} sonuç · ${_escHtml(d.elapsed_ms)} ms · Etiketler: ${_escHtml((d.inferred_tags || []).join(', ') || '-')} · Su Bağlamı: ${d.water_context ? 'EVET' : 'HAYIR'}</div>
+          <div class="space-y-1.5">
+            ${items.map(it => `
+              <div class="p-2 rounded-lg bg-dark-950/70 border border-white/5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-white font-semibold truncate">[${_escHtml(it.tur)}] ${_escHtml(it.id)} · ${_escHtml(it.ad)}</div>
+                  <div class="text-[10px] text-slate-400 truncate">Kalite: ${_escHtml(it.kalite_sinifi)} · Aile: ${_escHtml(it.renderer_ailesi || '-')} ${it.sfx_detay ? `· ${_escHtml(it.sfx_detay.ses_tipi)} (${_escHtml(it.sfx_detay.onerilen_fader_db)} dB)` : ''}</div>
+                </div>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-brand-500/20 text-brand-300 flex-shrink-0">skor ${_escHtml(it.skor)}</span>
+              </div>
+            `).join('')}
+          </div>`;
+      } catch (e) {
+        box.innerHTML = `<div class="text-rose-400">Arama hatası: ${_escHtml(e.message)}</div>`;
+      }
+    }
+
+    async function fetchKatalogRecipe() {
+      const q = (document.getElementById('katalog-search-input')?.value || '').trim();
+      const prefMeal = document.getElementById('katalog-meal-select')?.value || appSettings.preferred_meal || 'diyanet_vakfi';
+      const box = document.getElementById('katalog-results-box');
+      if (!box) return;
+      box.dataset.lastMode = 'recipe';
+      box.innerHTML = '<div class="text-slate-400">Tam üretim reçetesi &amp; Turso meâlleri hazırlanıyor...</div>';
+      try {
+        const res = await fetch(`/api/katalog/recipe?q=${encodeURIComponent(q)}&preferred_meal=${encodeURIComponent(prefMeal)}`);
+        const d = await res.json();
+        if (!res.ok || d.status === 'error') throw new Error(d.detail || d.message || ('HTTP ' + res.status));
+        const rec = d.recipe || {};
+        const bg = rec.bg || {};
+        const sfx = rec.sfx || {};
+        const vinfo = d.verse_info || null;
+        const mealLabels = {
+          diyanet_vakfi: 'Diyanet Vakfı',
+          kuran_yolu: "Kur'an Yolu",
+          hayrat_nesriyat: 'Hayrat Neşriyat',
+          omer_nasuhi: 'Ömer Nasuhi Bilmen',
+          suleyman_ates: 'Süleyman Ateş',
+          elmalili: 'Elmalılı Hamdi Yazır'
+        };
+        let verseHtml = '';
+        if (vinfo) {
+          const meallerObj = vinfo.mealler || {};
+          const mealRows = Object.entries(mealLabels)
+            .filter(([k]) => meallerObj[k])
+            .map(([k, lbl]) => `
+              <div class="p-1.5 rounded border ${k === (vinfo.primaryMealKey || prefMeal) ? 'border-amber-400/50 bg-amber-500/10' : 'border-white/5 bg-dark-950/60'}">
+                <span class="font-bold text-amber-300">${_escHtml(lbl)}${k === (vinfo.primaryMealKey || prefMeal) ? ' (Seçili)' : ''}:</span>
+                <span class="text-slate-200">${_escHtml(meallerObj[k])}</span>
+              </div>`).join('');
+          verseHtml = `
+            <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-100 text-[11px] space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <strong>${_escHtml(vinfo.sourceLabel)} ${vinfo.ayetId ? `(${_escHtml(vinfo.ayetId)})` : ''}</strong>
+                <span class="font-mono text-[10px] text-amber-300">${_escHtml(vinfo.primaryMealSource || 'Diyanet Vakfı Meâli')} · ${_escHtml(vinfo.sourceEngine || 'turso')}${vinfo.mushafPage ? ` · Sayfa ${_escHtml(vinfo.mushafPage)}` : ''}</span>
+              </div>
+              ${vinfo.arabicText ? `<div dir="rtl" class="text-right text-base text-amber-50 leading-loose py-1" style="font-family: 'Zakirun', 'Zakirun-Regular', 'Amiri', serif;">${_escHtml(vinfo.arabicText)}</div>` : ''}
+              <div>${_escHtml(vinfo.primaryMeal || vinfo.tefsirSummary || '')}</div>
+              ${mealRows ? `<details class="pt-1"><summary class="cursor-pointer text-amber-300 font-semibold">Turso 5+1 Meâl Karşılaştırması (${Object.keys(meallerObj).length} Meâl)</summary><div class="mt-1.5 space-y-1">${mealRows}</div></details>` : ''}
+            </div>`;
+        }
+        box.innerHTML = `
+          <div class="text-[11px] text-emerald-300 font-mono">${_escHtml(d.catalog_query_ms)} ms · Kilidi: ${_escHtml(d.voice_lock?.display || '#0069')} · Su Engeli: ${d.water_context ? 'AÇIK' : 'SU DIŞLANDI'}</div>
+          ${verseHtml}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            <div class="p-2 rounded-lg bg-dark-950/70 border border-white/5">
+              <div><strong class="text-white">Arkaplan:</strong> ${_escHtml(bg.id || '-')} (${_escHtml(bg.kalite_sinifi || '')})</div>
+              <div><strong class="text-white">Metin:</strong> ${_escHtml((rec.text || {}).id || '-')} (${_escHtml((rec.text || {}).alt_tur || '')})</div>
+              <div><strong class="text-white">Kamera / Geçiş:</strong> ${_escHtml((rec.camera || {}).runtime_id || '-')} / ${_escHtml((rec.transition || {}).runtime_id || '-')}</div>
+              <div><strong class="text-white">Parçacık:</strong> ${_escHtml((rec.particle || {}).runtime_id || '-')}</div>
+            </div>
+            <div class="p-2 rounded-lg bg-dark-950/70 border border-white/5 space-y-0.5">
+              <div><strong class="text-emerald-300">1. Zemin:</strong> ${_escHtml((sfx.zemin || {}).id || '-')} (${_escHtml((sfx.zemin?.sfx_detay || {}).onerilen_fader_db ?? '')} dB)</div>
+              <div><strong class="text-amber-300">2. Geçiş:</strong> ${_escHtml((sfx.gecis || {}).id || '-')} (${_escHtml((sfx.gecis?.sfx_detay || {}).ses_tipi || '')})</div>
+              <div><strong class="text-cyan-300">3. Vurgu:</strong> ${_escHtml((sfx.vurgu || {}).id || '-')} (${_escHtml((sfx.vurgu?.sfx_detay || {}).ses_tipi || '')})</div>
+            </div>
+          </div>`;
+      } catch (e) {
+        box.innerHTML = `<div class="text-rose-400">Reçete hatası: ${_escHtml(e.message)}</div>`;
+      }
+    }
+
+    async function previewKatalogStoryboard() {
+      const raw = (document.getElementById('katalog-storyboard-lines')?.value || '').trim();
+      const lines = raw ? raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean) : [];
+      const box = document.getElementById('katalog-storyboard-output');
+      if (!box) return;
+      box.innerHTML = '<div class="text-slate-400">Storyboard &amp; 3-katman ses planı hesaplanıyor...</div>';
+      try {
+        const res = await fetch('/api/katalog/storyboard_preview', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: (document.getElementById('katalog-search-input')?.value || '').trim() || 'Kutlu Doğum 571',
+            lines: lines,
+            narration_style: appSettings.narration_style || 'hasbihal_gurup'
+          })
+        });
+        const d = await res.json();
+        if (!res.ok || d.status === 'error') throw new Error(d.detail || d.message || ('HTTP ' + res.status));
+        const mp = d.mixPlanSummary || {};
+        const scenes = d.scenes || [];
+        box.innerHTML = `
+          <div class="text-[11px] text-amber-300 font-mono">${_escHtml(d.scenesCount)} Sahne · Benzersiz Aile: ${_escHtml((d.katalogSummary?.uniqueRendererFamilies || []).length)} · Yuzen Ikon Kilitli: ${_escHtml(d.katalogSummary?.suppressedFloatingAnimScenes ?? d.scenesCount)}/${_escHtml(d.scenesCount)} · Hanefî: ${d.katalogSummary?.hanefiCompliant !== false ? 'FİGÜRSÜZ OK' : 'İHLAL'} · Melodisiz: ${mp.nonMelodicVerified ? 'EVET' : 'HAYIR'} · Max Katman: ${_escHtml(mp.maxSimultaneousLayers)} · Konuşma Ducking: ${_escHtml(mp.speechDuckingDb)} dB</div>
+          <div class="space-y-1.5">
+            ${scenes.map(sc => `
+              <div class="p-2 rounded-lg bg-dark-950/70 border border-white/5 text-[11px]">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="text-white font-bold">#${Number(sc.sceneIndex) + 1} (${_escHtml(sc.startSec)}s–${_escHtml(sc.endSec)}s) · ${_escHtml(sc.backgroundId)}${sc.isQuote ? ' · <span class="text-emerald-300">[' + _escHtml(sc.quoteSource || (sc.quoteType === 'hadith' ? 'HADÎS' : 'ÂYET')) + ']</span>' : ''}</span>
+                  <span class="font-mono text-[10px] text-amber-300">${_escHtml(sc.actId)} · ${_escHtml(sc.shotScale)}${sc.disableFloatingAnim ? ' · NO_FLOATING_ICON' : ''}${sc.viralHook ? ' · 0-3sn KANCA' : ''}${sc.visualRhythmChange ? ' · RİTİM #' + _escHtml(sc.rhythmEpoch) : ''}${sc.dramaticPauseBefore ? ' · 0.40s SESSİZLİK' : ''}</span>
+                </div>
+                <div class="text-slate-400 truncate">SFX: Z=${_escHtml(sc.sfx?.zemin?.id || '-')} · G=${_escHtml(sc.sfx?.gecis?.id || '-')} · V=${_escHtml(sc.sfx?.vurgu?.id || '-')} | Kamera=${_escHtml(sc.cameraMode)} · Metin=${_escHtml(sc.textSkillId)}</div>
+              </div>
+            `).join('')}
+          </div>`;
+      } catch (e) {
+        box.innerHTML = `<div class="text-rose-400">Storyboard ön izleme hatası: ${_escHtml(e.message)}</div>`;
+      }
+    }
+
+    function updateCharacterUI() {
+      // Kalici Hanefi Fikhi Kilidi: figuratif karakter katmani daima kapali tutulur.
+      appSettings.use_character = false;
+      appSettings.character_image_url = null;
+      const sidebarDot = document.getElementById('sidebar-char-dot');
+      const sidebarText = document.getElementById('sidebar-char-text');
+      if (sidebarDot) sidebarDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+      if (sidebarText) sidebarText.innerText = 'HANEFÎ FİGÜRSÜZ KİLİT';
+    }
+
+    function openSettingsModal(initialTab = 'voices') {
       setupVoiceFilters();
       renderVoicesCards();
       updateActiveVoiceDisplay();
+      updateActiveStyleDisplay();
+      renderNarrationStyleCards();
+      updateCharacterUI();
+      const styleSel = document.getElementById('modal-setting-style');
+      if (styleSel) styleSel.value = appSettings.narration_style || 'hasbihal_gurup';
+      const mealSel = document.getElementById('modal-setting-meal');
+      if (mealSel) mealSel.value = appSettings.preferred_meal || 'diyanet_vakfi';
+      const katMealSel = document.getElementById('katalog-meal-select');
+      if (katMealSel) katMealSel.value = appSettings.preferred_meal || 'diyanet_vakfi';
       const speedSel = document.getElementById('modal-setting-speed');
       if (speedSel) speedSel.value = appSettings.speed || '-4%';
       const modelSel = document.getElementById('modal-setting-model');
-      if (modelSel) modelSel.value = appSettings.model || 'gemini-3.8-flash';
+      if (modelSel) modelSel.value = appSettings.model || 'gemini-3.5-flash';
+      const cloudInp = document.getElementById('modal-setting-cloud-url');
+      if (cloudInp) cloudInp.value = appSettings.cloud_tts_url || '';
+      if (typeof syncMixSlidersFromSettings === 'function') syncMixSlidersFromSettings();
       document.getElementById('settings-modal').classList.remove('hidden');
+      switchSettingsTab(initialTab || 'voices');
+      if (window.lucide) window.lucide.createIcons();
     }
 
     function closeSettingsModal() {
@@ -1726,27 +2834,52 @@
 
     async function saveSettingsFromModal() {
       try {
-        const voice = appSettings.voice || 'dervis';
+        const voice = appSettings.voice || 'deneme_77';
+        const styleEl = document.getElementById('modal-setting-style');
+        const mealEl = document.getElementById('modal-setting-meal');
         const speedEl = document.getElementById('modal-setting-speed');
         const modelEl = document.getElementById('modal-setting-model');
+        const cloudEl = document.getElementById('modal-setting-cloud-url');
 
         appSettings.voice = voice;
+        if (styleEl && styleEl.value) {
+          appSettings.narration_style = styleEl.value;
+          const stObj = allNarrationStyles.find(s => s.id === styleEl.value);
+          if (stObj) appSettings.narration_style_name = stObj.name;
+        }
+        if (mealEl && mealEl.value) {
+          appSettings.preferred_meal = mealEl.value;
+          const katMealSel = document.getElementById('katalog-meal-select');
+          if (katMealSel) katMealSel.value = mealEl.value;
+        }
         if (speedEl) appSettings.speed = speedEl.value;
         if (modelEl) appSettings.model = modelEl.value;
+        if (cloudEl) {
+          const cleanCloud = cloudEl.value.trim().replace(/\/+$/, '');
+          appSettings.cloud_tts_url = cleanCloud || '';
+        }
+        const vg = document.getElementById('mix-voice-slider');
+        const ag = document.getElementById('mix-ambient-slider');
+        const sg = document.getElementById('mix-sfx-slider');
+        const tg = document.getElementById('mix-enable-sfx-toggle');
+        if (vg) appSettings.mix_voice_gain = parseFloat(vg.value);
+        if (ag) appSettings.mix_ambient_gain = parseFloat(ag.value);
+        if (sg) appSettings.mix_sfx_gain = parseFloat(sg.value);
+        if (tg) appSettings.enable_sfx = !!tg.checked;
 
         const foundV = allVoices.find(x => x.id === voice || x.ses_id === voice);
         if (foundV) {
           appSettings.voice_title = foundV.turkish_title || foundV.display_name;
           appSettings.voice_name = foundV.display_name;
-        } else {
-          appSettings.voice_title = 'Derviş (114 Hz)';
-          appSettings.voice_name = 'dervis';
         }
 
         const ok = await saveAppSettings();
+        if (!ok) return;
         if (typeof updateFooterVoiceBadge === 'function') updateFooterVoiceBadge();
+        if (typeof updateFooterStyleBadge === 'function') updateFooterStyleBadge();
+        if (typeof updateCharacterUI === 'function') updateCharacterUI();
         closeSettingsModal();
-        showToast(`🎙️ Ses "${appSettings.voice_title}" başarıyla kaydedildi!`);
+        showToast(`⚙️ Ayarlar başarıyla kaydedildi!`);
       } catch (e) {
         console.error("Save error:", e);
         showToast("Ayarlar kaydedilemedi: " + e.message, true);
@@ -1792,10 +2925,12 @@
           })
         });
         const data = await res.json();
-        if (data.status === 'success') {
+        if (res.ok && data.status === 'success') {
           closeSaveSkillModal();
           await fetchSkills();
           showToast(`✨ "${name}" becerisi sol menüye kaydedildi!`);
+        } else {
+          showToast(data.detail || data.message || 'Beceri kaydedilemedi', true);
         }
       } catch (e) {
         showToast("Beceri kaydedilemedi: " + e.message, true);
@@ -1807,11 +2942,13 @@
       if (!confirm("Bu özel beceriyi silmek istediğinize emin misiniz?")) return;
 
       try {
-        const res = await fetch(`/api/skills/${skillId}`, { method: 'DELETE' });
+        const res = await fetch(`/api/skills/${encodeURIComponent(skillId)}`, { method: 'DELETE' });
         const data = await res.json();
-        if (data.status === 'success') {
+        if (res.ok && data.status === 'success') {
           await fetchSkills();
           showToast("Beceri silindi.");
+        } else {
+          showToast(data.detail || data.message || 'Silinemedi', true);
         }
       } catch (e) {
         showToast("Silinemedi: " + e.message, true);
@@ -1825,6 +2962,26 @@
         const data = await res.json();
         availableSkills = data.skills || [];
         renderSkills();
+        const cat = data.scene_skills_catalog;
+        if (cat) {
+          const bg = cat.total_backgrounds || 0;
+          const an = cat.total_animations || 0;
+          const tx = cat.total_text_skills || 0;
+          const tr = cat.total_transitions || 0;
+          const pt = cat.total_particle_modes || 0;
+          const cm = cat.total_camera_modes || 0;
+          const allM = cat.total_all_engines || cat.total_base_engines || (bg + an + tx + tr + pt + cm);
+          const sumEl = document.getElementById('skills-summary-line');
+          if (sumEl) sumEl.innerText = `${bg} Arkaplan · ${an} Görsel Animasyon · ${tx} Metin · ${tr} Geçiş · ${pt + cm} Kamera/Parçacık`;
+          const pBg = document.getElementById('pill-bg-count');
+          if (pBg) pBg.innerText = `${bg} Arkaplan`;
+          const pAn = document.getElementById('pill-anim-count');
+          if (pAn) pAn.innerText = `${an} Görsel Animasyon`;
+          const pTx = document.getElementById('pill-txt-count');
+          if (pTx) pTx.innerText = `${tx} Text Skill`;
+          const pTot = document.getElementById('pill-total-motors');
+          if (pTot) pTot.innerText = `${allM} Motor`;
+        }
       } catch (e) {
         console.error("Skills fetch error:", e);
       }
@@ -1839,18 +2996,18 @@
         const isCustom = s.badge === 'Özel Skill';
         return `
           <div class="relative group">
-            <button onclick="selectSkill('${s.id}')" class="w-full text-left p-2.5 rounded-xl transition border flex flex-col space-y-1 ${isActive ? 'bg-brand-600/15 border-brand-500/40 text-white' : 'bg-white/[0.02] hover:bg-white/[0.06] border-white/5 text-slate-300'}">
+            <button data-skill-id="${_escHtml(s.id)}" onclick="selectSkill(this.dataset.skillId)" class="w-full text-left p-2.5 rounded-xl transition border flex flex-col space-y-1 ${isActive ? 'bg-brand-600/15 border-brand-500/40 text-white' : 'bg-white/[0.02] hover:bg-white/[0.06] border-white/5 text-slate-300'}">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold flex items-center space-x-1.5 ${isActive ? 'text-brand-300' : 'text-slate-200'}">
-                  <i data-lucide="${s.icon || 'sparkles'}" class="w-3.5 h-3.5"></i>
-                  <span class="truncate">${s.name}</span>
+                  <i data-lucide="${_escHtml(s.icon || 'sparkles')}" class="w-3.5 h-3.5"></i>
+                  <span class="truncate">${_escHtml(s.name)}</span>
                 </span>
-                <span class="text-[9px] px-1.5 py-0.2 rounded-full ${isCustom ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' : 'bg-white/5 text-slate-400'} font-mono">${s.badge || ''}</span>
+                <span class="text-[9px] px-1.5 py-0.2 rounded-full ${isCustom ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' : 'bg-white/5 text-slate-400'} font-mono">${_escHtml(s.badge || '')}</span>
               </div>
-              <p class="text-[11px] text-slate-400 leading-tight line-clamp-1">${s.description}</p>
+              <p class="text-[11px] text-slate-400 leading-tight line-clamp-1">${_escHtml(s.description)}</p>
             </button>
             ${isCustom ? `
-              <button onclick="deleteCustomSkill(event, '${s.id}')" title="Bu beceriyi sil" class="absolute top-2 right-2 p-1 rounded hover:bg-rose-500/20 text-slate-500 hover:text-rose-400 opacity-0 group-hover:opacity-100 transition">
+              <button data-skill-id="${_escHtml(s.id)}" onclick="deleteCustomSkill(event, this.dataset.skillId)" title="Bu beceriyi sil" class="absolute top-2 right-2 p-1 rounded hover:bg-rose-500/20 text-slate-500 hover:text-rose-400 opacity-0 group-hover:opacity-100 transition">
                 <i data-lucide="trash" class="w-3 h-3"></i>
               </button>
             ` : ''}
@@ -1891,6 +3048,7 @@
       const container = document.getElementById('videos-list');
       try {
         const res = await fetch('/api/videos');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         const videos = data.videos || [];
 
@@ -1900,16 +3058,16 @@
         }
 
         container.innerHTML = videos.map(v => `
-          <div onclick="openVideoModal('${v.video_url}', '${v.title}')" class="p-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 hover:border-brand-500/30 cursor-pointer transition flex items-center space-x-2.5 group">
+          <div data-url="${_escHtml(v.video_url)}" data-title="${_escHtml(v.title)}" onclick="openVideoModal(this.dataset.url, this.dataset.title)" class="p-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 hover:border-brand-500/30 cursor-pointer transition flex items-center space-x-2.5 group">
             <div class="w-8 h-12 rounded-lg bg-black border border-white/10 flex items-center justify-center flex-shrink-0 text-slate-500 group-hover:text-brand-400">
               <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
             </div>
             <div class="flex-1 min-w-0">
-              <div class="text-xs font-semibold text-slate-200 group-hover:text-white truncate">${v.title}</div>
+              <div class="text-xs font-semibold text-slate-200 group-hover:text-white truncate">${_escHtml(v.title)}</div>
               <div class="text-[10px] text-slate-400 flex items-center space-x-1.5 mt-0.5">
-                <span>${v.created_at}</span>
+                <span>${_escHtml(v.created_at)}</span>
                 <span>•</span>
-                <span>${v.size_mb} MB</span>
+                <span>${_escHtml(v.size_mb)} MB</span>
               </div>
             </div>
           </div>
@@ -1925,7 +3083,10 @@
       document.getElementById('modal-video-title').innerText = title;
       const player = document.getElementById('modal-video-player');
       player.src = url;
-      player.play();
+      const playPromise = player.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
       document.getElementById('modal-download-link').href = url;
       document.getElementById('video-modal').classList.remove('hidden');
     }
@@ -1938,9 +3099,12 @@
     }
 
     // Chat History & Messages
+    let currentChatAbortController = null;
+    let frontendSessionEpoch = 0;
+
     async function loadChatHistory() {
       try {
-        const res = await fetch('/api/chat/history');
+        const res = await fetch('/api/chat/history?t=' + Date.now(), { cache: 'no-store' });
         const data = await res.json();
         const hist = data.history || [];
         renderHistory(hist);
@@ -1954,15 +3118,21 @@
       const emptyState = document.getElementById('empty-state');
 
       if (!history || history.length === 0 || (history.length === 1 && history[0].role === 'model')) {
-        emptyState.classList.remove('hidden');
-        stream.classList.add('hidden');
+        if (stream) {
+          stream.innerHTML = '';
+          stream.classList.add('hidden');
+        }
+        if (emptyState) {
+          emptyState.classList.remove('hidden');
+        }
         return;
       }
 
-      emptyState.classList.add('hidden');
-      stream.classList.remove('hidden');
-
-      stream.innerHTML = history.map(turn => formatTurn(turn)).join('');
+      if (emptyState) emptyState.classList.add('hidden');
+      if (stream) {
+        stream.classList.remove('hidden');
+        stream.innerHTML = history.map(turn => formatTurn(turn)).join('');
+      }
       lucide.createIcons();
       scrollToBottom();
     }
@@ -1976,7 +3146,7 @@
           <div class="flex justify-end">
             <div class="max-w-2xl bg-brand-600/20 border border-brand-500/30 rounded-2xl rounded-tr-none px-4 py-3 text-sm text-slate-100 shadow-lg">
               <div class="whitespace-pre-wrap leading-relaxed">${escapeHtml(msg)}</div>
-              <div class="text-[10px] text-brand-300/60 text-right mt-1.5">${turn.timestamp || ''}</div>
+              <div class="text-[10px] text-brand-300/60 text-right mt-1.5">${escapeHtml(turn.timestamp || '')}</div>
             </div>
           </div>
         `;
@@ -1984,12 +3154,15 @@
 
       // Check for nexus-video block in model message
       const videoCardHtml = parseNexusVideoBlock(msg);
-      // Clean msg of the raw nexus-video block and nexus-save-skill block for markdown display
+      // Clean msg of the raw nexus-video, nexus-save-skill, and nexus-update-rule blocks for markdown display
       const cleanMarkdown = msg
         .replace(/```nexus-video[\s\S]*?```/g, '')
         .replace(/```nexus-save-skill[\s\S]*?```/g, '')
+        .replace(/```nexus-update-rule[\s\S]*?```/g, '')
         .trim();
-      const parsedHtml = marked.parse(cleanMarkdown);
+      const parsedHtml = _sanitizeMarkdownHtml(
+        typeof marked !== 'undefined' ? marked.parse(cleanMarkdown) : escapeHtml(cleanMarkdown)
+      );
 
       const encodedMsg = encodeURIComponent(msg);
 
@@ -2003,7 +3176,7 @@
               <span class="font-bold text-xs text-white flex items-center space-x-1.5">
                 <span>Selim Bey</span>
                 <span class="text-[9px] px-1.5 py-0.2 rounded-full bg-brand-500/20 text-brand-300 font-normal">
-                  ${turn.wardrobe || 'Başyönetmen'}
+                  ${escapeHtml(turn.wardrobe || 'Başyönetmen')}
                 </span>
               </span>
               
@@ -2012,7 +3185,7 @@
                   <i data-lucide="bookmark-plus" class="w-3 h-3 text-purple-400"></i>
                   <span>Skill Yap</span>
                 </button>
-                <span class="text-[10px] text-slate-500">${turn.timestamp || ''}</span>
+                <span class="text-[10px] text-slate-500">${escapeHtml(turn.timestamp || '')}</span>
               </div>
             </div>
 
@@ -2036,16 +3209,26 @@
         const slug = payload.slug || "tefekkur-video";
         const voice = payload.voice || appSettings.voice || "dervis";
         const lines = payload.lines || [];
-        const suggestedStyle = payload.animation_style || (window.userManualStyleSelected ? currentAnimationStyle : '2d_canvas');
+        const suggestedStyle = '2d_canvas';
 
         // Auto-sync style if user hasn't manually overridden
         if (!window.userManualStyleSelected && payload.animation_style) {
           setAnimationStyle(payload.animation_style, false);
         }
 
-        // Find voice display title
-        const foundVoice = allVoices.find(v => v.id === voice);
-        const voiceDisplay = foundVoice ? (foundVoice.turkish_title || foundVoice.display_name) : 'Seçili VoxAtelier Sesi';
+        // Find voice display title (match canonical id, 4-digit ses_id, or display_name)
+        const voiceNorm = String(voice || '').trim().toLowerCase();
+        const foundVoice = allVoices.find(v =>
+          v.id === voice ||
+          v.ses_id === voice ||
+          (v.display_name && v.display_name.toLowerCase() === voiceNorm)
+        );
+        const voiceDisplay = foundVoice
+          ? (foundVoice.display_name ? `#${foundVoice.ses_id || ''} ${foundVoice.display_name}`.trim() : (foundVoice.turkish_title || foundVoice.id))
+          : (appSettings.voice_name || 'Seçili VoxAtelier Sesi');
+        const styleId = payload.narration_style || appSettings.narration_style || 'hasbihal_gurup';
+        const foundStyle = allNarrationStyles.find(s => s.id === styleId);
+        const styleDisplay = foundStyle ? foundStyle.name : (appSettings.narration_style_name || 'Gurup & Hasbihâl');
 
         return `
           <div class="mt-3 p-4 rounded-xl bg-dark-950/80 border border-brand-500/40 shadow-2xl flex flex-col space-y-3">
@@ -2055,22 +3238,20 @@
                   <i data-lucide="video" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <div class="text-xs font-bold text-white">${title}</div>
+                  <div class="text-xs font-bold text-white">${_escHtml(title)}</div>
                   <div class="text-[10px] text-slate-400">${lines.length} Sahne • Dikey 9:16 (1080x1920)</div>
                 </div>
               </div>
 
               <div class="flex items-center space-x-1.5 flex-wrap gap-y-1">
-                <span class="px-2 py-0.5 rounded-full ${suggestedStyle === '3d_character' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' : suggestedStyle === '3d_motion' ? 'bg-purple-500/15 text-purple-300 border-purple-500/30' : 'bg-brand-500/15 text-brand-300 border-brand-500/30'} border text-[10px] font-mono">
-                  ${suggestedStyle === '3d_character' ? '🟠 3D Clay Karakter' : suggestedStyle === '3d_motion' ? '🟣 3D Stories' : '🔵 2D Canvas'}
+                <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border-amber-500/30 border text-[10px] font-mono">
+                  🪶 ${_escHtml(styleDisplay)}
                 </span>
-                ${payload.character_actions && payload.character_actions.length > 0 ? `
-                  <span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 text-[10px] font-mono">
-                    🎭 ${payload.character_actions.length} İnsani Hareket
-                  </span>
-                ` : ''}
-                <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono truncate max-w-[140px]" title="${voiceDisplay}">
-                  ${voiceDisplay}
+                <span class="px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-300 border-brand-500/30 border text-[10px] font-mono">
+                  🔵 2D Canvas · Figürsüz
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono truncate max-w-[140px]" title="${_escHtml(voiceDisplay)}">
+                  ${_escHtml(voiceDisplay)}
                 </span>
               </div>
             </div>
@@ -2081,12 +3262,12 @@
                 Sahne Metinlerini Görüntüle (${lines.length} satır)
               </summary>
               <div class="mt-2 space-y-1 pl-2 border-l border-brand-500/30">
-                ${lines.map((l, idx) => `<div class="text-slate-300"><span class="text-brand-400 font-mono">${idx+1}.</span> ${escapeHtml(l)}</div>`).join('')}
+                ${lines.map((l, idx) => `<div class="text-slate-300"><span class="text-brand-400 font-mono">${idx+1}.</span> ${_escHtml(l)}</div>`).join('')}
               </div>
             </details>
 
             <!-- Render Trigger Button -->
-            <button onclick='triggerProduction(${JSON.stringify(payload).replace(/'/g, "&apos;")})' class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-2 transition">
+            <button data-payload="${_escHtml(JSON.stringify(payload))}" onclick="triggerProduction(JSON.parse(this.dataset.payload))" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-2 transition">
               <i data-lucide="play" class="w-4 h-4 fill-current"></i>
               <span>🎬 1080x1920 Videoyu Render Et</span>
             </button>
@@ -2099,8 +3280,7 @@
     }
 
     function escapeHtml(str) {
-      return (str || '').replace(/[&<>'"]/g, 
-        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag));
+      return _escHtml(str);
     }
 
     function scrollToBottom() {
@@ -2117,8 +3297,17 @@
       input.value = '';
       autoResize(input);
 
+      const myEpoch = ++frontendSessionEpoch;
+      if (currentChatAbortController) {
+        try { currentChatAbortController.abort(); } catch (_) {}
+      }
+      currentChatAbortController = new AbortController();
+
       const stream = document.getElementById('messages-stream');
       const emptyState = document.getElementById('empty-state');
+      if (!emptyState.classList.contains('hidden')) {
+        stream.innerHTML = '';
+      }
       emptyState.classList.add('hidden');
       stream.classList.remove('hidden');
 
@@ -2127,12 +3316,12 @@
         message: text,
         timestamp: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
       };
-      stream.innerHTML += formatTurn(userTurn);
+      stream.insertAdjacentHTML('beforeend', formatTurn(userTurn));
       lucide.createIcons();
       scrollToBottom();
 
       const thinkingId = 'thinking-' + Date.now();
-      stream.innerHTML += `
+      stream.insertAdjacentHTML('beforeend', `
         <div id="${thinkingId}" class="flex items-start space-x-3.5">
           <div class="w-8 h-8 rounded-xl bg-brand-600/40 flex items-center justify-center text-white text-xs font-bold animate-pulse">
             S
@@ -2142,7 +3331,7 @@
             <span>Selim Bey düşünüyor ve kurguluyor...</span>
           </div>
         </div>
-      `;
+      `);
       lucide.createIcons();
       scrollToBottom();
 
@@ -2150,35 +3339,50 @@
         const res = await fetch('/api/chat/message', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text, skill: currentSkill, model: appSettings.model })
+          body: JSON.stringify({
+            message: text,
+            skill: currentSkill,
+            model: appSettings.model,
+            narration_style: appSettings.narration_style || 'hasbihal_gurup'
+          }),
+          signal: currentChatAbortController.signal
         });
         const data = await res.json();
         
         const el = document.getElementById(thinkingId);
         if (el) el.remove();
 
-        if (data.status === 'success') {
+        if (myEpoch !== frontendSessionEpoch || data.status === 'cleared') {
+          return;
+        }
+
+        if (res.ok && data.status === 'success') {
           const modelTurn = {
             role: 'model',
             message: data.reply,
             wardrobe: data.active_wardrobe,
             timestamp: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
           };
-          stream.innerHTML += formatTurn(modelTurn);
-          lucide.createIcons();
+          stream.insertAdjacentHTML('beforeend', formatTurn(modelTurn));
+          if (window.lucide) window.lucide.createIcons();
           scrollToBottom();
 
-          // Check if a skill was auto-saved via nexus-save-skill
+          // Check if a skill or rule was auto-saved
           if (data.reply.includes('```nexus-save-skill')) {
             await fetchSkills();
             showToast("✨ Yeni beceri otomatik olarak sol menüye kaydedildi!");
           }
+          if (data.reply.includes('```nexus-update-rule')) {
+            await fetchStudioRules();
+            showToast("🛡️ Stüdyo kanunları ve yol_haritasi/02_KANUNLAR_TERMINOLOJI_VE_SOZLESME.md anında güncellendi!");
+          }
         } else {
-          showToast(data.message || 'Hata oluştu', true);
+          showToast(data.detail || data.message || ('Hata oluştu (HTTP ' + res.status + ')'), true);
         }
       } catch (e) {
         const el = document.getElementById(thinkingId);
         if (el) el.remove();
+        if (e.name === 'AbortError' || myEpoch !== frontendSessionEpoch) return;
         showToast("Sunucuya ulaşılamadı: " + e.message, true);
       }
     }
@@ -2195,22 +3399,125 @@
       autoResize(input);
     }
 
-    // New Session & Clear
-    async function newSession() {
-      try {
-        await fetch('/api/chat/new', { method: 'POST' });
-        await loadChatHistory();
-        showToast("Yeni proje ve temiz sohbet sayfası açıldı.");
-      } catch (e) {
-        showToast("Oturum açılamadı: " + e.message, true);
+    function resetChatDOMImmediately() {
+      frontendSessionEpoch++;
+      if (currentChatAbortController) {
+        try { currentChatAbortController.abort(); } catch (_) {}
+        currentChatAbortController = null;
+      }
+      const stream = document.getElementById('messages-stream');
+      const emptyState = document.getElementById('empty-state');
+      if (stream) {
+        stream.innerHTML = '';
+        stream.classList.add('hidden');
+      }
+      if (emptyState) {
+        emptyState.classList.remove('hidden');
+      }
+      const userInp = document.getElementById('user-input');
+      if (userInp) {
+        userInp.value = '';
+        autoResize(userInp);
+      }
+      const heroInp = document.getElementById('hero-input');
+      if (heroInp) {
+        heroInp.value = '';
       }
     }
 
-    async function clearChat() {
+    // New Session & Clear with Cache Confirmation Modal
+    async function newSession() {
       try {
-        await fetch('/api/chat/clear', { method: 'POST' });
-        await loadChatHistory();
-        showToast("Sohbet geçmişi temizlendi.");
+        resetChatDOMImmediately();
+        const res = await fetch('/api/chat/new', { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok || (data.status && data.status === 'error')) {
+          showToast(data.detail || data.message || 'Yeni oturum başlatılamadı', true);
+          return;
+        }
+        resetChatDOMImmediately();
+        const heroInp = document.getElementById('hero-input');
+        if (heroInp) heroInp.focus();
+        showToast('✨ Önceki sohbet arşivlendi, yeni oturum hazır.');
+      } catch (e) {
+        showToast('Yeni oturum hatası: ' + e.message, true);
+      }
+    }
+
+    function clearChat() {
+      const modal = document.getElementById('clear-chat-modal');
+      const cb = document.getElementById('clear-cache-checkbox');
+      if (cb) cb.checked = true;
+      updateClearModalBtnLabel();
+      if (modal) {
+        modal.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function closeClearChatModal() {
+      const modal = document.getElementById('clear-chat-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function updateClearModalBtnLabel() {
+      const cb = document.getElementById('clear-cache-checkbox');
+      const txt = document.getElementById('confirm-clear-btn-text');
+      if (txt && cb) {
+        txt.innerText = cb.checked
+          ? 'Sohbeti ve Önbelleği Temizle'
+          : 'Sadece Sohbeti Temizle';
+      }
+    }
+
+    async function executeClearChat() {
+      const cb = document.getElementById('clear-cache-checkbox');
+      const clearCache = cb ? cb.checked : true;
+      closeClearChatModal();
+
+      // 1. Anında arayüzdeki sohbeti sıfırla ve boş başlangıç ekranını aç
+      resetChatDOMImmediately();
+
+      try {
+        // 2. Tarayıcı önbelleğini temizle (seçiliyse)
+        if (clearCache) {
+          try { sessionStorage.clear(); } catch (_) {}
+          if ('caches' in window) {
+            try {
+              const keys = await caches.keys();
+              await Promise.all(keys.map(k => caches.delete(k)));
+            } catch (_) {}
+          }
+          if (typeof stopMainPlayer === 'function') stopMainPlayer();
+        }
+
+        // 3. Sunucu tarafında sohbeti ve önbelleği sıfırla
+        const res = await fetch('/api/chat/clear?t=' + Date.now(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' },
+          cache: 'no-store',
+          body: JSON.stringify({ clear_cache: clearCache })
+        });
+        const data = await res.json();
+        if (!res.ok || data.status === 'error') {
+          showToast(data.detail || data.message || 'Temizlenemedi', true);
+          return;
+        }
+
+        // 4. DOM'un tertemiz olduğundan emin ol ve video listesini tazele
+        resetChatDOMImmediately();
+        if (clearCache) {
+          await loadVideos();
+        }
+
+        const heroInp = document.getElementById('hero-input');
+        if (heroInp) heroInp.focus();
+
+        showToast(
+          clearCache
+            ? '🧹 Sohbet geçmişi ve tüm önbellek tamamen temizlendi! Yeni sohbet hazır.'
+            : '✨ Sohbet geçmişi temizlendi, yeni sohbet sayfası açıldı.'
+        );
       } catch (e) {
         showToast("Temizlenemedi: " + e.message, true);
       }
@@ -2223,11 +3530,14 @@
         return;
       }
 
-      const slug = pkg.slug || ("tefekkur-" + Date.now().toString(36));
+      const rawBaseSlug = (pkg.slug || "tefekkur").toLowerCase().replace(/[^a-z0-9_-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "tefekkur";
+      const slug = `${rawBaseSlug}-${Date.now().toString(36).slice(-6)}`;
       const title = pkg.title || "Yeni Tefekkür Videosu";
       const lines = pkg.lines || [];
-      const voice_id = pkg.voice || appSettings.voice || "dervis";
-      const finalStyle = window.userManualStyleSelected ? (currentAnimationStyle || '2d_canvas') : (pkg.animation_style || currentAnimationStyle || '2d_canvas');
+      const rawVoice = pkg.voice || appSettings.voice || "deneme_77";
+      const matchedVoice = allVoices.find(v => v.id === rawVoice || v.ses_id === rawVoice);
+      const voice_id = matchedVoice ? matchedVoice.id : rawVoice;
+      const finalStyle = currentAnimationStyle || '2d_canvas';
 
       if (lines.length === 0) {
         showToast("Üretilecek senaryo satırı bulunamadı!", true);
@@ -2252,18 +3562,24 @@
             title: title,
             lines: lines,
             voice_id: voice_id,
+            narration_style: pkg.narration_style || appSettings.narration_style || 'hasbihal_gurup',
+            preferred_meal: pkg.preferred_meal || appSettings.preferred_meal || 'diyanet_vakfi',
             animation_style: finalStyle,
-            character_actions: pkg.character_actions || []
+            enable_sfx: appSettings.enable_sfx !== false
           })
         });
         const result = await res.json();
 
-        if (result.status === 'success' || result.video_url) {
-          showToast("🎉 Video başarıyla üretildi!");
+        if (res.ok && (result.status === 'success' || result.video_url)) {
+          const verToast = result.verification_ok
+            ? `🎉 Video hazır! %100 Aynı Ses Onaylı (${result.recipe_fingerprint || 'kilitli'})`
+            : "🎉 Video başarıyla üretildi!";
+          showToast(verToast);
           await loadVideos();
-          openVideoModal(result.video_url || `/out/${slug}/${slug}.mp4`, title);
+          openVideoModal(result.video_url || `/cache/projeler/${slug}/${slug}.mp4`, title);
         } else {
-          showToast("Üretim tamamlanamadı: " + (result.message || result.error), true);
+          const errDetail = result.detail || result.message || result.error || ('HTTP ' + res.status);
+          showToast("Üretim tamamlanamadı: " + errDetail, true);
         }
       } catch (e) {
         showToast("Üretim hatası: " + e.message, true);
@@ -2275,19 +3591,31 @@
       }
     }
 
+    const _ACTIVE_PRODUCTION_STATUSES = ['PREPARING', 'VOICE_SYNTHESIS', 'REMOTION_RENDERING', 'QUALITY_AUDIT', 'RUNNING', 'PRODUCING'];
+    const _TERMINAL_PRODUCTION_STATUSES = ['COMPLETED', 'SUCCESS', 'ERROR'];
+
     function startProgressPolling() {
       if (pollInterval) clearInterval(pollInterval);
       pollInterval = setInterval(async () => {
         try {
           const res = await fetch('/api/production/status');
+          if (!res.ok) return;
           const data = await res.json();
           const pct = data.progress_percent || 0;
           const detail = data.step_detail || data.step_title || "İşleniyor...";
-          
+
           document.getElementById('live-render-text').innerText = `%${pct} - ${detail}`;
 
-          if (data.status === 'SUCCESS' || data.status === 'ERROR') {
+          if (_TERMINAL_PRODUCTION_STATUSES.includes(data.status)) {
             clearInterval(pollInterval);
+            pollInterval = null;
+            isProducing = false;
+            const pill = document.getElementById('live-render-pill');
+            if (pill) {
+              pill.classList.add('hidden');
+              pill.classList.remove('flex');
+            }
+            if (typeof loadVideos === 'function') loadVideos();
           }
         } catch (e) {
           console.error("Progress error:", e);
@@ -2298,8 +3626,9 @@
     async function checkProductionStatus() {
       try {
         const res = await fetch('/api/production/status');
+        if (!res.ok) return;
         const data = await res.json();
-        if (data.status === 'PRODUCING') {
+        if (_ACTIVE_PRODUCTION_STATUSES.includes(data.status)) {
           isProducing = true;
           const pill = document.getElementById('live-render-pill');
           pill.classList.remove('hidden');
@@ -2307,6 +3636,152 @@
           startProgressPolling();
         }
       } catch (e) {}
+    }
+
+    async function openSkillsLibraryModal() {
+      let modal = document.getElementById('skills-library-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'skills-library-modal';
+        modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4';
+        modal.innerHTML = `
+          <div class="bg-dark-900 border border-white/10 rounded-2xl w-full max-w-5xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between bg-dark-950">
+              <div>
+                <h3 id="skills-modal-title" class="text-base font-bold text-white">Nexus Görsel & Text Skills Kütüphanesi</h3>
+                <p id="skills-modal-subtitle" class="text-xs text-slate-400">1 Dakikada 15 Sahne · Her Sahnede Ayrı Arkaplan + Görsel Animasyon + Metin + Geçiş + Parçacık + Kamera</p>
+              </div>
+              <button onclick="document.getElementById('skills-library-modal').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">Kapat ✕</button>
+            </div>
+            <div id="skills-library-body" class="p-4 overflow-y-auto space-y-6 text-xs text-slate-200">Yükleniyor...</div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+      modal.classList.remove('hidden');
+      const body = document.getElementById('skills-library-body');
+      try {
+        const res = await fetch('/api/scene_skills');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const vLib = data.visual_library || data.visual || {};
+        const tLib = data.text_library || data.text || {};
+        const totalAll = data.total_all_engines || data.total_base_engines || ((vLib.total_backgrounds || 0) + (vLib.total_animations || 0) + (tLib.total_text_skills || 0) + (vLib.total_transitions || 0));
+        const totalVars = data.total_variants || data.total_skills || 0;
+        const elmaliliCount = data.total_elmalili_scenes || vLib.total_elmalili_scenes || 0;
+        let tefsirProgText = `${elmaliliCount} Elmalılı 6-Katmanlı Sahne`;
+        try {
+          const pRes = await fetch('/api/tefsir/status');
+          const pData = await pRes.json();
+          if (pData && pData.progress) {
+            tefsirProgText = `${pData.progress.completed_ordinal || elmaliliCount} / ${pData.progress.total_ayahs || 6236} Âyet İşlendi · ${elmaliliCount} Elmalılı 6-Katmanlı 2D Sinema Sahnesi`;
+          }
+        } catch (e) {}
+        const mTitle = document.getElementById('skills-modal-title');
+        if (mTitle) mTitle.innerText = `Nexus Görsel & Text Skills Kütüphanesi (${totalAll} Bağımsız Motor · ${totalVars.toLocaleString('tr-TR')}+ Varyant)`;
+        let html = `
+          <div class="p-3 rounded-xl bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-sky-500/15 border border-amber-400/30 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-amber-300">✦ Hak Dini Kur'an Dili & Kur'an Yolu 6-Katmanlı Sinema Arşivi</div>
+              <div class="text-[11px] text-slate-300">${_escHtml(tefsirProgText)} (Hanefî fıkhına %100 uygun · Figürsüz)</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <input id="skills-search-input" type="text" placeholder="Sahne, âyet, Mekke, sabır ara..." oninput="filterSkillsModalCards()" class="px-2.5 py-1.5 rounded-lg bg-dark-950 border border-white/15 text-xs text-white placeholder-slate-400 w-52 focus:outline-none focus:border-amber-400" />
+              <button onclick="setSkillsFilter('all')" class="skills-filter-btn px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-[11px] text-amber-200 font-semibold">Tümü</button>
+              <button onclick="setSkillsFilter('elmalili')" class="skills-filter-btn px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-slate-300 hover:bg-white/10">Elmalılı Tefsir</button>
+              <button onclick="setSkillsFilter('mekke')" class="skills-filter-btn px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-slate-300 hover:bg-white/10">Mekke & Medine</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-6 gap-2.5">
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
+              <div class="text-amber-300 font-bold text-sm">${_escHtml(vLib.total_backgrounds || 0)} Arkaplan</div>
+              <div class="text-[11px] text-slate-300">${_escHtml(vLib.background_variants || 0)}+ varyant</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+              <div class="text-emerald-300 font-bold text-sm">${_escHtml(vLib.total_animations || 0)} Animasyon</div>
+              <div class="text-[11px] text-slate-300">${_escHtml(vLib.animation_variants || 0)}+ varyant</div>
+            </div>
+            <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/30">
+              <div class="text-sky-300 font-bold text-sm">${_escHtml(tLib.total_text_skills || 0)} Text Motoru</div>
+              <div class="text-[11px] text-slate-300">7 Kategori (Kutusuz Sinema)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/30">
+              <div class="text-purple-300 font-bold text-sm">${_escHtml(vLib.total_transitions || 0)} Sahne Geçişi</div>
+              <div class="text-[11px] text-slate-300">35mm Kurgu</div>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30">
+              <div class="text-rose-300 font-bold text-sm">${_escHtml(vLib.total_particle_modes || 0)} Parçacık</div>
+              <div class="text-[11px] text-slate-300">Atmosfer fiziği</div>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30">
+              <div class="text-indigo-300 font-bold text-sm">${_escHtml(vLib.total_camera_modes || 0)} Kamera Modu</div>
+              <div class="text-[11px] text-slate-300">Dinamik kadraj</div>
+            </div>
+          </div>
+        `;
+        html += `<h4 class="text-sm font-bold text-amber-300 border-b border-white/10 pb-1">1. Arkaplan Sahneleri (${_escHtml(vLib.total_backgrounds || 0)} Adet · ${_escHtml(elmaliliCount)} Elmalılı)</h4><div class="grid grid-cols-2 md:grid-cols-3 gap-2">`;
+        (vLib.background_categories || []).forEach(cat => {
+          (cat.skills || cat.items || []).forEach(item => {
+            const searchKey = _escHtml(`${item.id} ${item.name} ${item.description} ${(item.tags || []).join(' ')} ${cat.id || ''}`.toLowerCase());
+            const isElm = String(item.id || '').startsWith('bg_elmalili_') ? '1' : '0';
+            html += `<div class="skill-card-item p-2 rounded-lg bg-white/5 border border-white/5" data-search="${searchKey}" data-elmalili="${isElm}"><div class="font-semibold text-white">${_escHtml(item.name)}</div><div class="text-[10px] text-amber-300 font-mono">${_escHtml(item.id)}</div><div class="text-[11px] text-slate-400 mt-0.5">${_escHtml(item.description)}</div></div>`;
+          });
+        });
+        html += `</div><h4 class="text-sm font-bold text-emerald-300 border-b border-white/10 pb-1">2. Görsel Animasyon Motorları (${_escHtml(vLib.total_animations || 0)} Adet)</h4><div class="grid grid-cols-2 md:grid-cols-3 gap-2">`;
+        (vLib.animation_categories || []).forEach(cat => {
+          (cat.skills || cat.items || []).forEach(item => {
+            const searchKey = _escHtml(`${item.id} ${item.name} ${item.description}`.toLowerCase());
+            html += `<div class="skill-card-item p-2 rounded-lg bg-white/5 border border-white/5" data-search="${searchKey}" data-elmalili="0"><div class="font-semibold text-white">${_escHtml(item.name)}</div><div class="text-[10px] text-emerald-300 font-mono">${_escHtml(item.id)}</div><div class="text-[11px] text-slate-400 mt-0.5">${_escHtml(item.description)}</div></div>`;
+          });
+        });
+        html += `</div><h4 class="text-sm font-bold text-sky-300 border-b border-white/10 pb-1">3. Metin (Text) Animasyon Motorları (${_escHtml(tLib.total_text_skills || 0)} Adet)</h4><div class="grid grid-cols-2 md:grid-cols-3 gap-2">`;
+        (tLib.categories || []).forEach(cat => {
+          (cat.skills || []).forEach(item => {
+            const searchKey = _escHtml(`${item.id} ${item.engine} ${item.name} ${item.description}`.toLowerCase());
+            html += `<div class="skill-card-item p-2 rounded-lg bg-white/5 border border-white/5" data-search="${searchKey}" data-elmalili="0"><div class="font-semibold text-white">${_escHtml(item.name)}</div><div class="text-[10px] text-sky-300 font-mono">${_escHtml(item.id)} (${_escHtml(item.engine)})</div><div class="text-[11px] text-slate-400 mt-0.5">${_escHtml(item.description)}</div></div>`;
+          });
+        });
+        html += `</div><h4 class="text-sm font-bold text-purple-300 border-b border-white/10 pb-1">4. Sahne Geçişleri, Parçacık & Kamera (${(vLib.transitions || []).length} + ${(vLib.particle_modes || []).length} + ${(vLib.camera_modes || []).length})</h4><div class="flex flex-wrap gap-1.5">`;
+        (vLib.transitions || []).forEach(tr => {
+          html += `<span class="px-2 py-1 rounded bg-purple-500/15 border border-purple-500/30 text-[10px] text-purple-200 font-mono">${_escHtml(tr.id)} · ${_escHtml(tr.name)}</span>`;
+        });
+        (vLib.particle_modes || []).forEach(pm => {
+          html += `<span class="px-2 py-1 rounded bg-rose-500/15 border border-rose-500/30 text-[10px] text-rose-200 font-mono">parçacık:${_escHtml(pm)}</span>`;
+        });
+        (vLib.camera_modes || []).forEach(cm => {
+          html += `<span class="px-2 py-1 rounded bg-indigo-500/15 border border-indigo-500/30 text-[10px] text-indigo-200 font-mono">kamera:${_escHtml(cm)}</span>`;
+        });
+        html += `</div>`;
+        body.innerHTML = html;
+        window._skillsQuickFilter = 'all';
+      } catch (err) {
+        body.innerHTML = `<div class="text-rose-400">Yüklenemedi: ${_escHtml(err.message)}</div>`;
+      }
+    }
+
+    function setSkillsFilter(mode) {
+      window._skillsQuickFilter = mode || 'all';
+      document.querySelectorAll('#skills-library-modal .skills-filter-btn').forEach(btn => {
+        const isOn = btn.getAttribute('onclick')?.includes(`'${window._skillsQuickFilter}'`);
+        btn.className = isOn
+          ? 'skills-filter-btn px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-[11px] text-amber-200 font-semibold'
+          : 'skills-filter-btn px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-slate-300 hover:bg-white/10';
+      });
+      filterSkillsModalCards();
+    }
+
+    function filterSkillsModalCards() {
+      const inp = document.getElementById('skills-search-input');
+      const q = _foldTrLower(inp ? inp.value : '').trim();
+      const mode = window._skillsQuickFilter || 'all';
+      document.querySelectorAll('#skills-library-body .skill-card-item').forEach(el => {
+        const hay = _foldTrLower(el.getAttribute('data-search') || '');
+        const isElm = el.getAttribute('data-elmalili') === '1';
+        let ok = !q || hay.includes(q);
+        if (ok && mode === 'elmalili') ok = isElm;
+        if (ok && mode === 'mekke') ok = (hay.includes('mekke') || hay.includes('medine') || hay.includes('kabe') || hay.includes('safa') || hay.includes('merve'));
+        el.style.display = ok ? '' : 'none';
+      });
     }
   </script>
 </body>

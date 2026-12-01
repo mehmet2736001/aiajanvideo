@@ -2,7 +2,7 @@ import React from 'react';
 import { interpolate, useCurrentFrame } from 'remotion';
 
 interface WatermarkProps {
-  pattern?: 'fingerprint' | 'dna' | 'cosmic' | 'grid' | 'none';
+  pattern?: 'fingerprint' | 'dna' | 'cosmic' | 'grid' | 'islamic_geometric' | 'none';
   theme?: string;
 }
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface StardustConstellationProps {
   primaryText: string;
@@ -12,23 +13,29 @@ interface StardustConstellationProps {
 export const StardustConstellation: React.FC<StardustConstellationProps> = ({
   primaryText,
   secondaryText,
-  accentColor = '#fef08a',
+  accentColor: _accentColor = '#fef08a',
   glowColor = 'rgba(245, 158, 11, 0.65)',
   symbol = '۞',
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safePrimary = typeof primaryText === 'string' ? primaryText : '';
+  const safeSecondary = typeof secondaryText === 'string' && secondaryText.trim() ? secondaryText.toLocaleUpperCase('tr-TR') : '';
+  const primaryFontSize = safePrimary.length <= 4 ? 104 : safePrimary.length <= 8 ? 72 : safePrimary.length > 24 ? 40 : 56;
 
   // Entrance spring animation
-  const entrance = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 90, mass: 0.8 },
-  });
+  const entrance = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 14, stiffness: 90, mass: 0.8 },
+    }),
+    1
+  );
 
-  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const gentleFloat = Math.sin(frame * 0.06) * 6;
-  const pulseGlow = 0.85 + Math.sin(frame * 0.08) * 0.18;
   const ringRotate = frame * 0.25;
 
   // Generate deterministic pseudo-random constellation stars
@@ -147,11 +154,13 @@ export const StardustConstellation: React.FC<StardustConstellationProps> = ({
         <div
           style={{
             fontFamily: '"Cinzel", "Montserrat", "Playfair Display", serif',
-            fontSize: primaryText.length <= 4 ? 104 : primaryText.length <= 8 ? 72 : 56,
+            fontSize: primaryFontSize,
             fontWeight: 900,
             letterSpacing: '3px',
             color: '#ffffff',
             lineHeight: 1.05,
+            overflowWrap: 'anywhere',
+            unicodeBidi: 'plaintext',
             textShadow: `
               0 0 20px ${glowColor},
               0 0 45px ${glowColor},
@@ -164,11 +173,11 @@ export const StardustConstellation: React.FC<StardustConstellationProps> = ({
             filter: `drop-shadow(0 4px 15px rgba(0,0,0,0.85)) drop-shadow(0 0 25px ${glowColor})`,
           }}
         >
-          {primaryText}
+          {safePrimary}
         </div>
 
         {/* 3. Celestial Sub-Badge / Secondary Text */}
-        {secondaryText && (
+        {safeSecondary && (
           <div
             style={{
               display: 'flex',
@@ -179,13 +188,13 @@ export const StardustConstellation: React.FC<StardustConstellationProps> = ({
               fontSize: 22,
               fontWeight: 800,
               letterSpacing: '5px',
-              textTransform: 'uppercase',
+              overflowWrap: 'anywhere',
               color: '#38bdf8',
               textShadow: '0 0 15px rgba(56, 189, 248, 0.6), 0 2px 10px rgba(0,0,0,0.9)',
             }}
           >
             <span style={{ color: '#facc15', fontSize: 16 }}>{symbol}</span>
-            <span>{secondaryText}</span>
+            <span>{safeSecondary}</span>
             <span style={{ color: '#facc15', fontSize: 16 }}>{symbol}</span>
           </div>
         )}

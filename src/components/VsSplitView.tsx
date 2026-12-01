@@ -1,6 +1,7 @@
 import React from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { VsItem } from '../types';
+import { clamp, finiteOr } from '../templates/animations/mathUtils';
 
 interface VsSplitViewProps {
   vsData: VsItem;
@@ -13,37 +14,56 @@ export const VsSplitView: React.FC<VsSplitViewProps> = ({
   theme = 'notebook',
   startFrame = 10,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeStartFrame = Math.max(0, finiteOr(startFrame, 10));
+
+  if (!vsData || typeof vsData !== 'object') return null;
 
   const isChalkboard = theme === 'chalkboard';
   const isBlueprint = theme === 'blueprint';
   const isParchment = theme === 'parchment';
   const isKraft = theme === 'kraft';
 
-  const leftSpring = spring({
-    frame: frame - startFrame,
-    fps,
-    config: { damping: 14, mass: 0.9 },
-  });
+  const leftSpring = finiteOr(
+    spring({
+      frame: Math.max(0, frame - safeStartFrame),
+      fps,
+      config: { damping: 14, mass: 0.9 },
+    }),
+    1
+  );
 
-  const rightSpring = spring({
-    frame: frame - (startFrame + 12),
-    fps,
-    config: { damping: 14, mass: 0.9 },
-  });
+  const rightSpring = finiteOr(
+    spring({
+      frame: Math.max(0, frame - (safeStartFrame + 12)),
+      fps,
+      config: { damping: 14, mass: 0.9 },
+    }),
+    1
+  );
 
-  const vsBadgeSpring = spring({
-    frame: frame - (startFrame + 22),
-    fps,
-    config: { damping: 10, mass: 0.7 },
-  });
+  const vsBadgeSpring = finiteOr(
+    spring({
+      frame: Math.max(0, frame - (safeStartFrame + 22)),
+      fps,
+      config: { damping: 10, mass: 0.7 },
+    }),
+    1
+  );
 
-  const verdictSpring = spring({
-    frame: frame - (startFrame + 34),
-    fps,
-    config: { damping: 12, mass: 0.8 },
-  });
+  const verdictSpring = finiteOr(
+    spring({
+      frame: Math.max(0, frame - (safeStartFrame + 34)),
+      fps,
+      config: { damping: 12, mass: 0.8 },
+    }),
+    1
+  );
+
+  const leftPoints = Array.isArray(vsData.leftPoints) ? vsData.leftPoints : [];
+  const rightPoints = Array.isArray(vsData.rightPoints) ? vsData.rightPoints : [];
 
   const cardBg = isChalkboard
     ? 'rgba(15, 30, 22, 0.85)'
@@ -117,9 +137,10 @@ export const VsSplitView: React.FC<VsSplitViewProps> = ({
               fontSize: 26,
               fontWeight: 800,
               marginBottom: 14,
+              overflowWrap: 'anywhere',
             }}
           >
-            {vsData.leftTitle}
+            {typeof vsData.leftTitle === 'string' ? vsData.leftTitle.toLocaleUpperCase('tr-TR') : ''}
           </div>
           <div
             style={{
@@ -128,12 +149,13 @@ export const VsSplitView: React.FC<VsSplitViewProps> = ({
               color: textPrimary,
               marginBottom: 16,
               lineHeight: 1.2,
+              overflowWrap: 'anywhere',
             }}
           >
             {vsData.leftSubtitle}
           </div>
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 10, marginTop: 'auto' }}>
-            {vsData.leftPoints?.map((pt, i) => (
+            {leftPoints.map((pt, i) => (
               <div
                 key={i}
                 style={{
@@ -143,6 +165,7 @@ export const VsSplitView: React.FC<VsSplitViewProps> = ({
                   backgroundColor: 'rgba(0,0,0,0.03)',
                   padding: '8px 12px',
                   borderRadius: 14,
+                  overflowWrap: 'anywhere',
                 }}
               >
                 • {pt}
@@ -204,9 +227,10 @@ export const VsSplitView: React.FC<VsSplitViewProps> = ({
               fontSize: 26,
               fontWeight: 800,
               marginBottom: 14,
+              overflowWrap: 'anywhere',
             }}
           >
-            {vsData.rightTitle}
+            {typeof vsData.rightTitle === 'string' ? vsData.rightTitle.toLocaleUpperCase('tr-TR') : ''}
           </div>
           <div
             style={{
@@ -215,12 +239,13 @@ export const VsSplitView: React.FC<VsSplitViewProps> = ({
               color: textPrimary,
               marginBottom: 16,
               lineHeight: 1.2,
+              overflowWrap: 'anywhere',
             }}
           >
             {vsData.rightSubtitle}
           </div>
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 10, marginTop: 'auto' }}>
-            {vsData.rightPoints?.map((pt, i) => (
+            {rightPoints.map((pt, i) => (
               <div
                 key={i}
                 style={{
@@ -230,6 +255,7 @@ export const VsSplitView: React.FC<VsSplitViewProps> = ({
                   backgroundColor: 'rgba(0,0,0,0.03)',
                   padding: '8px 12px',
                   borderRadius: 14,
+                  overflowWrap: 'anywhere',
                 }}
               >
                 ✓ {pt}
@@ -252,6 +278,7 @@ export const VsSplitView: React.FC<VsSplitViewProps> = ({
             textAlign: 'center',
             fontSize: 30,
             fontWeight: 800,
+            overflowWrap: 'anywhere',
             color: isChalkboard ? '#ffffff' : '#78350f',
             boxShadow: '0 6px 18px rgba(0,0,0,0.08)',
             transform: `scale(${Math.max(0, verdictSpring)}) rotate(-0.5deg)`,

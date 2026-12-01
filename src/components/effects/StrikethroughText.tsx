@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface StrikethroughTextProps {
   prefixText?: string;
@@ -23,20 +24,30 @@ export const StrikethroughText: React.FC<StrikethroughTextProps> = ({
   strikeColor = '#ef4444',
   fontSize = 68,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeStartFrame = Math.max(0, finiteOr(startFrame, 25));
+  const safeStrikeDuration = Math.max(1, finiteOr(strikeDuration, 20));
+  const safeFontSize = clamp(finiteOr(fontSize, 68), 16, 160);
+  const safePrefix = typeof prefixText === 'string' && prefixText.trim() ? prefixText.toLocaleUpperCase('tr-TR') : '';
+  const safeStrike = typeof strikeText === 'string' ? strikeText : '';
+  const safeSuffix = typeof suffixText === 'string' ? suffixText : '';
 
   // Entrance spring
-  const scale = spring({
-    frame,
-    fps,
-    config: { damping: 14, mass: 0.8 },
-  });
+  const scale = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 14, mass: 0.8 },
+    }),
+    1
+  );
 
-  // Animated strike line width progress (0% to 105%)
+  // Animated strike line width progress (0% to 105%) with strict monotonic bounds
   const strikeProgress = interpolate(
     frame,
-    [startFrame, startFrame + strikeDuration],
+    [safeStartFrame, safeStartFrame + safeStrikeDuration],
     [0, 105],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
@@ -52,18 +63,18 @@ export const StrikethroughText: React.FC<StrikethroughTextProps> = ({
         margin: '12px 0 8px 0',
       }}
     >
-      {Boolean(prefixText) && (
+      {safePrefix && (
         <div
           style={{
-            fontSize: fontSize * 0.45,
+            fontSize: safeFontSize * 0.45,
             fontWeight: 800,
             color: '#fbbf24',
             letterSpacing: 2,
-            textTransform: 'uppercase',
             marginBottom: 6,
+            overflowWrap: 'anywhere',
           }}
         >
-          {prefixText}
+          {safePrefix}
         </div>
       )}
 
@@ -77,14 +88,15 @@ export const StrikethroughText: React.FC<StrikethroughTextProps> = ({
       >
         <span
           style={{
-            fontSize,
+            fontSize: safeFontSize,
             fontWeight: 900,
             color: strikeProgress >= 80 ? 'rgba(255, 255, 255, 0.45)' : textColor,
             letterSpacing: 3,
+            overflowWrap: 'anywhere',
             transition: 'color 0.2s ease',
           }}
         >
-          {strikeText}
+          {safeStrike}
         </span>
 
         {/* The Animated Red Strike Line */}
@@ -103,16 +115,17 @@ export const StrikethroughText: React.FC<StrikethroughTextProps> = ({
         />
       </div>
 
-      {suffixText && (
+      {safeSuffix && (
         <div
           style={{
-            fontSize: fontSize * 0.5,
+            fontSize: safeFontSize * 0.5,
             fontWeight: 700,
             color: '#94a3b8',
             marginTop: 8,
+            overflowWrap: 'anywhere',
           }}
         >
-          {suffixText}
+          {safeSuffix}
         </div>
       )}
     </div>

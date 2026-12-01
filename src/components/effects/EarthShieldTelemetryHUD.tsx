@@ -1,5 +1,6 @@
 import React from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface EarthShieldTelemetryHUDProps {
   scaleMultiplier?: number;
@@ -8,14 +9,21 @@ interface EarthShieldTelemetryHUDProps {
 export const EarthShieldTelemetryHUD: React.FC<EarthShieldTelemetryHUDProps> = ({
   scaleMultiplier = 1.0,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeScale = clamp(finiteOr(scaleMultiplier, 1.0), 0.1, 3.0);
 
-  const entrance = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 95 },
-  });
+  const entrance = clamp(
+    spring({
+      frame,
+      fps,
+      config: { damping: 14, stiffness: 95 },
+    }),
+    0,
+    1.5
+  );
+  const entranceOpacity = clamp(entrance, 0, 1);
 
   const shieldPulse = 0.85 + Math.sin(frame * 0.15) * 0.15;
   const solarWaveOffset = (frame * 4) % 180;
@@ -24,13 +32,13 @@ export const EarthShieldTelemetryHUD: React.FC<EarthShieldTelemetryHUDProps> = (
     <div
       style={{
         position: 'relative',
-        width: 860 * scaleMultiplier,
+        width: 860 * safeScale,
         margin: '0 auto',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        opacity: entrance,
-        transform: `scale(${entrance * scaleMultiplier})`,
+        opacity: entranceOpacity,
+        transform: `scale(${entrance * safeScale})`,
         pointerEvents: 'none',
       }}
     >
@@ -62,26 +70,28 @@ export const EarthShieldTelemetryHUD: React.FC<EarthShieldTelemetryHUDProps> = (
           <span
             style={{
               color: '#f8fafc',
-              fontFamily: "'Cinzel', serif",
+              fontFamily: "'Cinzel', 'Georgia', serif",
               fontSize: 16,
               fontWeight: 800,
               letterSpacing: 2,
+              overflowWrap: 'anywhere',
             }}
           >
-            DİNAMO MOTORU: ERİMİŞ DEMİR ÇEKİRDEK
+            {'DİNAMO MOTORU: ERİMİŞ DEMİR ÇEKİRDEK'.toLocaleUpperCase('tr-TR')}
           </span>
         </div>
 
         <div
           style={{
             color: '#10b981',
-            fontFamily: "'Cinzel', serif",
+            fontFamily: "'Cinzel', 'Georgia', serif",
             fontSize: 16,
             fontWeight: 800,
             letterSpacing: 1,
+            overflowWrap: 'anywhere',
           }}
         >
-          KALKAN: %100 AKTİF
+          {'KALKAN: %100 AKTİF'.toLocaleUpperCase('tr-TR')}
         </div>
       </div>
 
@@ -95,15 +105,14 @@ export const EarthShieldTelemetryHUD: React.FC<EarthShieldTelemetryHUDProps> = (
           </linearGradient>
         </defs>
 
-        {/* Curved Magnetosphere Arc */}
+        {/* Curved Magnetosphere Arc (anchored cleanly at SVG pivot 390,120) */}
         <path
           d="M 140 20 Q 390 120 140 220"
           fill="none"
           stroke="url(#shieldGrad)"
           strokeWidth="6"
           filter="drop-shadow(0 0 12px #10b981)"
-          transform={`scale(${shieldPulse})`}
-          transformOrigin="390 120"
+          transform={`translate(390 120) scale(${shieldPulse}) translate(-390 -120)`}
         />
 
         <path

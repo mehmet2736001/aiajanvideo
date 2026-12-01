@@ -7,36 +7,67 @@ import {
   interpolate,
   staticFile,
   useCurrentFrame,
+  useVideoConfig,
 } from 'remotion';
 import { SERIF } from '../fonts';
-import veri from '../../public/olum-son-mu/kelimeler.json';
+import veri from './kelimeler.json';
 
+export const HANEFI_NON_FIGURATIVE_LOCK = true as const;
 export type Kelime = { w: string; s: number; e: number; c: number };
-const K = veri as Kelime[];
+
+const finiteOr = (v: unknown, fallback: number): number =>
+  typeof v === 'number' && Number.isFinite(v) ? v : fallback;
+
+const clamp = (v: number, min: number, max: number): number =>
+  v < min ? min : v > max ? max : v;
+
+function resolveSafeStaticMediaPath(rawPath: unknown): string | null {
+  if (typeof rawPath !== 'string') return null;
+  const trimmed = rawPath.trim();
+  if (!trimmed || /^(null|undefined|none)$/i.test(trimmed)) return null;
+  if (trimmed.includes('..') || trimmed.includes('\\') || /^[a-zA-Z]+:/.test(trimmed)) {
+    return null;
+  }
+  const clean = trimmed.replace(/^\/?public\//i, '').replace(/^\/+/, '');
+  return clean.length > 0 ? clean : null;
+}
+
+const K: Kelime[] = Array.isArray(veri)
+  ? (veri as Partial<Kelime>[]).filter(
+      (item): item is Kelime =>
+        Boolean(item && typeof item.w === 'string' && Number.isFinite(Number(item.s)) && Number.isFinite(Number(item.e)))
+    )
+  : [];
 const FPS = 30;
 
 // Kelimeye bağlı an fonksiyonu
 const an = (satir: number, kelime = 0): number => {
   const satirdakiler = K.filter((k) => k.c === satir);
   if (!satirdakiler.length) return 0;
-  const k = satirdakiler[Math.min(kelime, satirdakiler.length - 1)];
-  return k ? k.s : 0;
+  const idx = clamp(Math.floor(finiteOr(kelime, 0)), 0, satirdakiler.length - 1);
+  const k = satirdakiler[idx];
+  return k && Number.isFinite(k.s) ? k.s : 0;
 };
 
-// Bezier eğrisiyle yumuşak geçiş
-const gir = (t: number, t0: number, sure = 0.8) =>
-  interpolate(t, [t0, t0 + sure], [0, 1], {
+// Bezier eğrisiyle yumuşak geçiş (NaN ve sıfır/negatif süre korumalı)
+const gir = (t: number, t0: number, sure = 0.8) => {
+  const safeT = finiteOr(t, 0);
+  const safeT0 = finiteOr(t0, 0);
+  const safeSure = Math.max(0.05, finiteOr(sure, 0.8));
+  return interpolate(safeT, [safeT0, safeT0 + safeSure], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.bezier(0.45, 0, 0.55, 1),
   });
+};
 
 // Lineer karışım
 const karis = (a: number, b: number, u: number) => a + (b - a) * u;
 
 // Kinetik Altyazı Bileşeni
 export const Altyazi: React.FC<{ t: number }> = ({ t }) => {
-  const aktif = K.filter((k) => k.s - 0.05 <= t && t <= k.e + 0.35).pop();
+  const safeT = finiteOr(t, 0);
+  const aktif = K.filter((k) => k.s - 0.05 <= safeT && safeT <= k.e + 0.35).pop();
   if (!aktif) return null;
 
   const satirdakiler = K.filter((k) => k.c === aktif.c);
@@ -70,13 +101,15 @@ export const Altyazi: React.FC<{ t: number }> = ({ t }) => {
       >
         {satirdakiler.map((k, i) => {
           const isCurrent = k === aktif;
-          const isPast = t >= k.s - 0.05;
+          const isPast = safeT >= k.s - 0.05;
           return (
             <span
               key={i}
               style={{
                 opacity: isPast ? 1 : 0.22,
                 color: isCurrent ? '#FADB7F' : '#F8FAFC',
+                unicodeBidi: 'plaintext',
+                overflowWrap: 'anywhere',
                 textShadow: isCurrent
                   ? '0 0 20px rgba(243, 208, 129, 0.8), 0 2px 8px rgba(0,0,0,0.9)'
                   : '0 2px 6px rgba(0,0,0,0.8)',
@@ -93,8 +126,9 @@ export const Altyazi: React.FC<{ t: number }> = ({ t }) => {
 
 // Altın Tozları Katmanı
 const StardustLayer: React.FC<{ t: number; count?: number }> = ({ t, count = 28 }) => {
+  const safeCount = clamp(Math.floor(finiteOr(count, 28)), 0, 200);
   const particles = React.useMemo(() => {
-    return Array.from({ length: count }, (_, i) => ({
+    return Array.from({ length: safeCount }, (_, i) => ({
       x: ((i * 137.5) % 1000) + 40,
       yBase: ((i * 97.3) % 1800) + 60,
       r: (i % 3) * 1.2 + 1.2,
@@ -102,7 +136,7 @@ const StardustLayer: React.FC<{ t: number; count?: number }> = ({ t, count = 28 
       phase: i * 1.7,
       glow: (i % 2) === 0,
     }));
-  }, [count]);
+  }, [safeCount]);
 
   return (
     <g>
@@ -127,8 +161,12 @@ const StardustLayer: React.FC<{ t: number; count?: number }> = ({ t, count = 28 
 };
 
 export const OlumSonMuVideo: React.FC = () => {
+  const hanefiLocked = HANEFI_NON_FIGURATIVE_LOCK;
   const frame = useCurrentFrame();
-  const t = frame / FPS;
+  const { fps: rawFps } = useVideoConfig();
+  const safeFps = clamp(finiteOr(rawFps, FPS), 1, 120);
+  const t = finiteOr(frame, 0) / safeFps;
+  const resolvedAudioPath = resolveSafeStaticMediaPath('olum-son-mu/ses.mp3');
 
   // Zaman Çapa Noktaları (Cümle anları)
   const tS0 = an(0, 0); // 0.00s
@@ -176,7 +214,7 @@ export const OlumSonMuVideo: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: '#05070E', overflow: 'hidden' }}>
-      <Audio src={staticFile('olum-son-mu/ses.mp3')} />
+      {hanefiLocked && resolvedAudioPath ? <Audio src={staticFile(resolvedAudioPath)} /> : null}
 
       <svg
         width={1080}
@@ -613,7 +651,9 @@ export const OlumSonMuVideo: React.FC = () => {
   );
 };
 
-export const sure = Math.ceil((K[K.length - 1].e + 2.4) * FPS);
+const lastWord = K.length > 0 ? K[K.length - 1] : undefined;
+const lastWordEnd = lastWord && Number.isFinite(lastWord.e) && lastWord.e > 0 ? lastWord.e : 45;
+export const sure = Math.max(90, Math.ceil((lastWordEnd + 2.4) * FPS));
 
 export const Root: React.FC = () => (
   <Composition

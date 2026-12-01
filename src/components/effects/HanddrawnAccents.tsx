@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 export type AccentType =
   | 'none'
@@ -28,10 +29,15 @@ export const HanddrawnAccents: React.FC<HanddrawnAccentsProps> = ({
   width = 160,
   height = 100,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
 
   if (type === 'none') return null;
+
+  const safeStartFrame = Math.max(0, finiteOr(startFrame, 15));
+  const safeWidth = clamp(finiteOr(width, 160), 16, 1920);
+  const safeHeight = clamp(finiteOr(height, 100), 16, 1920);
 
   const isDark =
     theme === 'dark_minimalist' ||
@@ -50,13 +56,19 @@ export const HanddrawnAccents: React.FC<HanddrawnAccentsProps> = ({
     ? '#38bdf8'
     : '#dc2626';
 
-  const animProgress = spring({
-    frame: frame - startFrame,
-    fps,
-    config: { damping: 12, mass: 0.8 },
-  });
+  const animProgress = finiteOr(
+    spring({
+      frame: Math.max(0, frame - safeStartFrame),
+      fps,
+      config: { damping: 12, mass: 0.8 },
+    }),
+    1
+  );
 
-  const strokeDash = interpolate(animProgress, [0, 1], [300, 0]);
+  const strokeDash = interpolate(clamp(animProgress, 0, 1.5), [0, 1], [300, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   if (type === 'highlighter') {
     const hlColor = isDark ? 'rgba(250, 204, 21, 0.35)' : 'rgba(254, 240, 138, 0.85)';
@@ -68,7 +80,7 @@ export const HanddrawnAccents: React.FC<HanddrawnAccentsProps> = ({
           height: 38,
           pointerEvents: 'none',
           zIndex: 1,
-          transform: `scaleX(${animProgress})`,
+          transform: `scaleX(${Math.max(0, animProgress)})`,
           transformOrigin: 'left center',
         }}
       >
@@ -94,8 +106,8 @@ export const HanddrawnAccents: React.FC<HanddrawnAccentsProps> = ({
     return (
       <div
         style={{
-          width,
-          height,
+          width: safeWidth,
+          height: safeHeight,
           position: 'relative',
           pointerEvents: 'none',
           transform: `scale(${Math.max(0, animProgress)}) rotate(-5deg)`,
@@ -166,7 +178,7 @@ export const HanddrawnAccents: React.FC<HanddrawnAccentsProps> = ({
           height: 24,
           position: 'relative',
           pointerEvents: 'none',
-          transform: `scaleX(${animProgress})`,
+          transform: `scaleX(${Math.max(0, animProgress)})`,
           transformOrigin: 'left center',
         }}
       >
@@ -201,7 +213,7 @@ export const HanddrawnAccents: React.FC<HanddrawnAccentsProps> = ({
           height: '100%',
           position: 'relative',
           pointerEvents: 'none',
-          transform: `scaleY(${animProgress})`,
+          transform: `scaleY(${Math.max(0, animProgress)})`,
           transformOrigin: 'center center',
         }}
       >

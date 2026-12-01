@@ -260,5 +260,398 @@
     "created_at": "2026-11-11T01:36:51.810096",
     "output_path": "out/gunes-dogmadiginda/gunes-dogmadiginda.mp4",
     "pano_path": "out/gunes-dogmadiginda/pano.jpg"
+  },
+  {
+    "id": "vid_1794395407_gunes-dogmadiginda",
+    "title": "Güneş Batıdan Doğduğunda",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 55.55,
+    "word_count": 90,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-11T14:10:07.268263",
+    "output_path": "out/gunes-dogmadiginda/gunes-dogmadiginda.mp4",
+    "pano_path": "out/gunes-dogmadiginda/pano.jpg"
+  },
+  {
+    "id": "vid_1794509142_nas-suresi-vesveseden-siginak",
+    "title": "Nas Suresi: Vesveseden Sığınak",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 36.63,
+    "word_count": 45,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-12T21:45:42.782999",
+    "output_path": "out/nas-suresi-vesveseden-siginak/nas-suresi-vesveseden-siginak.mp4",
+    "pano_path": "out/nas-suresi-vesveseden-siginak/pano.jpg"
+  },
+  {
+    "id": "vid_1794518550_medine-gunes-omur-tefekkur",
+    "title": "Medine Sokaklarında Batan Güneş ve Ömrün Hakikati",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 61.02,
+    "word_count": 101,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-13T00:22:30.482569",
+    "output_path": "out/medine-gunes-omur-tefekkur/medine-gunes-omur-tefekkur.mp4",
+    "pano_path": "out/medine-gunes-omur-tefekkur/pano.jpg"
+  },
+  {
+    "id": "vid_1794518861_medine-gunes-omur-tefekkur",
+    "title": "Medine'de Batan Güneş ve Ömrün Hakikati",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 58.72,
+    "word_count": 106,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-13T00:27:41.727384",
+    "output_path": "out/medine-gunes-omur-tefekkur/medine-gunes-omur-tefekkur.mp4",
+    "pano_path": "out/medine-gunes-omur-tefekkur/pano.jpg"
+  },
+  {
+    "project_slug": "medine-batan-gunes",
+    "title": "Medine'de Batan Güneş ve Ömrün Hakikati",
+    "output_path": "out/medine-batan-gunes/medine-batan-gunes.mp4",
+    "audio_path": "public/medine-batan-gunes/ses.mp3",
+    "pano_path": "out/medine-batan-gunes/pano.jpg",
+    "scenes_count": 13,
+    "duration_seconds": 62.67,
+    "animation_style": "2d_canvas",
+    "voice_id": "deneme_77",
+    "voice_name": "10kalp",
+    "quality_score": 100,
+    "created_at": "13.11.2026 01:49"
+  },
+  {
+    "id": "vid_1794608560_nas-suresi-vesveseden-huzura",
+    "title": "Nas Suresi: Vesveseden Huzura",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 99.15,
+    "word_count": 117,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-14T01:22:40.434794",
+    "output_path": "out/nas-suresi-vesveseden-huzura/nas-suresi-vesveseden-huzura.mp4",
+    "pano_path": "out/nas-suresi-vesveseden-huzura/pano.jpg"
+  },
+  {
+    "id": "vid_1794648228_nas-suresi-siginak-g73iva",
+    "title": "Nas Suresi: Sığınak",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 63.19,
+    "word_count": 63,
+    "quality_score": 100,
+    "quality_notes": [
+      "Tempo çok düşük (1.00 kelime/sn): metin uzatılabilir.",
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-14T12:23:48.510263",
+    "output_path": "out/nas-suresi-siginak-g73iva/nas-suresi-siginak-g73iva.mp4",
+    "pano_path": "out/nas-suresi-siginak-g73iva/pano.jpg"
+  },
+  {
+    "id": "vid_1794650299_nas-suresi-vesvese-siginagi-g8egt7",
+    "title": "Nâs Suresi: Vesveseden Sığınak",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 24.17,
+    "word_count": 32,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-14T12:58:19.948991",
+    "output_path": "out/nas-suresi-vesvese-siginagi-g8egt7/nas-suresi-vesvese-siginagi-g8egt7.mp4",
+    "pano_path": "out/nas-suresi-vesvese-siginagi-g8egt7/pano.jpg"
+  },
+  {
+    "id": "vid_1794667352_ihlas-suresi-tefekkuru-gijgma",
+    "title": "İhlâs: Tevhidin Zirvesi",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 19.71,
+    "word_count": 26,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-14T17:42:32.892408",
+    "output_path": "out/ihlas-suresi-tefekkuru-gijgma/ihlas-suresi-tefekkuru-gijgma.mp4",
+    "pano_path": "out/ihlas-suresi-tefekkuru-gijgma/pano.jpg"
+  },
+  {
+    "id": "vid_1794686954_ayet-el-kursi-tefekkur-gu8cid",
+    "title": "Ayet-el Kürsi Tefekkürü",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 23.77,
+    "word_count": 29,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-14T23:09:14.926766",
+    "output_path": "out/ayet-el-kursi-tefekkur-gu8cid/ayet-el-kursi-tefekkur-gu8cid.mp4",
+    "pano_path": "out/ayet-el-kursi-tefekkur-gu8cid/pano.jpg"
+  },
+  {
+    "id": "vid_1794698164_nas-suresi-10kalp-demo",
+    "title": "Nâs Sûresi: Vesveseden Huzura",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 25.25,
+    "word_count": 29,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-15T02:16:04.284021",
+    "output_path": "out/nas-suresi-10kalp-demo/nas-suresi-10kalp-demo.mp4",
+    "pano_path": "out/nas-suresi-10kalp-demo/pano.jpg"
+  },
+  {
+    "id": "vid_1794698253_nas-suresi-10kalp-demo",
+    "title": "Nâs Sûresi: Vesveseden Huzura",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 20.91,
+    "word_count": 24,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-15T02:17:33.599244",
+    "output_path": "out/nas-suresi-10kalp-demo/nas-suresi-10kalp-demo.mp4",
+    "pano_path": "out/nas-suresi-10kalp-demo/pano.jpg"
+  },
+  {
+    "id": "vid_1794698884_medine-sukut-10kalp-demo",
+    "title": "Medine: Asr-ı Saadet Sükûneti",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 25.83,
+    "word_count": 43,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-15T02:28:04.012485",
+    "output_path": "out/medine-sukut-10kalp-demo/medine-sukut-10kalp-demo.mp4",
+    "pano_path": "out/medine-sukut-10kalp-demo/pano.jpg"
+  },
+  {
+    "id": "vid_1794699071_medine-sukut-10kalp-demo",
+    "title": "Medine: Asr-ı Saadet Sükûneti",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 24.34,
+    "word_count": 43,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-15T02:31:11.910882",
+    "output_path": "out/medine-sukut-10kalp-demo/medine-sukut-10kalp-demo.mp4",
+    "pano_path": "out/medine-sukut-10kalp-demo/pano.jpg"
+  },
+  {
+    "id": "vid_1794699934_medine-sukut-10kalp-demo",
+    "title": "Medine: Asr-ı Saadet Sükûneti",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 30.03,
+    "word_count": 43,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-15T02:45:34.295931",
+    "output_path": "out/medine-sukut-10kalp-demo/medine-sukut-10kalp-demo.mp4",
+    "pano_path": "out/medine-sukut-10kalp-demo/pano.jpg"
+  },
+  {
+    "id": "vid_1794731772_ihlas-suresi-tevhid-hakikati-20s-hkwyry",
+    "title": "İhlas Suresi - Tevhid Hakikati",
+    "category": "İslami Tefekkür",
+    "duration_seconds": 21.34,
+    "word_count": 31,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-15T11:36:12.138382",
+    "output_path": "out/ihlas-suresi-tevhid-hakikati-20s-hkwyry/ihlas-suresi-tevhid-hakikati-20s-hkwyry.mp4",
+    "pano_path": "out/ihlas-suresi-tevhid-hakikati-20s-hkwyry/pano.jpg"
+  },
+  {
+    "id": "vid_1794769671_ihlas-20sn-hasbihal",
+    "title": "İhlâs: Tevhidin Zirvesi",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 27.23,
+    "word_count": 41,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-15T22:07:51.853975",
+    "output_path": "out/ihlas-20sn-hasbihal/ihlas-20sn-hasbihal.mp4",
+    "pano_path": "out/ihlas-20sn-hasbihal/pano.jpg"
+  },
+  {
+    "id": "vid_1794769987_ihlas-20sn-hasbihal",
+    "title": "Tevhidin Özü: İhlâs Sûresi Tefekkürü",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 23.31,
+    "word_count": 28,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-15T22:13:07.633618",
+    "output_path": "out/ihlas-20sn-hasbihal/ihlas-20sn-hasbihal.mp4",
+    "pano_path": "out/ihlas-20sn-hasbihal/pano.jpg"
+  },
+  {
+    "id": "vid_1794770914_ihlas-20sn-ozgun",
+    "title": "İhlâs Sûresi - Tevhidin Özü",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 25.18,
+    "word_count": 29,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-15T22:28:34.518642",
+    "output_path": "out/ihlas-20sn-ozgun/ihlas-20sn-ozgun.mp4",
+    "pano_path": "out/ihlas-20sn-ozgun/pano.jpg"
+  },
+  {
+    "id": "vid_1795726274_ihlas-20sn-kilitli-0069",
+    "title": "İhlâs Sûresi: Tevhidin Özü",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 18.84,
+    "word_count": 28,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-26T23:51:14.015070",
+    "output_path": "out/ihlas-20sn-kilitli-0069/ihlas-20sn-kilitli-0069.mp4",
+    "pano_path": "out/ihlas-20sn-kilitli-0069/pano.jpg"
+  },
+  {
+    "id": "vid_1795731188_ihlas-20sn-0069-v2",
+    "title": "İhlâs Sûresi: Tevhidin Özü",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 19.94,
+    "word_count": 28,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-27T01:13:08.481684",
+    "output_path": "out/ihlas-20sn-0069-v2/ihlas-20sn-0069-v2.mp4",
+    "pano_path": "out/ihlas-20sn-0069-v2/pano.jpg"
+  },
+  {
+    "id": "vid_1795895719_kutlu-dogum-571-1dk-v2",
+    "title": "Yıl 571 · Kutlu Doğum",
+    "category": "siyer",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 58.12,
+    "word_count": 93,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-28T22:55:19.839820",
+    "output_path": "out/kutlu-dogum-571-1dk-v2/kutlu-dogum-571-1dk-v2.mp4",
+    "pano_path": "out/kutlu-dogum-571-1dk-v2/pano.jpg"
+  },
+  {
+    "id": "vid_1795899604_kutlu-dogum-571-1dk-v3",
+    "title": "Yıl 571 · Kutlu Doğum (Sinema Motoru v3)",
+    "category": "siyer",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 58.12,
+    "word_count": 93,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-29T00:00:04.261966",
+    "output_path": "out/kutlu-dogum-571-1dk-v3/kutlu-dogum-571-1dk-v3.mp4",
+    "pano_path": "out/kutlu-dogum-571-1dk-v3/pano.jpg"
+  },
+  {
+    "id": "vid_1795971338_zumer-53-rahmet-1dk",
+    "title": "Zümer Sûresi 53 · Rahmetten Ümit Kesme",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 54.21,
+    "word_count": 93,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-11-29T19:55:38.024905",
+    "output_path": "out/zumer-53-rahmet-1dk/zumer-53-rahmet-1dk.mp4",
+    "pano_path": "out/zumer-53-rahmet-1dk/pano.jpg"
+  },
+  {
+    "id": "vid_1796158949_her-can-olumu-tadacaktir-1dk",
+    "title": "Her Can Ölümü Tadacaktır · Ankebût 57",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 67.42,
+    "word_count": 99,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-02T00:02:29.919045",
+    "output_path": "cache/projeler/her-can-olumu-tadacaktir-1dk/her-can-olumu-tadacaktir-1dk.mp4",
+    "pano_path": "cache/projeler/her-can-olumu-tadacaktir-1dk/pano.jpg"
   }
 ]

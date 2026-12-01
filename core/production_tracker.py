@@ -55,7 +55,8 @@ class ProductionTracker:
 
     @property
     def busy(self) -> bool:
-        return self.status not in ("IDLE", "COMPLETED", "ERROR")
+        with self._lock:
+            return self.status not in ("IDLE", "COMPLETED", "ERROR")
 
     def start(self, project_title: str, voice_name: str = "dervis", total_lines: int = 8):
         with self._lock:
@@ -72,22 +73,25 @@ class ProductionTracker:
             self.estimated_remaining_seconds = 60
             self.project_title = project_title
             self.voice_name = voice_name
-            self.total_lines = total_lines
+            self.total_lines = max(0, int(total_lines))
             self.log(f"🎬 Prodüksiyon başlatıldı: {project_title} ({total_lines} sahne)")
 
     def update_step(self, step_num: int, title: str, detail: str, percent: int, est_remaining: int):
         with self._lock:
-            self.step = step_num
+            clamped_step = max(1, min(self.total_steps, int(step_num)))
+            clamped_pct = max(0, min(100, int(percent)))
+            clamped_rem = max(0, int(est_remaining))
+            self.step = clamped_step
             self.step_title = title
             self.step_detail = detail
-            self.progress_percent = percent
+            self.progress_percent = clamped_pct
             self.step_started = time.time()
-            self.step_est_seconds = max(0, est_remaining)
-            self.estimated_remaining_seconds = max(0, est_remaining)
+            self.step_est_seconds = clamped_rem
+            self.estimated_remaining_seconds = clamped_rem
             if self.start_time:
-                self.elapsed_seconds = int(time.time() - self.start_time)
-            self.status = STEP_STATUS.get(step_num, "RUNNING")
-            self.log(f"[{step_num}/5] {title} — {detail}")
+                self.elapsed_seconds = max(0, int(time.time() - self.start_time))
+            self.status = STEP_STATUS.get(clamped_step, "RUNNING")
+            self.log(f"[{clamped_step}/5] {title} — {detail}")
 
     def log(self, message: str):
         with self._lock:
@@ -121,11 +125,19 @@ class ProductionTracker:
 
     def get_status(self) -> Dict[str, Any]:
         with self._lock:
-            if self.start_time and self.busy:
+            is_active = self.status not in ("IDLE", "COMPLETED", "ERROR")
+            if self.start_time and is_active:
                 now = time.time()
-                self.elapsed_seconds = int(now - self.start_time)
-                in_step = now - (self.step_started or now)
-                self.estimated_remaining_seconds = max(2, int(self.step_est_seconds - in_step))
+                self.elapsed_seconds = max(0, int(now - self.start_time))
+                in_step = max(0.0, now - (self.step_started or now))
+                self.estimated_remaining_seconds = (
+                    0 if self.step_est_seconds <= 0 else max(2, int(self.step_est_seconds - in_step))
+                )
+            pkg_copy = (
+                dict(self.result_package)
+                if isinstance(self.result_package, dict)
+                else self.result_package
+            )
             return {
                 "status": self.status,
                 "step": self.step,
@@ -139,8 +151,8 @@ class ProductionTracker:
                 "voice_name": self.voice_name,
                 "total_lines": self.total_lines,
                 "error_message": self.error_message,
-                "recent_logs": self.logs[-8:],
-                "result_package": self.result_package,
+                "recent_logs": [dict(entry) for entry in self.logs[-8:]],
+                "result_package": pkg_copy,
             }
 
     def get_director_summary(self) -> str:

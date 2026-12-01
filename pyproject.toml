@@ -1,0 +1,8 @@
+[tool.pytest.ini_options]
+cache_dir = "cache/tooling/pytest"
+testpaths = ["tests"]
+addopts = "-o cache_dir=cache/tooling/pytest"
+
+[tool.ruff]
+cache-dir = "cache/tooling/ruff"
+target-version = "py310"

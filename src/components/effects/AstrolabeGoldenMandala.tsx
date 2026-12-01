@@ -1,5 +1,6 @@
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface AstrolabeGoldenMandalaProps {
   size?: number;
@@ -10,7 +11,9 @@ export const AstrolabeGoldenMandala: React.FC<AstrolabeGoldenMandalaProps> = ({
   size = 600,
   opacity = 0.35,
 }) => {
-  const frame = useCurrentFrame();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const safeSize = clamp(finiteOr(size, 600), 60, 2400);
+  const safeOpacity = clamp(finiteOr(opacity, 0.35), 0, 1);
 
   const rotClockwise = (frame * 0.4) % 360;
   const rotCounter = (-frame * 0.3) % 360;
@@ -20,10 +23,10 @@ export const AstrolabeGoldenMandala: React.FC<AstrolabeGoldenMandalaProps> = ({
     <div
       style={{
         position: 'absolute',
-        width: size,
-        height: size,
+        width: safeSize,
+        height: safeSize,
         pointerEvents: 'none',
-        opacity,
+        opacity: safeOpacity,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -31,8 +34,8 @@ export const AstrolabeGoldenMandala: React.FC<AstrolabeGoldenMandalaProps> = ({
     >
       {/* Outer Ring 1 (Degree Scale - Rotating Clockwise) */}
       <svg
-        width={size}
-        height={size}
+        width={safeSize}
+        height={safeSize}
         viewBox="0 0 600 600"
         style={{
           position: 'absolute',
@@ -66,8 +69,8 @@ export const AstrolabeGoldenMandala: React.FC<AstrolabeGoldenMandalaProps> = ({
 
       {/* Middle Ring 2 (12-Pointed Islamic Star Geometric Mandala - Counter Clockwise) */}
       <svg
-        width={size * 0.82}
-        height={size * 0.82}
+        width={safeSize * 0.82}
+        height={safeSize * 0.82}
         viewBox="0 0 500 500"
         style={{
           position: 'absolute',
@@ -109,8 +112,8 @@ export const AstrolabeGoldenMandala: React.FC<AstrolabeGoldenMandalaProps> = ({
 
       {/* Inner Core Ring (Slow Rotation) */}
       <svg
-        width={size * 0.55}
-        height={size * 0.55}
+        width={safeSize * 0.55}
+        height={safeSize * 0.55}
         viewBox="0 0 300 300"
         style={{
           position: 'absolute',

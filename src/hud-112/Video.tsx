@@ -7,36 +7,65 @@ import {
   interpolate,
   staticFile,
   useCurrentFrame,
+  useVideoConfig,
 } from 'remotion';
-import { SERIF } from '../fonts';
-import veri from '../../public/hud-112/kelimeler.json';
+import { SERIF, ZAKIRUN_ARABIC_FONT } from '../fonts';
+import { AyetEndRosette } from '../components/AyetEndRosette';
+import veri from './kelimeler.json';
 
+export const HANEFI_NON_FIGURATIVE_LOCK = true as const;
 export type Kelime = { w: string; s: number; e: number; c: number };
-const K = veri as Kelime[];
+
+const finiteOr = (v: unknown, fallback: number): number =>
+  typeof v === 'number' && Number.isFinite(v) ? v : fallback;
+
+const clamp = (v: number, min: number, max: number): number =>
+  v < min ? min : v > max ? max : v;
+
+function resolveSafeStaticMediaPath(rawPath: unknown): string | null {
+  if (typeof rawPath !== 'string') return null;
+  const trimmed = rawPath.trim();
+  if (!trimmed || /^(null|undefined|none)$/i.test(trimmed)) return null;
+  if (trimmed.includes('..') || trimmed.includes('\\') || /^[a-zA-Z]+:/.test(trimmed)) {
+    return null;
+  }
+  const clean = trimmed.replace(/^\/?public\//i, '').replace(/^\/+/, '');
+  return clean.length > 0 ? clean : null;
+}
+
+const K: Kelime[] = Array.isArray(veri)
+  ? (veri as Partial<Kelime>[]).filter(
+      (item): item is Kelime =>
+        Boolean(item && typeof item.w === 'string' && Number.isFinite(Number(item.s)) && Number.isFinite(Number(item.e)))
+    )
+  : [];
 const FPS = 30;
 
 // Kelimeye bağlı an fonksiyonu
 const an = (satir: number, kelime = 0): number => {
   const satirdakiler = K.filter((k) => k.c === satir);
   if (!satirdakiler.length) return 0;
-  const k = satirdakiler[Math.min(kelime, satirdakiler.length - 1)];
-  return k ? k.s : 0;
+  const idx = clamp(Math.floor(finiteOr(kelime, 0)), 0, satirdakiler.length - 1);
+  const k = satirdakiler[idx];
+  return k && Number.isFinite(k.s) ? k.s : 0;
 };
 
-// Bezier eğrisiyle yumuşak geçiş
-const gir = (t: number, t0: number, sure = 0.8) =>
-  interpolate(t, [t0, t0 + sure], [0, 1], {
+// Bezier eğrisiyle yumuşak geçiş (NaN ve sıfır/negatif süre korumalı)
+const gir = (t: number, t0: number, sure = 0.8) => {
+  const safeT = finiteOr(t, 0);
+  const safeT0 = finiteOr(t0, 0);
+  const safeSure = Math.max(0.05, finiteOr(sure, 0.8));
+  return interpolate(safeT, [safeT0, safeT0 + safeSure], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.bezier(0.45, 0, 0.55, 1),
   });
-
-// Lineer karışım
-const karis = (a: number, b: number, u: number) => a + (b - a) * u;
+};
 
 // Kinetik Altyazı Bileşeni
 export const Altyazi: React.FC<{ t: number }> = ({ t }) => {
-  const aktif = K.filter((k) => k.s - 0.05 <= t && t <= k.e + 0.35).pop();
+  const safeT = finiteOr(t, 0);
+  const aktif = K.filter((k) => k.s - 0.05 <= safeT && safeT <= k.e + 0.35).pop();
   if (!aktif) return null;
 
   const satirdakiler = K.filter((k) => k.c === aktif.c);
@@ -69,8 +98,8 @@ export const Altyazi: React.FC<{ t: number }> = ({ t }) => {
         }}
       >
         {satirdakiler.map((kel, i) => {
-          const suAn = t >= kel.s && t <= kel.e + 0.25;
-          const gecti = t > kel.e + 0.25;
+          const suAn = safeT >= kel.s && safeT <= kel.e + 0.25;
+          const gecti = safeT > kel.e + 0.25;
           return (
             <span
               key={i}
@@ -83,6 +112,8 @@ export const Altyazi: React.FC<{ t: number }> = ({ t }) => {
                 transform: suAn ? 'scale(1.08)' : 'scale(1)',
                 display: 'inline-block',
                 margin: '4px 10px',
+                unicodeBidi: 'plaintext',
+                overflowWrap: 'anywhere',
               }}
             >
               {kel.w}
@@ -95,18 +126,20 @@ export const Altyazi: React.FC<{ t: number }> = ({ t }) => {
 };
 
 export const Hud112Video: React.FC = () => {
+  const hanefiLocked = HANEFI_NON_FIGURATIVE_LOCK;
   const frame = useCurrentFrame();
-  const t = frame / FPS;
+  const { fps: rawFps } = useVideoConfig();
+  const safeFps = clamp(finiteOr(rawFps, FPS), 1, 120);
+  const t = finiteOr(frame, 0) / safeFps;
+  const resolvedAudioPath = resolveSafeStaticMediaPath('hud-112/ses.mp3');
 
   // Cümle Başlangıç Zamanları
   const t0 = an(0, 0); // 0.00s  - Saçlarına ak düşüren sır
   const t1 = an(1, 0); // ~5.6s  - Sahabe sordu
   const t2 = an(2, 0); // ~11.3s - Beni Hûd sûresi kocattı
-  const t3 = an(3, 0); // ~16.8s - Dağları ezen emir
   const t4 = an(4, 0); // ~22.7s - Festekim kemâ umirt
   const t5 = an(5, 0); // ~28.9s - Gönlünce değil
   const t6 = an(6, 0); // ~34.1s - İstikamet terazisi
-  const t7 = an(7, 0); // ~39.4s - Bir ömrü hizalamak
   const t8 = an(8, 0); // ~45.1s - İlahi ağırlık
   const t9 = an(9, 0); // ~50.6s - Peki senin istikametin?
 
@@ -114,11 +147,9 @@ export const Hud112Video: React.FC = () => {
   const u0 = gir(t, t0, 0.8);
   const u1 = gir(t, t1, 0.8);
   const u2 = gir(t, t2, 0.8);
-  const u3 = gir(t, t3, 0.8);
   const u4 = gir(t, t4, 0.8);
   const u5 = gir(t, t5, 0.8);
   const u6 = gir(t, t6, 0.8);
-  const u7 = gir(t, t7, 0.8);
   const u8 = gir(t, t8, 0.8);
   const u9 = gir(t, t9, 0.8);
 
@@ -138,8 +169,9 @@ export const Hud112Video: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#040711', overflow: 'hidden' }}>
+      <style>{`@font-face { font-family: 'Zakirun'; src: local('Zakirun-Regular'), url('${staticFile("fonts/Zakirun-Regular.ttf")}') format('truetype'), url('${staticFile("fonts/Zakirun.ttf")}') format('truetype'); font-weight: normal; font-style: normal; font-display: swap; } @font-face { font-family: 'Zakirun-Regular'; src: url('${staticFile("fonts/Zakirun-Regular.ttf")}') format('truetype'), url('${staticFile("fonts/Zakirun.ttf")}') format('truetype'); font-weight: normal; font-style: normal; font-display: swap; }`}</style>
       {/* 44.1kHz Stüdyo Master Sesi */}
-      <Audio src={staticFile('hud-112/ses.mp3')} />
+      {hanefiLocked && resolvedAudioPath ? <Audio src={staticFile(resolvedAudioPath)} /> : null}
 
       <svg
         viewBox="0 0 1080 1920"
@@ -440,8 +472,10 @@ export const Hud112Video: React.FC = () => {
                 x={380}
                 y={150}
                 textAnchor="middle"
+                direction="rtl"
+                unicodeBidi="plaintext"
                 fill="#FFFDF0"
-                fontFamily="'Traditional Arabic', 'Amiri', 'Georgia', serif"
+                fontFamily={ZAKIRUN_ARABIC_FONT}
                 fontWeight={700}
                 fontSize={86}
                 filter="url(#heavyGlow)"
@@ -540,8 +574,10 @@ export const Hud112Video: React.FC = () => {
                 x={540}
                 y={0}
                 textAnchor="middle"
+                direction="rtl"
+                unicodeBidi="plaintext"
                 fill="#FFFDF0"
-                fontFamily="'Traditional Arabic', 'Amiri', 'Georgia', serif"
+                fontFamily={ZAKIRUN_ARABIC_FONT}
                 fontWeight={700}
                 fontSize={96}
                 filter="url(#heavyGlow)"
@@ -889,8 +925,10 @@ export const Hud112Video: React.FC = () => {
               x={540}
               y={1270}
               textAnchor="middle"
+              direction="rtl"
+              unicodeBidi="plaintext"
               fill="#D4AF37"
-              fontFamily="'Traditional Arabic', 'Amiri', serif"
+              fontFamily={ZAKIRUN_ARABIC_FONT}
               fontWeight={700}
               fontSize={46}
               filter="url(#glow)"
@@ -913,6 +951,34 @@ export const Hud112Video: React.FC = () => {
         )}
       </svg>
 
+      {/* Hûd 112 Âyet Sonu Gülü (Sahne 4 ve Sahne 9 Arapça Vahiy Hattı Yanı) */}
+      {opacS4 > 0.01 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 472,
+            left: 110,
+            opacity: opacS4,
+            pointerEvents: 'none',
+          }}
+        >
+          <AyetEndRosette ayahNo={112} size={62} color="#FFFDF0" glowColor="#FFDF73" />
+        </div>
+      )}
+      {opacS9 > 0.01 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 1236,
+            left: 256,
+            opacity: opacS9,
+            pointerEvents: 'none',
+          }}
+        >
+          <AyetEndRosette ayahNo={112} size={42} color="#D4AF37" glowColor="#D4AF37" />
+        </div>
+      )}
+
       {/* Kinetik Canlı Altyazı */}
       <Altyazi t={t} />
     </AbsoluteFill>
@@ -920,8 +986,9 @@ export const Hud112Video: React.FC = () => {
 };
 
 // Toplam Süre: Ses dosyasının bitişi + 2 saniye kapanış payı
-const sonKelime = K[K.length - 1];
-export const sureKare = Math.ceil((sonKelime.e + 2.5) * FPS);
+const sonKelime = K.length > 0 ? K[K.length - 1] : undefined;
+const lastWordEnd = sonKelime && Number.isFinite(sonKelime.e) && sonKelime.e > 0 ? sonKelime.e : 55;
+export const sureKare = Math.max(90, Math.ceil((lastWordEnd + 2.5) * FPS));
 
 export const Root: React.FC = () => (
   <Composition

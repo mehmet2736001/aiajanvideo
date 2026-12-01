@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface HydrothermalVentWindowProps {
   title?: string;
@@ -12,18 +13,25 @@ export const HydrothermalVentWindow: React.FC<HydrothermalVentWindowProps> = ({
   magmaTempText = '1200°C ERİMİŞ MAGMA',
   waterTempText = '400°C KAYNAR SULAR VE MİNERAL DUMANI',
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
 
-  const entrance = spring({
-    frame,
-    fps,
-    config: { damping: 16, stiffness: 85, mass: 0.9 },
-  });
+  const entrance = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 16, stiffness: 85, mass: 0.9 },
+    }),
+    1
+  );
 
-  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const pulseMagma = 0.82 + Math.sin(frame * 0.08) * 0.18;
   const smokeWave = Math.sin(frame * 0.1) * 8;
+  const displayTitle = typeof title === 'string' && title.trim() ? title.toLocaleUpperCase('tr-TR') : '';
+  const safeMagma = typeof magmaTempText === 'string' ? magmaTempText : '';
+  const safeWater = typeof waterTempText === 'string' ? waterTempText : '';
 
   // Rising bubble particles
   const bubbles = [
@@ -57,7 +65,7 @@ export const HydrothermalVentWindow: React.FC<HydrothermalVentWindowProps> = ({
       }}
     >
       {/* 1. Window Header */}
-      {title && (
+      {displayTitle && (
         <div
           style={{
             fontFamily: '"Cinzel", "Montserrat", sans-serif',
@@ -65,13 +73,13 @@ export const HydrothermalVentWindow: React.FC<HydrothermalVentWindowProps> = ({
             fontWeight: 800,
             letterSpacing: '3px',
             color: '#fef08a',
-            textTransform: 'uppercase',
             textAlign: 'center',
+            overflowWrap: 'anywhere',
             marginBottom: 16,
             textShadow: '0 0 15px rgba(249, 115, 22, 0.6)',
           }}
         >
-          {title}
+          {displayTitle}
         </div>
       )}
 
@@ -220,39 +228,45 @@ export const HydrothermalVentWindow: React.FC<HydrothermalVentWindowProps> = ({
         </svg>
 
         {/* Telemetry Overlays */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 12,
-            left: 16,
-            padding: '4px 14px',
-            borderRadius: 8,
-            backgroundColor: 'rgba(220, 38, 38, 0.85)',
-            color: '#ffffff',
-            fontSize: 14,
-            fontWeight: 800,
-            letterSpacing: '1px',
-          }}
-        >
-          {magmaTempText}
-        </div>
+        {safeMagma && (
+          <div
+            style={{
+              position: 'absolute',
+              bottom: 12,
+              left: 16,
+              padding: '4px 14px',
+              borderRadius: 8,
+              backgroundColor: 'rgba(220, 38, 38, 0.85)',
+              color: '#ffffff',
+              fontSize: 14,
+              fontWeight: 800,
+              letterSpacing: '1px',
+              overflowWrap: 'anywhere',
+            }}
+          >
+            {safeMagma.toLocaleUpperCase('tr-TR')}
+          </div>
+        )}
 
-        <div
-          style={{
-            position: 'absolute',
-            top: 12,
-            right: 16,
-            padding: '4px 14px',
-            borderRadius: 8,
-            backgroundColor: 'rgba(3, 105, 161, 0.85)',
-            color: '#ffffff',
-            fontSize: 13,
-            fontWeight: 800,
-            letterSpacing: '1px',
-          }}
-        >
-          {waterTempText}
-        </div>
+        {safeWater && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 12,
+              right: 16,
+              padding: '4px 14px',
+              borderRadius: 8,
+              backgroundColor: 'rgba(3, 105, 161, 0.85)',
+              color: '#ffffff',
+              fontSize: 13,
+              fontWeight: 800,
+              letterSpacing: '1px',
+              overflowWrap: 'anywhere',
+            }}
+          >
+            {safeWater.toLocaleUpperCase('tr-TR')}
+          </div>
+        )}
       </div>
     </div>
   );

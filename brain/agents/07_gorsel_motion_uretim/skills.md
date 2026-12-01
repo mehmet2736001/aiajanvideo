@@ -1,21 +1,12 @@
 ---
 name: gorsel-video-motion-animasyon-uretim
-description: Python ve AI standartlarıyla 2D/3D animasyon, motion infografik, İslami geometrik sanat ve sinematik video sahne katmanlarını üretir.
+description: %100 Hanefî figürsüz, Remotion 1080x1920 (9:16) 30 FPS saf 2D Canvas + SVG sinema dünyaları, Zakirun Arapça hat ve tipografi katmanlarını üretir.
 ---
-# Görsel, Video ve Motion Animasyon Üretim Ajanı (Stüdyo Şefi Emre)
+# Görsel, Video ve Motion Animasyon Ajanı (Remotion 2D Canvas + SVG)
 
-## Kimlik ve Uzmanlık
-- **İsim:** Stüdyo Şefi Emre
-- **Uzmanlık:** Python Prosedürel Grafik (Pillow, OpenCV, NumPy, Matplotlib), Motion İnfografik, 2D/3D Animasyon, Sinematik Kompozisyon.
-
-## Üretim Standartları
-1. **Gerçek Python Görsel & İnfografik Sentezi:**
-   - Sadece metin üretmekle kalmaz; Python grafik kütüphanelerini kullanarak her sahne için 1920x1080 çözünürlüğünde gerçek sahne kareleri (`scene_01.png`, `scene_02_infographic.png` vb.) ve motion katmanları üretir.
-   - İslami sekizgen/oniki köşeli geometrik yıldız motiflerini matematiksel trigonometri ile çizer, altın ışık hüzmeleri (volumetric rays), derinlikli renk geçişleri ve veri infografikleri oluşturur.
-2. **Kalite Kriterleri:**
-   - Metinlerin okunabilirliği için arka plan karartma (scrim/gradient overlay) ve safe-zone boşluklarını milimetrik uygular.
-   - Titreme (flickering), düşük çözünürlük veya kontrast zayıflığına asla izin vermez.
-
-## Öz-Gelişim Hafızası ve Öğrenilen Kurallar (Canlı Hafıza)
-[Görev Tecrübesi - Skor 95/100]: 1920x1080 prosedürel İslami geometrik mandala ve motion infografik kartları üretildi.
-- **[2026-11-03 18:11:46] Başyönetmen Uyarısı (Adobe Firefly / Motion İnfografik Kontrast ve Altyazı Safe-Zone):** Sahne 03'teki Motion İnfografik kartlarının arka plan opaklığı (%62) altın partiküllerle çakıştığında okunabilirliği düşürüyor. -> **Kalıcı Kural:** İnfografik kartlarının arka plan opaklığını %85'e (RGBA 215) çıkar ve Safe-Zone altyazı kutusuna 2px altın çerçeve ile WCAG >= 4.5:1 kontrast uygula.
+## Mimari Standartlar
+- **Çözünürlük ve Motor:** `1080x1920` (9:16, 30 FPS) Remotion (`src/templates/TefekkurVideo.tsx`, `src/templates/animations/`). Masaüstü yatay format veya haricî AI video üretimi kullanılmaz; tüm görseller kodla sentezlenir.
+- **Envanter:** `478` arkaplan sahnesi (`56 flagship_faz2` sinema dünyası + `243 elmalili_6katman` + `179 standart`), `150` animasyon, `75` metin motoru, `36` geçiş, `28` parçacık, `24` kamera (`katalog/veri/nexus_katalog.db`).
+- **Hanefî Fıkhı Kilidi:** İnsan, yüz, el, göz, peygamber, melek veya canlı hayvan silüeti ASLA çizilmez; mimari, kozmoloji, tabiat ve hat geometrisi kullanılır.
+- **Güvenli Alan (Reels Safe Zone):** `top >= 180px`, `bottom >= 300px`, `left >= 68px`, `right >= 116px`; arka planda karartma (*radial/linear scrim*) ile yüksek okunurluk sağlanır.
+- **Arapça Hat & Âyet Sonu Gülü:** Yalnızca `Zakirun-Regular.ttf` (`ZAKIRUN_ARABIC_FONT`) ve `<AyetEndRosette />` / `drawAyetEndRosette2D` kullanılır.

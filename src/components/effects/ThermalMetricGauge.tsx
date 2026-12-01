@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface ThermalMetricGaugeProps {
   currentTemp?: number; // Target temperature in °C (e.g. 1200)
@@ -12,21 +13,28 @@ export const ThermalMetricGauge: React.FC<ThermalMetricGaugeProps> = ({
   title = 'OKYANUS TABANINDAKİ MAGMA SICAKLIĞI',
   subtitle = 'MİLYARLARCA TON SUYUN SÖNDÜREMEDİĞİ İLAHİ ATEŞ',
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeTemp = Math.max(0, finiteOr(currentTemp, 1200));
 
-  const entrance = spring({
-    frame,
-    fps,
-    config: { damping: 15, stiffness: 85, mass: 0.9 },
-  });
+  const entrance = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 15, stiffness: 85, mass: 0.9 },
+    }),
+    1
+  );
 
-  const fadeIn = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const gentleFloat = Math.sin(frame * 0.06) * 4;
+  const displayTitle = typeof title === 'string' && title.trim() ? title.toLocaleUpperCase('tr-TR') : '';
+  const magmaBadge = 'ERİMİŞ MAGMA'.toLocaleUpperCase('tr-TR');
 
-  // Animated temperature counter (from 0 to currentTemp)
+  // Animated temperature counter (from 0 to safeTemp)
   const animatedTemp = Math.round(
-    interpolate(frame, [8, 45], [0, currentTemp], {
+    interpolate(frame, [8, 45], [0, safeTemp], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     })
@@ -60,7 +68,7 @@ export const ThermalMetricGauge: React.FC<ThermalMetricGaugeProps> = ({
       }}
     >
       {/* 1. Gauge Title */}
-      {title && (
+      {displayTitle && (
         <div
           style={{
             fontFamily: '"Cinzel", "Montserrat", sans-serif',
@@ -68,13 +76,13 @@ export const ThermalMetricGauge: React.FC<ThermalMetricGaugeProps> = ({
             fontWeight: 800,
             letterSpacing: '3px',
             color: '#fca5a5',
-            textTransform: 'uppercase',
             textAlign: 'center',
+            overflowWrap: 'anywhere',
             marginBottom: 16,
             textShadow: '0 0 15px rgba(239, 68, 68, 0.6)',
           }}
         >
-          {title}
+          {displayTitle}
         </div>
       )}
 
@@ -109,10 +117,9 @@ export const ThermalMetricGauge: React.FC<ThermalMetricGaugeProps> = ({
             fontWeight: 800,
             letterSpacing: '3px',
             color: '#f97316',
-            textTransform: 'uppercase',
           }}
         >
-          ERİMİŞ MAGMA
+          {magmaBadge}
         </span>
       </div>
 
@@ -159,11 +166,11 @@ export const ThermalMetricGauge: React.FC<ThermalMetricGaugeProps> = ({
         <span>2°C (Dip Suyu)</span>
         <span>100°C (Kaynama)</span>
         <span>400°C (Bacalar)</span>
-        <span style={{ color: '#ef4444', fontWeight: 900 }}>1200°C (Magma)</span>
+        <span style={{ color: '#ef4444', fontWeight: 900 }}>{Math.round(safeTemp)}°C (Magma)</span>
       </div>
 
       {/* 5. Subtitle & Spiritual Contemplation */}
-      {subtitle && (
+      {typeof subtitle === 'string' && subtitle.trim() && (
         <div
           style={{
             fontFamily: '"Cormorant Garamond", Georgia, serif',
@@ -172,6 +179,7 @@ export const ThermalMetricGauge: React.FC<ThermalMetricGaugeProps> = ({
             fontStyle: 'italic',
             color: '#fef08a',
             textAlign: 'center',
+            overflowWrap: 'anywhere',
             textShadow: '0 2px 10px rgba(0,0,0,0.85)',
             paddingTop: 10,
             borderTop: '1px solid rgba(255, 255, 255, 0.1)',

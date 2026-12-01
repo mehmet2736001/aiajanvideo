@@ -1,0 +1,133 @@
+{
+  "surum": "1.0",
+  "aciklama": "NEXUS Akıllı Katalog Resmî Etiket Taksonomisi, Türkçe/Arapça/İngilizce Eşanlam Sözlüğü ve Zorunlu Hanefî/Melodisiz Güvenlik Kuralları",
+  "zorunlu_kurallar": [
+    {
+      "kod": "ONLY_HANEFI_FIGURELESS",
+      "kategori": "fikih_ahlak",
+      "oncelik": 1,
+      "zorunlu": true,
+      "aciklama": "%100 Hanefî fıkhı & İslâm ahlâkı: hiçbir görselde insan, yüz, beden, el, göz, peygamber, melek, put veya canlı hayvan figürü bulunamaz.",
+      "parametre": { "hanefi_figursiz": 1 }
+    },
+    {
+      "kod": "NO_MELODIC_DEFAULT",
+      "kategori": "ses_hassasiyeti",
+      "oncelik": 2,
+      "zorunlu": true,
+      "aciklama": "Varsayılan olarak yalnızca ritimsiz ve melodisiz (gurultu + tonal) sesler seçilir; melodik (nota dizili) sesler dışlanır.",
+      "parametre": { "izinli_ses_tipleri": ["gurultu", "tonal"], "yasakli_ses_tipleri": ["melodik"] }
+    },
+    {
+      "kod": "VOICE_0069_IMMUTABLE",
+      "kategori": "ses_kilidi",
+      "oncelik": 3,
+      "zorunlu": true,
+      "aciklama": "Kilitli ana anlatıcı sesi #0069 (10kalp · deneme_77 · VA1-D2D65CDC) bayt düzeyinde korunur; SFX ve zemin kanalları konuşma anında en az 8 dB altında (ducking) mikslenir.",
+      "parametre": { "ses_id": "0069", "voice_id": "deneme_77", "fingerprint": "VA1-D2D65CDC", "speech_ducking_db": -8.0 }
+    },
+    {
+      "kod": "MAX_3_SFX_LAYERS",
+      "kategori": "miksaj",
+      "oncelik": 4,
+      "zorunlu": true,
+      "aciklama": "Aynı anda en fazla 3 ses efekti katmanı üst üste biner: (1) uzun dikişsiz zemin, (2) sahne geçişi, (3) âyet/kelime/dramatik vurgu. Tepe -0.9 dBFS ile sınırlanır.",
+      "parametre": { "max_layers": 3, "peak_ceiling_dbfs": -0.9 }
+    },
+    {
+      "kod": "NO_DUPLICATE_RENDERER_FAMILY",
+      "kategori": "gorsel_sureklilik",
+      "oncelik": 5,
+      "zorunlu": true,
+      "aciklama": "Tek bir videoda aynı görsel renderer ailesi (ör. 2x kaaba_3d veya 2x medina_dome) tekrar edemez.",
+      "parametre": { "max_per_family": 1 }
+    },
+    {
+      "kod": "NO_SEA_ON_LAND_SCENES",
+      "kategori": "semantik_uyum",
+      "oncelik": 6,
+      "zorunlu": true,
+      "aciklama": "Metinde deniz, gemi, nehir, tufan, yağmur veya su geçmiyorsa SU/deniz/gemi arkaplanları seçilemez.",
+      "parametre": { "blocked_categories_without_water": ["SU"] }
+    },
+    {
+      "kod": "NO_FLOATING_ICON_ON_CINEMA_WORLD",
+      "kategori": "gorsel_kalite",
+      "oncelik": 7,
+      "zorunlu": true,
+      "aciklama": "Tam-sahne sinema dünyaları ve merkez kutsal âyet kartları üzerine havada asılı slayt anim_* ikonu basılmaz; optik ışıklar lighter yerine screen modunda işlenir.",
+      "parametre": { "blend_mode": "screen", "disable_layer_b_on_center": true }
+    },
+    {
+      "kod": "DRAMATIC_PAUSE_BEFORE_SACRED",
+      "kategori": "kurgu_ritim",
+      "oncelik": 8,
+      "zorunlu": false,
+      "aciklama": "Kutsal âyet ve Perde 4 doruk sahneleri öncesinde 0.40 sn dramatik nefes/sessizlik boşluğu bırakılır.",
+      "parametre": { "pause_sec": 0.40 }
+    }
+  ],
+  "etiket_gruplari": {
+    "kutsal_mekanlar": {
+      "mekke": ["mekke", "makkah", "571", "ummul kura", "cebel-i nur", "nur dagi"],
+      "kabe": ["kabe", "kaaba", "beytullah", "mescid-i haram", "tavaf", "mataf", "kisve", "hizam", "hacerul esved", "fil yili"],
+      "hira": ["hira", "ilk vahiy", "ikra", "alak", "magara", "inziva"],
+      "medine": ["medine", "medina", "ravza", "kubbe-i hadra", "yesil kubbe", "mescid-i nebevi", "kuba", "hicret", "ensar"],
+      "kudus": ["kudus", "jerusalem", "aksa", "mescid-i aksa", "kubbetus sahra", "isra", "mirac"],
+      "kisra": ["kisra", "medain", "tak-i kisra", "bin yillik ates", "sonen ates", "eyvan", "14 burc"],
+      "safa_merve": ["safa", "merve", "say", "mes'a", "hac", "umre", "arafat", "mina"]
+    },
+    "manevi_temalar": {
+      "nur": ["nur", "isik", "safak", "seher", "fecir", "kandil", "sirac", "miskat", "aydinlik", "light", "dawn"],
+      "rahmet": ["rahmet", "merhamet", "rahman", "rahim", "sefkat", "lutuf", "magfiret", "af", "mercy", "peace"],
+      "tevhid": ["tevhid", "vahid", "ilah", "rab", "ihlas", "sovereignty", "azamet", "celal", "cemal"],
+      "ibret": ["ibret", "misal", "gecmis kavimler", "ogut", "meviza", "uyari", "tefekkur", "hikmet", "beyyinat"],
+      "takva": ["takva", "muttaki", "ihsan", "sabir", "sukur", "tevbe", "istikamet", "sirat", "hidayet"],
+      "dua": ["dua", "amin", "zikir", "tesbih", "secde", "namaz", "husu", "sekinet", "prayer", "dhikr"],
+      "mizan_ahiret": ["mizan", "terazi", "hesap", "kiyamet", "ahiret", "cennet", "firdevs", "ebediyet", "justice", "paradise"],
+      "ilim_hat": ["kitap", "kuran", "ayet", "mushaf", "rahle", "hat", "kaligrafi", "kalem", "murekkep", "ilim", "knowledge", "verse"]
+    },
+    "doga_ve_atmosfer": {
+      "col_sevr": ["col", "kumul", "sevr", "kervan", "vaha", "hicaz", "desert", "journey"],
+      "deniz_firtina": ["deniz", "okyanus", "gemi", "sefine", "firtina", "dalga", "fener", "tufan", "yagmur", "water", "storm"],
+      "kozmos": ["kozmos", "samanyolu", "yildiz", "galaksi", "bulutsu", "felek", "yorunge", "gok", "sema", "cosmos", "night"],
+      "vadi_cennet": ["vadi", "nehir", "irmak", "bahce", "selvi", "zeytin", "hurma", "bereket", "growth"]
+    }
+  },
+  "sfx_kategori_klasor_haritasi": {
+    "SR": "SR_sure_setleri",
+    "IS": "IS_islami_atmosfer",
+    "BS": "BS_besmele",
+    "NU": "NU_nur_huzur",
+    "UI": "UI_arayuz",
+    "TR": "TR_gecisler",
+    "TN": "TN_tonal_cinlama",
+    "AH": "AH_ahlak_degerler",
+    "VU": "VU_vuruslar",
+    "EM": "EM_esmaul_husna",
+    "KN": "KN_kanal_imzasi",
+    "DZ": "DZ_dua_zikir",
+    "PK": "PK_peygamber_kissalari",
+    "ST": "ST_besmele_stemleri",
+    "SH": "SH_sahabe_halifeler",
+    "KS": "KS_kissa_sahne",
+    "SF": "SF_dijital_bilimkurgu",
+    "DG": "DG_doga_hava",
+    "CT": "CT_cizgi_film",
+    "IM": "IM_iman_islam_esaslari",
+    "GN": "GN_gundelik",
+    "OY": "OY_oyun_8bit",
+    "HD": "HD_hadis_temalari",
+    "RB": "RB_ramazan_bayram",
+    "YZ": "YZ_yazi_belirme",
+    "KG": "KG_gerilim_korku",
+    "AR": "AR_olum_ahiret",
+    "UY": "UY_uyari_alarm",
+    "CK": "CK_cocuk_dostu",
+    "HT": "HT_hat_kaligrafi",
+    "UZ": "UZ_uzun_zeminler",
+    "HU": "HU_hac_umre",
+    "CV": "CV_cuma_vaaz",
+    "GS": "GS_stereo_genis"
+  }
+}

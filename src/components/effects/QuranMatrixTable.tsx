@@ -1,5 +1,7 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
+import { ZAKIRUN_ARABIC_FONT } from '../../fonts';
 
 interface QuranMatrixTableProps {
   title?: string;
@@ -31,17 +33,23 @@ export const QuranMatrixTable: React.FC<QuranMatrixTableProps> = ({
   mode = 'scroll',
   subtitle = 'SIRA NUMARASI + ÂYET SAYISI = ŞEF’ VE VETİR',
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
 
-  const entrance = spring({
-    frame,
-    fps,
-    config: { damping: 16, stiffness: 85, mass: 0.9 },
-  });
+  const entrance = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 16, stiffness: 85, mass: 0.9 },
+    }),
+    1
+  );
 
-  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
-  const scrollOffsetY = interpolate(frame, [0, 120], [0, -180], { extrapolateRight: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const scrollOffsetY = interpolate(frame, [0, 120], [0, -180], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const displayTitle = typeof title === 'string' && title.trim() ? title.toLocaleUpperCase('tr-TR') : '';
+  const displaySubtitle = typeof subtitle === 'string' && subtitle.trim() ? subtitle.toLocaleUpperCase('tr-TR') : '';
 
   return (
     <div
@@ -66,37 +74,37 @@ export const QuranMatrixTable: React.FC<QuranMatrixTableProps> = ({
       }}
     >
       {/* 1. Table Title */}
-      {title && (
+      {displayTitle && (
         <div
           style={{
-            fontFamily: '"Cinzel", "Amiri", serif',
+            fontFamily: '"Cinzel", "Zakirun", "Amiri", serif',
             fontSize: 22,
             fontWeight: 800,
             letterSpacing: '3px',
             color: '#a7f3d0',
-            textTransform: 'uppercase',
             textAlign: 'center',
+            overflowWrap: 'anywhere',
             marginBottom: 6,
             textShadow: '0 0 15px rgba(16, 185, 129, 0.6)',
           }}
         >
-          {title}
+          {displayTitle}
         </div>
       )}
 
-      {subtitle && (
+      {displaySubtitle && (
         <div
           style={{
             fontSize: 14,
             fontWeight: 800,
             letterSpacing: '2px',
             color: '#facc15',
-            textTransform: 'uppercase',
             marginBottom: 16,
             textAlign: 'center',
+            overflowWrap: 'anywhere',
           }}
         >
-          {subtitle}
+          {displaySubtitle}
         </div>
       )}
 
@@ -215,7 +223,7 @@ export const QuranMatrixTable: React.FC<QuranMatrixTableProps> = ({
                     textAlign: 'center',
                   }}
                 >
-                  <span style={{ textAlign: 'left', color: '#f8fafc', fontWeight: 800 }}>{row.name}</span>
+                  <span style={{ textAlign: 'left', color: '#f8fafc', fontWeight: 800, fontFamily: ZAKIRUN_ARABIC_FONT }}>{row.name}</span>
                   <span style={{ color: '#cbd5e1' }}>{row.no}</span>
                   <span style={{ color: '#cbd5e1' }}>{row.ayahs}</span>
                   <span

@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface TectonicGlobeMapProps {
   title?: string;
@@ -12,20 +13,26 @@ export const TectonicGlobeMap: React.FC<TectonicGlobeMapProps> = ({
   title = 'OKYANUS TABANINDAKİ DEV YARIKLAR',
   metricNumber = '65.000 KM',
   metricLabel = 'DÜNYAYI SARAN OKYANUS SIRTI FAY HATTI',
-  glowColor = '#f97316',
+  glowColor: _glowColor = '#f97316',
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
 
-  const entrance = spring({
-    frame,
-    fps,
-    config: { damping: 16, stiffness: 85, mass: 0.9 },
-  });
+  const entrance = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 16, stiffness: 85, mass: 0.9 },
+    }),
+    1
+  );
 
-  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const pulseRift = 0.8 + Math.sin(frame * 0.08) * 0.2;
-  const globeRotate = frame * 0.15;
+  const displayTitle = typeof title === 'string' && title.trim() ? title.toLocaleUpperCase('tr-TR') : '';
+  const displayNumber = typeof metricNumber === 'string' ? metricNumber : '';
+  const displayLabel = typeof metricLabel === 'string' && metricLabel.trim() ? metricLabel.toLocaleUpperCase('tr-TR') : '';
 
   return (
     <div
@@ -49,7 +56,7 @@ export const TectonicGlobeMap: React.FC<TectonicGlobeMapProps> = ({
       }}
     >
       {/* 1. Section Title */}
-      {title && (
+      {displayTitle && (
         <div
           style={{
             fontFamily: '"Cinzel", "Montserrat", sans-serif',
@@ -57,13 +64,13 @@ export const TectonicGlobeMap: React.FC<TectonicGlobeMapProps> = ({
             fontWeight: 800,
             letterSpacing: '3px',
             color: '#38bdf8',
-            textTransform: 'uppercase',
             textAlign: 'center',
+            overflowWrap: 'anywhere',
             marginBottom: 18,
             textShadow: '0 0 15px rgba(56, 189, 248, 0.6)',
           }}
         >
-          {title}
+          {displayTitle}
         </div>
       )}
 
@@ -173,28 +180,32 @@ export const TectonicGlobeMap: React.FC<TectonicGlobeMapProps> = ({
         <div
           style={{
             fontFamily: '"Cinzel", "Montserrat", sans-serif',
-            fontSize: 48,
+            fontSize: displayNumber.length > 10 ? 34 : 48,
             fontWeight: 900,
             color: '#fef08a',
             lineHeight: 1,
+            overflowWrap: 'anywhere',
+            textAlign: 'center',
             textShadow: '0 0 20px rgba(249, 115, 22, 0.75)',
           }}
         >
-          {metricNumber}
+          {displayNumber}
         </div>
-        <div
-          style={{
-            fontSize: 16,
-            fontWeight: 800,
-            letterSpacing: '2.5px',
-            color: '#ffffff',
-            textTransform: 'uppercase',
-            marginTop: 6,
-            textAlign: 'center',
-          }}
-        >
-          {metricLabel}
-        </div>
+        {displayLabel && (
+          <div
+            style={{
+              fontSize: 16,
+              fontWeight: 800,
+              letterSpacing: '2.5px',
+              color: '#ffffff',
+              marginTop: 6,
+              textAlign: 'center',
+              overflowWrap: 'anywhere',
+            }}
+          >
+            {displayLabel}
+          </div>
+        )}
       </div>
     </div>
   );

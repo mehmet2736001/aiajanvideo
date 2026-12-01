@@ -6,8 +6,6 @@ Blender, ağır 3D motorları veya harici AI modelleri gerektirmez.
 
 import math
 import numpy as np
-import cv2
-from PIL import Image, ImageDraw, ImageFont
 
 
 def mk_lt(amb=(0.25, 0.25, 0.28), key=(1.0, 0.95, 0.85), key_dir=(0.5, -0.6, 0.6),

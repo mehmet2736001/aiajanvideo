@@ -1,17 +1,31 @@
 import React from 'react';
 import { interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Video } from 'remotion';
 import { PipVideoItem } from '../../types';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 export interface PipVideoOverlayProps {
   pipVideos?: PipVideoItem[];
 }
 
+const resolveSafePipMediaSrc = (rawUrl: unknown): string => {
+  if (typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.includes('\x00') || trimmed.includes('..')) return '';
+  if (/^(https?:|blob:|data:)/i.test(trimmed)) return trimmed;
+  const cleanPath = trimmed.replace(/^\/?(public\/)?/, '');
+  return staticFile(cleanPath);
+};
+
 export const PipVideoOverlay: React.FC<PipVideoOverlayProps> = ({ pipVideos = [] }) => {
-  const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
   const currentTimeSec = frame / fps;
 
-  if (!pipVideos || pipVideos.length === 0) return null;
+  const safePips = Array.isArray(pipVideos)
+    ? pipVideos.filter((pip): pip is PipVideoItem => Boolean(pip && typeof pip === 'object'))
+    : [];
+  if (safePips.length === 0) return null;
 
   return (
     <div
@@ -25,39 +39,48 @@ export const PipVideoOverlay: React.FC<PipVideoOverlayProps> = ({ pipVideos = []
         zIndex: 45,
       }}
     >
-      {pipVideos.map((pip) => {
-        const startSec = pip.startTime ?? 0;
-        const endSec = pip.endTime ?? 9999;
+      {safePips.map((pip) => {
+        const startSec = Math.max(0, finiteOr(pip.startTime ?? 0, 0));
+        const endSec = Math.max(startSec + 0.1, finiteOr(pip.endTime ?? 9999, 9999));
 
         if (currentTimeSec < startSec || currentTimeSec > endSec) {
           return null;
         }
 
+        const resolvedSrc = resolveSafePipMediaSrc(pip.videoUrl);
+        if (!resolvedSrc) return null;
+
         const startFrame = Math.round(startSec * fps);
-        const endFrame = Math.round(endSec * fps);
-        const localFrame = frame - startFrame;
+        const endFrame = Math.max(startFrame + 2, Math.round(endSec * fps));
+        const localFrame = Math.max(0, frame - startFrame);
 
         // Spring entrance animation
-        const enterSpring = spring({
-          frame: localFrame,
-          fps,
-          config: { damping: 13, stiffness: 90 },
-        });
+        const enterSpring = clamp(
+          spring({
+            frame: localFrame,
+            fps,
+            config: { damping: 13, stiffness: 90 },
+          }),
+          0,
+          1.4
+        );
 
-        // Fade out at end
+        // Fade out at end with monotonic range guarantee
+        const fadeStart = Math.min(endFrame - 1, Math.max(startFrame, endFrame - 15));
         const exitOpacity = interpolate(
           frame,
-          [endFrame - 15, endFrame],
+          [fadeStart, endFrame],
           [1, 0],
           { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
         );
 
         const overallScale = enterSpring;
-        const overallOpacity = (pip.opacity ?? 1.0) * exitOpacity;
+        const overallOpacity = clamp(finiteOr(pip.opacity ?? 1.0, 1.0), 0, 1) * exitOpacity;
 
         // Dimensions
-        const pipW = pip.width || 340;
-        const pipH = pip.height || (pip.shape === 'circle' ? pipW : Math.round(pipW * 1.35));
+        const pipW = clamp(finiteOr(pip.width ?? 340, 340), 40, 1920);
+        const rawH = typeof pip.height === 'number' && pip.height > 0 ? finiteOr(pip.height, 0) : 0;
+        const pipH = rawH > 0 ? clamp(rawH, 40, 1920) : (pip.shape === 'circle' ? pipW : Math.round(pipW * 1.35));
 
         // Position coordinates
         let posStyle: React.CSSProperties = {};
@@ -65,8 +88,8 @@ export const PipVideoOverlay: React.FC<PipVideoOverlayProps> = ({ pipVideos = []
 
         if (pip.x !== undefined || pip.y !== undefined) {
           posStyle = {
-            left: pip.x !== undefined ? `${pip.x}px` : undefined,
-            top: pip.y !== undefined ? `${pip.y}px` : undefined,
+            left: typeof pip.x === 'number' && Number.isFinite(pip.x) ? `${pip.x}px` : undefined,
+            top: typeof pip.y === 'number' && Number.isFinite(pip.y) ? `${pip.y}px` : undefined,
           };
         } else {
           switch (pos) {
@@ -105,19 +128,7 @@ export const PipVideoOverlay: React.FC<PipVideoOverlayProps> = ({ pipVideos = []
         }
 
         const borderColor = pip.borderColor || '#38bdf8';
-        const borderWidth = pip.borderWidth ?? (isPhone ? 6 : 4);
-
-        // Resolve src
-        let resolvedSrc = pip.videoUrl;
-        if (
-          !resolvedSrc.startsWith('http://') &&
-          !resolvedSrc.startsWith('https://') &&
-          !resolvedSrc.startsWith('blob:') &&
-          !resolvedSrc.startsWith('data:')
-        ) {
-          const cleanPath = resolvedSrc.replace(/^\/?(public\/)?/, '');
-          resolvedSrc = staticFile(cleanPath);
-        }
+        const borderWidth = clamp(finiteOr(pip.borderWidth ?? (isPhone ? 6 : 4), isPhone ? 6 : 4), 0, 24);
 
         return (
           <div
@@ -159,7 +170,7 @@ export const PipVideoOverlay: React.FC<PipVideoOverlayProps> = ({ pipVideos = []
 
             <Video
               src={resolvedSrc}
-              volume={pip.muted ? 0 : (pip.volume ?? 1.0)}
+              volume={pip.muted ? 0 : clamp(finiteOr(pip.volume ?? 1.0, 1.0), 0, 1)}
               muted={pip.muted ?? false}
               loop
               style={{

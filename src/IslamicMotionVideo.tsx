@@ -1,5 +1,6 @@
 import React from 'react';
 import { useCurrentFrame, interpolate, Easing, Img, staticFile, AbsoluteFill } from 'remotion';
+import { finiteOr } from './templates/animations/mathUtils';
 import { AtomFe26HoloModel } from './components/effects/AtomFe26HoloModel';
 import { EbcedFlyingCards } from './components/effects/EbcedFlyingCards';
 import { IslamicBalanceScale } from './components/effects/IslamicBalanceScale';
@@ -14,11 +15,22 @@ try {
   conceptData = null;
 }
 
-export const IslamicMotionVideo: React.FC = () => {
-  const frame = useCurrentFrame();
+const resolveSafeMotionAsset = (rawUrl: unknown): string => {
+  if (typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.includes('\x00') || trimmed.includes('..')) return '';
+  if (/^(https?:|data:|blob:)/i.test(trimmed)) return trimmed;
+  try {
+    return staticFile(trimmed.replace(/^\/?public\//, '').replace(/^\//, ''));
+  } catch (e) {
+    return trimmed;
+  }
+};
 
-  const totalFrames = conceptData?.totalFrames || 2078;
-  const scenes = conceptData?.scenes || [];
+export const IslamicMotionVideo: React.FC = () => {
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+
+  const scenes = Array.isArray(conceptData?.scenes) ? conceptData.scenes : [];
 
   return (
     <AbsoluteFill
@@ -31,16 +43,20 @@ export const IslamicMotionVideo: React.FC = () => {
       }}
     >
       {scenes.map((sc: any, idx: number) => {
-        const isVisible = frame >= sc.startFrame && frame < sc.endFrame;
+        if (!sc || typeof sc !== 'object') return null;
+        const startFrame = Math.max(0, Math.floor(finiteOr(sc.startFrame, 0)));
+        const endFrame = Math.max(startFrame + 3, Math.floor(finiteOr(sc.endFrame, startFrame + 90)));
+        const isVisible = frame >= startFrame && frame < endFrame;
         if (!isVisible) return null;
 
-        const sceneDuration = sc.endFrame - sc.startFrame;
-        const localFrame = frame - sc.startFrame;
+        const sceneDuration = endFrame - startFrame;
+        const localFrame = Math.max(0, frame - startFrame);
+        const fadeEdge = Math.min(12, Math.max(1, Math.floor((sceneDuration - 1) / 3)));
 
-        // Snappy, cinematic 12-frame (0.4s) cross dissolve
+        // Snappy, cinematic cross dissolve with strictly monotonic range guarantee
         const sceneOpacity = interpolate(
           localFrame,
-          [0, 12, sceneDuration - 12, sceneDuration],
+          [0, fadeEdge, sceneDuration - fadeEdge, sceneDuration],
           [0, 1, 1, 0],
           { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
         );
@@ -128,15 +144,17 @@ export const IslamicMotionVideo: React.FC = () => {
                 transformOrigin: 'center center',
               }}
             >
-              <Img
-                src={staticFile(sc.image)}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  filter: 'contrast(1.12) brightness(0.88)',
-                }}
-              />
+              {resolveSafeMotionAsset(sc.image) && (
+                <Img
+                  src={resolveSafeMotionAsset(sc.image)}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    filter: 'contrast(1.12) brightness(0.88)',
+                  }}
+                />
+              )}
             </div>
 
             {/* LAYER 2: Dynamic Sweeping Volumetric Light Beam */}
@@ -372,16 +390,15 @@ export const IslamicMotionVideo: React.FC = () => {
                     fontSize: '20px',
                     fontWeight: 800,
                     letterSpacing: '4px',
-                    textTransform: 'uppercase',
                   }}
                 >
-                  {sc.tag}
+                  {typeof sc.tag === 'string' ? sc.tag.toLocaleUpperCase('tr-TR') : ''}
                 </span>
                 <span style={{ color: '#d4af37', fontSize: '18px', marginLeft: '10px' }}>✦</span>
               </div>
             </div>
 
-            {/* LAYER 8: Arabic Scripture Calligraphy (Amiri Font with 3-Tier Gold Glow) */}
+            {/* LAYER 8: Arabic Scripture Calligraphy (Zakirun Default Font with 3-Tier Gold Glow) */}
             {sc.arabic && (
               <div
                 style={{
@@ -396,9 +413,18 @@ export const IslamicMotionVideo: React.FC = () => {
               >
                 <div
                   style={{
-                    fontFamily: "'Amiri', 'Traditional Arabic', serif",
-                    fontSize: '48px',
-                    lineHeight: '1.6',
+                    fontFamily: "'Zakirun', 'Zakirun-Regular', 'Amiri', 'Traditional Arabic', serif",
+                    fontSize:
+                      String(sc.arabic).length > 380
+                        ? '24px'
+                        : String(sc.arabic).length > 240
+                          ? '30px'
+                          : String(sc.arabic).length > 120
+                            ? '36px'
+                            : '48px',
+                    lineHeight: String(sc.arabic).length > 240 ? '1.45' : '1.6',
+                    unicodeBidi: 'plaintext',
+                    overflowWrap: 'anywhere',
                     color: '#ffffff',
                     textShadow:
                       '0 0 16px rgba(212, 175, 55, 0.9), 0 0 35px rgba(212, 175, 55, 0.5), 0 4px 12px rgba(0,0,0,0.95)',
@@ -437,14 +463,13 @@ export const IslamicMotionVideo: React.FC = () => {
                   fontWeight: 900,
                   letterSpacing: '3px',
                   marginBottom: '14px',
-                  textTransform: 'uppercase',
                   background: 'linear-gradient(180deg, #FFFFFF 15%, #F7E2A4 60%, #D4AF37 100%)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   filter: 'drop-shadow(0 4px 16px rgba(0,0,0,0.95))',
                 }}
               >
-                {sc.headline}
+                {typeof sc.headline === 'string' ? sc.headline.toLocaleUpperCase('tr-TR') : ''}
               </div>
 
               {/* Subtext */}

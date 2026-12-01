@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface ScientificPieChartProps {
   primaryPercentage?: number;
@@ -20,22 +21,30 @@ export const ScientificPieChart: React.FC<ScientificPieChartProps> = ({
   primaryColor = '#f97316', // Magma Orange
   secondaryColor = '#475569', // Cool Slate
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safePct = clamp(finiteOr(primaryPercentage, 80), 0, 100);
+  const displayTitle = typeof title === 'string' && title.trim() ? title.toLocaleUpperCase('tr-TR') : '';
+  const displayPrimaryLabel = typeof primaryLabel === 'string' ? primaryLabel.toLocaleUpperCase('tr-TR') : '';
+  const displaySecondaryLabel = typeof secondaryLabel === 'string' ? secondaryLabel.toLocaleUpperCase('tr-TR') : '';
 
   // Spring entrance for container scale & opacity
-  const entrance = spring({
-    frame,
-    fps,
-    config: { damping: 15, stiffness: 90, mass: 0.85 },
-  });
+  const entrance = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 15, stiffness: 90, mass: 0.85 },
+    }),
+    1
+  );
 
-  const fadeIn = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: 'clamp' });
+  const fadeIn = interpolate(frame, [0, 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const gentleFloat = Math.sin(frame * 0.05) * 5;
 
-  // Animated percentage counter from 0 to primaryPercentage
+  // Animated percentage counter from 0 to safePct
   const currentPercent = Math.round(
-    interpolate(frame, [10, 45], [0, primaryPercentage], {
+    interpolate(frame, [10, 45], [0, safePct], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     })
@@ -68,7 +77,7 @@ export const ScientificPieChart: React.FC<ScientificPieChartProps> = ({
       }}
     >
       {/* 1. Header Title */}
-      {title && (
+      {displayTitle && (
         <div
           style={{
             fontFamily: '"Cinzel", "Montserrat", sans-serif',
@@ -76,13 +85,13 @@ export const ScientificPieChart: React.FC<ScientificPieChartProps> = ({
             fontWeight: 800,
             letterSpacing: '3px',
             color: '#f8fafc',
-            textTransform: 'uppercase',
             textAlign: 'center',
+            overflowWrap: 'anywhere',
             marginBottom: 20,
             textShadow: '0 2px 12px rgba(0,0,0,0.8)',
           }}
         >
-          {title}
+          {displayTitle}
         </div>
       )}
 
@@ -167,11 +176,12 @@ export const ScientificPieChart: React.FC<ScientificPieChartProps> = ({
               fontWeight: 800,
               letterSpacing: '2px',
               color: '#fbbf24',
-              textTransform: 'uppercase',
               marginTop: 6,
+              overflowWrap: 'anywhere',
+              textAlign: 'center',
             }}
           >
-            {primaryLabel}
+            {displayPrimaryLabel}
           </div>
         </div>
       </div>
@@ -192,16 +202,20 @@ export const ScientificPieChart: React.FC<ScientificPieChartProps> = ({
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ width: 14, height: 14, borderRadius: '50%', backgroundColor: primaryColor, boxShadow: `0 0 10px ${primaryColor}` }} />
-          <span style={{ fontSize: 18, fontWeight: 700, color: '#fef08a' }}>{primaryLabel} (%{primaryPercentage})</span>
+          <span style={{ fontSize: 18, fontWeight: 700, color: '#fef08a', overflowWrap: 'anywhere' }}>
+            {displayPrimaryLabel} (%{Math.round(safePct)})
+          </span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ width: 14, height: 14, borderRadius: '50%', backgroundColor: secondaryColor }} />
-          <span style={{ fontSize: 18, fontWeight: 700, color: '#94a3b8' }}>{secondaryLabel} (%{100 - primaryPercentage})</span>
+          <span style={{ fontSize: 18, fontWeight: 700, color: '#94a3b8', overflowWrap: 'anywhere' }}>
+            {displaySecondaryLabel} (%{Math.round(100 - safePct)})
+          </span>
         </div>
       </div>
 
       {/* 4. Subtitle / Revelation Conclusion */}
-      {subtitle && (
+      {typeof subtitle === 'string' && subtitle.trim() && (
         <div
           style={{
             fontFamily: '"Cormorant Garamond", Georgia, serif',
@@ -210,6 +224,7 @@ export const ScientificPieChart: React.FC<ScientificPieChartProps> = ({
             fontStyle: 'italic',
             color: '#fef08a',
             textAlign: 'center',
+            overflowWrap: 'anywhere',
             marginTop: 18,
             textShadow: '0 2px 10px rgba(0,0,0,0.85)',
           }}

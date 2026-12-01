@@ -1,5 +1,6 @@
 import React from 'react';
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 export interface TornPaperImageProps {
   imageSrc: string;
@@ -10,6 +11,14 @@ export interface TornPaperImageProps {
   isRTL?: boolean;
 }
 
+const resolveSafeTornImageSrc = (rawUrl: unknown): string => {
+  if (typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.includes('\x00') || trimmed.includes('..')) return '';
+  if (/^(https?:|blob:|data:)/i.test(trimmed)) return trimmed;
+  return staticFile(trimmed.replace(/^\/?(public\/)?/, ''));
+};
+
 export const TornPaperImage: React.FC<TornPaperImageProps> = ({
   imageSrc,
   caption,
@@ -18,22 +27,27 @@ export const TornPaperImage: React.FC<TornPaperImageProps> = ({
   style = {},
   isRTL = false,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeWidth = clamp(finiteOr(width, 620), 80, 1800);
+  const safeRotation = clamp(finiteOr(rotation, 1.8), -45, 45);
 
-  const entrance = spring({
-    frame,
-    fps,
-    config: { damping: 13, stiffness: 95 }
-  });
+  const entrance = finiteOr(
+    spring({
+      frame,
+      fps,
+      config: { damping: 13, stiffness: 95 },
+    }),
+    1
+  );
 
-  const scale = interpolate(entrance, [0, 1], [0.92, 1.0]);
-  const opacity = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: 'clamp' });
+  const scale = interpolate(entrance, [0, 1], [0.92, 1.0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const opacity = interpolate(frame, [0, 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const subtleFloat = Math.sin(frame / 28) * 3;
 
-  const fullSrc = imageSrc.startsWith('http')
-    ? imageSrc
-    : staticFile(imageSrc.startsWith('/') ? imageSrc.slice(1) : imageSrc);
+  const fullSrc = resolveSafeTornImageSrc(imageSrc);
+  const safeCaption = typeof caption === 'string' && caption.trim() ? caption : '';
 
   return (
     <div
@@ -41,7 +55,7 @@ export const TornPaperImage: React.FC<TornPaperImageProps> = ({
         position: 'relative',
         display: 'inline-block',
         userSelect: 'none',
-        transform: `translateY(${subtleFloat}px) scale(${scale}) rotate(${rotation}deg)`,
+        transform: `translateY(${subtleFloat}px) scale(${scale}) rotate(${safeRotation}deg)`,
         opacity,
         filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.6))',
         ...style
@@ -68,7 +82,7 @@ export const TornPaperImage: React.FC<TornPaperImageProps> = ({
       {/* Torn Paper Body */}
       <div
         style={{
-          width,
+          width: safeWidth,
           padding: 12,
           backgroundColor: '#fdfbf7',
           border: '2px solid rgba(168, 162, 158, 0.7)',
@@ -82,19 +96,21 @@ export const TornPaperImage: React.FC<TornPaperImageProps> = ({
             position: 'relative',
             overflow: 'hidden',
             width: '100%',
-            height: Math.round(width * 0.75),
+            height: Math.round(safeWidth * 0.75),
             borderRadius: 2,
             backgroundColor: '#000000'
           }}
         >
-          <Img
-            src={fullSrc}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover'
-            }}
-          />
+          {fullSrc && (
+            <Img
+              src={fullSrc}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+              }}
+            />
+          )}
           <div
             style={{
               position: 'absolute',
@@ -108,20 +124,23 @@ export const TornPaperImage: React.FC<TornPaperImageProps> = ({
           />
         </div>
 
-        {caption && (
+        {safeCaption && (
           <div
             style={{
               paddingTop: 10,
               paddingBottom: 4,
               textAlign: 'center',
+              direction: isRTL ? 'rtl' : 'ltr',
+              unicodeBidi: 'plaintext',
+              overflowWrap: 'anywhere',
               fontWeight: 700,
               color: '#292524',
-              fontSize: isRTL ? 28 : 26,
-              fontFamily: isRTL ? '"Amiri", "Cairo", serif' : '"Caveat", "Kalam", cursive',
+              fontSize: safeCaption.length > 80 ? 20 : (isRTL ? 28 : 26),
+              fontFamily: isRTL ? '"Zakirun", "Zakirun-Regular", "Amiri", "Traditional Arabic", "Cairo", serif' : '"Caveat", "Kalam", cursive',
               letterSpacing: isRTL ? 'normal' : '0.04em'
             }}
           >
-            {caption}
+            {safeCaption}
           </div>
         )}
       </div>

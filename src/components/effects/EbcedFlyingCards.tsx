@@ -1,5 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { clamp, finiteOr } from '../../templates/animations/mathUtils';
 
 interface EbcedFlyingCardsProps {
   scaleMultiplier?: number;
@@ -8,8 +9,10 @@ interface EbcedFlyingCardsProps {
 export const EbcedFlyingCards: React.FC<EbcedFlyingCardsProps> = ({
   scaleMultiplier = 1.0,
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeScale = clamp(finiteOr(scaleMultiplier, 1.0), 0.1, 3.0);
 
   const letters = [
     { ar: 'ح', name: 'Ha', val: 8, delay: 0 },
@@ -20,26 +23,40 @@ export const EbcedFlyingCards: React.FC<EbcedFlyingCardsProps> = ({
 
   // Staggered springs for each card flying in
   const springs = letters.map((l) =>
-    spring({
-      frame: frame - l.delay,
-      fps,
-      config: { damping: 14, stiffness: 100, mass: 0.8 },
-    })
+    clamp(
+      spring({
+        frame: Math.max(0, frame - l.delay),
+        fps,
+        config: { damping: 14, stiffness: 100, mass: 0.8 },
+      }),
+      0,
+      1.5
+    )
   );
 
   // Result equation reveal spring
-  const resultSpring = spring({
-    frame: frame - 28,
-    fps,
-    config: { damping: 14, stiffness: 100 },
-  });
+  const resultSpring = clamp(
+    spring({
+      frame: Math.max(0, frame - 28),
+      fps,
+      config: { damping: 14, stiffness: 100 },
+    }),
+    0,
+    1.5
+  );
 
   // Second row (El-Hadid = 57) reveal spring
-  const surahSpring = spring({
-    frame: frame - 45,
-    fps,
-    config: { damping: 14, stiffness: 90 },
-  });
+  const surahSpring = clamp(
+    spring({
+      frame: Math.max(0, frame - 45),
+      fps,
+      config: { damping: 14, stiffness: 90 },
+    }),
+    0,
+    1.5
+  );
+
+  const headerTitle = '✦ EBCED İLMİ & NÜKLEER MİZAN DENKLEMİ ✦'.toLocaleUpperCase('tr-TR');
 
   return (
     <div
@@ -49,26 +66,26 @@ export const EbcedFlyingCards: React.FC<EbcedFlyingCardsProps> = ({
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        width: 960 * scaleMultiplier,
+        width: 960 * safeScale,
         margin: '0 auto',
-        transform: `scale(${scaleMultiplier})`,
+        transform: `scale(${safeScale})`,
       }}
     >
       {/* Title Header */}
       <div
         style={{
-          fontFamily: "'Cinzel', serif",
+          fontFamily: "'Cinzel', 'Georgia', serif",
           fontSize: 22,
           fontWeight: 700,
           color: '#d4af37',
           letterSpacing: 4,
           marginBottom: 24,
-          textTransform: 'uppercase',
           textAlign: 'center',
+          overflowWrap: 'anywhere',
           textShadow: '0 2px 10px rgba(0,0,0,0.8)',
         }}
       >
-        ✦ EBCED İLMİ & NÜKLEER MİZAN DENKLEMİ ✦
+        {headerTitle}
       </div>
 
       {/* Row of 4 Flying Letter Cards */}
@@ -83,8 +100,8 @@ export const EbcedFlyingCards: React.FC<EbcedFlyingCardsProps> = ({
       >
         {letters.map((l, i) => {
           const s = springs[i];
-          const flyY = interpolate(s, [0, 1], [60, 0]);
-          const rotZ = interpolate(s, [0, 1], [(i % 2 === 0 ? -12 : 12), 0]);
+          const flyY = interpolate(s, [0, 1], [60, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+          const rotZ = interpolate(s, [0, 1], [(i % 2 === 0 ? -12 : 12), 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
           return (
             <div
@@ -101,17 +118,18 @@ export const EbcedFlyingCards: React.FC<EbcedFlyingCardsProps> = ({
                 alignItems: 'center',
                 justifyContent: 'center',
                 transform: `scale(${s}) translateY(${flyY}px) rotate(${rotZ}deg)`,
-                opacity: s,
+                opacity: clamp(s, 0, 1),
                 backdropFilter: 'blur(10px)',
               }}
             >
               {/* Arabic Letter with 24K Glow */}
               <div
                 style={{
-                  fontFamily: "'Amiri', serif",
+                  fontFamily: "'Zakirun', 'Zakirun-Regular', 'Amiri', 'Traditional Arabic', serif",
                   fontSize: 70,
                   color: '#ffffff',
                   lineHeight: 1,
+                  unicodeBidi: 'plaintext',
                   textShadow: '0 0 16px #d4af37, 0 0 30px #f59e0b',
                   marginBottom: 6,
                 }}
@@ -167,7 +185,7 @@ export const EbcedFlyingCards: React.FC<EbcedFlyingCardsProps> = ({
           justifyContent: 'space-between',
           alignItems: 'center',
           transform: `scale(${resultSpring})`,
-          opacity: resultSpring,
+          opacity: clamp(resultSpring, 0, 1),
           marginBottom: 16,
         }}
       >
@@ -219,11 +237,11 @@ export const EbcedFlyingCards: React.FC<EbcedFlyingCardsProps> = ({
           justifyContent: 'space-between',
           alignItems: 'center',
           transform: `scale(${surahSpring})`,
-          opacity: surahSpring,
+          opacity: clamp(surahSpring, 0, 1),
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ color: '#d4af37', fontSize: 24, fontFamily: "'Amiri', serif" }}>
+          <span style={{ color: '#d4af37', fontSize: 24, fontFamily: "'Zakirun', 'Zakirun-Regular', 'Amiri', serif" }}>
             الحديد =
           </span>
           <span

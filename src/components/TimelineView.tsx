@@ -1,6 +1,7 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { TimelineData } from '../types';
+import { clamp, finiteOr } from '../templates/animations/mathUtils';
 
 interface TimelineViewProps {
   timeline: TimelineData;
@@ -8,10 +9,14 @@ interface TimelineViewProps {
 }
 
 export const TimelineView: React.FC<TimelineViewProps> = ({ timeline, startFrame = 15 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const frame = Math.max(0, finiteOr(useCurrentFrame(), 0));
+  const { fps: rawFps } = useVideoConfig();
+  const fps = clamp(rawFps, 1, 120);
+  const safeStartFrame = Math.max(0, finiteOr(startFrame, 15));
 
-  const currentLocal = Math.max(0, frame - startFrame);
+  if (!timeline || typeof timeline !== 'object') return null;
+
+  const currentLocal = Math.max(0, frame - safeStartFrame);
 
   // Line drawing animation
   const lineProgress = interpolate(currentLocal, [0, 25], [0, 100], {
@@ -19,11 +24,18 @@ export const TimelineView: React.FC<TimelineViewProps> = ({ timeline, startFrame
     extrapolateRight: 'clamp',
   });
 
-  const cardSpring = spring({
-    frame: currentLocal - 15,
-    fps,
-    config: { damping: 14, mass: 0.8 },
-  });
+  const cardSpring = finiteOr(
+    spring({
+      frame: Math.max(0, currentLocal - 15),
+      fps,
+      config: { damping: 14, mass: 0.8 },
+    }),
+    1
+  );
+
+  const arabicText = typeof timeline.ayahArabic === 'string' ? timeline.ayahArabic : '';
+  const arabicSize = arabicText.length > 240 ? 32 : arabicText.length > 120 ? 40 : 54;
+  const translationText = typeof timeline.ayahTranslation === 'string' ? timeline.ayahTranslation : '';
 
   return (
     <div
@@ -45,6 +57,8 @@ export const TimelineView: React.FC<TimelineViewProps> = ({ timeline, startFrame
           color: '#1e3a8a',
           fontStyle: 'italic',
           marginBottom: 30,
+          textAlign: 'center',
+          overflowWrap: 'anywhere',
         }}
       >
         {timeline.title}
@@ -70,6 +84,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({ timeline, startFrame
             fontSize: 48,
             fontWeight: 800,
             color: '#854d0e',
+            whiteSpace: 'nowrap',
           }}
         >
           {timeline.durationLabel}
@@ -105,7 +120,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({ timeline, startFrame
           })}
         </svg>
 
-        {/* Labels below line: 610 and 632 */}
+        {/* Labels below line */}
         <div
           style={{
             display: 'flex',
@@ -123,7 +138,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({ timeline, startFrame
       </div>
 
       {/* Quote / Ayah Card */}
-      {timeline.ayahArabic && (
+      {arabicText && (
         <div
           style={{
             position: 'relative',
@@ -139,34 +154,38 @@ export const TimelineView: React.FC<TimelineViewProps> = ({ timeline, startFrame
             alignItems: 'center',
             boxShadow: '0 8px 18px rgba(0, 0, 0, 0.04)',
             transform: `scale(${Math.max(0, cardSpring)})`,
-            opacity: Math.max(0, cardSpring),
+            opacity: clamp(cardSpring, 0, 1),
           }}
         >
           {/* Translation */}
           <div
             style={{
-              fontSize: 42,
+              fontSize: translationText.length > 180 ? 30 : 42,
               fontWeight: 700,
               fontStyle: 'italic',
               color: '#0f172a',
               flex: 1,
+              overflowWrap: 'anywhere',
             }}
           >
-            "{timeline.ayahTranslation}"
+            "{translationText}"
           </div>
 
           {/* Arabic Calligraphy */}
           <div
             style={{
-              fontSize: 54,
+              fontSize: arabicSize,
               fontWeight: 700,
               color: '#0f172a',
-              fontFamily: '"Amiri", "Traditional Arabic", serif',
+              fontFamily: '"Zakirun", "Zakirun-Regular", "Amiri", "Traditional Arabic", serif',
               textAlign: 'right',
+              direction: 'rtl',
+              unicodeBidi: 'plaintext',
+              overflowWrap: 'anywhere',
               paddingLeft: 30,
             }}
           >
-            {timeline.ayahArabic}
+            {arabicText}
           </div>
 
           {/* Yellow Post-it badge in corner */}
