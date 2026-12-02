@@ -17,8 +17,9 @@ Kullanıcı Talebi / Satırlar
   │      └─ Çevrimdışı yedek: `KURAN_FIHRIST_DB_PATH` -> `core/data/quran_words.csv` -> `BUILTIN_VERSES`
   │
   ├──► core/voice_pipeline.py (+ core/turso_client.py)
-  │      ├─ #0069 (`10kalp`, `deneme_77`, `VA1-D2D65CDC`) 24 kHz WAV ses sentezi
-  │      └─ `faster-whisper` kelime zaman damgaları -> `cache/projeler/<slug>/kelimeler.json`
+  │      ├─ `coherent_block_v2`: #0069 (`10kalp`, `VA1-D2D65CDC`) 20–26 kelimelik blok TTS
+  │      ├─ Bloklar arası akustik eşitleme (`rubberband` F0 + low/highshelf EQ + aktif RMS) + sıcak oda nefesi
+  │      └─ Blok bazlı `faster-whisper` kelime zaman damgaları -> `cache/projeler/<slug>/kelimeler.json`
   │
   ├──► core/katalog_service.py + core/scene_composer.py + core/cinema_storyboard.py
   │      ├─ `katalog/veri/nexus_katalog.db` (SQLite FTS5, 2.749 varlık, 8 kural)
@@ -26,7 +27,8 @@ Kullanıcı Talebi / Satırlar
   │
   ├──► core/orchestrator.py -> `cache/projeler/<slug>/props.json`
   │      ├─ `cache/_render_stage/<slug>/`: `public/` çekirdek varlıkları + `cache/projeler/<slug>/` geçici birleştirilir
-  │      └─ Remotion CLI (`npx remotion render src/index.ts TefekkurVideo cache/projeler/<slug>/<slug>.mp4 --props=... --public-dir=...`)
+  │      ├─ Remotion CLI (`npx remotion render src/index.ts TefekkurVideo cache/projeler/<slug>/<slug>.mp4 --props=... --public-dir=...`)
+  │      └─ `_master_final_mp4_audio_reels()`: 2 geçişli doğrusal `-14,0 LUFS / -1,0 dBFS` (`-c:v copy`, AAC 320k)
   │
   ├──► src/templates/TefekkurVideo.tsx (1080x1920, 30 FPS, Zakirun-Regular.ttf, AyetEndRosette)
   │
@@ -36,9 +38,11 @@ Kullanıcı Talebi / Satırlar
 
 ---
 
-## 2. Cloudflare VoxAtelier Bulut TTS & Whisper Sözleşmesi (`core/voice_pipeline.py`)
+## 2. Cloudflare VoxAtelier Bulut TTS, Akustik Eşitleme ve Mastering (`core/voice_pipeline.py`)
 
-Anlatıcı sesi yerel modelle değil, doğrudan **Cloudflare Worker VoxAtelier motoru** üzerinden tek HTTP isteğiyle çekilir ve doğrulama kanıtıyla diske mühürlenir:
+> Tüm aşamaların teknik ayrıntıları, sabitleri, filtre zincirleri ve ölçüm tabloları için ayrıntılı rehbere bakın: **[`07_SES_URETIM_VE_MASTERING_KILAVUZU.md`](07_SES_URETIM_VE_MASTERING_KILAVUZU.md)**.
+
+Anlatıcı sesi yerel modelle değil, doğrudan **Cloudflare Worker VoxAtelier motoru** üzerinden çekilir ve doğrulama kanıtıyla diske mühürlenir:
 
 - **URL Öncelik Sırası:** `brain/user_settings.json` (`cloud_tts_url`) → `VOXATELIER_API_URL` / `VOXATELIER_CLOUD_URL` ortam değişkeni → varsayılan `https://aiseslendirmeg-ncel.asliortabakan40.workers.dev`.
 - **Ana Üretim Ucu:** `POST <BASE_URL>/api/v1/automate-tts` (Ses katalog listesi: `GET <BASE_URL>/api/turso/voices`, tekli yedek: `POST <BASE_URL>/api/tts/single`).
@@ -46,7 +50,13 @@ Anlatıcı sesi yerel modelle değil, doğrudan **Cloudflare Worker VoxAtelier m
   - `ses_id="0069"`, `voice_id="deneme_77"`, `display_name="10kalp"`, `text=<metin>`
   - `use_locked_recipe=true`, `use_key_pool=true`, `key_pool_strategy="smart-failover"`, `response_format="wav"`, `lock_model=true`, `calibrate_pitch_hz=false`
 - **Sunucu Doğrulama Başlıkları:** `X-VoxAtelier-Verified-Exact: true`, `X-VoxAtelier-Recipe-Fingerprint: VA1-D2D65CDC`, `X-VoxAtelier-Badge-Tag: 100_AYNI_SES_ONAYLI`, `X-VoxAtelier-Verification-Json-B64` (base64 JSON kanıt raporu).
-- **Yerel Kayıt & Hizalama:** Dönen `24 kHz` 16-bit Mono WAV doğrudan `cache/projeler/<slug>/ses.wav` + `ses__100_AYNI_SES_ONAYLI.wav` + `ses__100_AYNI_SES_ONAYLI.ses_bilgisi.json` olarak kaydedilir; ardından yerel `faster-whisper` (`base`, `cpu`, `int8`) ile kelime zaman damgaları (`kelimeler.json`) üretilir.
+- **Bütünlüklü Anlatı Bloğu Sentezi (`coherent_block_v2`, Varsayılan):** Uzun tek parça metinlerdeki (`>40 sn`) TTS dağılmasını ve çok küçük (`5–10` kelime) bağımsız çağrılardaki ses/perde sıçramasını aynı anda önlemek için `group_lines_into_coherent_blocks()` sahne cümlelerini **`~20–26` kelimelik (`<=210` krk, `~15 sn`) dengeli bloklarda** toplar (`COHERENT_BLOCK_MIN_TAIL_WORDS = 12` kuyruk dengelemeli; isteğe bağlı `grouping_mode="per_phrase"` desteklidir). Bloklar sıralı (`paralel=1`, `Connection: close`, `0,60 sn` soğuma, `5` denemeli backoff) çekilir.
+- **Sonradan Eklenen 5 Yerel Ses Katmanı:**
+  1. **Akustik Perde / EQ / RMS Eşitleme (`harmonize_audio_blocks_acoustics`):** `>=2` blokta `<650 Hz` alçak geçiren + parabolik `F0` ölçümü, çapa blok kilidi, formant koruyucu `rubberband` perde eşitlemesi, yumuşak `lowshelf (260 Hz)` + `highshelf (2200 Hz)` tını eşitlemesi (`±3,8 dB`) ve aktif RMS hizalama (`±4,0 dB`, `0,94 tanh` tavan) uygulanır; metrikler `.ses_bilgisi.json["acoustic_harmonization"]` içine yazılır.
+  2. **Doğal Oda Nefesi & Mikro-Fade Birleştirme (`_stitch_wav_phrases`):** Baş/son ölü sessizlik (`-46 dBFS`) kırpılır, `10/12 ms` kosinüs fade eklenir; blok aralarına mutlak sıfır yerine kaydın doğal dip seviyesine (`[-66, -56] dBFS`) uyumlu `<900 Hz` sıcak oda nefesi (`_generate_warm_room_tone`) yerleştirilip kayıpsız `24 kHz` mono PCM WAV (`ses.wav` + `ses__100_AYNI_SES_ONAYLI.wav`) yazılır.
+  3. **Blok Bazlı `faster-whisper` Hizalama:** Her akustik-eşitlenmiş blok WAV'ında ayrı `faster-whisper` (`base`, `cpu`, `int8`) çalışarak sıfır kümülatif kaymalı `kelimeler.json` + tam cümle sahne kilidi (`has_exact_sentence_alignment`) üretir.
+  4. **3 Katmanlı Melodisiz CC0 SFX (`master_3layer_stereo_k10`):** Konuşmada `-8` ila `-12 dB` ducking ve âyet öncesi sessizlik penceresiyle `cinema_sfx_bed.wav` mikslenir (`narratorUntouched: true`).
+  5. **Final MP4 2 Geçişli Doğrusal Reels Mastering (`_master_final_mp4_audio_reels`):** Video akışı yeniden kodlanmadan (`-c:v copy`) 2 geçişli `loudnorm (linear=true)` ile **`-14,0 LUFS` / `-1,0 dBFS`** True Peak (`AAC 320 kbps · 48 kHz`) seviyesine getirilir.
 
 ---
 

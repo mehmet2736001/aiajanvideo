@@ -1630,28 +1630,160 @@ def test_zakirun_default_font_and_ayet_end_rosette():
     assert '"Amiri", "Scheherazade New"' not in tme_src
 
 
+def test_phrase_grouped_tts_splitting_stitching_and_exact_sentence_alignment(tmp_path, monkeypatch):
+    """Cümle/nefes grubu bazlı (5–10 kelime) TTS bölme, 24 kHz kayıpsız WAV birleştirme ve sahne kilidi."""
+    import json
+    import wave
+    from pathlib import Path
+    import numpy as np
+    import core.voice_pipeline as vp
+    from core.orchestrator import build_scene_specs
 
+    # 1. Kısa cümle bölünmez; uzun âyet cümlesi yalnızca doğal duraktan (`:`) bölünür (`57.` bozulmaz)
+    short_line = "Bir gün... saatler senin için duracak."
+    assert vp.split_line_into_tts_phrases(short_line) == [short_line]
 
+    long_ayah = "Ankebût Sûresi 57. âyette Rabbimiz buyurur: Her can ölümü tadacaktır, sonunda Bize döndürüleceksiniz."
+    parts = vp.split_line_into_tts_phrases(long_ayah)
+    assert len(parts) == 2
+    assert parts[0] == "Ankebût Sûresi 57. âyette Rabbimiz buyurur:"
+    assert parts[1] == "Her can ölümü tadacaktır, sonunda Bize döndürüleceksiniz."
+    assert all(3 <= len(p.split()) <= 10 for p in parts)
 
+    # 1B. Bütünlüklü anlatı bloğu gruplaması (~20-30 kelime/blok):
+    # 6 satır / 49 kelimelik Asr metni 7 mikro çağrı yerine 2 dengeli bloğa (24w + 25w) bölünmeli
+    asr_6 = [
+        "Ömür, avuçlarımızdan sessizce süzülen bir kumdur.",
+        "Asr Sûresi 1. âyette Rabbimiz zamana yemin eder.",
+        "Asr Sûresi 2. âyet hakikati bildirir: İnsan gerçekten ziyan içindedir.",
+        "Gaflete dalan kalp, eşsiz sermayesini tüketir.",
+        "Asr Sûresi 3. âyet kurtuluşu müjdeler: İman, salih amel, hak ve sabır.",
+        "Geçen her ân, ya şahidimiz ya kaybımızdır.",
+    ]
+    blocks = vp.group_lines_into_coherent_blocks(asr_6)
+    assert len(blocks) == 2
+    assert blocks[0]["word_count"] == 24 and blocks[1]["word_count"] == 25
+    assert [e["line_idx"] for e in blocks[0]["line_entries"]] == [0, 1, 2]
+    assert [e["line_idx"] for e in blocks[1]["line_entries"]] == [3, 4, 5]
 
+    # 1C. Bloklar arası akustik perde (F0) ve RMS eşitleme testi (114 Hz vs 130 Hz, -2.5 dB fark -> tek ses imzası)
+    sr_h = 24000
+    t_h = np.linspace(0.0, 1.2, int(sr_h * 1.2), endpoint=False, dtype=np.float32)
+    b0 = (0.18 * np.sin(2 * np.pi * 114.0 * t_h) + 0.09 * np.sin(2 * np.pi * 228.0 * t_h) + 0.04 * np.sin(2 * np.pi * 342.0 * t_h)).astype(np.float32)
+    b1 = (0.11 * np.sin(2 * np.pi * 130.0 * t_h) + 0.06 * np.sin(2 * np.pi * 260.0 * t_h) + 0.05 * np.sin(2 * np.pi * 1800.0 * t_h)).astype(np.float32)
+    _harm_pcms, h_rep = vp.harmonize_audio_blocks_acoustics([b0, b1], sr=sr_h, target_pitch_hz=112.0)
+    assert len(_harm_pcms) == 2
+    assert h_rep["applied"] is True
+    f0_after_0 = h_rep["after"][0]["f0_hz"]
+    f0_after_1 = h_rep["after"][1]["f0_hz"]
+    rms_after_0 = h_rep["after"][0]["active_rms_db"]
+    rms_after_1 = h_rep["after"][1]["active_rms_db"]
+    assert abs(f0_after_0 - f0_after_1) <= 3.5, f"F0 eşitleme yetersiz: {f0_after_0} vs {f0_after_1}"
+    assert abs(rms_after_0 - rms_after_1) <= 0.6, f"RMS eşitleme yetersiz: {rms_after_0} vs {rms_after_1}"
 
+    # 1D. Doğal sıcak oda nefesi (room-tone) — ek yerinde mutlak dijital sıfır vakumu bırakmamalı
+    rt = vp._generate_warm_room_tone(int(sr_h * 0.4), sr=sr_h, level_db=-60.0)
+    rt_rms_db = 20.0 * float(np.log10(max(1e-12, float(np.sqrt(np.mean(rt * rt))))))
+    assert -63.0 <= rt_rms_db <= -57.0 and float(np.max(np.abs(rt))) < 0.01
 
+    # 2. 10 ms fade + aşırı ölü sessizlik kırpma + 24 kHz kayıpsız birleştirme + per-block & per-phrase hizalama
+    calls = []
 
+    def _fake_synth(text, target_wav, voice_meta, label="", max_retries=3, timeout_sec=None, write_info_json=False):
+        calls.append(text)
+        sr = 24000
+        # Başta 0.25s sessizlik + 1.0s 118 Hz harmonik ses + sonda 0.25s sessizlik -> kırpma + akustik ölçüm test edilir
+        t = np.linspace(0.0, 1.0, sr, endpoint=False, dtype=np.float32)
+        f0 = 115.0 if len(calls) % 2 == 1 else 126.0
+        tone = (0.18 * np.sin(2.0 * np.pi * f0 * t) + 0.08 * np.sin(2.0 * np.pi * (2.0 * f0) * t)).astype(np.float32)
+        pad = np.zeros(int(sr * 0.25), dtype=np.float32)
+        sig = np.concatenate([pad, tone, pad])
+        pcm = np.round(sig * 32767.0).astype("<i2")
+        Path(target_wav).parent.mkdir(parents=True, exist_ok=True)
+        with wave.open(str(target_wav), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(sr)
+            wf.writeframes(pcm.tobytes())
+        return {
+            "ok": True,
+            "endpoint": "/api/v1/automate-tts",
+            "wav_path": str(target_wav),
+            "wav_bytes": Path(target_wav).stat().st_size,
+            "verification_ok": True,
+            "recipe_fingerprint": "VA1-D2D65CDC",
+            "badge_tag": "100_AYNI_SES_ONAYLI",
+            "voice_verification": {
+                "verified_exact_match": True,
+                "recipe_fingerprint": "VA1-D2D65CDC",
+                "expected_locked_recipe": {"target_pitch_hz": 107},
+            },
+        }
 
+    monkeypatch.setattr(vp, "resolve_voice_from_turso", lambda _id: dict(vp.LOCKED_VOICE_0069_PROFILE))
+    monkeypatch.setattr(vp, "_synthesize_chunk_from_site", _fake_synth)
+    monkeypatch.setattr(vp, "_get_whisper", lambda: None)
 
+    # 2A. Varsayılan coherent_blocks modu: 6 satır -> 2 dengeli blok + akustik eşitleme + tam 6 satır hizalama
+    res_blk = vp.synthesize_and_align(asr_6, str(tmp_path / "proj_blk"), voice_id="0069", phrase_mode=True, max_workers=1)
+    assert res_blk["tts_mode"] == "coherent_blocks"
+    assert res_blk["phrase_count"] == 2
+    assert len(calls) == 2
+    assert res_blk["verification_ok"] is True
+    assert res_blk["acoustic_harmonization"]["applied"] is True
+    words_blk = json.loads(Path(res_blk["kelimeler_path"]).read_text(encoding="utf-8"))
+    assert sorted({w["c"] for w in words_blk}) == [0, 1, 2, 3, 4, 5]
+    assert len(res_blk["line_timings"]) == 6
 
+    # 2B. İsteğe bağlı per_phrase modu geriye dönük uyumluluğu
+    calls.clear()
+    test_lines = [short_line, long_ayah, "Rabbim... bizleri huzuruna imanla varan kullarından eyle."]
+    res = vp.synthesize_and_align(
+        test_lines,
+        str(tmp_path / "proj"),
+        voice_id="0069",
+        phrase_mode=True,
+        grouping_mode="per_phrase",
+        max_workers=2,
+    )
 
+    assert res["tts_mode"] == "phrase_grouped"
+    assert res["phrase_count"] == 4  # 1 + 2 + 1
+    assert len(calls) == 4
+    assert res["verification_ok"] is True
+    assert res["recipe_fingerprint"] == "VA1-D2D65CDC"
+    assert res["badge_tag"] == "100_AYNI_SES_ONAYLI"
+    assert Path(res["audio_path"]).is_file()
+    assert Path(res["verified_wav_path"]).is_file()
+    assert Path(res["verified_info_json_path"]).is_file()
+    # Baş/son 0.25s ölü sessizlikler kırpılmış olmalı (4 x ~1.065s + pauses ≈ 5.5s, 4 x 1.5s + pauses > 7.2s olmamalı)
+    assert 4.5 <= res["duration_seconds"] <= 6.5
 
+    words = json.loads(Path(res["kelimeler_path"]).read_text(encoding="utf-8"))
+    assert [w["c"] for w in words[: len(short_line.split())]] == [0] * len(short_line.split())
+    assert sorted({w["c"] for w in words}) == [0, 1, 2]
+    assert len(res["line_timings"]) == 3
 
-
-
-
-
-
-
-
-
-
-
-
+    # 3. 15 tam cümleli >60.5 sn videoda build_scene_specs cümle ortasından kesmeden 15 sahneyi korumalı
+    lines_15 = [f"Test sahnesi numara {i + 1} kalbe sükûnet verir." for i in range(15)]
+    lines_15[5] = long_ayah
+    synth_words = []
+    cur_t = 0.0
+    for ci, ln in enumerate(lines_15):
+        toks = ln.split()
+        step = 4.1 / len(toks)
+        for tok in toks:
+            synth_words.append({"w": tok, "s": round(cur_t, 3), "e": round(cur_t + step * 0.88, 3), "c": ci})
+            cur_t += step
+        cur_t += 0.30
+    specs = build_scene_specs(
+        lines_15,
+        project_slug="phrase-lock-15-scenes",
+        title="Her Can Ölümü Tadacaktır · Ankebût 57",
+        words=synth_words,
+        duration=round(cur_t, 2),
+        persist_registry=False,
+    )
+    assert len(specs) == 15
+    assert specs[5]["isQuote"] is True and specs[5]["quoteType"] == "verse" and specs[5]["ayahNo"] == 57
 

@@ -17,6 +17,7 @@
 ## Madde 3 — Kilitli Anlatıcı Sesi (`VOICE_0069_IMMUTABLE`)
 - Anlatıcı sesi **`#0069 (10kalp · deneme_77 · VA1-D2D65CDC)`** Profili üzerinde bayt düzeyinde kilitlidir.
 - 24 kHz WAV ses verisi yeniden kodlanmaz ve ses klonlama kimliği değiştirilmez; referans master WAV kaydı (`cache/projeler/kutlu-dogum-571-1dk/ses__100_AYNI_SES_ONAYLI.wav`) SHA-256 ile doğrulanır.
+- Uçtan uca ses sentezi (`coherent_block_v2`), bloklar arası akustik eşitleme, oda nefesi birleştirme ve final MP4 `-14 LUFS` yayın mastering kuralları [`07_SES_URETIM_VE_MASTERING_KILAVUZU.md`](07_SES_URETIM_VE_MASTERING_KILAVUZU.md) dosyasında tanımlıdır.
 
 ## Madde 4 — Varsayılan Arapça Hat & Âyet Sonu Gülü (`ZAKIRUN_FONT_AND_ROSETTE`)
 - Tüm Arapça Kur'ân metinleri yalnızca [`public/fonts/Zakirun-Regular.ttf`](../public/fonts/Zakirun-Regular.ttf) (`ZAKIRUN_ARABIC_FONT`) ile render edilir; eski `Scheherazade New` fontu kullanılmaz.

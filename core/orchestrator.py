@@ -543,6 +543,118 @@ def _remux_direct_audio(final_mp4: str, audio_path: str) -> None:
                 pass
 
 
+def _master_final_mp4_audio_reels(
+    final_mp4: str,
+    *,
+    target_lufs: float = -14.0,
+    true_peak_db: float = -1.0,
+    lra: float = 7.0,
+) -> Optional[Dict[str, float]]:
+    """
+    Final MP4 ses kanalını video akışını yeniden kodlamadan (`-c:v copy`) 2 geçişli
+    doğrusal EBU R128 (`linear=true`) mastering ile Reels/Shorts yayın standardına
+    (`-14.0 LUFS`, True Peak `-1.0 dBFS`) taşır; dinamik oran ve SFX ducking korunur.
+    """
+    if not os.path.isfile(final_mp4):
+        return None
+    # 1. Geçiş: EBU R128 ölçümü
+    measure_cmd = [
+        "ffmpeg", "-hide_banner", "-i", final_mp4,
+        "-af", f"loudnorm=I={target_lufs:.1f}:TP={true_peak_db:.1f}:LRA={lra:.1f}:print_format=json",
+        "-f", "null", "-",
+    ]
+    try:
+        m_res = subprocess.run(
+            measure_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=60
+        )
+    except Exception:
+        return None
+    if m_res.returncode != 0:
+        return None
+
+    stderr_txt = (m_res.stderr or b"").decode("utf-8", errors="ignore")
+    j_start = stderr_txt.rfind("{")
+    j_end = stderr_txt.rfind("}")
+    if j_start < 0 or j_end <= j_start:
+        return None
+    try:
+        stats = json.loads(stderr_txt[j_start : j_end + 1])
+        in_i = float(stats["input_i"])
+        in_tp = float(stats["input_tp"])
+        in_lra = float(stats["input_lra"])
+        in_thresh = float(stats["input_thresh"])
+        offset = float(stats["target_offset"])
+    except Exception:
+        return None
+
+    if not math.isfinite(in_i) or in_i < -60.0:
+        return None
+    # Zaten hedef aralığındaysa (+/-0.5 LU ve tepe tavanın altındaysa) gereksiz yeniden kodlama yapma
+    if abs(in_i - target_lufs) <= 0.5 and in_tp <= true_peak_db + 0.15:
+        return {
+            "before_lufs": round(in_i, 2),
+            "before_tp_dbfs": round(in_tp, 2),
+            "after_lufs": round(in_i, 2),
+            "after_tp_dbfs": round(in_tp, 2),
+            "applied": 0.0,
+        }
+
+    # 2. Geçiş: Doğrusal EBU R128 + kayıpsız video kopyası (`-c:v copy`)
+    tmp_mp4 = final_mp4 + ".reels_master_tmp.mp4"
+    af_pass2 = (
+        f"loudnorm=I={target_lufs:.1f}:TP={true_peak_db:.1f}:LRA={lra:.1f}"
+        f":measured_I={in_i:.2f}:measured_LRA={in_lra:.2f}"
+        f":measured_TP={in_tp:.2f}:measured_thresh={in_thresh:.2f}"
+        f":offset={offset:.2f}:linear=true:print_format=json"
+    )
+    apply_cmd = [
+        "ffmpeg", "-y", "-hide_banner",
+        "-i", final_mp4,
+        "-map", "0:v:0",
+        "-map", "0:a:0",
+        "-c:v", "copy",
+        "-af", af_pass2,
+        "-c:a", "aac",
+        "-b:a", "320k",
+        "-ar", "48000",
+        "-movflags", "+faststart",
+        tmp_mp4,
+    ]
+    try:
+        a_res = subprocess.run(
+            apply_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=120
+        )
+    except Exception:
+        a_res = None
+
+    if a_res and a_res.returncode == 0 and os.path.isfile(tmp_mp4) and os.path.getsize(tmp_mp4) > 0:
+        os.replace(tmp_mp4, final_mp4)
+        out_txt = (a_res.stderr or b"").decode("utf-8", errors="ignore")
+        oj_s, oj_e = out_txt.rfind("{"), out_txt.rfind("}")
+        out_i, out_tp = target_lufs, true_peak_db
+        if oj_s >= 0 and oj_e > oj_s:
+            try:
+                ost = json.loads(out_txt[oj_s : oj_e + 1])
+                out_i = float(ost.get("output_i", target_lufs))
+                out_tp = float(ost.get("output_tp", true_peak_db))
+            except Exception:
+                pass
+        return {
+            "before_lufs": round(in_i, 2),
+            "before_tp_dbfs": round(in_tp, 2),
+            "after_lufs": round(out_i, 2),
+            "after_tp_dbfs": round(out_tp, 2),
+            "applied": 1.0,
+        }
+
+    if os.path.exists(tmp_mp4):
+        try:
+            os.remove(tmp_mp4)
+        except OSError:
+            pass
+    return None
+
+
 def infer_character_action(line: str) -> str:
     """Metindeki anahtar kelimelere göre en uygun insani beden dili eylemini türetir."""
     l = fold_tr_lower(line)
@@ -1200,11 +1312,19 @@ def build_scene_specs(
                 ow["c"] = assigned
             return out
 
-        if words and eff_dur > 60.5:
-            # 1 dakikadan uzun video: Uzman Kurgu Ajanı 4-5 saniyede bir en mantıklı kesim noktasını seçer
+        has_exact_sentence_alignment = bool(
+            words
+            and lines
+            and len(lines) >= expected_min_lines
+            and (eff_dur / max(1, len(lines))) <= 5.5
+            and all(any(int(w.get("c", -1)) == i for w in words) for i in range(len(lines)))
+        )
+
+        if words and eff_dur > 60.5 and not has_exact_sentence_alignment:
+            # 1 dakikadan uzun ve az satırlı video: Uzman Kurgu Ajanı 4-5 sn'de bir en mantıklı duraktan böler
             segments = _build_smart_segments()
         elif words and len(lines) >= expected_min_lines:
-            # <= 60 sn ve senaryo zaten süreyle orantılı doğal sahne cümlelerinden oluşuyorsa + Yükseltme #120 (J-Cut nefes ön-kesimi)
+            # Süreyle orantılı doğal sahne cümleleri (cümle bazlı TTS dâhil): cümle ortasından kesmeden J-Cut sınırlarına kilitle!
             from core.scene_composer import compute_jcut_cut_time
 
             total_dur = float(max(eff_dur, 1.0))
@@ -1860,6 +1980,12 @@ class StudioOrchestrator:
         )
         if not sfx_enabled and voice_result.get("audio_path"):
             _remux_direct_audio(final_mp4, voice_result["audio_path"])
+        reels_master = _master_final_mp4_audio_reels(final_mp4)
+        if reels_master and reels_master.get("applied"):
+            print(
+                f"   🎚️ Reels Master (-14 LUFS): {reels_master['before_lufs']:.1f} → {reels_master['after_lufs']:.1f} LUFS "
+                f"(TP {reels_master['before_tp_dbfs']:.1f} → {reels_master['after_tp_dbfs']:.1f} dBFS)"
+            )
         size_mb = os.path.getsize(final_mp4) / 1024 / 1024
         print(f"   ✓ Video: {final_mp4} ({size_mb:.2f} MB)")
 

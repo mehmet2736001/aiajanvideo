@@ -18,8 +18,10 @@
 ---
 
 ## 2. Senaryo & Sahne Ritmi Kuralları
-- **1 Dakikalık Video (60 sn):** **`15`** kısa, akıcı cümle/sahne (`~4 sn/sahne`, toplam `80–95` Türkçe kelime).
-- **20 Saniyelik Video:** **`5`** kısa cümle/sahne (toplam `20–25` Türkçe kelime).
+- **1 Dakikalık Video (60 sn):** **`15`** kısa, akıcı cümle/sahne (`~4 sn/sahne`, toplam `80–95` Türkçe kelime → `3–4` bütünlüklü TTS bloğu).
+- **30 Saniyelik Video (~30–33 sn):** **`6`** kısa, akıcı cümle/sahne (toplam `45–50` Türkçe kelime → `2` dengeli TTS bloğu).
+- **20 Saniyelik Video:** **`5`** kısa cümle/sahne (toplam `20–25` Türkçe kelime → `1` tek TTS bloğu).
+- **Ses & Yayın Mastering:** Tüm ses sentezi, bloklar arası akustik perde/EQ/RMS eşitleme, oda nefesi birleştirme ve final MP4 `-14 LUFS / -1,0 dBFS` mastering detayları için [`07_SES_URETIM_VE_MASTERING_KILAVUZU.md`](07_SES_URETIM_VE_MASTERING_KILAVUZU.md) belgesine uyulur.
 - **İlk 0–3 Saniye Kanca:** İlk cümle izleyiciyi ekran başında tutacak güçlü bir soru, tefekkür kapısı veya âyet vurgusu olmalıdır.
 - **Editoryal Kırmızı Çizgiler:**
   - Konu Siyer değilse klişe kalıplardan (`"Medine ufuklarında güneş batarken..."`) kaçın.

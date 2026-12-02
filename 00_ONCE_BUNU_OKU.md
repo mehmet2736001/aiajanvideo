@@ -17,6 +17,7 @@
 | **4** | [`yol_haritasi/04_YONETMELIK_GELISTIRME_MIMARI.md`](yol_haritasi/04_YONETMELIK_GELISTIRME_MIMARI.md) | **YÖNETMELİK (Geliştirme)** | Veri akışı, Turso şeması, yeni görsel (`bg_*`) / metin (`txt_*`) / SFX ekleme tarifleri ve zorunlu 4 doğrulama kapısı. |
 | **5** | [`yol_haritasi/05_YONETMELIK_ARAYUZ_TASARIMI.md`](yol_haritasi/05_YONETMELIK_ARAYUZ_TASARIMI.md) | **YÖNETMELİK (Arayüz)** | Saf, sade Web Stüdyosu (`web/index.html`) 4 sekme yapısı ve `/cache/projeler/` dosya sunumu. |
 | **6** | [`yol_haritasi/06_ZIP_PAKETLEME_VE_TESLIM.md`](yol_haritasi/06_ZIP_PAKETLEME_VE_TESLIM.md) | **TESLİM PROTOKOLÜ** | Dış ajana ZIP tesliminde nelerin dahil/hariç tutulacağı (`cache/`, `node_modules/`, gerçek anahtarlar hariç; `yol_haritasi/ornek_yapilandirma/` dahil). |
+| **7** | [`yol_haritasi/07_SES_URETIM_VE_MASTERING_KILAVUZU.md`](yol_haritasi/07_SES_URETIM_VE_MASTERING_KILAVUZU.md) | **YÖNETMELİK (Ses & Mastering)** | Cloudflare `#0069 (10kalp)` bütünlüklü blok TTS (`coherent_block_v2`), bloklar arası perde/EQ/RMS akustik eşitleme, sıcak oda nefesi, 3 katmanlı melodisiz SFX ve final MP4 2 geçişli `-14 LUFS` Reels mastering. |
 
 Ek teknik referanslar:
 - [`yol_haritasi/MASTER_PROMPT.md`](yol_haritasi/MASTER_PROMPT.md) — **Tek Prompt İle Tam Kontrol** (kopyala-yapıştır ana ajan istemi + kanıtlanmış 7 adımlı üretim reçetesi)

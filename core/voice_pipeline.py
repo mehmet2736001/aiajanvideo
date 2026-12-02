@@ -1,4 +1,5 @@
 import base64
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import logging
@@ -14,6 +15,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 from urllib.parse import urlparse
 
+import numpy as np
 import requests
 
 logger = logging.getLogger(__name__)
@@ -462,7 +464,13 @@ class VoxAtelierCloudClient:
         last_err: Optional[Exception] = None
         for attempt in range(1, max_retries + 1):
             try:
-                resp = self.session.post(url, json=payload, timeout=timeout_sec)
+                # Connection: close -> Cloudflare Worker isolate bellek birikimini (Error 1102 / HTTP 503) önler
+                resp = self.session.post(
+                    url,
+                    json=payload,
+                    headers={"Connection": "close"},
+                    timeout=timeout_sec,
+                )
                 if resp.status_code == 404 and ("1042" in resp.text or "No Workers script" in resp.text):
                     raise RuntimeError(
                         f"Bulut Ses Sunucusu bulunamadı (HTTP 404 / Cloudflare Error 1042: {self.base_url}). "
@@ -478,7 +486,7 @@ class VoxAtelierCloudClient:
                 if any(code in str(exc) for code in ("Error 1042", "HTTP 400:", "HTTP 401:", "HTTP 403:", "HTTP 404:")):
                     break
                 if attempt < max_retries:
-                    time.sleep(min(4.0, 1.5 * attempt))
+                    time.sleep(min(8.0, 2.0 * attempt))
         raise RuntimeError(f"İstek başarısız ({url}): {last_err}")
 
     def synthesize_automate_tts_to_wav(
@@ -623,8 +631,8 @@ class VoxAtelierCloudClient:
         saved_wav_path = ""
         tagged_wav_path = ""
         info_json_path = ""
-        verification_ok = False
-        verification_msg = ""
+        verification_ok = bool(report.get("verified_exact_match"))
+        verification_msg = str(report.get("feedback_message_tr") or "")
 
         if output_wav_path is not None:
             out_path = Path(output_wav_path)
@@ -894,6 +902,783 @@ def _split_lines_for_cloud(lines: List[str], max_chars: int = 3000) -> List[List
     return chunks
 
 
+# ============================================================================
+# 2B. BÜTÜNLÜKLÜ BLOK & NEFES GRUBU TTS BÖLME + AKUSTİK EŞİTLEME + 24 kHz WAV BİRLEŞTİRME
+# ============================================================================
+PHRASE_TTS_MAX_WORDS = 10
+PHRASE_TTS_MAX_CHARS = 95
+PHRASE_TTS_MIN_CHUNK_WORDS = 3
+PHRASE_TTS_MAX_WORKERS = 1
+PHRASE_TTS_COOLDOWN_SEC = 0.60
+PHRASE_SAMPLE_RATE = 24000
+PHRASE_FADE_IN_MS = 10.0
+PHRASE_FADE_OUT_MS = 12.0
+PHRASE_SUB_PAUSE_SEC = 0.22
+PHRASE_SCENE_PAUSE_SEC = 0.30
+PHRASE_SACRED_PRE_PAUSE_SEC = 0.44
+PHRASE_FINAL_TAIL_SEC = 0.60
+
+# Bütünlüklü anlatı bloğu eşikleri (~14–18 sn / 22–30 kelime):
+# Uzun metinlerde (>40 sn) TTS bozulmasını önlerken, çok küçük (5–10 kelime)
+# bağımsız çağrılardaki ses/ton/perde atlamasını da ortadan kaldırır.
+COHERENT_BLOCK_MAX_WORDS = 26
+COHERENT_BLOCK_MAX_CHARS = 210
+COHERENT_BLOCK_MIN_TAIL_WORDS = 12
+COHERENT_BLOCK_PAUSE_SEC = 0.34
+COHERENT_BLOCK_SACRED_PAUSE_SEC = 0.46
+HARMONIZE_PITCH_DEADZONE = 0.022
+HARMONIZE_PITCH_MIN_RATIO = 0.88
+HARMONIZE_PITCH_MAX_RATIO = 1.13
+HARMONIZE_EQ_MAX_DB = 3.8
+HARMONIZE_RMS_MAX_DB = 4.0
+
+_TR_CONJUNCTIONS = frozenset({
+    "ve", "ama", "fakat", "çünkü", "ancak", "oysa", "lakin", "lâkin",
+    "yahut", "veya", "ki", "zira", "hatta", "hattâ",
+})
+_SACRED_LINE_HINT_RE = re.compile(
+    r"(?:sûre|sure|âyet|ayet|buyurur|buyurdu|hadîs|hadis|kur'ân|kur'an|buhârî|müslim|tirmizî)",
+    flags=re.IGNORECASE,
+)
+
+
+def _is_sacred_quote_line(line: str) -> bool:
+    return bool(_SACRED_LINE_HINT_RE.search(line or ""))
+
+
+def _is_protected_punctuation_token(token: str) -> bool:
+    """`57.`, `29:57` gibi sıra/âyet numaralarındaki nokta/iki noktayı cümle kesimi saymaz."""
+    t = token.strip()
+    if re.fullmatch(r"\d+\.", t):
+        return True
+    if re.fullmatch(r"\d+[:/]\d+[.,;:!?]?", t):
+        return True
+    return False
+
+
+def split_line_into_tts_phrases(
+    line: str,
+    *,
+    max_words: int = PHRASE_TTS_MAX_WORDS,
+    max_chars: int = PHRASE_TTS_MAX_CHARS,
+    min_words: int = PHRASE_TTS_MIN_CHUNK_WORDS,
+) -> List[str]:
+    """
+    Bir sahne cümlesini Gemini TTS'in en berrak çalıştığı 5–10 kelimelik anlamlı nefes
+    gruplarına böler. Kısa/normal cümlelere (<=10 kelime ve <=95 krk) DOKUNMAZ;
+    uzun cümleleri yalnızca doğal duraklardan (`:`, `;`, `.`, `!`, `?`, `...`, `,`, `—`)
+    veya Türkçe bağlaçlardan böler (asla 1–2 kelimelik kopuk parça bırakmaz).
+    """
+    clean = re.sub(r"\s+", " ", (line or "").strip())
+    if not clean:
+        return []
+    tokens = clean.split()
+    n = len(tokens)
+    if n <= max_words and len(clean) <= max_chars:
+        return [clean]
+    if n < max(2, min_words * 2):
+        return [clean]
+
+    mid = n / 2.0
+
+    def _pick_best(candidates: List[int]) -> Optional[int]:
+        valid = [idx for idx in candidates if min_words <= idx <= n - min_words]
+        if not valid:
+            return None
+        return min(valid, key=lambda idx: abs(idx - mid))
+
+    # 1) Güçlü cümle / hitap durakları (: ; . ! ? …) — sıra/âyet rakamı hariç
+    strong_cands: List[int] = []
+    for i, tok in enumerate(tokens[:-1], start=1):
+        if _is_protected_punctuation_token(tok):
+            continue
+        if tok.endswith((":", ";", ".", "!", "?", "…", "...")):
+            strong_cands.append(i)
+    split_at = _pick_best(strong_cands)
+
+    # 2) Virgül / uzun tire durakları
+    if split_at is None:
+        comma_cands = [
+            i for i, tok in enumerate(tokens[:-1], start=1)
+            if tok.endswith((",", "—", "–")) or tok in ("—", "–", "-")
+        ]
+        split_at = _pick_best(comma_cands)
+
+    # 3) Noktalama yoksa Türkçe bağlaç öncesi
+    if split_at is None:
+        conj_cands = [
+            i for i, tok in enumerate(tokens)
+            if tok.strip(",.;:!?\"'").lower() in _TR_CONJUNCTIONS
+        ]
+        split_at = _pick_best(conj_cands)
+
+    # 4) Son çare: dengeli orta nokta
+    if split_at is None:
+        split_at = max(min_words, min(n - min_words, n // 2))
+
+    left_txt = " ".join(tokens[:split_at]).strip()
+    right_txt = " ".join(tokens[split_at:]).strip()
+    out: List[str] = []
+    for part in (left_txt, right_txt):
+        p_toks = part.split()
+        if (len(p_toks) > max_words or len(part) > max_chars) and len(p_toks) >= min_words * 2:
+            out.extend(
+                split_line_into_tts_phrases(
+                    part, max_words=max_words, max_chars=max_chars, min_words=min_words
+                )
+            )
+        elif part:
+            out.append(part)
+    return out
+
+
+def group_lines_into_coherent_blocks(
+    lines: List[str],
+    *,
+    max_words: int = COHERENT_BLOCK_MAX_WORDS,
+    max_chars: int = COHERENT_BLOCK_MAX_CHARS,
+    min_tail_words: int = COHERENT_BLOCK_MIN_TAIL_WORDS,
+) -> List[Dict[str, Any]]:
+    """
+    Sahne cümlelerini Gemini TTS'in hem en berrak hem de tek ses bütünlüğünde okuduğu
+    orta uzunlukta anlatı bloklarında (~15–18 sn / 20–30 kelime) toplar.
+
+    - 30 saniyelik (~48 kelimelik) videoda 7 ayrı çağrı yerine 2 dengeli blok üretir:
+      blok içindeki tüm cümleler tek nefeste okunduğu için cümle arası ses atlaması olmaz.
+    - 60+ saniyelik (~100 kelimelik) videoda uzun metin bozulmasını önlemek için
+      3–4 dengeli bloğa böler; sondaki bloğun tek kısa cümle olarak kalmasını engeller.
+    - Tek bir cümle kendi başına `max_words` / `max_chars` sınırını aşıyorsa
+      `split_line_into_tts_phrases` ile yalnızca doğal duraktan bölünür.
+    """
+    units: List[Dict[str, Any]] = []
+    for l_idx, raw in enumerate(lines):
+        clean = re.sub(r"\s+", " ", (raw or "").strip())
+        if not clean:
+            continue
+        toks = clean.split()
+        if len(toks) > max_words or len(clean) > max_chars:
+            sub_parts = split_line_into_tts_phrases(
+                clean, max_words=max_words, max_chars=max_chars, min_words=PHRASE_TTS_MIN_CHUNK_WORDS
+            )
+            for sp in sub_parts:
+                units.append({
+                    "line_idx": l_idx,
+                    "text": sp,
+                    "words": len(sp.split()),
+                    "sacred": _is_sacred_quote_line(sp),
+                })
+        else:
+            units.append({
+                "line_idx": l_idx,
+                "text": clean,
+                "words": len(toks),
+                "sacred": _is_sacred_quote_line(clean),
+            })
+
+    if not units:
+        return []
+
+    raw_blocks: List[List[Dict[str, Any]]] = []
+    cur: List[Dict[str, Any]] = []
+    cur_words = 0
+    cur_chars = 0
+
+    for u in units:
+        u_w = int(u["words"])
+        u_c = len(u["text"])
+        next_chars = cur_chars + (1 if cur else 0) + u_c
+        if cur and (cur_words + u_w > max_words or next_chars > max_chars):
+            raw_blocks.append(cur)
+            cur = [u]
+            cur_words = u_w
+            cur_chars = u_c
+        else:
+            cur.append(u)
+            cur_words += u_w
+            cur_chars = next_chars
+    if cur:
+        raw_blocks.append(cur)
+
+    # Son blok çok kısa kaldıysa (< min_tail_words), son iki bloğu dengeli paylaştır
+    if len(raw_blocks) >= 2:
+        prev_b = raw_blocks[-2]
+        last_b = raw_blocks[-1]
+        last_w = sum(int(x["words"]) for x in last_b)
+        if last_w < min_tail_words and len(prev_b) >= 2:
+            combined = prev_b + last_b
+            total_w = sum(int(x["words"]) for x in combined)
+            half_w = total_w / 2.0
+            best_split = len(prev_b)
+            best_diff = abs(sum(int(x["words"]) for x in prev_b) - half_w)
+            acc = 0
+            for cut in range(1, len(combined)):
+                acc += int(combined[cut - 1]["words"])
+                right_w = total_w - acc
+                left_c = sum(len(x["text"]) for x in combined[:cut]) + max(0, cut - 1)
+                right_c = sum(len(x["text"]) for x in combined[cut:]) + max(0, len(combined) - cut - 1)
+                if acc <= max_words + 4 and right_w <= max_words + 4 and left_c <= max_chars + 35 and right_c <= max_chars + 35:
+                    diff = abs(acc - half_w)
+                    if diff < best_diff:
+                        best_diff = diff
+                        best_split = cut
+            raw_blocks[-2] = combined[:best_split]
+            raw_blocks[-1] = combined[best_split:]
+
+    out_blocks: List[Dict[str, Any]] = []
+    for b_idx, grp in enumerate(raw_blocks):
+        text = " ".join(x["text"] for x in grp).strip()
+        out_blocks.append({
+            "block_idx": b_idx,
+            "text": text,
+            "word_count": sum(int(x["words"]) for x in grp),
+            "line_entries": [{"line_idx": int(x["line_idx"]), "text": str(x["text"])} for x in grp],
+            "line_idx": int(grp[0]["line_idx"]),
+            "phrase_idx": 0,
+            "is_sacred_line": bool(grp[0]["sacred"]),
+        })
+    return out_blocks
+
+
+def _measure_voice_acoustics(samples: np.ndarray, sr: int = PHRASE_SAMPLE_RATE) -> Dict[str, float]:
+    """Konuşma aktif karelerinden perde (F0 Hz), bas/parlaklık dengesi ve aktif RMS (dBFS) ölçer."""
+    n = samples.size
+    if n < int(sr * 0.06):
+        return {
+            "f0_hz": 0.0,
+            "active_rms_db": -60.0,
+            "low_db": -60.0,
+            "mid_db": -60.0,
+            "high_db": -60.0,
+            "warmth_tilt_db": 0.0,
+            "bright_tilt_db": 0.0,
+            "voiced_frames": 0.0,
+        }
+
+    frame_len = max(128, int(round(sr * 0.030)))
+    hop = max(64, int(round(sr * 0.010)))
+    win = np.hanning(frame_len).astype(np.float64)
+    freqs = np.fft.rfftfreq(frame_len, 1.0 / float(sr))
+    low_mask = (freqs >= 85.0) & (freqs < 380.0)
+    mid_mask = (freqs >= 380.0) & (freqs < 1600.0)
+    high_mask = (freqs >= 1600.0) & (freqs < 5500.0)
+    min_lag = max(2, int(round(sr / 260.0)))
+    max_lag = min(frame_len - 2, int(round(sr / 65.0)))
+
+    active_sq: List[float] = []
+    f0s: List[float] = []
+    low_e: List[float] = []
+    mid_e: List[float] = []
+    high_e: List[float] = []
+
+    for start in range(0, n - frame_len, hop):
+        fr = samples[start : start + frame_len].astype(np.float64)
+        ms = float(np.mean(fr * fr))
+        rms = math.sqrt(ms + 1e-12)
+        if rms < 0.016:  # ~ -36 dBFS altı sessizlik/nefes
+            continue
+        active_sq.append(ms)
+        wfr = fr * win
+        spec = np.abs(np.fft.rfft(wfr))
+        pwr = spec * spec
+        low_e.append(float(np.mean(pwr[low_mask])) + 1e-12)
+        mid_e.append(float(np.mean(pwr[mid_mask])) + 1e-12)
+        high_e.append(float(np.mean(pwr[high_mask])) + 1e-12)
+
+        if rms >= 0.020 and max_lag > min_lag:
+            # Sibilant / yüksek harmonik dalgalanmalarını bastırmak için F0 ölçümünde <650 Hz alçak geçiren uygula
+            spec_full = np.fft.rfft(wfr)
+            lp_spec = np.where(freqs <= 650.0, spec_full, 0.0)
+            wfr_lp = np.fft.irfft(lp_spec, n=frame_len)
+            ac = np.correlate(wfr_lp, wfr_lp, mode="full")[frame_len - 1 :]
+            if ac[0] > 1e-12:
+                ac = ac / ac[0]
+                sub = ac[min_lag : max_lag + 1]
+                max_val = float(np.max(sub))
+                if max_val >= 0.45:
+                    chosen_idx = int(np.argmax(sub))
+                    # Oktav yarılması koruması: tam yarı periyotta da güçlü tepe varsa üst oktavı seç
+                    full_lag = min_lag + chosen_idx
+                    half_lag = int(round(full_lag / 2.0))
+                    if min_lag <= half_lag <= max_lag:
+                        lo_h = max(min_lag, half_lag - 2)
+                        hi_h = min(max_lag, half_lag + 2)
+                        half_peak_rel = int(np.argmax(ac[lo_h : hi_h + 1]))
+                        half_peak_lag = lo_h + half_peak_rel
+                        if ac[half_peak_lag] >= max(0.50, max_val * 0.88):
+                            chosen_idx = half_peak_lag - min_lag
+                    # 3 noktalı parabolik enterpolasyon ile ±0.1 Hz hassasiyet
+                    lag_est = float(min_lag + chosen_idx)
+                    if 0 < chosen_idx < sub.size - 1:
+                        y_m1 = float(sub[chosen_idx - 1])
+                        y_0 = float(sub[chosen_idx])
+                        y_p1 = float(sub[chosen_idx + 1])
+                        denom = y_m1 - 2.0 * y_0 + y_p1
+                        if abs(denom) > 1e-12:
+                            delta = max(-0.5, min(0.5, 0.5 * (y_m1 - y_p1) / denom))
+                            lag_est += delta
+                    f0s.append(float(sr) / lag_est)
+
+    active_rms_db = 10.0 * math.log10(float(np.mean(active_sq)) + 1e-12) if active_sq else -60.0
+    low_db = 10.0 * math.log10(float(np.median(low_e)) + 1e-12) if low_e else -60.0
+    mid_db = 10.0 * math.log10(float(np.median(mid_e)) + 1e-12) if mid_e else -60.0
+    high_db = 10.0 * math.log10(float(np.median(high_e)) + 1e-12) if high_e else -60.0
+    f0_hz = float(np.median(f0s)) if f0s else 0.0
+
+    return {
+        "f0_hz": round(f0_hz, 2),
+        "active_rms_db": round(active_rms_db, 2),
+        "low_db": round(low_db, 2),
+        "mid_db": round(mid_db, 2),
+        "high_db": round(high_db, 2),
+        "warmth_tilt_db": round(low_db - mid_db, 2),
+        "bright_tilt_db": round(high_db - mid_db, 2),
+        "voiced_frames": float(len(f0s)),
+    }
+
+
+def _apply_ffmpeg_harmonize_filter(
+    samples: np.ndarray,
+    sr: int,
+    *,
+    pitch_ratio: float = 1.0,
+    low_shelf_db: float = 0.0,
+    high_shelf_db: float = 0.0,
+) -> np.ndarray:
+    """
+    Formant koruyucu `rubberband` perde eşitlemesi ve yumuşak `lowshelf`/`highshelf`
+    ton eşitlemesini kayıpsız 32-bit float boru hattıyla uygular.
+    """
+    filters: List[str] = []
+    use_pitch = abs(pitch_ratio - 1.0) >= HARMONIZE_PITCH_DEADZONE
+    if use_pitch:
+        r = max(HARMONIZE_PITCH_MIN_RATIO, min(HARMONIZE_PITCH_MAX_RATIO, float(pitch_ratio)))
+        filters.append(f"rubberband=pitch={r:.5f}:formant=preserved:pitchq=consistency:transients=smooth")
+    if abs(low_shelf_db) >= 0.55:
+        g = max(-HARMONIZE_EQ_MAX_DB, min(HARMONIZE_EQ_MAX_DB, float(low_shelf_db)))
+        filters.append(f"lowshelf=f=260:t=q:w=0.7:g={g:.2f}")
+    if abs(high_shelf_db) >= 0.55:
+        g = max(-HARMONIZE_EQ_MAX_DB, min(HARMONIZE_EQ_MAX_DB, float(high_shelf_db)))
+        filters.append(f"highshelf=f=2200:t=q:w=0.7:g={g:.2f}")
+
+    if not filters:
+        return samples
+
+    raw_in = np.asarray(samples, dtype="<f4").tobytes()
+    cmd_base = [
+        "ffmpeg", "-hide_banner", "-v", "error",
+        "-f", "f32le", "-ar", str(int(sr)), "-ac", "1", "-i", "pipe:0",
+    ]
+    filter_chain = ",".join(filters)
+    try:
+        res = subprocess.run(
+            cmd_base + ["-af", filter_chain, "-f", "f32le", "-ar", str(int(sr)), "-ac", "1", "pipe:1"],
+            input=raw_in,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=30,
+            check=True,
+        )
+        out = np.frombuffer(res.stdout, dtype="<f4").copy()
+        if out.size > 0:
+            return out
+    except Exception:
+        # rubberband olmayan sistemlerde (ör. minimal CI ffmpeg) formant-yakın fallback
+        if use_pitch:
+            r = max(HARMONIZE_PITCH_MIN_RATIO, min(HARMONIZE_PITCH_MAX_RATIO, float(pitch_ratio)))
+            fallback_filters = [f"asetrate={int(round(sr * r))},aresample={int(sr)},atempo={1.0 / r:.5f}"]
+            fallback_filters.extend(f for f in filters if not f.startswith("rubberband="))
+            try:
+                res = subprocess.run(
+                    cmd_base + ["-af", ",".join(fallback_filters), "-f", "f32le", "-ar", str(int(sr)), "-ac", "1", "pipe:1"],
+                    input=raw_in,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    timeout=30,
+                    check=True,
+                )
+                out = np.frombuffer(res.stdout, dtype="<f4").copy()
+                if out.size > 0:
+                    return out
+            except Exception:
+                pass
+    return samples
+
+
+def harmonize_audio_blocks_acoustics(
+    block_pcms: List[np.ndarray],
+    sr: int = PHRASE_SAMPLE_RATE,
+    *,
+    target_pitch_hz: Optional[float] = None,
+) -> Tuple[List[np.ndarray], Dict[str, Any]]:
+    """
+    Birden fazla bağımsız TTS bloğu birleştirilmeden önce bloklar arasındaki
+    perde (F0), bas/parlaklık tınısı (EQ) ve aktif konuşma şiddeti (RMS) sapmalarını
+    ölçer ve tüm blokları ortak sıcak stüdyo imzasına yumuşakça hizalar.
+    """
+    n_blocks = len(block_pcms)
+    if n_blocks <= 1:
+        before = [_measure_voice_acoustics(p, sr) for p in block_pcms]
+        return list(block_pcms), {"applied": False, "blocks": n_blocks, "before": before, "after": before}
+
+    before = [_measure_voice_acoustics(p, sr) for p in block_pcms]
+    valid_f0 = [(i, m["f0_hz"]) for i, m in enumerate(before) if m["f0_hz"] >= 65.0]
+    valid_rms = [m["active_rms_db"] for m in before if m["active_rms_db"] > -50.0]
+
+    # Referans imza: 3+ blokta medyan; 2 blokta hedef perdeye (veya 1. bloğa) daha yakın sıcak ton ağırlıklı
+    if len(valid_f0) >= 3:
+        ref_f0 = float(np.median([f for _, f in valid_f0]))
+        ref_warmth = float(np.median([m["warmth_tilt_db"] for m in before]))
+        ref_bright = float(np.median([m["bright_tilt_db"] for m in before]))
+    elif len(valid_f0) == 2:
+        (i0, f0), (i1, f1) = valid_f0
+        if target_pitch_hz and target_pitch_hz > 50.0:
+            anchor_idx = i0 if abs(f0 - target_pitch_hz) <= abs(f1 - target_pitch_hz) else i1
+        else:
+            anchor_idx = i0
+        # 2 blokta referansı doğrudan çapa bloğa kilitle: çapa blok hiç pitch-shift görmez,
+        # yalnızca sapan blok çapa bloğun tam perde/tınısına hizalanır.
+        ref_f0 = before[anchor_idx]["f0_hz"]
+        ref_warmth = before[anchor_idx]["warmth_tilt_db"]
+        ref_bright = before[anchor_idx]["bright_tilt_db"]
+    else:
+        ref_f0 = valid_f0[0][1] if valid_f0 else 0.0
+        ref_warmth = float(np.median([m["warmth_tilt_db"] for m in before]))
+        ref_bright = float(np.median([m["bright_tilt_db"] for m in before]))
+
+    ref_rms = float(np.median(valid_rms)) if valid_rms else -17.5
+
+    out_pcms: List[np.ndarray] = []
+    adjustments: List[Dict[str, float]] = []
+
+    for idx, (pcm, meas) in enumerate(zip(block_pcms, before)):
+        pitch_ratio = 1.0
+        if ref_f0 >= 65.0 and meas["f0_hz"] >= 65.0:
+            raw_ratio = ref_f0 / meas["f0_hz"]
+            if abs(raw_ratio - 1.0) >= HARMONIZE_PITCH_DEADZONE:
+                pitch_ratio = max(HARMONIZE_PITCH_MIN_RATIO, min(HARMONIZE_PITCH_MAX_RATIO, raw_ratio))
+
+        low_shelf_db = max(
+            -HARMONIZE_EQ_MAX_DB,
+            min(HARMONIZE_EQ_MAX_DB, (ref_warmth - meas["warmth_tilt_db"]) * 0.55),
+        )
+        high_shelf_db = max(
+            -HARMONIZE_EQ_MAX_DB,
+            min(HARMONIZE_EQ_MAX_DB, (ref_bright - meas["bright_tilt_db"]) * 0.55),
+        )
+        if abs(low_shelf_db) < 0.55:
+            low_shelf_db = 0.0
+        if abs(high_shelf_db) < 0.55:
+            high_shelf_db = 0.0
+
+        proc = _apply_ffmpeg_harmonize_filter(
+            pcm,
+            sr,
+            pitch_ratio=pitch_ratio,
+            low_shelf_db=low_shelf_db,
+            high_shelf_db=high_shelf_db,
+        )
+
+        # Aktif konuşma RMS eşitleme + yumuşak tepe koruması (tanh ceiling -0.6 dBFS)
+        post_rms = _measure_voice_acoustics(proc, sr)["active_rms_db"]
+        gain_db = 0.0
+        if post_rms > -50.0:
+            raw_gain_db = max(-HARMONIZE_RMS_MAX_DB, min(HARMONIZE_RMS_MAX_DB, ref_rms - post_rms))
+            if abs(raw_gain_db) >= 0.25:
+                gain_db = raw_gain_db
+                gain_lin = float(10.0 ** (gain_db / 20.0))
+                proc = (proc * gain_lin).astype(np.float32)
+
+        peak = float(np.max(np.abs(proc))) if proc.size else 0.0
+        if peak > 0.94:
+            proc = (0.94 * np.tanh(proc / 0.94)).astype(np.float32)
+
+        out_pcms.append(proc)
+        adjustments.append({
+            "block_idx": float(idx),
+            "pitch_ratio": round(pitch_ratio, 4),
+            "low_shelf_db": round(low_shelf_db, 2),
+            "high_shelf_db": round(high_shelf_db, 2),
+            "rms_gain_db": round(gain_db, 2),
+        })
+
+    after = [_measure_voice_acoustics(p, sr) for p in out_pcms]
+    report = {
+        "applied": True,
+        "blocks": n_blocks,
+        "reference": {
+            "f0_hz": round(ref_f0, 2),
+            "warmth_tilt_db": round(ref_warmth, 2),
+            "bright_tilt_db": round(ref_bright, 2),
+            "active_rms_db": round(ref_rms, 2),
+        },
+        "adjustments": adjustments,
+        "before": before,
+        "after": after,
+    }
+    return out_pcms, report
+
+
+def _read_wav_mono_f32(wav_path: Union[str, Path], target_sr: int = PHRASE_SAMPLE_RATE) -> Tuple[np.ndarray, int]:
+    """WAV dosyasını kayıpsız 24 kHz mono float32 (-1..1) dizisine okur."""
+    p = str(wav_path)
+    try:
+        with wave.open(p, "rb") as wf:
+            ch = wf.getnchannels()
+            sw = wf.getsampwidth()
+            sr = wf.getframerate()
+            n_frames = wf.getnframes()
+            raw = wf.readframes(n_frames)
+        if sw == 2 and sr > 0 and raw:
+            arr = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+            if ch > 1:
+                arr = arr.reshape(-1, ch).mean(axis=1)
+            if sr != target_sr and arr.size > 1:
+                new_len = max(1, int(round(arr.size * float(target_sr) / float(sr))))
+                x_old = np.linspace(0.0, 1.0, arr.size, dtype=np.float64)
+                x_new = np.linspace(0.0, 1.0, new_len, dtype=np.float64)
+                arr = np.interp(x_new, x_old, arr).astype(np.float32)
+            return arr, target_sr
+    except (wave.Error, EOFError, OSError):
+        pass
+
+    res = subprocess.run(
+        [
+            "ffmpeg", "-v", "error", "-i", p,
+            "-ac", "1", "-ar", str(target_sr), "-f", "f32le", "pipe:1",
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=30,
+        check=True,
+    )
+    arr = np.frombuffer(res.stdout, dtype="<f4").copy()
+    return arr, target_sr
+
+
+def _trim_and_fade_phrase_pcm(
+    samples: np.ndarray,
+    sr: int = PHRASE_SAMPLE_RATE,
+    *,
+    threshold_db: float = -46.0,
+    head_pad_ms: float = 25.0,
+    tail_pad_ms: float = 40.0,
+    fade_in_ms: float = PHRASE_FADE_IN_MS,
+    fade_out_ms: float = PHRASE_FADE_OUT_MS,
+) -> Tuple[np.ndarray, float]:
+    """Klip baş/sonundaki aşırı ölü sessizliği nazikçe kırpar ve tık/çıt önleyici 10–12 ms fade uygular."""
+    n = samples.size
+    if n == 0:
+        return samples, 0.0
+
+    win = max(1, int(round(sr * 0.010)))  # 10 ms RMS penceresi
+    thresh_amp = 10.0 ** (threshold_db / 20.0)
+    n_win = max(1, n // win)
+    trimmed_for_rms = samples[: n_win * win].reshape(n_win, win)
+    rms = np.sqrt(np.mean(trimmed_for_rms * trimmed_for_rms, axis=1) + 1e-12)
+    active = np.flatnonzero(rms >= thresh_amp)
+
+    if active.size > 0:
+        head_pad = int(round(sr * (head_pad_ms / 1000.0)))
+        tail_pad = int(round(sr * (tail_pad_ms / 1000.0)))
+        start_i = max(0, int(active[0]) * win - head_pad)
+        end_i = min(n, (int(active[-1]) + 1) * win + tail_pad)
+    else:
+        start_i, end_i = 0, n
+
+    out = samples[start_i:end_i].copy()
+    trimmed_head_sec = float(start_i) / float(sr)
+
+    fi = min(out.size // 4, int(round(sr * (fade_in_ms / 1000.0))))
+    fo = min(out.size // 4, int(round(sr * (fade_out_ms / 1000.0))))
+    if fi > 1:
+        ramp = 0.5 * (1.0 - np.cos(np.linspace(0.0, math.pi, fi, dtype=np.float32)))
+        out[:fi] *= ramp
+    if fo > 1:
+        ramp = 0.5 * (1.0 + np.cos(np.linspace(0.0, math.pi, fo, dtype=np.float32)))
+        out[-fo:] *= ramp
+    return out, trimmed_head_sec
+
+
+def _write_wav_mono_i16(wav_path: Union[str, Path], samples: np.ndarray, sr: int = PHRASE_SAMPLE_RATE) -> int:
+    """Float32 mono diziyi kayıpsız 24 kHz 16-bit PCM WAV olarak yazar; dosya boyutunu döndürür."""
+    clipped = np.clip(samples, -0.985, 0.985)
+    pcm = np.round(clipped * 32767.0).astype("<i2")
+    out_p = Path(wav_path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(out_p), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(int(sr))
+        wf.writeframes(pcm.tobytes())
+    return out_p.stat().st_size
+
+
+def _generate_warm_room_tone(
+    n_samples: int,
+    sr: int = PHRASE_SAMPLE_RATE,
+    *,
+    level_db: float = -60.0,
+    seed: int = 103,
+) -> np.ndarray:
+    """
+    Blok birleşim yerlerinde mutlak dijital sessizlik (kulaklıkta vakum hissi) yerine
+    <900 Hz sıcak, doğal stüdyo kabini oda nefesi üretir.
+    """
+    if n_samples <= 0:
+        return np.zeros(0, dtype=np.float32)
+    rng = np.random.default_rng(int(seed))
+    white = rng.standard_normal(n_samples).astype(np.float64)
+    # 900 Hz altı sıcak stüdyo oda tabanı (hışırtısız düşük frekanslı nefes)
+    spec = np.fft.rfft(white)
+    freqs = np.fft.rfftfreq(n_samples, 1.0 / float(sr))
+    rolloff = 1.0 / (1.0 + (freqs / 420.0) ** 2)
+    rolloff[freqs < 45.0] = 0.0
+    rolloff[freqs > 1400.0] = 0.0
+    warm = np.fft.irfft(spec * rolloff, n=n_samples)
+    rms = float(np.sqrt(np.mean(warm * warm) + 1e-18))
+    target_amp = float(10.0 ** (float(level_db) / 20.0))
+    tone = (warm * (target_amp / max(rms, 1e-12))).astype(np.float32)
+    # Yumuşak baş/son geçiş (15 ms)
+    edge = min(n_samples // 4, max(1, int(round(sr * 0.015))))
+    if edge > 1:
+        fade_in = 0.5 * (1.0 - np.cos(np.linspace(0.0, math.pi, edge, dtype=np.float32)))
+        fade_out = 0.5 * (1.0 + np.cos(np.linspace(0.0, math.pi, edge, dtype=np.float32)))
+        tone[:edge] *= fade_in
+        tone[-edge:] *= fade_out
+    return tone
+
+
+def _estimate_quiet_floor_db(samples: np.ndarray, sr: int = PHRASE_SAMPLE_RATE) -> float:
+    """Kayıt içindeki konuşma arası doğal oda dip seviyesini ölçer ([-66, -56] dBFS aralığında)."""
+    win = max(1, int(round(sr * 0.020)))
+    n_win = samples.size // win
+    if n_win < 5:
+        return -60.0
+    blocks = samples[: n_win * win].reshape(n_win, win)
+    rms_db = 10.0 * np.log10(np.mean(blocks * blocks, axis=1) + 1e-12)
+    quiet = rms_db[(rms_db < -42.0) & (rms_db > -78.0)]
+    if quiet.size < 3:
+        return -60.0
+    med = float(np.median(quiet))
+    return max(-66.0, min(-56.0, med))
+
+
+def _stitch_wav_phrases(
+    phrase_entries: List[Dict[str, Any]],
+    out_wav_path: Union[str, Path],
+    *,
+    sr: int = PHRASE_SAMPLE_RATE,
+    harmonize_acoustics: bool = True,
+    target_pitch_hz: Optional[float] = None,
+    harmonized_dir: Optional[Union[str, Path]] = None,
+) -> Dict[str, Any]:
+    """
+    Anlatı bloğu / nefes grubu WAV kliplerini (birden fazlaysa) akustik perde, tını
+    ve aktif RMS açısından eşitleyip doğal sıcak oda nefesi ve 10–12 ms mikro-fade ile
+    tek kayıpsız 24 kHz PCM WAV dosyasına birleştirir.
+    """
+    raw_pcms: List[np.ndarray] = []
+    for entry in phrase_entries:
+        pcm, _ = _read_wav_mono_f32(entry["wav_path"], target_sr=sr)
+        raw_pcms.append(pcm)
+
+    harmonization_report: Dict[str, Any] = {"applied": False, "blocks": len(raw_pcms)}
+    if harmonize_acoustics and len(raw_pcms) >= 2:
+        raw_pcms, harmonization_report = harmonize_audio_blocks_acoustics(
+            raw_pcms, sr=sr, target_pitch_hz=target_pitch_hz
+        )
+
+    room_floor_db = _estimate_quiet_floor_db(raw_pcms[0], sr=sr) if raw_pcms else -60.0
+
+    pieces: List[np.ndarray] = []
+    phrase_timings: List[Dict[str, Any]] = []
+    line_bounds: Dict[int, Dict[str, float]] = {}
+    cursor_samples = 0
+
+    total = len(phrase_entries)
+    for idx, (entry, block_pcm) in enumerate(zip(phrase_entries, raw_pcms)):
+        align_wav_path = str(entry["wav_path"])
+        if harmonization_report.get("applied") and harmonized_dir is not None:
+            harm_wav = Path(harmonized_dir) / f"harmonized_{idx:03d}.wav"
+            _write_wav_mono_i16(harm_wav, block_pcm, sr=sr)
+            align_wav_path = str(harm_wav)
+
+        clean_pcm, trimmed_head_sec = _trim_and_fade_phrase_pcm(block_pcm, sr=sr)
+        offset_sec = float(cursor_samples) / float(sr)
+        spoken_dur_sec = float(clean_pcm.size) / float(sr)
+
+        pieces.append(clean_pcm)
+        cursor_samples += clean_pcm.size
+
+        l_idx = int(entry["line_idx"])
+        if l_idx not in line_bounds:
+            line_bounds[l_idx] = {"start": offset_sec, "end": offset_sec + spoken_dur_sec}
+        else:
+            line_bounds[l_idx]["end"] = offset_sec + spoken_dur_sec
+
+        # Sonraki bloğa/parçaya göre doğal nefes boşluğu seç
+        is_block_mode = bool(entry.get("line_entries"))
+        if idx + 1 < total:
+            nxt = phrase_entries[idx + 1]
+            if not is_block_mode and int(nxt["line_idx"]) == l_idx:
+                pause_sec = PHRASE_SUB_PAUSE_SEC
+            elif nxt.get("is_sacred_line"):
+                pause_sec = COHERENT_BLOCK_SACRED_PAUSE_SEC if is_block_mode else PHRASE_SACRED_PRE_PAUSE_SEC
+            else:
+                pause_sec = COHERENT_BLOCK_PAUSE_SEC if is_block_mode else PHRASE_SCENE_PAUSE_SEC
+        else:
+            pause_sec = PHRASE_FINAL_TAIL_SEC
+
+        pause_samples = max(0, int(round(sr * pause_sec)))
+        if pause_samples > 0:
+            if idx + 1 < total:
+                # Blok/parça aralarında mutlak sıfır yerine doğal sıcak kabin nefesi
+                pause_buf = _generate_warm_room_tone(
+                    pause_samples, sr=sr, level_db=room_floor_db, seed=103 + idx
+                )
+            else:
+                pause_buf = np.zeros(pause_samples, dtype=np.float32)
+            pieces.append(pause_buf)
+            cursor_samples += pause_samples
+
+        pt_item: Dict[str, Any] = {
+            "line_idx": l_idx,
+            "phrase_idx": int(entry.get("phrase_idx", 0)),
+            "text": str(entry["text"]),
+            "wav_path": align_wav_path,
+            "offset_sec": round(offset_sec, 4),
+            "trimmed_head_sec": round(trimmed_head_sec, 4),
+            "duration_sec": round(spoken_dur_sec, 4),
+            "pause_after_sec": round(pause_sec, 3),
+        }
+        if entry.get("line_entries"):
+            pt_item["line_entries"] = entry["line_entries"]
+        phrase_timings.append(pt_item)
+
+    combined = np.concatenate(pieces) if pieces else np.zeros(int(sr * 0.5), dtype=np.float32)
+    wav_bytes = _write_wav_mono_i16(out_wav_path, combined, sr=sr)
+    total_dur = float(combined.size) / float(sr)
+
+    line_timings: List[Dict[str, Any]] = []
+    for l_idx in sorted(line_bounds):
+        b = line_bounds[l_idx]
+        line_timings.append({
+            "line_idx": l_idx,
+            "start": round(b["start"], 3),
+            "end": round(b["end"], 3),
+            "duration": round(max(0.05, b["end"] - b["start"]), 3),
+        })
+
+    return {
+        "wav_path": str(out_wav_path),
+        "wav_bytes": wav_bytes,
+        "duration_seconds": round(total_dur, 4),
+        "phrase_timings": phrase_timings,
+        "line_timings": line_timings,
+        "harmonization_report": harmonization_report,
+    }
+
+
 def _extract_whisper_words(whisper_model: Any, wav_path: str) -> List[Dict[str, Any]]:
     """WAV dosyasından kelime bazlı zaman damgalarını çıkarır."""
     if whisper_model is None:
@@ -934,12 +1719,27 @@ def synthesize_and_align(
     voice_id: Optional[str] = None,
     include_cinematic_reverb: bool = False,
     custom_audio_path: Optional[str] = None,
+    *,
+    phrase_mode: bool = True,
+    grouping_mode: str = "coherent_blocks",
+    max_block_words: int = COHERENT_BLOCK_MAX_WORDS,
+    max_block_chars: int = COHERENT_BLOCK_MAX_CHARS,
+    max_phrase_words: int = PHRASE_TTS_MAX_WORDS,
+    max_phrase_chars: int = PHRASE_TTS_MAX_CHARS,
+    max_workers: int = PHRASE_TTS_MAX_WORKERS,
+    harmonize_acoustics: bool = True,
 ) -> dict:
     """
-    Sitedeki `/api/tts/single` ucu veya kullanıcının siteden indirip yüklediği
-    `custom_audio_path` dosyasından **SIFIR FİLTRE / SIFIR EFEKT / SIFIR MP3 DÖNÜŞÜMÜ**
-    ile saf `ses.wav` çıktısını ve kelime zamanlamasını üretir.
+    Cloudflare `/api/v1/automate-tts` (kilitli reçete) veya `custom_audio_path` ile
+    saf 24 kHz `ses.wav` çıktısını ve kelime zamanlamasını (`kelimeler.json`) üretir.
+
+    `phrase_mode=True, grouping_mode="coherent_blocks"` (varsayılan):
+    Sahne cümlelerini orta uzunlukta bütünlüklü anlatı bloklarında (~15–18 sn / 20–30 kelime)
+    gruplar, her bloğu kilitli reçeteyle sentezler, birden fazla blok varsa perde (F0),
+    bas/parlaklık tınısı ve aktif RMS'i ortak sıcak imzaya eşitler ve her blok içinde
+    kelime zamanlarını sıfır kaymayla hizalar.
     """
+    _ = pauses, include_cinematic_reverb
     raw_lines = [l.strip() for l in lines if l and l.strip()]
     clean_lines: List[str] = []
     for l in raw_lines:
@@ -949,14 +1749,9 @@ def synthesize_and_align(
     lines = clean_lines or ["Tefekkür ve hikmet üzerine derin bir yolculuk."]
 
     os.makedirs(output_dir, exist_ok=True)
-    temp_dir = os.path.join(output_dir, "temp_voice")
+    temp_root = os.path.join(output_dir, "temp_voice")
+    temp_dir = os.path.join(temp_root, f"run_{os.getpid()}_{int(time.time() * 1000) % 1000000}")
     os.makedirs(temp_dir, exist_ok=True)
-    for fname in os.listdir(temp_dir):
-        if fname.endswith((".wav", ".txt")):
-            try:
-                os.remove(os.path.join(temp_dir, fname))
-            except OSError:
-                pass
 
     target_id = voice_id or voice or DEFAULT_FALLBACK_SES_ID
     if target_id == VOICE_DEFAULT:
@@ -989,6 +1784,10 @@ def synthesize_and_align(
     recipe_fingerprint = ""
     badge_tag = ""
     voice_verification: Optional[Dict[str, Any]] = None
+    tts_mode = "custom_audio"
+    phrase_timings: List[Dict[str, Any]] = []
+    line_timings: List[Dict[str, Any]] = []
+    harmonization_report: Dict[str, Any] = {"applied": False, "blocks": 1}
 
     if custom_audio_path:
         custom_audio_path = os.path.abspath(custom_audio_path)
@@ -1015,29 +1814,182 @@ def synthesize_and_align(
             except OSError:
                 pass
         final_audio = os.path.join(output_dir, "ses.wav")
-        full_text = "\n".join(lines).strip()
-        print(f"   ☁️ Tam metin Cloudflare motorundan tek istekte alınıyor (#{ses_num}, {len(full_text)} karakter)...")
 
-        synth_res = _synthesize_chunk_from_site(
-            text=full_text,
-            target_wav=final_audio,
-            voice_meta=turso_meta,
-            label=f"#{ses_num} tam metin",
-            write_info_json=True,
-        )
-        source_endpoint = synth_res.get("endpoint") or "/api/v1/automate-tts"
-        verified_wav_path = str(synth_res.get("verified_wav_path") or "")
-        verified_info_json_path = str(synth_res.get("verified_info_json_path") or "")
-        verification_ok = bool(synth_res.get("verification_ok"))
-        verification_message = str(synth_res.get("verification_message") or "")
-        recipe_fingerprint = str(synth_res.get("recipe_fingerprint") or "")
-        badge_tag = str(synth_res.get("badge_tag") or "")
-        voice_verification = synth_res.get("voice_verification")
-        chunk_dur = _duration(final_audio)
-        print(
-            f"   ✓ Ses hazır ({synth_res.get('wav_bytes', 0)} bayt · {chunk_dur:.2f}s · "
-            f"{source_endpoint} · blok={synth_res.get('narrative_blocks', 1)} · {badge_tag})"
-        )
+        # Bütünlüklü anlatı bloğu (varsayılan) veya cümle/nefes grubu planını çıkar
+        phrase_jobs: List[Dict[str, Any]] = []
+        if phrase_mode:
+            if grouping_mode == "per_phrase":
+                for l_idx, ln in enumerate(lines):
+                    sacred = _is_sacred_quote_line(ln)
+                    parts = split_line_into_tts_phrases(
+                        ln, max_words=max_phrase_words, max_chars=max_phrase_chars
+                    )
+                    for p_idx, p_txt in enumerate(parts):
+                        phrase_jobs.append({
+                            "job_idx": len(phrase_jobs),
+                            "line_idx": l_idx,
+                            "phrase_idx": p_idx,
+                            "text": p_txt,
+                            "is_sacred_line": sacred and p_idx == 0,
+                            "wav_path": os.path.join(temp_dir, f"phrase_{len(phrase_jobs):03d}.wav"),
+                        })
+            else:
+                blocks = group_lines_into_coherent_blocks(
+                    lines, max_words=max_block_words, max_chars=max_block_chars
+                )
+                for b_idx, blk in enumerate(blocks):
+                    phrase_jobs.append({
+                        "job_idx": b_idx,
+                        "line_idx": int(blk["line_idx"]),
+                        "phrase_idx": 0,
+                        "text": str(blk["text"]),
+                        "line_entries": blk["line_entries"],
+                        "word_count": int(blk["word_count"]),
+                        "is_sacred_line": bool(blk["is_sacred_line"]),
+                        "wav_path": os.path.join(temp_dir, f"block_{b_idx:03d}.wav"),
+                    })
+
+        if phrase_mode and len(phrase_jobs) > 1:
+            is_coherent = grouping_mode != "per_phrase"
+            tts_mode = "coherent_blocks" if is_coherent else "phrase_grouped"
+            workers = max(1, min(int(max_workers or 1), len(phrase_jobs)))
+            mode_title = "Bütünlüklü Blok TTS" if is_coherent else "Cümle/Nefes Grubu TTS"
+            size_hint = f"~20–{max_block_words} kelime" if is_coherent else f"5–{max_phrase_words} kelime"
+            print(
+                f"   🎙️ [{mode_title}] {len(lines)} sahne → {len(phrase_jobs)} dengeli blok "
+                f"({size_hint}, paralel={workers}, akustik_esitleme={harmonize_acoustics}) olarak Cloudflare motorundan alınıyor..."
+            )
+
+            def _run_phrase(job: Dict[str, Any]) -> Tuple[int, Dict[str, Any]]:
+                prefix = "B" if is_coherent else "P"
+                res = _synthesize_chunk_from_site(
+                    text=job["text"],
+                    target_wav=job["wav_path"],
+                    voice_meta=turso_meta,
+                    label=f"#{ses_num} {prefix}{job['job_idx'] + 1:02d}/{len(phrase_jobs)}",
+                    max_retries=5,
+                    write_info_json=False,
+                )
+                return job["job_idx"], res
+
+            phrase_results: List[Optional[Dict[str, Any]]] = [None] * len(phrase_jobs)
+            if workers == 1:
+                for idx_j, job in enumerate(phrase_jobs):
+                    j_idx, res = _run_phrase(job)
+                    phrase_results[j_idx] = res
+                    if idx_j + 1 < len(phrase_jobs) and PHRASE_TTS_COOLDOWN_SEC > 0 and not is_tts_quota_blocked():
+                        time.sleep(PHRASE_TTS_COOLDOWN_SEC)
+            else:
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                    futs = [pool.submit(_run_phrase, job) for job in phrase_jobs]
+                    for fut in as_completed(futs):
+                        j_idx, res = fut.result()
+                        phrase_results[j_idx] = res
+
+            valid_res = [r for r in phrase_results if isinstance(r, dict)]
+            first_rep = next((r.get("voice_verification") for r in valid_res if isinstance(r.get("voice_verification"), dict)), None)
+
+            target_pitch_hz: Optional[float] = None
+            try:
+                exp_rec = (first_rep or {}).get("expected_locked_recipe") or {}
+                raw_tp = exp_rec.get("target_pitch_hz") or turso_meta.get("target_pitch_hz")
+                if raw_tp is not None and float(raw_tp) >= 60.0:
+                    target_pitch_hz = float(raw_tp)
+            except Exception:
+                target_pitch_hz = None
+
+            stitch = _stitch_wav_phrases(
+                phrase_jobs,
+                final_audio,
+                sr=PHRASE_SAMPLE_RATE,
+                harmonize_acoustics=harmonize_acoustics,
+                target_pitch_hz=target_pitch_hz,
+                harmonized_dir=temp_dir,
+            )
+            phrase_timings = stitch["phrase_timings"]
+            line_timings = stitch["line_timings"]
+            harmonization_report = stitch.get("harmonization_report") or {"applied": False}
+
+            all_verified = bool(valid_res) and all(bool(r.get("verification_ok")) for r in valid_res)
+            recipe_fingerprint = next(
+                (str(r.get("recipe_fingerprint")) for r in valid_res if r.get("recipe_fingerprint")),
+                LOCKED_VOICE_0069_PROFILE["fingerprint"],
+            )
+            badge_tag = "100_AYNI_SES_ONAYLI" if all_verified else "UYUMSUZLUK_UYARISI"
+            verification_ok = all_verified
+            source_endpoint = "/api/v1/automate-tts"
+
+            agg_report: Dict[str, Any] = dict(first_rep or {})
+            agg_report.update({
+                "schema_version": "voxatelier.voice_verification.v1",
+                "synthesis_mode": "coherent_block_v2" if is_coherent else "phrase_grouped_v1",
+                "phrase_count": len(phrase_jobs),
+                "verified_phrase_count": sum(1 for r in valid_res if r.get("verification_ok")),
+                "verified_exact_match": all_verified,
+                "status": "VERIFIED_100_EXACT_MATCH" if all_verified else "MISMATCH_WARNING",
+                "badge_tag": badge_tag,
+                "recipe_fingerprint": recipe_fingerprint,
+                "audio_bytes": stitch["wav_bytes"],
+                "audio_sha256": hashlib.sha256(Path(final_audio).read_bytes()).hexdigest(),
+                "duration_seconds": stitch["duration_seconds"],
+                "line_timings": line_timings,
+                "acoustic_harmonization": harmonization_report,
+                "failed_checks": [],
+            })
+            tagged_wav, info_json = build_tagged_output_paths(final_audio, agg_report)
+            shutil.copy2(final_audio, tagged_wav)
+            agg_report["saved_wav_filename"] = tagged_wav.name
+            agg_report["saved_wav_path"] = str(tagged_wav)
+            agg_report["saved_info_json_filename"] = info_json.name
+            agg_report["saved_info_json_path"] = str(info_json)
+            info_json.write_text(json.dumps(agg_report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            global LAST_VERIFICATION_REPORT
+            LAST_VERIFICATION_REPORT = agg_report
+            verified_wav_path = str(tagged_wav)
+            verified_info_json_path = str(info_json)
+            voice_verification = agg_report
+            unit_label = "bütünlüklü anlatı bloğunda" if is_coherent else "kısa nefes grubunda"
+            verification_message = (
+                f"Hatasız ve kusursuz: %100 aynı ses (#{ses_num} {disp_name} · Parmak İzi: {recipe_fingerprint}) "
+                f"ile {len(phrase_jobs)}/{len(phrase_jobs)} {unit_label} doğrulanarak ve akustik ton eşitlemesiyle seslendirme yapıldı. "
+                f"Dosya: {tagged_wav.name} · Kanıt JSON: {info_json.name}"
+                if all_verified
+                else f"Uyarı: {len(phrase_jobs)} bloktan bazıları kilitli reçete doğrulamasını geçemedi."
+            )
+            harm_note = ""
+            if harmonization_report.get("applied"):
+                ref_h = harmonization_report.get("reference") or {}
+                harm_note = f" · akustik_ref={ref_h.get('f0_hz', 0)}Hz/{ref_h.get('active_rms_db', 0)}dB"
+            print(
+                f"   ✓ Blok bazlı ses hazır ({stitch['wav_bytes']} bayt · {stitch['duration_seconds']:.2f}s · "
+                f"{len(phrase_jobs)} blok{harm_note} · {badge_tag})"
+            )
+        else:
+            tts_mode = "single_shot"
+            full_text = " ".join(lines).strip()
+            print(f"   ☁️ Tam metin Cloudflare motorundan tek istekte alınıyor (#{ses_num}, {len(full_text)} karakter)...")
+
+            synth_res = _synthesize_chunk_from_site(
+                text=full_text,
+                target_wav=final_audio,
+                voice_meta=turso_meta,
+                label=f"#{ses_num} tam metin",
+                write_info_json=True,
+            )
+            source_endpoint = synth_res.get("endpoint") or "/api/v1/automate-tts"
+            verified_wav_path = str(synth_res.get("verified_wav_path") or "")
+            verified_info_json_path = str(synth_res.get("verified_info_json_path") or "")
+            verification_ok = bool(synth_res.get("verification_ok"))
+            verification_message = str(synth_res.get("verification_message") or "")
+            recipe_fingerprint = str(synth_res.get("recipe_fingerprint") or "")
+            badge_tag = str(synth_res.get("badge_tag") or "")
+            voice_verification = synth_res.get("voice_verification")
+            chunk_dur = _duration(final_audio)
+            print(
+                f"   ✓ Ses hazır ({synth_res.get('wav_bytes', 0)} bayt · {chunk_dur:.2f}s · "
+                f"{source_endpoint} · blok={synth_res.get('narrative_blocks', 1)} · {badge_tag})"
+            )
 
     total_dur = _duration(final_audio)
     whisper_model = None
@@ -1046,19 +1998,75 @@ def synthesize_and_align(
     except Exception:
         whisper_model = None
 
-    w_list = _extract_whisper_words(whisper_model, final_audio)
+    if tts_mode in ("coherent_blocks", "phrase_grouped") and phrase_timings:
+        # Her bloğu/parçayı kendi (akustik eşitlenmiş) WAV'ında hizala -> sıfır kümülatif kayma!
+        all_words: List[Dict[str, Any]] = []
+        for pt in phrase_timings:
+            p_dur = max(0.08, float(pt["duration_sec"]))
+            p_off = float(pt["offset_sec"])
+            p_trim = float(pt["trimmed_head_sec"])
+            raw_ww = _extract_whisper_words(whisper_model, pt["wav_path"]) if os.path.isfile(pt["wav_path"]) else []
+            adj_ww: List[Dict[str, Any]] = []
+            for w in raw_ww:
+                s_adj = max(0.0, min(p_dur, float(w["s"]) - p_trim))
+                e_adj = max(s_adj + 0.03, min(p_dur, float(w["e"]) - p_trim))
+                adj_ww.append({"w": w["w"], "s": s_adj, "e": e_adj})
 
-    flat_words: List[str] = []
-    line_indices: List[int] = []
-    for line_idx, raw_text in enumerate(lines):
-        tokens = raw_text.split()
-        flat_words.extend(tokens)
-        line_indices.extend([line_idx] * len(tokens))
+            line_entries = pt.get("line_entries")
+            if line_entries:
+                blk_tokens: List[str] = []
+                blk_line_ids: List[int] = []
+                for le in line_entries:
+                    le_toks = str(le["text"]).split()
+                    blk_tokens.extend(le_toks)
+                    blk_line_ids.extend([int(le["line_idx"])] * len(le_toks))
+                if not blk_tokens:
+                    continue
+                aligned_blk = align_script_to_whisper(blk_tokens, adj_ww, p_dur, p_off, blk_line_ids[0])
+                for k, item in enumerate(aligned_blk):
+                    if k < len(blk_line_ids):
+                        item["c"] = blk_line_ids[k]
+                all_words.extend(aligned_blk)
+            else:
+                p_tokens = str(pt["text"]).split()
+                if not p_tokens:
+                    continue
+                aligned_phrase = align_script_to_whisper(p_tokens, adj_ww, p_dur, p_off, int(pt["line_idx"]))
+                all_words.extend(aligned_phrase)
 
-    all_words = align_script_to_whisper(flat_words, w_list, total_dur, 0.0, 0)
-    for k, item in enumerate(all_words):
-        if k < len(line_indices):
-            item["c"] = line_indices[k]
+        # Cümle bazlı gerçek zaman aralıklarını hizalanan kelimelerden kesinleştir
+        if all_words:
+            per_line: Dict[int, List[Dict[str, Any]]] = {}
+            for w in all_words:
+                per_line.setdefault(int(w.get("c", 0)), []).append(w)
+            line_timings = [
+                {
+                    "line_idx": l_i,
+                    "start": round(float(ws[0]["s"]), 3),
+                    "end": round(float(ws[-1]["e"]), 3),
+                    "duration": round(max(0.05, float(ws[-1]["e"]) - float(ws[0]["s"])), 3),
+                }
+                for l_i, ws in sorted(per_line.items())
+            ]
+            if isinstance(voice_verification, dict) and verified_info_json_path and os.path.isfile(verified_info_json_path):
+                voice_verification["line_timings"] = line_timings
+                Path(verified_info_json_path).write_text(
+                    json.dumps(voice_verification, ensure_ascii=False, indent=2),
+                    encoding="utf-8",
+                )
+    else:
+        w_list = _extract_whisper_words(whisper_model, final_audio)
+        flat_words: List[str] = []
+        line_indices: List[int] = []
+        for line_idx, raw_text in enumerate(lines):
+            tokens = raw_text.split()
+            flat_words.extend(tokens)
+            line_indices.extend([line_idx] * len(tokens))
+
+        all_words = align_script_to_whisper(flat_words, w_list, total_dur, 0.0, 0)
+        for k, item in enumerate(all_words):
+            if k < len(line_indices):
+                item["c"] = line_indices[k]
 
     kelimeler_file = os.path.join(output_dir, "kelimeler.json")
     with open(kelimeler_file, "w", encoding="utf-8") as f:
@@ -1068,6 +2076,10 @@ def synthesize_and_align(
         "audio_path": final_audio,
         "audio_filename": os.path.basename(final_audio),
         "source_endpoint": source_endpoint,
+        "tts_mode": tts_mode,
+        "phrase_count": len(phrase_timings) or 1,
+        "line_timings": line_timings,
+        "acoustic_harmonization": harmonization_report,
         "verified_wav_path": verified_wav_path,
         "verified_info_json_path": verified_info_json_path,
         "verification_ok": verification_ok,
