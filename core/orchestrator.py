@@ -710,6 +710,39 @@ def _build_all_surah_names_pattern() -> str:
 _SURAH_NAMES_PATTERN = _build_all_surah_names_pattern()
 
 
+_TR_ORDINAL_AYAH_MAP: Dict[str, int] = {
+    "birinci": 1,
+    "ilk": 1,
+    "ikinci": 2,
+    "üçüncü": 3,
+    "ucuncu": 3,
+    "dördüncü": 4,
+    "dorduncu": 4,
+    "beşinci": 5,
+    "besinci": 5,
+    "altıncı": 6,
+    "altinci": 6,
+    "yedinci": 7,
+    "sekizinci": 8,
+    "dokuzuncu": 9,
+    "onuncu": 10,
+}
+_TR_ORDINAL_PATTERN = "|".join(sorted(_TR_ORDINAL_AYAH_MAP.keys(), key=len, reverse=True))
+
+
+def _extract_ordinal_or_num_ayah(text_low: str) -> Optional[int]:
+    """'beşinci âyet', '3. âyet' gibi ifadelerden âyet numarasını (1..286) çözer."""
+    m_num = re.search(r"\b(\d{1,3})\s*\.?\s*(?:âyet|ayet)", text_low)
+    if m_num:
+        val = int(m_num.group(1))
+        if 1 <= val <= 286:
+            return val
+    m_ord = re.search(rf"\b({_TR_ORDINAL_PATTERN})\s+(?:âyet|ayet)", text_low)
+    if m_ord:
+        return _TR_ORDINAL_AYAH_MAP.get(m_ord.group(1))
+    return None
+
+
 def _normalize_surah_label(raw_name: str) -> str:
     norm_key = _norm_tr(raw_name)
     surah_no = _SURAH_ALIASES.get(norm_key)
@@ -749,7 +782,7 @@ def detect_quote_and_source(line: str, project_title: str = "") -> Dict[str, Any
             source = src_label
             break
 
-    # 3. Satır içinde açık "Sûre 17:1", "Bakara Sûresi'nde (2:255)" veya "Sûresi 34" referansı geçiyorsa
+    # 3. Satır içinde açık "Sûre 17:1", "Bakara Sûresi'nde (2:255)", "İnşirâh Sûresi'nin beşinci âyeti" veya "Sûresi 34"
     m_sure_colon = re.search(
         _SURAH_NAMES_PATTERN + r"\s*(?:sûresi|suresi)?(?:'[a-zçğıöşüâîû]+)?[,\s()]*(?:\d{1,3})\s*[:/]\s*(\d{1,3})\b",
         l,
@@ -760,14 +793,32 @@ def detect_quote_and_source(line: str, project_title: str = "") -> Dict[str, Any
         source = f"{s_name} SÛRESİ · {m_sure_colon.group(2)}"
     else:
         m_sure_explicit = re.search(
-            _SURAH_NAMES_PATTERN + r"\s*(?:sûresi|suresi)(?:[,\s]*(\d+))?",
+            _SURAH_NAMES_PATTERN
+            + rf"\s*(?:sûresi|suresi)(?:'[a-zçğıöşüâîû]+)?(?:[,\s]*(?:(\d{{1,3}})|({_TR_ORDINAL_PATTERN})))?",
             l,
         )
         if m_sure_explicit:
             is_verse = True
             s_name = _normalize_surah_label(m_sure_explicit.group(1))
             s_num = m_sure_explicit.group(2)
-            source = f"{s_name} SÛRESİ · {s_num}" if s_num else f"{s_name} SÛRESİ"
+            s_ord = m_sure_explicit.group(3)
+            resolved_a = int(s_num) if s_num else (_TR_ORDINAL_AYAH_MAP.get(s_ord) if s_ord else _extract_ordinal_or_num_ayah(l))
+            source = f"{s_name} SÛRESİ · {resolved_a}" if resolved_a else f"{s_name} SÛRESİ"
+        else:
+            # "Bakara 186", "Zümer 53", "İnşirâh beşinci âyet" (sûresi kelimesi olmadan doğrudan sûre + numara/sıra)
+            m_sure_short = re.search(
+                _SURAH_NAMES_PATTERN
+                + rf"\s+(?:(\d{{1,3}})\b|({_TR_ORDINAL_PATTERN})\s+(?:âyet|ayet))",
+                l,
+            )
+            if m_sure_short:
+                s_num_s = m_sure_short.group(2)
+                s_ord_s = m_sure_short.group(3)
+                cand_a = int(s_num_s) if s_num_s else _TR_ORDINAL_AYAH_MAP.get(s_ord_s or "")
+                if cand_a and 1 <= cand_a <= 286:
+                    is_verse = True
+                    s_name = _normalize_surah_label(m_sure_short.group(1))
+                    source = f"{s_name} SÛRESİ · {cand_a}"
 
     # 4. Doğrudan ayet meali kalıpları
     if not is_verse and any(
@@ -1227,7 +1278,7 @@ def build_scene_specs(
       4. Görsel Animasyon Kütüphanesi ve Metin Animasyon Kütüphanesi ayrı katmanlardır.
       5. CapCut (KINETIK) metin animasyonları videoda en fazla 2 sahnede kullanılır.
     """
-    from core.narration_styles_library import get_narration_style
+    from core.narration_styles_library import select_best_narration_style
     from core.studio_rules import apply_terminology_rules
     from core.scene_composer import (
         SECONDS_PER_SCENE,
@@ -1244,7 +1295,14 @@ def build_scene_specs(
     ]
 
     style_id_arg = narration_style.get("id") if isinstance(narration_style, dict) else narration_style
-    active_style = narration_style if isinstance(narration_style, dict) else get_narration_style(style_id_arg)
+    active_style = (
+        narration_style
+        if isinstance(narration_style, dict)
+        else select_best_narration_style(
+            f"{title} {' '.join(lines or [])}",
+            explicit_style=style_id_arg,
+        )["style"]
+    )
 
     with _registry_lock:
         reg = read_json(
@@ -1840,14 +1898,17 @@ class StudioOrchestrator:
         narration_style: Optional[str] = None,
         preferred_meal: Optional[str] = None,
     ) -> dict:
-        from core.narration_styles_library import get_narration_style
+        from core.narration_styles_library import select_best_narration_style
         from core.studio_rules import apply_terminology_rules
         from core.vision_critic import generate_and_evaluate_pano
         from core.voice_pipeline import clean_for_speech, synthesize_and_align
         from core.director_brain import load_settings
 
         st = load_settings()
-        active_style = get_narration_style(narration_style or st.get("narration_style"))
+        active_style = select_best_narration_style(
+            f"{title} {' '.join(str(x) for x in (lines or []))}",
+            explicit_style=narration_style or st.get("narration_style"),
+        )["style"]
         title = apply_terminology_rules(title or "")
 
         validate_slug(project_slug)

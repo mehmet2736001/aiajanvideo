@@ -674,3 +674,184 @@ def find_best_ayah_in_surah(
     return None
 
 
+_TRIVIAL_TR_GLOSS = frozenset({
+    "ve", "ki", "o", "bu", "şu", "de", "da", "ile", "için", "gibi", "ise", "ama",
+    "fakat", "bir", "olarak", "daha", "çok", "her", "kendi", "onlar", "biz", "sen",
+    "ben", "siz", "muhakkak", "gerçekten", "elbette", "şüphesiz",
+})
+
+
+def _extract_concise_sentences(raw_text: str, max_sentences: int = 2, max_chars: int = 340) -> str:
+    """Tefsir metninden başlık/numara gürültüsünü temizleyip en özlü 1–2 hikmet cümlesini seçer."""
+    cleaned = _clean_text(raw_text)
+    if not cleaned:
+        return ""
+    # Meâl başlığı tekrarını atlamak için anlamlı açıklama cümlelerini ayır
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", cleaned) if len(p.strip()) >= 28]
+    if not parts:
+        return cleaned[:max_chars].strip()
+    picked: List[str] = []
+    total = 0
+    for p in parts:
+        # Sadece âyet numarası veya parantezli meâl başlığıysa sonrakini tercih et
+        if not picked and len(parts) > 2 and (p.startswith(("(", "[", "Âyet", "Ayet", "Meâl", "Meal")) or re.match(r"^\d+[:.\-]", p)):
+            continue
+        if total + len(p) + 1 > max_chars and picked:
+            break
+        picked.append(p)
+        total += len(p) + 1
+        if len(picked) >= max_sentences:
+            break
+    out = " ".join(picked or parts[:1]).strip()
+    return out[:max_chars].rstrip(" ,;:")
+
+
+def extract_storytelling_pearls(
+    surah_no: int,
+    ayah_no: int,
+    *,
+    preferred_meal: str = "diyanet_vakfi",
+    db_path: str = DEFAULT_FIHRIST_DB_PATH,
+) -> Dict[str, Any]:
+    """
+    Bir sûre/âyet için senaryo yazarının kalbe dokunan derinlik kurabilmesi adına:
+    1) En vurucu Arapça–Türkçe kelime/kök karşılıklarını,
+    2) Elmalılı veya Kur'an Yolu tefsirinden özlü hikmet özetini,
+    3) Varsa Kur'ân mekânı atmosfer ipucunu
+    yerel Fihrist ve/veya canlı Turso üzerinden sıfır ek AI kotasıyla çıkarır.
+    """
+    s_no = int(surah_no)
+    a_no = int(ayah_no)
+    if not (1 <= s_no <= 114 and 1 <= a_no <= 286):
+        return {"ok": False, "surahNo": s_no, "ayahNo": a_no, "promptBlock": ""}
+
+    # 1. Kelime-kelime Arapça/Türkçe (önce yerel fihrist, yoksa Turso lookup_verse)
+    wbw = get_word_by_word_from_fihrist(s_no, a_no, db_path=db_path) or []
+    arabic_text = ""
+    primary_meal = ""
+    surah_name = ""
+    try:
+        from core.quran_verse_service import lookup_verse
+
+        v = lookup_verse(s_no, a_no, preferred_meal=preferred_meal)
+        if isinstance(v, dict):
+            arabic_text = str(v.get("arabicText") or v.get("arabic") or "").strip()
+            primary_meal = str(v.get("primaryMeal") or v.get("meal") or v.get("turkish") or "").strip()
+            surah_name = str(v.get("surahName") or "").strip()
+            if not wbw and isinstance(v.get("wordByWord"), list):
+                wbw = [
+                    (str(item.get("ar") or item.get("arabic") or ""), str(item.get("tr") or item.get("turkish") or ""))
+                    for item in v["wordByWord"]
+                    if isinstance(item, dict)
+                ]
+    except Exception:
+        pass
+
+    key_words: List[Dict[str, str]] = []
+    seen_tr: set[str] = set()
+    for ar, tr in wbw:
+        ar_c = str(ar or "").strip()
+        tr_c = str(tr or "").strip()
+        tr_low = fold_tr_lower(re.sub(r"[^a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ\s]", " ", tr_c)).strip()
+        toks = [t for t in tr_low.split() if len(t) >= 4 and t not in _TRIVIAL_TR_GLOSS]
+        if ar_c and toks and tr_low not in seen_tr:
+            seen_tr.add(tr_low)
+            key_words.append({"arabic": ar_c, "turkish": tr_c})
+        if len(key_words) >= 4:
+            break
+
+    # 2. Tefsir incisi (Elmalılı Tam Tefsir veya Kur'an Yolu) + Kur'ân mekânı
+    tafsir_insight = ""
+    tafsir_source = ""
+    place_hint = ""
+    con = _connect_ro(db_path)
+    if con:
+        try:
+            for ed_id, ed_label in (
+                (ELMALILI_TAM_EDITION_ID, "Elmalılı Hamdi Yazır Tefsiri"),
+                (KURAN_YOLU_EDITION_ID, "Diyanet Kur'an Yolu Tefsiri"),
+            ):
+                row = con.execute(
+                    "SELECT text FROM tafsirs WHERE surah_id = ? AND ayah_id = ? AND edition_id = ? LIMIT 1",
+                    (s_no, a_no, ed_id),
+                ).fetchone()
+                if row and row[0]:
+                    tafsir_insight = _extract_concise_sentences(str(row[0]), max_sentences=2, max_chars=340)
+                    if tafsir_insight:
+                        tafsir_source = ed_label
+                        break
+            prow = con.execute(
+                "SELECT p.name_tr FROM quran_places p "
+                "JOIN quran_place_ayahs pa ON pa.place_id = p.id "
+                "WHERE pa.surah_id = ? AND pa.ayah_id = ? LIMIT 1",
+                (s_no, a_no),
+            ).fetchone()
+            if prow and prow[0]:
+                place_hint = str(prow[0]).strip()
+        except Exception:
+            pass
+        finally:
+            con.close()
+
+    lines_out = [f"Âyet Referansı: {surah_name or f'Sûre {s_no}'} {s_no}:{a_no}"]
+    if primary_meal:
+        lines_out.append(f"- Diyanet Vakfı Meâli: \"{primary_meal}\"")
+    if key_words:
+        kw_str = " | ".join(f"{k['arabic']} = {k['turkish']}" for k in key_words[:3])
+        lines_out.append(f"- Kilit Kelime/Kök İncileri: {kw_str}")
+    if tafsir_insight:
+        lines_out.append(f"- Tefsir Hikmeti ({tafsir_source}): {tafsir_insight}")
+    if place_hint:
+        lines_out.append(f"- Kur'ân Mekânı Atmosferi: {place_hint}")
+    lines_out.append(
+        "- Kullanım Talimatı: Akademik ders gibi özetleme; bu kök/tefsir derinliğinden YALNIZCA tek bir "
+        "'meğer bu kelime bunu anlatıyormuş' parıltısı süzüp duru Türkçe ile insanın kalbine bağla."
+    )
+
+    return {
+        "ok": bool(primary_meal or key_words or tafsir_insight),
+        "surahNo": s_no,
+        "ayahNo": a_no,
+        "surahName": surah_name,
+        "arabicText": arabic_text,
+        "primaryMeal": primary_meal,
+        "keyWords": key_words,
+        "tafsirSource": tafsir_source,
+        "tafsirInsight": tafsir_insight,
+        "placeHint": place_hint,
+        "promptBlock": "\n".join(lines_out),
+    }
+
+
+def extract_storytelling_pearls_for_topic(
+    topic_text: str,
+    *,
+    preferred_meal: str = "diyanet_vakfi",
+    db_path: str = DEFAULT_FIHRIST_DB_PATH,
+) -> Optional[Dict[str, Any]]:
+    """Kullanıcı isteminden sûre/âyet referansını bulup `extract_storytelling_pearls()` döndürür."""
+    if not topic_text or not str(topic_text).strip():
+        return None
+    try:
+        from core.orchestrator import detect_quote_and_source
+        from core.quran_verse_service import _SURAH_ALIASES, _norm_tr
+
+        q = detect_quote_and_source(str(topic_text), project_title=str(topic_text))
+        if isinstance(q, dict) and q.get("quoteType") == "verse":
+            src = str(q.get("quoteSource") or "")
+            # "BAKARA SÛRESİ · 186" -> surah_no=2, ayah_no=186
+            m_src = re.match(r"(.+?)\s+S[UÛ]RES[İI](?:\s*·\s*(\d{1,3}))?", src, flags=re.IGNORECASE)
+            if m_src:
+                s_key = _norm_tr(m_src.group(1))
+                s_no = _SURAH_ALIASES.get(s_key)
+                if s_no:
+                    a_no = int(m_src.group(2)) if m_src.group(2) else 0
+                    if a_no <= 0:
+                        a_no = find_best_ayah_in_surah(s_no, str(topic_text), db_path=db_path) or 1
+                    return extract_storytelling_pearls(s_no, a_no, preferred_meal=preferred_meal, db_path=db_path)
+    except Exception:
+        pass
+    return None
+
+
+

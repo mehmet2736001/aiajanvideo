@@ -2168,8 +2168,8 @@ def test_katalog_k03_etl_builds_nexus_katalog_db_and_fts5_search(tmp_path):
     db_path = tmp_path / "nexus_katalog_test.db"
     summary = build_nexus_katalog_db(db_path)
 
-    # 1. Tam 2.749 varlık (478 bg + 150 anim + 75 text + 36 tr + 28 pt + 24 cam + 5 style + 1.953 sfx) eksiksiz yüklenmeli
-    assert summary["total_varliklar"] == 2749
+    # 1. Tam 2.751 varlık (478 bg + 150 anim + 75 text + 36 tr + 28 pt + 24 cam + 7 style + 1.953 sfx) eksiksiz yüklenmeli
+    assert summary["total_varliklar"] == 2751
     assert summary["counts_by_tur"] == {
         "bg": 478,
         "anim": 150,
@@ -2177,7 +2177,7 @@ def test_katalog_k03_etl_builds_nexus_katalog_db_and_fts5_search(tmp_path):
         "transition": 36,
         "particle": 28,
         "camera": 24,
-        "style": 5,
+        "style": 7,
         "sfx": 1953,
     }
     assert summary["ses_detaylari_count"] == 1953
@@ -2188,7 +2188,7 @@ def test_katalog_k03_etl_builds_nexus_katalog_db_and_fts5_search(tmp_path):
     conn = sqlite3.connect(str(db_path))
     try:
         cnt = conn.execute("SELECT COUNT(*) FROM varliklar").fetchone()[0]
-        assert cnt == 2749
+        assert cnt == 2751
         flagship_cnt = conn.execute("SELECT COUNT(*) FROM varliklar WHERE kalite_sinifi='flagship_faz2'").fetchone()[0]
         assert flagship_cnt >= 50
 
@@ -2233,7 +2233,7 @@ def test_katalog_k04_integrity_validator_and_tagging_rules_doc():
     assert res["ok"] is True, f"Katalog dogrulama hatalari: {res['errors']}"
     assert res["checks"]["sqlite_integrity"] == "ok"
     assert res["checks"]["sfx_files_verified"] == 1953
-    assert res["checks"]["fts_sync_count"] == 2749
+    assert res["checks"]["fts_sync_count"] == 2751
     assert all(cnt > 0 for cnt in res["checks"]["fts_smoke_hits"].values())
 
 
@@ -3356,7 +3356,7 @@ def test_katalog_k55_scratch_rebuild_idempotence_and_parity(tmp_path):
     assert val_res["ok"] is True
     assert not val_res["errors"]
     assert not val_res["warnings"]
-    assert build_res["total_varliklar"] == 2749
+    assert build_res["total_varliklar"] == 2751
     assert build_res["ses_detaylari_count"] == 1953
     assert build_res["sure_ayet_bridge"]["total_rows"] >= 138
     assert build_res["sure_ayet_bridge"]["surah_rows"] == 114

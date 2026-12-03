@@ -11,9 +11,11 @@ from core.production_tracker import tracker
 from core.narration_styles_library import (
     DEFAULT_NARRATION_STYLE_ID,
     build_director_style_prompt,
-    get_narration_style,
     save_custom_narration_style,
+    select_best_narration_style,
 )
+from core.script_critic import evaluate_script_impact
+from core.tefsir_fihrist_service import extract_storytelling_pearls_for_topic
 from core.text_skills_library import TEXT_SKILLS
 from core.utils import BASE_DIR, atomic_write_json, fold_tr_lower, read_json
 from core.visual_skills_library import ANIMATION_SKILLS, BACKGROUND_SKILLS, CAMERA_MODES, PARTICLE_MODES, TRANSITIONS
@@ -717,6 +719,18 @@ class DirectorBrain:
                 break
         return "", "", last_error
 
+    @staticmethod
+    def _extract_nexus_video_lines(reply_text: str) -> List[str]:
+        m = re.search(r"```nexus-video\s*([\s\S]*?)\s*```", reply_text or "")
+        if not m:
+            return []
+        try:
+            pkg = json.loads(m.group(1))
+        except Exception:
+            return []
+        lines = pkg.get("lines")
+        return [str(x).strip() for x in lines if str(x).strip()] if isinstance(lines, list) else []
+
     def _maybe_polish_reply(
         self,
         user_text: str,
@@ -726,19 +740,47 @@ class DirectorBrain:
         active_style: Dict[str, Any],
     ) -> str:
         flaws = find_script_flaws(user_text, reply_text, requested_sec, target_scenes, active_style)
-        if not flaws:
+        draft_lines = self._extract_nexus_video_lines(reply_text)
+        critic_before = (
+            evaluate_script_impact(
+                draft_lines,
+                topic=user_text,
+                target_duration_sec=requested_sec,
+                style=active_style,
+            )
+            if draft_lines
+            else None
+        )
+        needs_critic_polish = bool(critic_before and critic_before["score"] < 88)
+        if not flaws and not needs_critic_polish:
             return reply_text
-        w20 = active_style.get("words_per_20s", "24-29 kelime")
-        budget_note = f"TOPLAM EN FAZLA {w20}" if (requested_sec is not None and requested_sec <= 25) else ""
-        flaw_lines = "\n".join(f"- {f}" for f in flaws)
+
+        w20 = active_style.get("words_per_20s", "22-26 kelime")
+        w30 = active_style.get("words_per_30s", "40-48 kelime")
+        if requested_sec is not None and requested_sec <= 25:
+            budget_note = f"TOPLAM EN FAZLA {w20}"
+        elif requested_sec is not None and requested_sec <= 36:
+            budget_note = f"HEDEF {w30}"
+        else:
+            budget_note = ""
+
+        combined_notes: List[str] = list(flaws)
+        if critic_before and needs_critic_polish:
+            combined_notes.append(
+                f"Edebî Denetçi Puanı: {critic_before['score']}/100 ({critic_before['grade']}; hedef >=88)."
+            )
+            combined_notes.extend(critic_before.get("issues", [])[:4])
+            combined_notes.extend(f"Öneri: {s}" for s in critic_before.get("suggestions", [])[:3])
+
+        flaw_lines = "\n".join(f"- {f}" for f in dict.fromkeys(combined_notes))
         editor_system = (
             "Sen Nexus Stüdyosu'nun Türkçe Edebiyat, Kur'ân Meâli ve İtikat Başeditörüsün.\n"
             f"Seçili üslup: [{active_style.get('code')}] {active_style.get('name')} — {active_style.get('description')}\n"
-            "Taslakta şu somut hatalar tespit edildi:\n"
+            "Taslakta şu somut eksikler tespit edildi:\n"
             f"{flaw_lines}\n\n"
             "GÖREVİN:\n"
-            f"1) Tam {target_scenes} satırlı, hatalardan tamamen arınmış, duru, kalbe dokunan ve anlamca bütünlüklü bir Türkçe senaryo yaz ({budget_note}).\n"
-            "2) Konuyla %100 alakalı ve tefsir derinliği taşıyan cümleler kur; yarım kalan tamlamalar, ters itikat ifadeleri ('şeyin muhtacı'), yapay kelimeler ('çınlar', 'beyan eder', 'nida eder'), boş 'şöyle der:' geçişleri veya ilgisiz 'Medine ufukları' klişesi ASLA olmasın.\n"
+            f"1) Tam {target_scenes} satırlı, hatalardan tamamen arınmış, somut insan hâline dokunan ve ritim kontrastı (kısa 4-6 kelimelik çekiç cümle + akıcı cümle) güçlü bir Türkçe senaryo yaz ({budget_note}).\n"
+            "2) Konuyla %100 alakalı ve tefsir derinliği taşıyan cümleler kur; vaaz kipleri ('yapmalıyız', 'unutmayalım'), yarım kalan tamlamalar, ters itikat ifadeleri, yapay kelimeler ('çınlar', 'beyan eder', 'nida eder'), boş 'şöyle der:' geçişleri veya ilgisiz 'Medine ufukları' klişesi ASLA olmasın.\n"
             "3) Üstte 2 kısa cümle not, altta eksiksiz düzeltilmiş ```nexus-video ... ``` JSON bloğunu ver."
         )
         polished, _m, _e = self._call_gemini(
@@ -748,7 +790,20 @@ class DirectorBrain:
         if not polished or "```nexus-video" not in polished:
             return reply_text
         new_flaws = find_script_flaws(user_text, polished, requested_sec, target_scenes, active_style)
-        return polished if len(new_flaws) <= len(flaws) else reply_text
+        if len(new_flaws) > len(flaws):
+            return reply_text
+        if critic_before is not None:
+            new_lines = self._extract_nexus_video_lines(polished)
+            if new_lines:
+                critic_after = evaluate_script_impact(
+                    new_lines,
+                    topic=user_text,
+                    target_duration_sec=requested_sec,
+                    style=active_style,
+                )
+                if len(new_flaws) == len(flaws) and critic_after["score"] < critic_before["score"]:
+                    return reply_text
+        return polished
 
     def chat(
         self,
@@ -795,16 +850,28 @@ class DirectorBrain:
 
         mem = load_memory()
         settings = load_settings()
-        active_style = get_narration_style(narration_style or settings.get("narration_style"))
+        style_routing = select_best_narration_style(
+            user_text,
+            explicit_style=narration_style or settings.get("narration_style"),
+        )
+        active_style = style_routing["style"]
         notes_str = "\n".join(f"- {n}" for n in mem.get("learned_notes", []))
         custom_skills = load_custom_skills()
         custom_skills_str = "\n".join(f"- {s.get('name')}: {s.get('description')}" for s in custom_skills) if custom_skills else "Henüz özel beceri yok."
 
         requested_sec, target_scenes = extract_requested_duration_and_scenes(user_text, history)
-        w20_budget = active_style.get("words_per_20s", "24-30 kelime")
+        w20_budget = active_style.get("words_per_20s", "22-26 kelime")
+        w30_budget = active_style.get("words_per_30s", "40-48 kelime")
         w60_budget = active_style.get("words_per_60s", "80-95 kelime")
         if requested_sec is not None:
-            word_guide = w20_budget if requested_sec <= 25 else (w60_budget if requested_sec >= 55 else f"~{int(round(requested_sec * (active_style.get('target_wpm', 90) / 60.0)))} kelime")
+            if requested_sec <= 25:
+                word_guide = w20_budget
+            elif requested_sec <= 36:
+                word_guide = w30_budget
+            elif requested_sec >= 55:
+                word_guide = w60_budget
+            else:
+                word_guide = f"~{int(round(requested_sec * (active_style.get('target_wpm', 90) / 60.0)))} kelime"
             duration_directive = (
                 f"⚠️ [YÖNETMENİN KESİN SÜRE TALİMATI]: Yönetmen {requested_sec} SANİYELİK video istedi! "
                 f"1 sahne = 4 saniye olduğu için senaryoda ve ```nexus-video``` JSON bloğundaki `lines` dizisinde "
@@ -825,12 +892,23 @@ class DirectorBrain:
             remove_terminology_rule,
         )
 
+        pearls = extract_storytelling_pearls_for_topic(
+            user_text,
+            preferred_meal=settings.get("preferred_meal", "diyanet_vakfi"),
+        )
+        pearls_section = (
+            f"--- [CANLI TEFSİR & ARAPÇA KÖK İNCİSİ (TURSO / FİHRİST)] ---\n{pearls['promptBlock']}\n\n"
+            if pearls and pearls.get("ok") and pearls.get("promptBlock")
+            else ""
+        )
+
         rules_prompt_block = build_rules_prompt_block()
         system_prompt = (
             f"{DIRECTOR_SYSTEM_INSTRUCTION}\n\n"
             f"{rules_prompt_block}\n\n"
-            f"--- [AKTİF KONUŞMA ÜSLUBU VE ANLATIM TARZI] ---\n"
-            f"{build_director_style_prompt(active_style)}\n\n"
+            f"{pearls_section}"
+            f"--- [AKTİF KONUŞMA ÜSLUBU VE ANLATIM TARZI ({style_routing['mode'].upper()}: {style_routing['reason']})] ---\n"
+            f"{build_director_style_prompt(active_style, topic_text=user_text)}\n\n"
             f"--- [AKTİF SÜRE VE SAHNE HEDEFİ] ---\n"
             f"{duration_directive}\n\n"
             f"--- [YÖNETMENİN TERCİH VE AYARLARI] ---\n"
@@ -940,6 +1018,18 @@ class DirectorBrain:
             self._save_history(current)
             total = len(current)
 
+        final_lines = self._extract_nexus_video_lines(reply_text)
+        script_eval = (
+            evaluate_script_impact(
+                final_lines,
+                topic=user_text,
+                target_duration_sec=requested_sec,
+                style=active_style,
+            )
+            if final_lines
+            else None
+        )
+
         return {
             "status": "success",
             "reply": reply_text,
@@ -949,6 +1039,13 @@ class DirectorBrain:
             "total_turns": total,
             "suggested_topic": self._extract_suggested_topic(reply_text),
             "degraded": model_ok == "yerel-emniyet-motoru",
+            "style_routing": {
+                "style_id": style_routing["style_id"],
+                "style_name": active_style["name"],
+                "mode": style_routing["mode"],
+                "reason": style_routing["reason"],
+            },
+            "script_evaluation": script_eval,
         }
 
     def _extract_suggested_topic(self, text: str) -> Optional[str]:

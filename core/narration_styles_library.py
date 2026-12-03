@@ -17,7 +17,9 @@ from typing import Any, Dict, List, Optional
 from core.utils import BASE_DIR, atomic_write_json, fold_tr_lower, read_json
 
 CUSTOM_NARRATION_STYLES_FILE = os.path.join(BASE_DIR, "brain", "custom_narration_styles.json")
+GOLDEN_EXAMPLES_FILE = os.path.join(BASE_DIR, "brain", "ustalik_ornekleri.json")
 DEFAULT_NARRATION_STYLE_ID = "hasbihal_gurup"
+AUTO_NARRATION_STYLE_ID = "auto"
 
 
 NARRATION_STYLES: List[Dict[str, Any]] = [
@@ -268,6 +270,120 @@ NARRATION_STYLES: List[Dict[str, Any]] = [
         "ambient_gain": 0.82,
         "is_builtin": True,
     },
+    {
+        "id": "kalp_aynasi",
+        "code": "USLUP-06",
+        "name": "Kalp Aynası & Kök Hikmeti",
+        "subtitle": "Somut İnsan Hâli · Arapça Kök Şimşeği · Kısa Çekiç Ritim",
+        "category": "Kalp & Hikmet",
+        "icon": "heart",
+        "badge": "Yüksek Etki · ~90 WPM",
+        "target_wpm": 90,
+        "words_per_20s": "22-26 kelime",
+        "words_per_30s": "40-48 kelime",
+        "words_per_60s": "82-96 kelime",
+        "wps_min": 0.95,
+        "wps_max": 1.90,
+        "silence_ratio": "%20 bilinçli nefes ve çekiç cümle yankısı",
+        "recommended_voices": ["0069", "0001"],
+        "recommended_voice_labels": "#0069 10kalp · #0001 Derviş",
+        "acoustic_signature": (
+            "Sıcak ve yakın 'Sen' aynası; somut açılış sorusu, tek kelime/kök aydınlanmasında berrak vurgu, "
+            "ardından 3-6 kelimelik kısa çekiç cümlede durgunluk ve zihinde kalan kapanış."
+        ),
+        "description": (
+            "Vaaz vermeden günlük hayatın somut bir darlığına veya anına ayna tutan; Kur'ân'daki tek bir "
+            "kelimenin/kökün derin anlamını şimşek gibi açıp kısa bir çekiç cümleyle kalbe indiren ve "
+            "izleyiciyi düşündüren vicdan sorusuyla kapatan modern tefekkür üslubu."
+        ),
+        "structure_acts": [
+            "1. Somut İnsan Aynası (0-4sn): Herkesin yaşadığı ama adını koyamadığı bir anla ('Göğsün daraldığında...', 'Ekranı kapatıp...') başla.",
+            "2. Kök / Tefsir Şimşeği (4-9sn): Alışılmış bakışı kıran tek bir Kur'ânî kelime/kök inceliği ver ('sonra değil, beraber' gibi).",
+            "3. Mushaf Âyet Zirvesi (9-16sn): Sûre/âyet referansıyla temiz, hürmetli âyet aktarımını yap.",
+            "4. Kısa Çekiç Cümle (16-20sn): 3-6 kelimelik sarsıcı kısa cümleyle ritmi kır ('Tek bir zorluk... iki kolaylığı yenemez.').",
+            "5. Şifa & Vicdan Sorusu Mührü (20-30sn): Öğüt vermeden izleyiciyi kendi kalbiyle baş başa bırakan soru veya dua ile kapat.",
+        ],
+        "punctuation_rules": (
+            "Üç nokta (...) yalnızca kalbin kırıldığı veya duraksadığı anlarda (en fazla 2-3 kez); "
+            "uzun tasvirin ardından mutlaka 3-6 kelimelik kısa çekiç cümle kullan. Vaaz kipleri ('yapmalıyız', 'unutmayalım') yasaktır."
+        ),
+        "anti_cliche_rule": (
+            "Soyut kavramları ('hakikat, istikamet, gaflet, sermaye') tek satıra yığma; her videoda en az 1 somut insan görüntüsü "
+            "(gece, yastık, ayna, göğüs darlığı, sessiz bekleyiş) ve 1 gerçek kök/tefsir inceliği bulunsun."
+        ),
+        "sample_lines": [
+            "Göğsün daraldığında... bu gece bitmeyecek sanırsın.",
+            "Oysa Rabbimiz zorluktan sonra değil, zorlukla beraber der.",
+            "İnşirâh Sûresi 5. âyette buyurur: Elbette zorluğun yanında kolaylık vardır.",
+            "Tek bir zorluk... iki kolaylığı yenemez.",
+            "Çünkü şifa, tam yürüdüğün o darlığın içinde saklıdır.",
+            "Bugün... daraldığın yerde hangi kapıyı görmedin?",
+        ],
+        "preferred_tags": ["heart", "light", "dawn", "door", "patience", "verse", "healing"],
+        "preferred_camera_modes": ["dolly_push_breathe", "contemplative_still_breathe", "float_up", "horizon_glide"],
+        "preferred_particle_modes": ["golden_embers", "sunbeam_motes", "nur_fireflies", "halo_rings_drift"],
+        "voice_gain": 1.0,
+        "sfx_gain": 0.84,
+        "ambient_gain": 0.80,
+        "is_builtin": True,
+    },
+    {
+        "id": "gece_fisiltisi",
+        "code": "USLUP-07",
+        "name": "Gece Fısıltısı · Yakınlık",
+        "subtitle": "Yorgun Kalbe Dost Sesi · Aracısız İlâhî Yakınlık",
+        "category": "Yakınlık & Hasbihâl",
+        "icon": "moon",
+        "badge": "İçli Fısıltı · ~82 WPM",
+        "target_wpm": 82,
+        "words_per_20s": "20-25 kelime",
+        "words_per_30s": "40-46 kelime",
+        "words_per_60s": "76-90 kelime",
+        "wps_min": 0.88,
+        "wps_max": 1.75,
+        "silence_ratio": "%24 gece sükûneti ve nefes boşluğu",
+        "recommended_voices": ["0069", "0001"],
+        "recommended_voice_labels": "#0069 10kalp · Yakın Fısıltı",
+        "acoustic_signature": (
+            "Mesafesiz, kırık olmayan ama derin şefkatli gece baritonu; alçak nefesli giriş, "
+            "âyet anında sessiz huşû ve yumuşak ortak dua bitişi."
+        ),
+        "description": (
+            "Yalnızlık, anlaşılmama ve gece sessizliğinde yorulan kalbin omuz hizasına oturup "
+            "fısıltıyla konuşan; Rabbimizin aracısız yakınlığını merkeze alıp samimi bir 'Rabbim bizi...' "
+            "duasıyla kalbi dindiren şefkatli anlatım tarzı."
+        ),
+        "structure_acts": [
+            "1. Gece Sırdaşlığı (0-4sn): Herkese anlatılamayan sessiz insan hâlini 1 sade cümlede yakala.",
+            "2. İç Fırtına (4-9sn): Dışarıdaki sükût ile içerideki yük arasındaki sessiz tezatı kur.",
+            "3. Yakınlık Âyeti (9-16sn): Rabbimizin doğrudan seslenişini (Bakara 186, Kâf 16 vb.) huşûyla ver.",
+            "4. Kısa Teselli Mührü (16-21sn): 5-6 kelimelik doğrudan kalbe inen teselli cümlesi ('Fısıltını bile... senden önce O duyar.').",
+            "5. Ortak Dua Kapanışı (21-30sn): Yorgun yüzü O'na çeviren sıcak 'Rabbim bizi...' duasıyla bitir.",
+        ],
+        "punctuation_rules": (
+            "Sert ünlemler ve akademik ifadeler kullanma; virgül, noktalı virgül ve ölçülü '...' ile "
+            "fısıltı akışı kur. Cümleler kısa ve nefesli olsun."
+        ),
+        "anti_cliche_rule": (
+            "Aşırı ağdalı veya yapay hüzün edebiyatı yapma; gerçek bir dostun gece yarısı fısıldayacağı "
+            "yalın ve sahici Türkçe konuş."
+        ),
+        "sample_lines": [
+            "Herkese anlatıp da... kimsenin duyamadığı geceler vardır.",
+            "Dil susar; ama kalp içeride fırtına gibi konuşur.",
+            "Bakara Sûresi 186. âyette Rabbimiz araya kimseyi koymaz: Ben çok yakınım.",
+            "Fısıltını bile... senden önce O duyar.",
+            "Yeter ki yorgun yüzünü yalnızca O'na çevir.",
+            "Rabbim... bizi yakınlığından bir ân ayırma.",
+        ],
+        "preferred_tags": ["night", "silence", "prayer", "heart", "calm", "light", "moon"],
+        "preferred_camera_modes": ["contemplative_still_breathe", "dolly_push_breathe", "float_up", "horizon_glide"],
+        "preferred_particle_modes": ["nur_fireflies", "bokeh_spheres", "mist_wisps", "halo_rings_drift"],
+        "voice_gain": 1.0,
+        "sfx_gain": 0.80,
+        "ambient_gain": 0.78,
+        "is_builtin": True,
+    },
 ]
 
 
@@ -434,8 +550,168 @@ def delete_custom_narration_style(style_id: str) -> bool:
     return True
 
 
-def build_director_style_prompt(style: Dict[str, Any]) -> str:
-    """Başyönetmen Selim Bey sistem yönergesi için seçili konuşma üslubu direktifini üretir."""
+_STYLE_ROUTING_KEYWORDS: List[tuple] = [
+    (
+        "kalp_aynasi",
+        "Darlık, sabır ve günlük imtihan teması -> Somut ayna + kök hikmeti + kısa çekiç ritim.",
+        (
+            "inşirah", "insirah", "darlık", "daral", "zorluk", "kolaylık", "sabır", "imtihan",
+            "sınav", "şifa", "sıkıntı", "tüken", "kaygı", "stres", "ekran", "yorgun", "nefes",
+        ),
+    ),
+    (
+        "gece_fisiltisi",
+        "Yalnızlık, yakınlık ve iç döküş teması -> Aracısız sıcak gece fısıltısı.",
+        (
+            "bakara 186", "kaf 16", "kâf 16", "yakınlık", "yakınım", "şah damarı", "yalnız",
+            "anlaşılm", "fısıltı", "gece", "kimse duym", "sırdaş", "dert",
+        ),
+    ),
+    (
+        "munacat_seher",
+        "Dua, hüzün, bekleyiş ve seher yakarışı -> En derin şefkatli münâcat tonu.",
+        (
+            "duha", "duhâ", "münacat", "münâcat", "yakarış", "teheccüd", "seher", "geciken dua",
+            "unutuldum", "bırakmadı", "terk etmedi", "ağla", "hüzün", "yâ rabb", "ya rab",
+        ),
+    ),
+    (
+        "kissadan_hisse",
+        "Rahmet, tövbe, yüzleşme veya Asr-ı Saadet kıssası -> Sahne içi duygusal dönüş.",
+        (
+            "zümer 53", "zumer 53", "tövbe", "günah", "utanç", "geç kaldım", "affet", "rahmetinden",
+            "kıssa", "menkıbe", "sahabe", "medine", "siyer", "efendimiz", "peygamber", "hicret",
+            "hira", "bedir", "uhud", "kâbe", "kabe", "hz.", "hazreti",
+        ),
+    ),
+    (
+        "tefekkur_hikmet",
+        "Kâinat, gökyüzü, bilim ve nizam teması -> Belgesel hayret ve vakar.",
+        (
+            "zariyat", "zâriyât", "mülk", "mulk", "evren", "gökyüzü", "gök", "yıldız", "galaksi",
+            "kâinat", "kainat", "gezegen", "atom", "zerre", "nizam", "kozmik", "yörünge", "kibir",
+        ),
+    ),
+    (
+        "ayet_tezhip",
+        "Doğrudan âyet meâli ve rahle şerhi talebi -> Tane tane Mushaf tezhibi.",
+        (
+            "ayetel kürsi", "âyetel kürsî", "bakara 255", "fatiha", "fâtiha", "ihlas", "ihlâs",
+            "felak", "nas ", "nâs ", "hadis şerhi", "meâl", "meal", "tefsir",
+        ),
+    ),
+]
+
+
+def select_best_narration_style(
+    topic_text: str,
+    explicit_style: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Çoklu üslup yönlendiricisi:
+    - Kullanıcı açıkça bir üslup seçtiyse (`explicit_style` dolu ve `'auto'` değilse) onu korur.
+    - `'auto'` veya boş ise konu metninin duygusal çekirdeğine göre en etkili üslubu seçer.
+    """
+    exp = str(explicit_style or "").strip()
+    if exp and fold_tr_lower(exp) not in (AUTO_NARRATION_STYLE_ID, "otomatik"):
+        st = get_narration_style(exp)
+        return {
+            "style_id": st["id"],
+            "style": st,
+            "mode": "explicit",
+            "reason": f"Kullanıcı tercihi: {st['name']}",
+        }
+
+    folded = fold_tr_lower(topic_text or "")
+    best_id = DEFAULT_NARRATION_STYLE_ID
+    best_score = 0
+    best_reason = "Genel tefekkür / zaman teması -> Dengeli imza üslup (Gurup & Hasbihâl)."
+
+    for sid, reason, keywords in _STYLE_ROUTING_KEYWORDS:
+        score = sum(2 if " " in kw else 1 for kw in keywords if kw in folded)
+        if score > best_score:
+            best_score = score
+            best_id = sid
+            best_reason = reason
+
+    st = get_narration_style(best_id)
+    return {
+        "style_id": st["id"],
+        "style": st,
+        "mode": "auto",
+        "reason": best_reason,
+    }
+
+
+def load_golden_script_examples(
+    style_id: Optional[str] = None,
+    *,
+    topic_text: Optional[str] = None,
+    limit: int = 2,
+) -> List[Dict[str, Any]]:
+    """`brain/ustalik_ornekleri.json` içindeki kanıtlanmış yüksek etkili referans senaryolarını yükler."""
+    raw = read_json(GOLDEN_EXAMPLES_FILE, [])
+    if not isinstance(raw, list):
+        return []
+    valid = [x for x in raw if isinstance(x, dict) and isinstance(x.get("lines"), list) and x["lines"]]
+    if not valid:
+        return []
+
+    sid_q = fold_tr_lower(str(style_id or "").strip())
+    topic_q = fold_tr_lower(str(topic_text or "").strip())
+
+    def _score(item: Dict[str, Any]) -> int:
+        sc = 0
+        if sid_q and fold_tr_lower(str(item.get("style_id") or "")) == sid_q:
+            sc += 5
+        if topic_q:
+            for tag in item.get("tags") or []:
+                if fold_tr_lower(str(tag)) in topic_q:
+                    sc += 2
+        return sc
+
+    ranked = sorted(valid, key=_score, reverse=True)
+    if sid_q:
+        exact = [x for x in ranked if fold_tr_lower(str(x.get("style_id") or "")) == sid_q]
+        if exact:
+            return exact[: max(1, int(limit))]
+    return ranked[: max(1, int(limit))]
+
+
+def add_golden_script_example(
+    title: str,
+    lines: List[str],
+    *,
+    style_id: str = DEFAULT_NARRATION_STYLE_ID,
+    duration_target_sec: int = 30,
+    category: str = "İslami Tefekkür",
+    tags: Optional[List[str]] = None,
+    why_it_works: str = "",
+) -> Dict[str, Any]:
+    """Kullanıcının beğendiği bir senaryoyu Altın Referans Koleksiyonu'na (`brain/ustalik_ornekleri.json`) ekler."""
+    clean_lines = [str(ln).strip() for ln in (lines or []) if str(ln).strip()]
+    if len(clean_lines) < 3:
+        raise ValueError("Altın referans senaryo en az 3 satır içermelidir.")
+    existing = load_golden_script_examples(limit=200)
+    tr_map = str.maketrans("çğıöşüâîû", "cgiosuaiu")
+    slug = re.sub(r"[^a-z0-9]+", "_", fold_tr_lower(title).translate(tr_map)).strip("_")[:32] or "ornek"
+    entry: Dict[str, Any] = {
+        "id": f"golden_{slug}_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+        "style_id": get_narration_style(style_id)["id"],
+        "title": str(title).strip(),
+        "duration_target_sec": int(duration_target_sec or 30),
+        "category": str(category or "İslami Tefekkür").strip(),
+        "tags": [str(t).strip() for t in (tags or []) if str(t).strip()],
+        "why_it_works": str(why_it_works or "Kullanıcı onaylı yüksek etkili anlatım örneği.").strip(),
+        "lines": clean_lines,
+    }
+    existing.append(entry)
+    atomic_write_json(GOLDEN_EXAMPLES_FILE, existing)
+    return entry
+
+
+def build_director_style_prompt(style: Dict[str, Any], *, topic_text: Optional[str] = None) -> str:
+    """Başyönetmen Selim Bey sistem yönergesi için seçili konuşma üslubu ve altın referans direktifini üretir."""
     acts_text = "\n".join(f"  * {a}" for a in (style.get("structure_acts") or []))
     sample = "\n".join(f'    "{line}"' for line in (style.get("sample_lines") or []))
     sample_quran = "\n".join(f'    "{line}"' for line in (style.get("sample_lines_quran") or []))
@@ -447,18 +723,30 @@ def build_director_style_prompt(style: Dict[str, Any]) -> str:
         sample_block += f"\n  {label}:\n{sample}"
     if sample_quran:
         sample_block += f"\n  ÖRNEK RİTİM 2 (Sûre / Tefekkür Konusu — 'Medine ufukları' OLMADAN doğrudan konudan giriş):\n{sample_quran}"
+
+    golden_block = ""
+    golden_hits = load_golden_script_examples(style_id=style.get("id"), topic_text=topic_text, limit=1)
+    if golden_hits:
+        g = golden_hits[0]
+        g_lines = "\n".join(f'    "{ln}"' for ln in g.get("lines", []))
+        golden_block = (
+            f"\n- ALTIN REFERANS RİTİM MODELİ ({g.get('title')} — cümleleri KOPYALAMA, yalnızca ritim kontrastını ve duygusal derinliği örnek al):\n"
+            f"  Neden Etkiliyor: {g.get('why_it_works', '')}\n{g_lines}"
+        )
+
     return (
         f"Seçili Konuşma Üslubu: [{style.get('code')}] {style.get('name')} ({style.get('category')})\n"
         f"- Amaç & Ton: {style.get('description')}\n"
         f"- Hedef Okuma Hızı ve Kelime Bütçesi: ~{style.get('target_wpm', 90)} kelime/dk "
-        f"(20 sn video için {style.get('words_per_20s', '24-30 kelime')}; "
+        f"(20 sn video için {style.get('words_per_20s', '22-26 kelime')}; "
+        f"30 sn video için {style.get('words_per_30s', '40-48 kelime')}; "
         f"60 sn video için {style.get('words_per_60s', '80-95 kelime')} — kelime yoğunluğunu asla boğma, "
         f"{style.get('silence_ratio', 'doğal nefes esleri')} korunsun).\n"
         f"- Önerilen Stüdyo Sesleri: {style.get('recommended_voice_labels', '#0069 10kalp')}\n"
         f"- Perde ve Akustik Yönlendirme: {style.get('acoustic_signature')}\n"
         f"- Prozodik Noktalama: {style.get('punctuation_rules')}{anti_block}\n"
         f"- Sahne / Perde Akışı:\n{acts_text}"
-        f"{sample_block}"
+        f"{sample_block}{golden_block}"
     )
 
 
@@ -469,14 +757,17 @@ def narration_catalog(active_style_id: Optional[str] = None) -> Dict[str, Any]:
         cat = str(s.get("category") or "Genel")
         if cat not in cats:
             cats.append(cat)
-    active = get_narration_style(active_style_id)
+    is_auto = fold_tr_lower(str(active_style_id or "").strip()) in (AUTO_NARRATION_STYLE_ID, "otomatik")
+    active = get_narration_style(None if is_auto else active_style_id)
     return {
         "total": len(styles),
         "builtin_count": len(NARRATION_STYLES),
         "custom_count": len(styles) - len(NARRATION_STYLES),
         "default_id": DEFAULT_NARRATION_STYLE_ID,
-        "active_style_id": active["id"],
+        "auto_supported": True,
+        "active_style_id": AUTO_NARRATION_STYLE_ID if is_auto else active["id"],
         "active_style": active,
         "categories": cats,
         "styles": styles,
+        "golden_examples_count": len(load_golden_script_examples(limit=200)),
     }

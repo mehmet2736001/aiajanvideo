@@ -929,6 +929,7 @@ COHERENT_BLOCK_MAX_CHARS = 380
 COHERENT_BLOCK_MIN_TAIL_WORDS = 20
 COHERENT_BLOCK_PAUSE_SEC = 0.34
 COHERENT_BLOCK_SACRED_PAUSE_SEC = 0.46
+COHERENT_BLOCK_ECHO_PAUSE_SEC = 0.50  # Soru (?) veya <=5 kelimelik çekiç cümle sonrası duygusal yankı nefesi
 HARMONIZE_PITCH_DEADZONE = 0.022
 HARMONIZE_PITCH_MIN_RATIO = 0.88
 HARMONIZE_PITCH_MAX_RATIO = 1.13
@@ -1625,12 +1626,20 @@ def _stitch_wav_phrases(
 
         # Sonraki bloğa/parçaya göre doğal nefes boşluğu seç
         is_block_mode = bool(entry.get("line_entries"))
+        last_line_txt = (
+            str(entry["line_entries"][-1].get("text") or "").strip()
+            if is_block_mode and entry.get("line_entries")
+            else str(entry.get("text") or "").strip()
+        )
+        ends_with_echo_beat = last_line_txt.endswith("?") or (0 < len(last_line_txt.split()) <= 5)
         if idx + 1 < total:
             nxt = phrase_entries[idx + 1]
             if not is_block_mode and int(nxt["line_idx"]) == l_idx:
                 pause_sec = PHRASE_SUB_PAUSE_SEC
             elif nxt.get("is_sacred_line"):
                 pause_sec = COHERENT_BLOCK_SACRED_PAUSE_SEC if is_block_mode else PHRASE_SACRED_PRE_PAUSE_SEC
+            elif is_block_mode and ends_with_echo_beat:
+                pause_sec = COHERENT_BLOCK_ECHO_PAUSE_SEC
             else:
                 pause_sec = COHERENT_BLOCK_PAUSE_SEC if is_block_mode else PHRASE_SCENE_PAUSE_SEC
         else:

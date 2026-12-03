@@ -15,7 +15,7 @@ Hiçbir işlem yapmadan önce şu dosyaları sırasıyla oku ve tüm hükümleri
 2. `yol_haritasi/01_ANAYASA_DEGISMEZ_KURALLAR.md` (Değişmez 6 Anayasa kilidi)
 3. `yol_haritasi/02_KANUNLAR_TERMINOLOJI_VE_SOZLESME.md` + `brain/studio_rules.json` (Canlı yasaklı kelimeler, terim ikameleri ve genel kurallar)
 4. Göreve göre ilgili yönetmelik:
-   - Video üretimi için: `yol_haritasi/03_YONETMELIK_VIDEO_URETIMI.md` ve `yol_haritasi/07_SES_URETIM_VE_MASTERING_KILAVUZU.md`
+   - Video üretimi için: `yol_haritasi/03_YONETMELIK_VIDEO_URETIMI.md`, `yol_haritasi/07_SES_URETIM_VE_MASTERING_KILAVUZU.md` ve `yol_haritasi/08_ANLATIM_VE_SENARYO_SANATI_KILAVUZU.md`
    - Kod/özellik geliştirme için: `yol_haritasi/04_YONETMELIK_GELISTIRME_MIMARI.md` ve `yol_haritasi/05_YONETMELIK_ARAYUZ_TASARIMI.md`
    - ZIP teslimi için: `yol_haritasi/06_ZIP_PAKETLEME_VE_TESLIM.md`
 

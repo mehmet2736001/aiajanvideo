@@ -2190,7 +2190,8 @@
 
         const modalSel = document.getElementById('modal-setting-style');
         if (modalSel) {
-          modalSel.innerHTML = allNarrationStyles.map(s =>
+          const autoOpt = `<option value="auto">Otomatik (Konuya Göre En İyi Üslup)</option>`;
+          modalSel.innerHTML = autoOpt + allNarrationStyles.map(s =>
             `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (~${s.target_wpm} WPM)</option>`
           ).join('');
         }
@@ -2227,6 +2228,17 @@
 
     function updateActiveStyleDisplay() {
       const curId = appSettings.narration_style || 'hasbihal_gurup';
+      if (curId === 'auto') {
+        const c = document.getElementById('active-style-code');
+        if (c) c.innerText = 'AUTO';
+        const t = document.getElementById('active-style-title');
+        if (t) t.innerText = 'Otomatik (Konuya Göre En İyi Üslup)';
+        const d = document.getElementById('active-style-desc');
+        if (d) d.innerText = '7 üslup içinden konunun ruhuna en uygun anlatımı otomatik seçer (Kalp Aynası, Gece Fısıltısı, Kozmik Tefekkür, Seher Münâcatı vb.).';
+        const modalSel = document.getElementById('modal-setting-style');
+        if (modalSel) modalSel.value = 'auto';
+        return;
+      }
       const st = allNarrationStyles.find(s => s.id === curId || s.code === curId) || allNarrationStyles[0];
       if (!st) return;
       const c = document.getElementById('active-style-code');

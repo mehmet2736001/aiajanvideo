@@ -432,8 +432,19 @@ def get_narration_styles_api():
 @app.post("/api/narration_styles/select")
 def select_narration_style_api(req: SelectNarrationStyleRequest):
     from core.director_brain import load_settings, save_settings
-    from core.narration_styles_library import list_narration_styles
+    from core.narration_styles_library import AUTO_NARRATION_STYLE_ID, list_narration_styles
     q = req.style_id.strip().lower()
+    if q in (AUTO_NARRATION_STYLE_ID, "otomatik"):
+        curr = load_settings()
+        curr["narration_style"] = AUTO_NARRATION_STYLE_ID
+        curr["narration_style_name"] = "Otomatik (Konuya Göre En İyi Üslup)"
+        save_settings(curr)
+        return {
+            "status": "success",
+            "active_style_id": AUTO_NARRATION_STYLE_ID,
+            "style": {"id": AUTO_NARRATION_STYLE_ID, "name": curr["narration_style_name"], "code": "AUTO"},
+            "settings": curr,
+        }
     matched = next(
         (
             s for s in list_narration_styles()
@@ -448,6 +459,39 @@ def select_narration_style_api(req: SelectNarrationStyleRequest):
     curr["narration_style_name"] = matched["name"]
     save_settings(curr)
     return {"status": "success", "active_style_id": matched["id"], "style": matched, "settings": curr}
+
+
+class EvaluateScriptRequest(BaseModel):
+    lines: List[str]
+    topic: str = ""
+    target_duration_sec: Optional[int] = None
+    style_id: Optional[str] = None
+
+
+@app.post("/api/script/evaluate")
+def evaluate_script_api(req: EvaluateScriptRequest):
+    from core.narration_styles_library import select_best_narration_style
+    from core.script_critic import evaluate_script_impact
+    routing = select_best_narration_style(
+        f"{req.topic} {' '.join(req.lines or [])}",
+        explicit_style=req.style_id,
+    )
+    report = evaluate_script_impact(
+        req.lines,
+        topic=req.topic,
+        target_duration_sec=req.target_duration_sec,
+        style=routing["style"],
+    )
+    return {
+        "status": "success",
+        "evaluation": report,
+        "style_routing": {
+            "style_id": routing["style_id"],
+            "style_name": routing["style"]["name"],
+            "mode": routing["mode"],
+            "reason": routing["reason"],
+        },
+    }
 
 
 @app.post("/api/narration_styles")

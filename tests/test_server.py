@@ -114,7 +114,7 @@ def test_katalog_k12_web_endpoints_and_mix_settings(client):
     r_stats = client.get("/api/katalog/stats")
     assert r_stats.status_code == 200
     st_json = r_stats.json()
-    assert st_json["total_varliklar"] == 2749
+    assert st_json["total_varliklar"] == 2751
     assert st_json["non_melodic_sfx_count"] == 1864
     assert st_json["sure_ayet_eslesmeleri_count"] >= 133
 
