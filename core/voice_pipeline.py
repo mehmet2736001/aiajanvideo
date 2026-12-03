@@ -918,18 +918,21 @@ PHRASE_SCENE_PAUSE_SEC = 0.30
 PHRASE_SACRED_PRE_PAUSE_SEC = 0.44
 PHRASE_FINAL_TAIL_SEC = 0.60
 
-# Bütünlüklü anlatı bloğu eşikleri (~14–18 sn / 22–30 kelime):
-# Uzun metinlerde (>40 sn) TTS bozulmasını önlerken, çok küçük (5–10 kelime)
-# bağımsız çağrılardaki ses/ton/perde atlamasını da ortadan kaldırır.
-COHERENT_BLOCK_MAX_WORDS = 26
-COHERENT_BLOCK_MAX_CHARS = 210
-COHERENT_BLOCK_MIN_TAIL_WORDS = 12
+# Bütünlüklü anlatı bloğu eşikleri (~25–30 sn / <=50 kelime):
+# - 20–30 sn (<=50 kelime) videoları TEK pürüzsüz çağrıda alır (sıfır ek yeri, sıfır ton atlaması).
+# - 60+ sn (~90–100 kelime) videoları 2 dengeli bloğa (~45 kelime / ~28 sn) bölerek
+#   hem uzun metin bozulmasını hem de küçük parça ses kırılmalarını önler.
+# - Faz-vokoder (rubberband) metalik bozulması yapmaması için çoklu blokta varsayılan olarak
+#   yalnızca şeffaf EQ (lowshelf/highshelf) + aktif RMS eşitlemesi uygulanır.
+COHERENT_BLOCK_MAX_WORDS = 50
+COHERENT_BLOCK_MAX_CHARS = 380
+COHERENT_BLOCK_MIN_TAIL_WORDS = 20
 COHERENT_BLOCK_PAUSE_SEC = 0.34
 COHERENT_BLOCK_SACRED_PAUSE_SEC = 0.46
 HARMONIZE_PITCH_DEADZONE = 0.022
 HARMONIZE_PITCH_MIN_RATIO = 0.88
 HARMONIZE_PITCH_MAX_RATIO = 1.13
-HARMONIZE_EQ_MAX_DB = 3.8
+HARMONIZE_EQ_MAX_DB = 2.6
 HARMONIZE_RMS_MAX_DB = 4.0
 
 _TR_CONJUNCTIONS = frozenset({
@@ -1309,11 +1312,15 @@ def harmonize_audio_blocks_acoustics(
     sr: int = PHRASE_SAMPLE_RATE,
     *,
     target_pitch_hz: Optional[float] = None,
+    enable_pitch_shift: bool = False,
 ) -> Tuple[List[np.ndarray], Dict[str, Any]]:
     """
     Birden fazla bağımsız TTS bloğu birleştirilmeden önce bloklar arasındaki
-    perde (F0), bas/parlaklık tınısı (EQ) ve aktif konuşma şiddeti (RMS) sapmalarını
-    ölçer ve tüm blokları ortak sıcak stüdyo imzasına yumuşakça hizalar.
+    bas/parlaklık tınısı (EQ) ve aktif konuşma şiddeti (RMS) sapmalarını ölçer ve
+    tüm blokları ortak sıcak stüdyo imzasına şeffaf biçimde hizalar.
+
+    Not: Faz-vokoder (`rubberband`) insan konuşmasında metalik/robotik ünsüz
+    bozulması oluşturabildiği için `enable_pitch_shift` varsayılan olarak KAPALIDIR.
     """
     n_blocks = len(block_pcms)
     if n_blocks <= 1:
@@ -1352,7 +1359,7 @@ def harmonize_audio_blocks_acoustics(
 
     for idx, (pcm, meas) in enumerate(zip(block_pcms, before)):
         pitch_ratio = 1.0
-        if ref_f0 >= 65.0 and meas["f0_hz"] >= 65.0:
+        if enable_pitch_shift and ref_f0 >= 65.0 and meas["f0_hz"] >= 65.0:
             raw_ratio = ref_f0 / meas["f0_hz"]
             if abs(raw_ratio - 1.0) >= HARMONIZE_PITCH_DEADZONE:
                 pitch_ratio = max(HARMONIZE_PITCH_MIN_RATIO, min(HARMONIZE_PITCH_MAX_RATIO, raw_ratio))

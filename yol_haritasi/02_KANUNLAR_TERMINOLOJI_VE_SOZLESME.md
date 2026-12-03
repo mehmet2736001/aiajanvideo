@@ -3,7 +3,7 @@
 > **Anayasa → Kanunlar → Yönetmelikler (Seviye 2: Kanunlar):**
 > Bu dosya `brain/studio_rules.json` üzerinden otomatik üretilir.
 > Yapay zekâ ajanları (`director_brain.py`), video üretim hattı (`orchestrator.py`), meâl servisi (`quran_verse_service.py`) ve Web Stüdyosu tüm kuralları buradaki tek kaynaktan anlık okur.
-> Son güncelleme: `2026-11-29 23:16:17`
+> Son güncelleme: `2026-12-03 16:59:40`
 
 ## 1. Yasaklı Kelimeler & Anlık Terim İkameleri
 
@@ -13,6 +13,7 @@
 
 - **[Dil & İtikat] Ehl-i Sünnet & Doğru Türkçe** (`tr_kurani_saygi`): Kur'ân âyetleri hadis gibi 'Efendimiz buyurdu ki' kalıbıyla sunulmaz; ters itikat tamlamaları ve robotik geçiş kalıpları kullanılmaz.
 - **[Görsel & Tipografi] 9:16 Dikey Güvenli Alan & Kontrast** (`reels_safe_zone`): Tüm sahneler 1080x1920 30 FPS dikey formatta ve alt altyazılar bottom>=300px güvenli alanında üretilir.
+- **[ses_tasarimi] Seyrek & Yerinde Sinematik SFX (Aralıksız Çalmaz)** (`sfx_sparse_breathing`): Arka plan SFX sesleri video boyunca aralıksız çalmaz; anlatıcı sesi temiz ve önde kalır. Atmosfer zemini yalnızca açılış, doruk/kapanış gibi seçili anlarda yumuşak nefesle girip sessizliğe çekilir; geçiş (<=1.3 sn) ve vurgu (<=1.7 sn) sesleri yalnızca gerçek perde/âyet dönüm noktalarında seyrek ve ölçülü çalar.
 
 ## 3. Değişmez Çekirdek Kilitler
 

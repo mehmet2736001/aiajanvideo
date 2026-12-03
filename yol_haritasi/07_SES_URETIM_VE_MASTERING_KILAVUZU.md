@@ -15,21 +15,20 @@ Türkçe Sahne Cümleleri (lines)
   │       clean_for_speech() + core/studio_rules.py (yasaklı kelime / ikame denetimi)
   │
   ├─[2] Bütünlüklü Anlatı Bloğu Planlama (`coherent_block_v2`)
-  │       group_lines_into_coherent_blocks() -> 20–26 kelime (~14–18 sn / <=210 krk) dengeli bloklar
-  │       (30 sn video = 2 blok | 60 sn video = 3–4 blok | <=26 kelime = 1 tek blok)
+  │       group_lines_into_coherent_blocks() -> <=50 kelime (~25–30 sn / <=380 krk) dengeli bloklar
+  │       (20–30 sn video = 1 tek pürüzsüz blok | 60 sn video = 2 dengeli blok)
   │
   ├─[3] Cloudflare VoxAtelier Bulut TTS Sentezi (`POST /api/v1/automate-tts`)
   │       Turso kilitli reçete #0069 (10kalp · Umbriel · gemini-3.8-flash-tts · VA1-D2D65CDC)
   │       + 136 anahtarlı smart-failover havuz + sunucu 8 aşamalı Zâriyât 47 DSP
   │       + her blokta X-VoxAtelier-Verified-Exact / SHA-256 kanıt doğrulaması
   │
-  ├─[4] Bloklar Arası Akustik Perde, Tını (EQ) ve RMS Eşitlemesi  ◄── SONRADAN EKLENEN #1
-  │       harmonize_audio_blocks_acoustics()
-  │       ├─ <650 Hz alçak geçiren + 3 noktalı parabolik F0 ölçümü (±0,1 Hz)
-  │       ├─ Çapa blok kilidi (çapa blok hiç bozulmaz; diğer bloklar çapaya çekilir)
-  │       ├─ Formant koruyucu FFmpeg `rubberband` perde eşitlemesi
-  │       ├─ Yumuşak 2-bant `lowshelf (260 Hz)` + `highshelf (2200 Hz)` tını eşitlemesi
-  │       └─ Aktif konuşma RMS eşitlemesi + 0,94 yumuşak `tanh` tepe koruması
+  ├─[4] Çoklu Blok Şeffaf Tını (EQ) ve RMS Eşitlemesi              ◄── SONRADAN EKLENEN #1
+  │       harmonize_audio_blocks_acoustics() (yalnızca >=2 bloklu 60+ sn videolarda)
+  │       ├─ <650 Hz alçak geçiren + parabolik F0 ve 3-bant spektral eğim ölçümü
+  │       ├─ Çapa blok kilidi (`enable_pitch_shift=False` — metalik faz-vokoder YOK)
+  │       ├─ Yumuşak 2-bant `lowshelf (260 Hz)` + `highshelf (2200 Hz)` tını eşitlemesi (±2,6 dB)
+  │       └─ Aktif konuşma RMS eşitlemesi (±4,0 dB) + 0,94 yumuşak `tanh` tepe koruması
   │
   ├─[5] Doğal Sıcak Oda Nefesi ve Mikro-Fade ile Birleştirme       ◄── SONRADAN EKLENEN #2
   │       _stitch_wav_phrases() + _estimate_quiet_floor_db() + _generate_warm_room_tone()
@@ -39,14 +38,14 @@ Türkçe Sahne Cümleleri (lines)
   │       └─ Kayıpsız 24 kHz 16-bit Mono PCM WAV (`ses.wav` + `ses__100_AYNI_SES_ONAYLI.wav`)
   │
   ├─[6] Blok Bazlı `faster-whisper` Kelime & Sahne Hizalaması       ◄── SONRADAN EKLENEN #3
-  │       Her akustik-eşitlenmiş blok WAV'ında ayrı Whisper (`base`, CPU, `int8`) hizalaması
+  │       Her blok WAV'ında ayrı Whisper (`base`, CPU, `int8`) hizalaması
   │       -> Sıfır kümülatif kayma + tam `c = line_idx` ataması -> `kelimeler.json`
   │       -> `orchestrator.py` sahne ve âyet kartlarını cümle sınırlarına 1'e 1 kilitler
   │
-  ├─[7] 3 Katmanlı Melodisiz CC0 SFX Miksajı (`cinema_sfx_bed.wav`) ◄── SONRADAN EKLENEN #4
-  │       core/sfx_mixer_service.py (`master_3layer_stereo_k10`)
-  │       ├─ En fazla 3 eşzamanlı katman: `zemin` + `gecis` + `vurgu` (1.864 melodisiz CC0)
-  │       ├─ Konuşma anında otomatik -8 ila -12 dB ducking + âyet öncesi sessizlik penceresi
+  ├─[7] Seyrek & Yerinde 3 Katmanlı Melodisiz CC0 SFX Miksajı       ◄── SONRADAN EKLENEN #4
+  │       core/sfx_mixer_service.py (`master_3layer_stereo_k10` · kural: `sfx_sparse_breathing`)
+  │       ├─ Aralıksız çalmaz: açılış/kapanış adacıkları (~%29 zemin), kısa geçiş (<=1,25 sn), nadir vurgu (<=1,65 sn)
+  │       ├─ Konuşma anında -17 dB zemin / -10,5 dB cue ducking + âyet öncesi 0,40 sn sükûnet çukuru
   │       └─ Anlatıcı kanalına ek efekt/reverb uygulanmaz (`narratorUntouched: true`)
   │
   └─[8] Final MP4 2 Geçişli Doğrusal Reels/Shorts Mastering         ◄── SONRADAN EKLENEN #5
@@ -68,20 +67,19 @@ Canlı üretim ölçümleri iki uç yaklaşımın da ayrı sorun ürettiğini g�
 |---|---|
 | **Tek uzun çağrı (`>50` kelime / `>40 sn`)** | `gemini-3.8-flash-tts` 30–40. saniyeden sonra entonasyonu dağıtır, hızlanıp mekanikleşebilir. |
 | **Çok küçük mikro çağrılar (`5–10` kelime / `4 sn`)** | Her çağrı birbirinden habersiz (*stateless*) başladığı için 3. cümleden sonra perde (`113 → 130 Hz`), bas oranı (`%52 → %24`) ve RMS (`-1,8 dB`) sıçrayarak "ses değişti" hissi yaratır. |
-| **`coherent_block_v2` (`20–26` kelime / `~15 sn`) + Akustik Eşitleme (Varsayılan)** | Blok içi 3 cümle tek nefeste okunur (sıfır cümle arası ton kırılması), blok süresi 15–18 sn'yi aşmadığı için uzun metin bozulması olmaz; bloklar arası küçük farklar da akustik eşitlemeyle `<1,5 Hz` / `<0,2 dB` altına iner. |
+| **`coherent_block_v2` (`<=50` kelime / `~25–30 sn`) + Şeffaf EQ/RMS (Varsayılan)** | 20–30 sn videoları **tek pürüzsüz çağrıda** (`0` ek yeri, `0` perde kayması, `0` faz-vokoder metalikliği) üretir; 60 sn videoları `2` dengeli bloğa (`~45 + 45` kelime) bölüp yalnızca şeffaf EQ/RMS + sıcak oda nefesiyle birleştirir. |
 
 ### 2.2. Bütünlüklü Blok Planlayıcı (`group_lines_into_coherent_blocks`)
 
 [`core/voice_pipeline.py`](../core/voice_pipeline.py) içindeki varsayılan sabitler:
 
-- `COHERENT_BLOCK_MAX_WORDS = 26` (blok başına en fazla ~26 kelime)
-- `COHERENT_BLOCK_MAX_CHARS = 210` (blok başına en fazla ~210 karakter)
-- `COHERENT_BLOCK_MIN_TAIL_WORDS = 12` (sondaki bloğun tek kısa cümle olarak kalmasını engellemek için son iki bloğu dengeli paylaştırır)
+- `COHERENT_BLOCK_MAX_WORDS = 50` (blok başına en fazla ~50 kelime / `~28–30 sn`)
+- `COHERENT_BLOCK_MAX_CHARS = 380` (blok başına en fazla ~380 karakter)
+- `COHERENT_BLOCK_MIN_TAIL_WORDS = 20` (sondaki bloğun kısa kalmasını engellemek için son iki bloğu dengeli paylaştırır)
 - Tek bir sahne cümlesi kendi başına `max_words` / `max_chars` sınırını aşarsa `split_line_into_tts_phrases()` yalnızca doğal noktalama (`:`, `;`, `.`, `!`, `?`, `,`) veya Türkçe bağlaçlardan böler (`57.`, `29:57` gibi âyet/sıra numaralarını asla parçalamaz).
 - **Örnekler:**
-  - **20 sn video (~22 kelime):** `1` tek blok (`single_shot`, sıfır ek yeri).
-  - **30 sn video (~49 kelime, 6 sahne):** `2` dengeli blok (`24 + 25` kelime, ~`15 + 16 sn`).
-  - **60 sn video (~98 kelime, 15 sahne):** `4` dengeli blok (~`24–26` kelime, ~`15–17 sn`).
+  - **20–30 sn video (`22–49` kelime, `5–6` sahne):** `1` tek pürüzsüz blok (`single_shot`, sıfır ek yeri, sıfır ton değişimi).
+  - **60 sn video (`85–100` kelime, `15` sahne):** `2` dengeli blok (`~45 + 45` kelime, ~`28 + 28 sn`).
 - Geriye dönük uyumluluk için istenirse `synthesize_and_align(..., grouping_mode="per_phrase")` parametresiyle `5–10` kelimelik nefes grubu modu da açık bırakılmıştır.
 
 ### 2.3. Cloudflare VoxAtelier İstek Sözleşmesi ve Kilitli Reçete
@@ -136,8 +134,8 @@ Yalnızca `len(blocks) >= 2` olduğunda otomatik devreye girer (`1` blokluk kıs
    - **2 blokta:** Turso `target_pitch_hz` hedefine (`107 Hz`) daha yakın olan sıcak blok **doğrudan çapa** seçilir. Çapa blok hiç pitch-shift görmez; yalnızca sapan blok çapanın perde ve tınısına hizalanır.
    - **3+ blokta:** Tekil sapmalara dayanıklı olması için tüm blokların **medyanı** referans alınır.
 3. **Yumuşak düzeltme sınırları (robotikleşmeyi engelleyen kilitler):**
-   - **Formant koruyucu perde:** Fark `>= %2,2` (`HARMONIZE_PITCH_DEADZONE = 0.022`) ise FFmpeg `rubberband=pitch=<r>:formant=preserved:pitchq=consistency:transients=smooth` uygulanır (sınır: `[0.88, 1.13]`, yani en fazla `±2,1` yarım ton; `rubberband` olmayan ortamlarda otomatik `asetrate/atempo` yedeği çalışır).
-   - **2-bant tını eşitlemesi:** Fark `>= 0,55 dB` ise `lowshelf=f=260:t=q:w=0.7` ve `highshelf=f=2200:t=q:w=0.7` ile `0.55` katsayılı yumuşak düzeltme uygulanır (sınır: `±3,8 dB`).
+   - **Perde kaydırma varsayılan olarak KAPALI (`enable_pitch_shift=False`):** Faz-vokoder (`rubberband`) insan konuşmasındaki Türkçe ünsüzlerde (`s, ş, z, r`) metalik/robotik etki oluşturabildiği için varsayılan üretimde **devre dışıdır** (yalnızca açıkça `enable_pitch_shift=True` verilirse `[0.88, 1.13]` aralığında çalışır).
+   - **2-bant şeffaf tını eşitlemesi:** Fark `>= 0,55 dB` ise `lowshelf=f=260:t=q:w=0.7` ve `highshelf=f=2200:t=q:w=0.7` ile `0.55` katsayılı yumuşak düzeltme uygulanır (sınır: `±2,6 dB`).
    - **Aktif RMS eşitleme + tepe koruması:** Blokların aktif konuşma şiddeti medyan hedefe çekilir (sınır: `±4,0 dB`); `0,94` üzeri tepeler sert kırpma yerine yumuşak `tanh` tavanıyla korunur.
 4. **Şeffaf kayıt:** Her bloğun önce/sonra `f0_hz`, `active_rms_db`, `warmth_tilt_db`, `bright_tilt_db` değerleri ve uygulanan katsayılar `ses__100_AYNI_SES_ONAYLI.ses_bilgisi.json` içindeki `acoustic_harmonization` bölümüne kaydedilir.
 
@@ -156,11 +154,14 @@ Yalnızca `len(blocks) >= 2` olduğunda otomatik devreye girer (`1` blokluk kıs
 - Her kelimeye orijinal sahne cümle indeksi (`c = line_idx`) kesin olarak atanır ve `kelimeler.json` + kesin `line_timings` oluşturulur.
 - `core/orchestrator.py` içindeki `has_exact_sentence_alignment` kontrolü sayesinde tüm sahne geçişleri ve Mushaf âyet kartları cümle ortasından kesilmeden birebir cümle sınırlarına kilitlenir.
 
-### Katman 4 — 3 Katmanlı Melodisiz CC0 SFX Miksajı (`cinema_sfx_bed.wav`)
-**Modül:** [`core/sfx_mixer_service.py`](../core/sfx_mixer_service.py) (`master_3layer_stereo_k10`)
+### Katman 4 — Seyrek ve Yerinde 3 Katmanlı Melodisiz CC0 SFX Miksajı (`cinema_sfx_bed.wav`)
+**Modül:** [`core/sfx_mixer_service.py`](../core/sfx_mixer_service.py) (`master_3layer_stereo_k10` · canlı kural: `sfx_sparse_breathing`)
 
-- Anayasa gereği yalnızca `katalog/veri/sfx_kutuphanesi/` altındaki ritimsiz/enstrümansız `1.864` CC0 varlıktan sahne temasına uygun en fazla **3 eşzamanlı katman** (`zemin` + `gecis` + `vurgu`) seçilir.
-- Konuşma anında otomatik **`-8` ila `-12 dB` ducking** uygulanır, kutsal âyet sahnelerinin hemen öncesinde sessizlik penceresi açılır ve `-0,9 dBFS` tavan korunur.
+- **Temel İlke (Aralıksız Çalmaz):** Arka plan sesleri video boyunca sürekli uğuldamaz; **anlatıcı sesi daima temiz ve önde kalır**, SFX yalnızca dramatik anlamı olan anlarda girip yumuşakça sessizliğe çekilir:
+  - **Katman 1 — `zemin` (Seçili Atmosfer Adacıkları):** 30 sn (6 sahne) videoda yalnızca **açılış (`S0`)** ve **kapanış (`S_son`)** sahnelerinde; 60 sn (`10+` sahne) videoda ek olarak en fazla **1 orta doruk/âyet sahnesinde** (`0,65 sn` kosinüs açılış, `0,85 sn` kapanış erimesi; `-26,5..-23,0 dB`) çalar. Videonun gövdesinde (`~%60–70`) arka plan yatağı tamamen susar.
+  - **Katman 2 — `gecis` (Kısa & Seyrek Dönüm Nefesi):** Yalnızca gerçek perde/ritim dönüm noktalarında, en fazla **`1,25 sn`** süreyle (`-21,5..-18,0 dB`) ve `>24 sn` videolarda en az **`9,0 sn`** sessiz aralık bırakarak çalar.
+  - **Katman 3 — `vurgu` (Nadir Doruk Aksanı):** Yalnızca kutsal âyet açılışı / doruk anında, en fazla **`1,65 sn`** süreyle (`-20,5..-17,0 dB`) ve `>24 sn` videolarda en az **`9,5 sn`** aralıkla sahne girişindeki nefes boşluğuna yerleştirilir.
+- **Derin Ducking & Sessizlik Penceresi:** Konuşma anında atmosfer zemini **`-17 dB`** (`SPEECH_DUCK_GAIN = 0.14`), kısa cue kuyrukları **`-10,5 dB`** (`CUE_SPEECH_DUCK_GAIN = 0.30`) kısılır; kutsal âyet öncesinde `0,40 sn` (`-34 dB`) sükûnet çukuru açılır ve `-0,9 dBFS` tavan korunur.
 - Anlatıcı sesi ham kanalında korunur (`narratorUntouched: true`), ek yankı veya yapay reverb basılmaz. Remotion sahnesinde `cinema_sfx_bed.wav` `0,9` kazanç + `0,25 sn` açılış / `0,40 sn` kapanış fade'iyle sesle harmanlanır.
 
 ### Katman 5 — Final MP4 2 Geçişli Doğrusal Reels/Shorts Broadcast Mastering (`-14 LUFS`)

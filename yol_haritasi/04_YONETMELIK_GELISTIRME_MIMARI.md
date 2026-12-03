@@ -17,8 +17,8 @@ Kullanıcı Talebi / Satırlar
   │      └─ Çevrimdışı yedek: `KURAN_FIHRIST_DB_PATH` -> `core/data/quran_words.csv` -> `BUILTIN_VERSES`
   │
   ├──► core/voice_pipeline.py (+ core/turso_client.py)
-  │      ├─ `coherent_block_v2`: #0069 (`10kalp`, `VA1-D2D65CDC`) 20–26 kelimelik blok TTS
-  │      ├─ Bloklar arası akustik eşitleme (`rubberband` F0 + low/highshelf EQ + aktif RMS) + sıcak oda nefesi
+  │      ├─ `coherent_block_v2`: #0069 (`10kalp`, `VA1-D2D65CDC`) <=50 kelimelik blok TTS (30 sn=1 blok, 60 sn=2 blok)
+  │      ├─ Çoklu blokta şeffaf EQ/RMS eşitleme (`rubberband` kapalı) + sıcak oda nefesi
   │      └─ Blok bazlı `faster-whisper` kelime zaman damgaları -> `cache/projeler/<slug>/kelimeler.json`
   │
   ├──► core/katalog_service.py + core/scene_composer.py + core/cinema_storyboard.py
@@ -50,12 +50,12 @@ Anlatıcı sesi yerel modelle değil, doğrudan **Cloudflare Worker VoxAtelier m
   - `ses_id="0069"`, `voice_id="deneme_77"`, `display_name="10kalp"`, `text=<metin>`
   - `use_locked_recipe=true`, `use_key_pool=true`, `key_pool_strategy="smart-failover"`, `response_format="wav"`, `lock_model=true`, `calibrate_pitch_hz=false`
 - **Sunucu Doğrulama Başlıkları:** `X-VoxAtelier-Verified-Exact: true`, `X-VoxAtelier-Recipe-Fingerprint: VA1-D2D65CDC`, `X-VoxAtelier-Badge-Tag: 100_AYNI_SES_ONAYLI`, `X-VoxAtelier-Verification-Json-B64` (base64 JSON kanıt raporu).
-- **Bütünlüklü Anlatı Bloğu Sentezi (`coherent_block_v2`, Varsayılan):** Uzun tek parça metinlerdeki (`>40 sn`) TTS dağılmasını ve çok küçük (`5–10` kelime) bağımsız çağrılardaki ses/perde sıçramasını aynı anda önlemek için `group_lines_into_coherent_blocks()` sahne cümlelerini **`~20–26` kelimelik (`<=210` krk, `~15 sn`) dengeli bloklarda** toplar (`COHERENT_BLOCK_MIN_TAIL_WORDS = 12` kuyruk dengelemeli; isteğe bağlı `grouping_mode="per_phrase"` desteklidir). Bloklar sıralı (`paralel=1`, `Connection: close`, `0,60 sn` soğuma, `5` denemeli backoff) çekilir.
+- **Bütünlüklü Anlatı Bloğu Sentezi (`coherent_block_v2`, Varsayılan):** Uzun tek parça metinlerdeki (`>40 sn`) TTS dağılmasını ve küçük bağımsız çağrılardaki ses/ton sıçramasını aynı anda önlemek için `group_lines_into_coherent_blocks()` sahne cümlelerini **`<=50` kelimelik (`<=380` krk, `~25–30 sn`) dengeli bloklarda** toplar (`30 sn` video = `1` tek pürüzsüz blok, `60 sn` video = `2` dengeli blok; `COHERENT_BLOCK_MIN_TAIL_WORDS = 20`). Çoklu bloklar sıralı (`paralel=1`, `Connection: close`, `0,60 sn` soğuma, `5` denemeli backoff) çekilir.
 - **Sonradan Eklenen 5 Yerel Ses Katmanı:**
-  1. **Akustik Perde / EQ / RMS Eşitleme (`harmonize_audio_blocks_acoustics`):** `>=2` blokta `<650 Hz` alçak geçiren + parabolik `F0` ölçümü, çapa blok kilidi, formant koruyucu `rubberband` perde eşitlemesi, yumuşak `lowshelf (260 Hz)` + `highshelf (2200 Hz)` tını eşitlemesi (`±3,8 dB`) ve aktif RMS hizalama (`±4,0 dB`, `0,94 tanh` tavan) uygulanır; metrikler `.ses_bilgisi.json["acoustic_harmonization"]` içine yazılır.
-  2. **Doğal Oda Nefesi & Mikro-Fade Birleştirme (`_stitch_wav_phrases`):** Baş/son ölü sessizlik (`-46 dBFS`) kırpılır, `10/12 ms` kosinüs fade eklenir; blok aralarına mutlak sıfır yerine kaydın doğal dip seviyesine (`[-66, -56] dBFS`) uyumlu `<900 Hz` sıcak oda nefesi (`_generate_warm_room_tone`) yerleştirilip kayıpsız `24 kHz` mono PCM WAV (`ses.wav` + `ses__100_AYNI_SES_ONAYLI.wav`) yazılır.
-  3. **Blok Bazlı `faster-whisper` Hizalama:** Her akustik-eşitlenmiş blok WAV'ında ayrı `faster-whisper` (`base`, `cpu`, `int8`) çalışarak sıfır kümülatif kaymalı `kelimeler.json` + tam cümle sahne kilidi (`has_exact_sentence_alignment`) üretir.
-  4. **3 Katmanlı Melodisiz CC0 SFX (`master_3layer_stereo_k10`):** Konuşmada `-8` ila `-12 dB` ducking ve âyet öncesi sessizlik penceresiyle `cinema_sfx_bed.wav` mikslenir (`narratorUntouched: true`).
+  1. **Şeffaf EQ / RMS Eşitleme (`harmonize_audio_blocks_acoustics`):** Yalnızca `>=2` blokta (60+ sn) çalışır; metalik faz-vokoder riskini sıfırlamak için `enable_pitch_shift=False` kilitlidir, yalnızca yumuşak `lowshelf (260 Hz)` + `highshelf (2200 Hz)` (`±2,6 dB`) ve aktif RMS hizalama (`±4,0 dB`, `0,94 tanh` tavan) uygulanır.
+  2. **Doğal Oda Nefesi & Mikro-Fade Birleştirme (`_stitch_wav_phrases`):** Baş/son ölü sessizlik (`-46 dBFS`) kırpılır, `10/12 ms` kosinüs fade eklenir; çoklu blok aralarına mutlak sıfır yerine kaydın doğal dip seviyesine (`[-66, -56] dBFS`) uyumlu `<900 Hz` sıcak oda nefesi (`_generate_warm_room_tone`) yerleştirilip kayıpsız `24 kHz` mono PCM WAV (`ses.wav` + `ses__100_AYNI_SES_ONAYLI.wav`) yazılır.
+  3. **Blok Bazlı `faster-whisper` Hizalama:** Her blok WAV'ında ayrı `faster-whisper` (`base`, `cpu`, `int8`) çalışarak sıfır kümülatif kaymalı `kelimeler.json` + tam cümle sahne kilidi (`has_exact_sentence_alignment`) üretir.
+  4. **Seyrek & Yerinde 3 Katmanlı Melodisiz CC0 SFX (`master_3layer_stereo_k10` · `sfx_sparse_breathing`):** Aralıksız çalmaz; açılış/kapanış adacıkları (`0,65/0,85 sn` erime), kısa geçiş (`<=1,25 sn`, `>=9 sn` ara), nadir vurgu (`<=1,65 sn`, `>=9,5 sn` ara), konuşmada `-17 dB` zemin / `-10,5 dB` cue ducking ve âyet öncesi `0,40 sn` sükûnet çukuruyla `cinema_sfx_bed.wav` mikslenir (`narratorUntouched: true`).
   5. **Final MP4 2 Geçişli Doğrusal Reels Mastering (`_master_final_mp4_audio_reels`):** Video akışı yeniden kodlanmadan (`-c:v copy`) 2 geçişli `loudnorm (linear=true)` ile **`-14,0 LUFS` / `-1,0 dBFS`** True Peak (`AAC 320 kbps · 48 kHz`) seviyesine getirilir.
 
 ---

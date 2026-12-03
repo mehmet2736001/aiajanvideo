@@ -38,11 +38,16 @@ from core.sfx_library_service import (
 
 MAX_SIMULTANEOUS_LAYERS = 3
 PEAK_CEILING_DBFS = -0.9
-SPEECH_DUCK_GAIN = 0.19      # ~ -14.4 dB ham fark (döngüler arası dalgalanma ve anti-click geçişlerde dahi <= -9 dB ducking)
-IDLE_BED_GAIN = 1.00
-SILENCE_DIP_GAIN = 0.03      # ~ -30 dB derin dramatik nefes çukuru
+SPEECH_DUCK_GAIN = 0.14      # ~ -17.1 dB konuşma altı derin çekilme (anlatıcıyı asla rahatsız etmez)
+IDLE_BED_GAIN = 0.72         # Nefes boşluklarında yumuşak, ölçülü atmosfer nefesi
+SILENCE_DIP_GAIN = 0.02      # ~ -34 dB kutsal âyet öncesi derin sükûnet çukuru
+CUE_SPEECH_DUCK_GAIN = 0.30  # ~ -10.5 dB konuşma esnasında kısa cue kuyruğu bastırma
 DEFAULT_PAUSE_SEC = 0.40
 MIN_SPEECH_DUCKING_DB = -8.0
+SPARSE_BED_FADE_IN_SEC = 0.65
+SPARSE_BED_FADE_OUT_SEC = 0.85
+GECIS_MAX_DUR_SEC = 1.25
+VURGU_MAX_DUR_SEC = 1.65
 _PROTECTED_SLUGS_LOWER = frozenset(s.lower() for s in PROTECTED_AUDIT_SLUGS)
 
 
@@ -253,15 +258,60 @@ def build_3layer_mix_plan(
     used_gecis_ids: Set[str] = set()
     used_vurgu_ids: Set[str] = set()
     prev_gecis_id: Optional[str] = None
-    prev_end_default = 0.0
     safe_pause_default = max(0.0, min(5.0, _safe_finite_float(dramatic_pause_sec, DEFAULT_PAUSE_SEC)))
 
-    for idx, sp in enumerate(specs or []):
-        start_s = max(0.0, _safe_finite_float(sp.get("startSec"), prev_end_default))
-        end_s = _safe_finite_float(sp.get("endSec"), start_s + 4.0)
-        if end_s <= start_s:
-            end_s = start_s + 4.0
-        prev_end_default = end_s
+    specs_list = list(specs or [])
+    n_scenes = len(specs_list)
+    scene_bounds: List[Tuple[float, float]] = []
+    cur_t = 0.0
+    for sp in specs_list:
+        s0 = max(0.0, _safe_finite_float(sp.get("startSec"), cur_t))
+        e0 = _safe_finite_float(sp.get("endSec"), s0 + 4.0)
+        if e0 <= s0:
+            e0 = s0 + 4.0
+        scene_bounds.append((s0, e0))
+        cur_t = e0
+    total_plan_dur = scene_bounds[-1][1] if scene_bounds else 0.0
+
+    # Seyrek sinematik nefes planı (aralıksız arka plan sesi YOK):
+    # - Zemin (`bed`) yalnızca açılış, kapanış ve uzun videolarda (10+ sahne) 1 orta doruk sahnesinde nefes alır;
+    #   videonun gövdesinde anlatıcı sesi saf sessizlik içinde önde kalır.
+    active_bed_indices: Set[int] = set()
+    if n_scenes >= 1:
+        active_bed_indices.add(0)
+    if n_scenes >= 3:
+        active_bed_indices.add(n_scenes - 1)
+    if n_scenes >= 10:
+        # 1 dakikalık (10–15 sahne) videolarda orta doruk/âyet sahnesine 1 seçili atmosfer nefesi ekle
+        mid_lo = 3
+        mid_hi = n_scenes - 4
+        climax_candidates = [
+            i for i in range(mid_lo, mid_hi + 1)
+            if bool(specs_list[i].get("isQuote")) or specs_list[i].get("actId") in ("ACT_3_TURN_REVELATION", "ACT_4_CLIMAX_AWE")
+        ]
+        mid_pick = climax_candidates[0] if climax_candidates else (n_scenes // 2)
+        active_bed_indices.add(mid_pick)
+
+    # Geçiş ve vurgu arası minimum sessiz aralık (video uzunluğuna göre dengeli seyreltme)
+    if total_plan_dur > 24.0:
+        min_gecis_gap = 9.0
+        min_vurgu_gap = 9.5
+    elif total_plan_dur > 12.0:
+        min_gecis_gap = 3.5
+        min_vurgu_gap = 4.8
+    else:
+        min_gecis_gap = 2.0
+        min_vurgu_gap = 3.5
+    last_gecis_time = -999.0
+    last_vurgu_time = -999.0
+    prev_act_id: Optional[str] = None
+    prev_was_quote = False
+
+    for idx, sp in enumerate(specs_list):
+        start_s, end_s = scene_bounds[idx]
+        act_id = str(sp.get("actId") or "")
+        is_quote = bool(sp.get("isQuote"))
+        is_last = idx == n_scenes - 1
 
         pause_before = bool(sp.get("dramaticPauseBefore", False))
         raw_pause = sp.get("pauseDurationSec")
@@ -282,83 +332,141 @@ def build_3layer_mix_plan(
                 })
 
         kr_sfx = sp.get("katalogSfxLayers") or {}
-        zemin_rec = _resolve_valid_non_melodic_sfx(kr_sfx.get("zemin"), non_melodic_only=non_melodic_only) or fallback_zemin
-        if zemin_rec:
-            zemin_db = _clamp_db(zemin_rec["onerilen_fader_db"], -24.5, -18.0)
-            if (
-                bed_segments
-                and bed_segments[-1]["sfxId"] == zemin_rec["id"]
-                and abs(bed_segments[-1]["endSec"] - start_s) < 0.08
-            ):
-                bed_segments[-1]["endSec"] = round(end_s, 4)
-            else:
-                bed_segments.append({
+
+        # Katman 1 (Zemin): Yalnızca seçili atmosfer pencerelerinde (açılış / doruk / kapanış) yumuşak nefes
+        if idx in active_bed_indices:
+            zemin_rec = _resolve_valid_non_melodic_sfx(kr_sfx.get("zemin"), non_melodic_only=non_melodic_only) or fallback_zemin
+            if zemin_rec:
+                zemin_db = _clamp_db(zemin_rec["onerilen_fader_db"], -26.5, -23.0)
+                if (
+                    bed_segments
+                    and bed_segments[-1]["sfxId"] == zemin_rec["id"]
+                    and abs(bed_segments[-1]["endSec"] - start_s) < 0.08
+                ):
+                    bed_segments[-1]["endSec"] = round(end_s, 4)
+                else:
+                    bed_segments.append({
+                        "sceneIndex": idx,
+                        "sfxId": zemin_rec["id"],
+                        "title": zemin_rec["ad"],
+                        "sesTipi": zemin_rec["ses_tipi"],
+                        "absPath": zemin_rec["abs_path"],
+                        "startSec": round(start_s, 4),
+                        "endSec": round(end_s, 4),
+                        "targetDb": round(zemin_db, 2),
+                    })
+
+        # Katman 2 (Geçiş): Yalnızca gerçek perde/ritim dönümlerinde, kısa (<=1.25 sn) ve seyrek
+        gecis_start = start_s if idx == 0 else max(0.0, start_s - 0.14)
+        if pause_before and start_s > 0.25:
+            gecis_start = start_s
+        is_meaningful_turn = (
+            idx == 0
+            or is_last
+            or pause_before
+            or total_plan_dur <= 12.0
+            or (bool(act_id) and act_id != prev_act_id)
+            or bool(sp.get("visualRhythmChange"))
+            or (is_quote and not prev_was_quote)
+            or (not is_quote and prev_was_quote)
+        )
+        gecis_gap_ok = (
+            (idx == 0)
+            or ((gecis_start - last_gecis_time) >= min_gecis_gap)
+            or (total_plan_dur <= 24.0 and (pause_before or is_last) and len(gecis_cues) < 3)
+        )
+        if is_meaningful_turn and gecis_gap_ok:
+            gecis_rec = _resolve_valid_non_melodic_sfx(kr_sfx.get("gecis"), non_melodic_only=non_melodic_only)
+            if gecis_rec and idx > 0 and gecis_rec["id"] == prev_gecis_id:
+                alt_gecis = next(
+                    (c for c in fallback_gecis_pool if c["id"] not in used_gecis_ids),
+                    None,
+                ) or next(
+                    (c for c in fallback_gecis_pool if c["id"] != prev_gecis_id),
+                    None,
+                )
+                if alt_gecis:
+                    gecis_rec = alt_gecis
+            if not gecis_rec:
+                gecis_rec = next(
+                    (c for c in fallback_gecis_pool if c["id"] != prev_gecis_id),
+                    fallback_gecis,
+                )
+            if gecis_rec:
+                used_gecis_ids.add(gecis_rec["id"])
+                prev_gecis_id = gecis_rec["id"]
+                last_gecis_time = gecis_start
+                gecis_cues.append({
                     "sceneIndex": idx,
-                    "sfxId": zemin_rec["id"],
-                    "title": zemin_rec["ad"],
-                    "sesTipi": zemin_rec["ses_tipi"],
-                    "absPath": zemin_rec["abs_path"],
-                    "startSec": round(start_s, 4),
-                    "endSec": round(end_s, 4),
-                    "targetDb": round(zemin_db, 2),
+                    "layer": "gecis",
+                    "sfxId": gecis_rec["id"],
+                    "title": gecis_rec["ad"],
+                    "sesTipi": gecis_rec["ses_tipi"],
+                    "absPath": gecis_rec["abs_path"],
+                    "timeSec": round(gecis_start, 4),
+                    "maxDurSec": GECIS_MAX_DUR_SEC,
+                    "pan": -0.08 if len(gecis_cues) % 2 == 0 else 0.08,
+                    "targetDb": round(_clamp_db(gecis_rec["onerilen_fader_db"], -21.5, -18.0), 2),
                 })
 
-        # Katman 2 (Geçiş): sahne başlangıcı öncesi/esnasında, asla art arda aynı geçiş sesi değil
-        gecis_rec = _resolve_valid_non_melodic_sfx(kr_sfx.get("gecis"), non_melodic_only=non_melodic_only)
-        if gecis_rec and idx > 0 and gecis_rec["id"] == prev_gecis_id:
-            alt_gecis = next(
-                (c for c in fallback_gecis_pool if c["id"] not in used_gecis_ids),
-                None,
-            ) or next(
-                (c for c in fallback_gecis_pool if c["id"] != prev_gecis_id),
-                None,
-            )
-            if alt_gecis:
-                gecis_rec = alt_gecis
-        if not gecis_rec:
-            gecis_rec = next(
-                (c for c in fallback_gecis_pool if c["id"] != prev_gecis_id),
-                fallback_gecis,
-            )
-        if gecis_rec:
-            used_gecis_ids.add(gecis_rec["id"])
-            prev_gecis_id = gecis_rec["id"]
-            gecis_start = start_s if idx == 0 else max(0.0, start_s - 0.12)
-            # Dramatik sessizlik penceresi varsa geçiş sesi sessizlikten hemen sonra girer ki çukuru kirletmesin
-            if pause_before and start_s > 0.25:
-                gecis_start = start_s
-            gecis_cues.append({
-                "sceneIndex": idx,
-                "layer": "gecis",
-                "sfxId": gecis_rec["id"],
-                "title": gecis_rec["ad"],
-                "sesTipi": gecis_rec["ses_tipi"],
-                "absPath": gecis_rec["abs_path"],
-                "timeSec": round(gecis_start, 4),
-                "maxDurSec": 3.4,
-                "pan": -0.10 if idx % 2 == 0 else 0.10,
-                "targetDb": round(_clamp_db(gecis_rec["onerilen_fader_db"], -17.5, -13.0), 2),
-            })
+        # Katman 3 (Vurgu): Yalnızca seyrek doruk / kutsal âyet girişi / kapanış mührü anlarında (<=1.65 sn)
+        vurgu_time = min(end_s - 0.30, start_s + 0.08)
+        is_peak_moment = (
+            (is_quote and not prev_was_quote)
+            or (is_quote and act_id in ("ACT_3_TURN_REVELATION", "ACT_4_CLIMAX_AWE"))
+            or (act_id == "ACT_4_CLIMAX_AWE")
+            or (is_last and len(vurgu_cues) < 2)
+        )
+        vurgu_gap_ok = (vurgu_time - last_vurgu_time) >= min_vurgu_gap
+        if is_peak_moment and vurgu_gap_ok:
+            vurgu_rec = _resolve_valid_non_melodic_sfx(kr_sfx.get("vurgu"), non_melodic_only=non_melodic_only) or fallback_vurgu
+            if vurgu_rec:
+                used_vurgu_ids.add(vurgu_rec["id"])
+                last_vurgu_time = vurgu_time
+                vurgu_cues.append({
+                    "sceneIndex": idx,
+                    "layer": "vurgu",
+                    "sfxId": vurgu_rec["id"],
+                    "title": vurgu_rec["ad"],
+                    "sesTipi": vurgu_rec["ses_tipi"],
+                    "absPath": vurgu_rec["abs_path"],
+                    "timeSec": round(max(start_s, vurgu_time), 4),
+                    "maxDurSec": VURGU_MAX_DUR_SEC,
+                    "pan": 0.10 if len(vurgu_cues) % 2 == 0 else -0.10,
+                    "targetDb": round(_clamp_db(vurgu_rec["onerilen_fader_db"], -20.5, -17.0), 2),
+                })
 
-        # Katman 3 (Vurgu): kutsal âyet / vurucu sahne ortası-başı aksanı (tek sahnede 1 vurgu)
-        vurgu_rec = _resolve_valid_non_melodic_sfx(kr_sfx.get("vurgu"), non_melodic_only=non_melodic_only)
-        if not vurgu_rec:
-            vurgu_rec = fallback_vurgu
-        if vurgu_rec and (bool(sp.get("isQuote")) or idx == 0 or idx % 2 == 0 or sp.get("actId") in ("ACT_3_TURN_REVELATION", "ACT_4_CLIMAX_AWE", "ACT_5_SEAL_SERENITY")):
-            used_vurgu_ids.add(vurgu_rec["id"])
-            vurgu_time = min(end_s - 0.35, start_s + 0.42)
+        prev_act_id = act_id or prev_act_id
+        prev_was_quote = is_quote
+
+    # Çok kısa veya alıntısız çok sahneli videolarda en az 2 ölçülü vurgu garantisi (5+ sahne)
+    if n_scenes >= 5 and len(vurgu_cues) < 2 and fallback_vurgu:
+        existing_v_scenes = {int(c["sceneIndex"]) for c in vurgu_cues}
+        for cand_idx in (0, n_scenes // 2, n_scenes - 1):
+            if len(vurgu_cues) >= 2:
+                break
+            if cand_idx in existing_v_scenes:
+                continue
+            s0, e0 = scene_bounds[cand_idx]
+            vt = max(s0, min(e0 - 0.15, s0 + 0.08))
+            if total_plan_dur > 24.0 and any(abs(c["timeSec"] - vt) < min_vurgu_gap * 0.75 for c in vurgu_cues):
+                continue
+            kr_c = (specs_list[cand_idx].get("katalogSfxLayers") or {}).get("vurgu")
+            vrec = _resolve_valid_non_melodic_sfx(kr_c, non_melodic_only=non_melodic_only) or fallback_vurgu
             vurgu_cues.append({
-                "sceneIndex": idx,
+                "sceneIndex": cand_idx,
                 "layer": "vurgu",
-                "sfxId": vurgu_rec["id"],
-                "title": vurgu_rec["ad"],
-                "sesTipi": vurgu_rec["ses_tipi"],
-                "absPath": vurgu_rec["abs_path"],
-                "timeSec": round(max(start_s, vurgu_time), 4),
-                "maxDurSec": 3.6,
-                "pan": 0.14 if idx % 2 == 0 else -0.14,
-                "targetDb": round(_clamp_db(vurgu_rec["onerilen_fader_db"], -16.0, -12.0), 2),
+                "sfxId": vrec["id"],
+                "title": vrec["ad"],
+                "sesTipi": vrec["ses_tipi"],
+                "absPath": vrec["abs_path"],
+                "timeSec": round(vt, 4),
+                "maxDurSec": VURGU_MAX_DUR_SEC,
+                "pan": 0.10 if len(vurgu_cues) % 2 == 0 else -0.10,
+                "targetDb": round(_clamp_db(vrec["onerilen_fader_db"], -20.5, -17.0), 2),
             })
+            existing_v_scenes.add(cand_idx)
+        vurgu_cues.sort(key=lambda c: c["timeSec"])
 
     all_used_items = bed_segments + gecis_cues + vurgu_cues
     melodisiz_ok = all(it.get("sesTipi") in ALLOWED_NON_MELODIC_TYPES for it in all_used_items)
@@ -502,11 +610,13 @@ def render_3layer_master_sfx_wav(
     total_duration_sec = safe_total_dur
     decode_cache: Dict[str, Optional[np.ndarray]] = {}
 
-    # 1. Katman 1 (`zemin`): sahne geçişlerinde yumuşak kosinüs çapraz geçişli dikişsiz yatak
+    # 1. Katman 1 (`zemin`): yalnızca seçili atmosfer adacıklarında yumuşak nefesle girip sessizliğe çekilen yatak
     bed_mono = np.zeros(n_samples, dtype=np.float32)
+    bed_active_mask = np.zeros(n_samples, dtype=bool)
     xfade_len = int(0.45 * sr)
     prev_bed_end = 0
-    for b_idx, bseg in enumerate(plan["bedSegments"]):
+    bed_segments_list = list(plan["bedSegments"])
+    for b_idx, bseg in enumerate(bed_segments_list):
         ap = str(bseg.get("absPath") or "")
         if not ap or not os.path.isfile(ap):
             continue
@@ -524,9 +634,9 @@ def render_3layer_master_sfx_wav(
 
         raw_rms = float(np.sqrt(np.mean(raw_bed.astype(np.float64) ** 2))) or 1e-6
         raw_peak = float(np.max(np.abs(raw_bed))) or 1.0
-        target_db = _clamp_db(float(bseg["targetDb"]), -23.0, -20.5)
-        target_rms = (10.0 ** (target_db / 20.0)) * 0.23
-        scale = min(target_rms / raw_rms, 0.42 / raw_peak)
+        target_db = _clamp_db(float(bseg["targetDb"]), -26.5, -23.0)
+        target_rms = (10.0 ** (target_db / 20.0)) * 0.18
+        scale = min(target_rms / raw_rms, 0.34 / raw_peak)
         norm_bed = raw_bed * np.float32(scale)
 
         # Dikişsiz döngü doldurma (ilk sessiz fade-in başlığını atlayarak tutarlı atmosfer sağlar)
@@ -540,7 +650,16 @@ def render_3layer_master_sfx_wav(
             pos += take
             offset = 0
 
-        if b_idx > 0:
+        # Adacık başı ve sonu: komşu segment yoksa uzun yumuşak kosinüs nefesle girip sessizliğe erir
+        has_prev_contiguous = b_idx > 0 and (s_idx - prev_bed_end) < int(0.12 * sr)
+        next_start_idx = (
+            max(0, min(n_samples, int(round(float(bed_segments_list[b_idx + 1]["startSec"]) * sr))))
+            if b_idx + 1 < len(bed_segments_list)
+            else n_samples + sr
+        )
+        has_next_contiguous = (b_idx + 1 < len(bed_segments_list)) and (next_start_idx - e_idx) < int(0.12 * sr)
+
+        if has_prev_contiguous:
             overlap = prev_bed_end - s_idx
             if overlap > 4:
                 local_xf = min(xfade_len, seg_len // 2, overlap)
@@ -549,15 +668,24 @@ def render_3layer_master_sfx_wav(
                     seg_buf[:local_xf] *= np.sin(fi * (math.pi * 0.5)).astype(np.float32)
                     bed_mono[s_idx : s_idx + local_xf] *= np.cos(fi * (math.pi * 0.5)).astype(np.float32)
             else:
-                tail_xf = min(int(0.06 * sr), seg_len // 4, s_idx)
-                head_xf = min(int(0.18 * sr), seg_len // 3)
-                if tail_xf > 4 and prev_bed_end > tail_xf:
-                    ft = np.linspace(0.0, 1.0, tail_xf, dtype=np.float32)
-                    bed_mono[prev_bed_end - tail_xf : prev_bed_end] *= np.cos(ft * (math.pi * 0.5)).astype(np.float32)
+                head_xf = min(int(0.22 * sr), seg_len // 3)
                 if head_xf > 4:
                     fh = np.linspace(0.0, 1.0, head_xf, dtype=np.float32)
                     seg_buf[:head_xf] *= np.sin(fh * (math.pi * 0.5)).astype(np.float32)
+        else:
+            island_in = min(int(SPARSE_BED_FADE_IN_SEC * sr), seg_len // 3)
+            if island_in > 4:
+                fi = np.linspace(0.0, 1.0, island_in, dtype=np.float32)
+                seg_buf[:island_in] *= np.sin(fi * (math.pi * 0.5)).astype(np.float32)
+
+        if not has_next_contiguous:
+            island_out = min(int(SPARSE_BED_FADE_OUT_SEC * sr), seg_len // 2)
+            if island_out > 4:
+                fo = np.linspace(0.0, 1.0, island_out, dtype=np.float32)
+                seg_buf[-island_out:] *= np.cos(fo * (math.pi * 0.5)).astype(np.float32)
+
         bed_mono[s_idx:e_idx] += seg_buf
+        bed_active_mask[s_idx:e_idx] = True
         prev_bed_end = max(prev_bed_end, e_idx)
 
     # 2. Konuşma Ducking Zarfı (<= -8 dB) + 0.40 sn Dramatik Sessizlik Penceresi
@@ -598,8 +726,8 @@ def render_3layer_master_sfx_wav(
     gecis_l, gecis_r, gecis_cnt = _render_cue_layer(plan["gecisCues"], n_samples, sr, decode_cache)
     vurgu_l, vurgu_r, vurgu_cnt = _render_cue_layer(plan["vurguCues"], n_samples, sr, decode_cache)
 
-    # Konuşma / dramatik sessizlik anında cue kuyrukları da anlatıcıyı bastırmamalı (-5 dB konuşma, -22 dB sessizlik)
-    cue_env = np.where(silence_mask, 0.08, np.where(speech_mask, 0.56, 1.0)).astype(np.float32)
+    # Konuşma / dramatik sessizlik anında cue kuyrukları anlatıcıyı asla bastırmamalı (-10.5 dB konuşma, -24 dB sessizlik)
+    cue_env = np.where(silence_mask, 0.06, np.where(speech_mask, CUE_SPEECH_DUCK_GAIN, 0.85)).astype(np.float32)
     cue_env_smooth = np.convolve(cue_env, kernel, mode="same").astype(np.float32)
     gecis_l *= cue_env_smooth
     gecis_r *= cue_env_smooth
@@ -640,12 +768,14 @@ def render_3layer_master_sfx_wav(
         wf.setframerate(sr)
         wf.writeframes(pcm16.tobytes())
 
-    # Kalite ölçümü (gerçek dalga formu istatistikleri)
+    # Kalite ölçümü (aktif atmosfer bölgeleri üzerinden gerçek ducking + seyrek kapsama oranı)
     peak_after = max(float(np.max(np.abs(mix_l))), float(np.max(np.abs(mix_r))))
     peak_dbfs = round(20.0 * math.log10(max(peak_after, 1e-9)), 3)
 
-    bed_rms_idle = float(np.sqrt(np.mean(bed_ducked[~speech_mask & ~silence_mask] ** 2))) if np.any(~speech_mask & ~silence_mask) else 0.0
-    bed_rms_speech = float(np.sqrt(np.mean(bed_ducked[speech_mask & ~silence_mask] ** 2))) if np.any(speech_mask & ~silence_mask) else 0.0
+    idle_bed_mask = bed_active_mask & (~speech_mask) & (~silence_mask)
+    speech_bed_mask = bed_active_mask & speech_mask & (~silence_mask)
+    bed_rms_idle = float(np.sqrt(np.mean(bed_ducked[idle_bed_mask] ** 2))) if np.any(idle_bed_mask) else 0.0
+    bed_rms_speech = float(np.sqrt(np.mean(bed_ducked[speech_bed_mask] ** 2))) if np.any(speech_bed_mask) else 0.0
     measured_duck_db: Optional[float] = None
     if bed_rms_idle > 1e-6 and bed_rms_speech > 1e-7:
         measured_duck_db = round(20.0 * math.log10(bed_rms_speech / bed_rms_idle), 2)
@@ -655,6 +785,18 @@ def render_3layer_master_sfx_wav(
     applied_env_duck_db: Optional[float] = None
     if env_rms_idle > 1e-6 and env_rms_speech > 1e-7:
         applied_env_duck_db = round(20.0 * math.log10(env_rms_speech / env_rms_idle), 2)
+    if measured_duck_db is None and applied_env_duck_db is not None:
+        measured_duck_db = applied_env_duck_db
+
+    # Duyulabilir SFX aktiflik oranı (25 ms kare RMS > -42 dBFS -> aralıksız çalmadığını kanıtlar)
+    act_win = max(1, int(0.025 * sr))
+    n_act = n_samples // act_win
+    if n_act > 0:
+        mono_pow = 0.5 * (mix_l[: n_act * act_win] ** 2 + mix_r[: n_act * act_win] ** 2)
+        frame_rms = np.sqrt(np.mean(mono_pow.reshape(n_act, act_win), axis=1))
+        sfx_active_ratio = round(float(np.mean(frame_rms > 0.008)), 3)
+    else:
+        sfx_active_ratio = 0.0
 
     silence_min_env = float(np.min(env_smooth[silence_mask])) if np.any(silence_mask) else None
     narrator_sha_after = _sha256_file(narrator_wav_path)
@@ -669,6 +811,8 @@ def render_3layer_master_sfx_wav(
         "metrics": {
             "maxSimultaneousLayers": MAX_SIMULTANEOUS_LAYERS,
             "bedSegmentsCount": len(plan["bedSegments"]),
+            "bedCoverageRatio": round(float(np.mean(bed_active_mask)), 3),
+            "sfxActiveCoverageRatio": sfx_active_ratio,
             "gecisCuesPlaced": gecis_cnt,
             "vurguCuesPlaced": vurgu_cnt,
             "silenceWindowsCount": len(plan["silenceWindows"]),

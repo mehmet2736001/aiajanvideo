@@ -1650,8 +1650,7 @@ def test_phrase_grouped_tts_splitting_stitching_and_exact_sentence_alignment(tmp
     assert parts[1] == "Her can ölümü tadacaktır, sonunda Bize döndürüleceksiniz."
     assert all(3 <= len(p.split()) <= 10 for p in parts)
 
-    # 1B. Bütünlüklü anlatı bloğu gruplaması (~20-30 kelime/blok):
-    # 6 satır / 49 kelimelik Asr metni 7 mikro çağrı yerine 2 dengeli bloğa (24w + 25w) bölünmeli
+    # 1B. Bütünlüklü anlatı bloğu gruplaması (<=50 kelime = 1 pürüzsüz blok; 60 sn / ~90 kelime = 2 dengeli blok)
     asr_6 = [
         "Ömür, avuçlarımızdan sessizce süzülen bir kumdur.",
         "Asr Sûresi 1. âyette Rabbimiz zamana yemin eder.",
@@ -1660,25 +1659,27 @@ def test_phrase_grouped_tts_splitting_stitching_and_exact_sentence_alignment(tmp
         "Asr Sûresi 3. âyet kurtuluşu müjdeler: İman, salih amel, hak ve sabır.",
         "Geçen her ân, ya şahidimiz ya kaybımızdır.",
     ]
-    blocks = vp.group_lines_into_coherent_blocks(asr_6)
-    assert len(blocks) == 2
-    assert blocks[0]["word_count"] == 24 and blocks[1]["word_count"] == 25
-    assert [e["line_idx"] for e in blocks[0]["line_entries"]] == [0, 1, 2]
-    assert [e["line_idx"] for e in blocks[1]["line_entries"]] == [3, 4, 5]
+    blocks_30s = vp.group_lines_into_coherent_blocks(asr_6)
+    assert len(blocks_30s) == 1 and blocks_30s[0]["word_count"] == 49
 
-    # 1C. Bloklar arası akustik perde (F0) ve RMS eşitleme testi (114 Hz vs 130 Hz, -2.5 dB fark -> tek ses imzası)
+    long_12 = asr_6 + asr_6  # 98 kelime (~60 sn) -> 2 dengeli blok (49w + 49w)
+    blocks_60s = vp.group_lines_into_coherent_blocks(long_12)
+    assert len(blocks_60s) == 2
+    assert blocks_60s[0]["word_count"] == 49 and blocks_60s[1]["word_count"] == 49
+    assert [e["line_idx"] for e in blocks_60s[0]["line_entries"]] == [0, 1, 2, 3, 4, 5]
+    assert [e["line_idx"] for e in blocks_60s[1]["line_entries"]] == [6, 7, 8, 9, 10, 11]
+
+    # 1C. Bloklar arası şeffaf akustik EQ & RMS eşitlemesi (varsayılan pitch_ratio=1.0 -> sıfır rubberband metalikliği!)
     sr_h = 24000
     t_h = np.linspace(0.0, 1.2, int(sr_h * 1.2), endpoint=False, dtype=np.float32)
     b0 = (0.18 * np.sin(2 * np.pi * 114.0 * t_h) + 0.09 * np.sin(2 * np.pi * 228.0 * t_h) + 0.04 * np.sin(2 * np.pi * 342.0 * t_h)).astype(np.float32)
-    b1 = (0.11 * np.sin(2 * np.pi * 130.0 * t_h) + 0.06 * np.sin(2 * np.pi * 260.0 * t_h) + 0.05 * np.sin(2 * np.pi * 1800.0 * t_h)).astype(np.float32)
+    b1 = (0.11 * np.sin(2 * np.pi * 116.0 * t_h) + 0.06 * np.sin(2 * np.pi * 232.0 * t_h) + 0.05 * np.sin(2 * np.pi * 1800.0 * t_h)).astype(np.float32)
     _harm_pcms, h_rep = vp.harmonize_audio_blocks_acoustics([b0, b1], sr=sr_h, target_pitch_hz=112.0)
     assert len(_harm_pcms) == 2
     assert h_rep["applied"] is True
-    f0_after_0 = h_rep["after"][0]["f0_hz"]
-    f0_after_1 = h_rep["after"][1]["f0_hz"]
+    assert all(adj["pitch_ratio"] == 1.0 for adj in h_rep["adjustments"])
     rms_after_0 = h_rep["after"][0]["active_rms_db"]
     rms_after_1 = h_rep["after"][1]["active_rms_db"]
-    assert abs(f0_after_0 - f0_after_1) <= 3.5, f"F0 eşitleme yetersiz: {f0_after_0} vs {f0_after_1}"
     assert abs(rms_after_0 - rms_after_1) <= 0.6, f"RMS eşitleme yetersiz: {rms_after_0} vs {rms_after_1}"
 
     # 1D. Doğal sıcak oda nefesi (room-tone) — ek yerinde mutlak dijital sıfır vakumu bırakmamalı
@@ -1724,16 +1725,16 @@ def test_phrase_grouped_tts_splitting_stitching_and_exact_sentence_alignment(tmp
     monkeypatch.setattr(vp, "_synthesize_chunk_from_site", _fake_synth)
     monkeypatch.setattr(vp, "_get_whisper", lambda: None)
 
-    # 2A. Varsayılan coherent_blocks modu: 6 satır -> 2 dengeli blok + akustik eşitleme + tam 6 satır hizalama
-    res_blk = vp.synthesize_and_align(asr_6, str(tmp_path / "proj_blk"), voice_id="0069", phrase_mode=True, max_workers=1)
+    # 2A. Varsayılan coherent_blocks modu: 12 satır (98 kelime) -> 2 dengeli blok + şeffaf EQ/RMS eşitleme + tam 12 satır hizalama
+    res_blk = vp.synthesize_and_align(long_12, str(tmp_path / "proj_blk"), voice_id="0069", phrase_mode=True, max_workers=1)
     assert res_blk["tts_mode"] == "coherent_blocks"
     assert res_blk["phrase_count"] == 2
     assert len(calls) == 2
     assert res_blk["verification_ok"] is True
     assert res_blk["acoustic_harmonization"]["applied"] is True
     words_blk = json.loads(Path(res_blk["kelimeler_path"]).read_text(encoding="utf-8"))
-    assert sorted({w["c"] for w in words_blk}) == [0, 1, 2, 3, 4, 5]
-    assert len(res_blk["line_timings"]) == 6
+    assert sorted({w["c"] for w in words_blk}) == list(range(12))
+    assert len(res_blk["line_timings"]) == 12
 
     # 2B. İsteğe bağlı per_phrase modu geriye dönük uyumluluğu
     calls.clear()
@@ -1786,4 +1787,62 @@ def test_phrase_grouped_tts_splitting_stitching_and_exact_sentence_alignment(tmp
     )
     assert len(specs) == 15
     assert specs[5]["isQuote"] is True and specs[5]["quoteType"] == "verse" and specs[5]["ayahNo"] == 57
+
+
+def test_sparse_cinema_sfx_never_plays_continuously(tmp_path):
+    """Arka plan SFX sesleri video boyunca aralıksız çalmaz; yalnızca doğru yerde ve zamanda nefes alır."""
+    from core.orchestrator import build_scene_specs
+    from core.sfx_mixer_service import build_3layer_mix_plan, render_3layer_master_sfx_wav
+
+    lines = [
+        "Ömür, avuçlarımızdan sessizce süzülen bir kumdur.",
+        "Asr Sûresi 1. âyette Rabbimiz zamana yemin eder.",
+        "Asr Sûresi 2. âyet hakikati bildirir: İnsan gerçekten ziyan içindedir.",
+        "Gaflete dalan kalp, eşsiz sermayesini tüketir.",
+        "Asr Sûresi 3. âyet kurtuluşu müjdeler: İman, salih amel, hak ve sabır.",
+        "Geçen her ân, ya şahidimiz ya kaybımızdır.",
+    ]
+    words = []
+    t = 0.25
+    for ci, ln in enumerate(lines):
+        toks = ln.split()
+        step = 4.6 / max(1, len(toks))
+        for tok in toks:
+            words.append({"w": tok, "s": round(t, 3), "e": round(t + step * 0.85, 3), "c": ci})
+            t += step
+        t += 0.65
+    dur = round(t + 0.5, 2)
+
+    specs = build_scene_specs(
+        lines,
+        project_slug="sparse-sfx-test",
+        title="Asr Sûresi",
+        words=words,
+        duration=dur,
+        persist_registry=False,
+    )
+    plan = build_3layer_mix_plan(specs, title="Asr Sûresi", non_melodic_only=True)
+    assert plan["nonMelodicVerified"] is True
+    # 6 sahnede yalnızca açılış + kapanış atmosfer adacığı (orta gövde saf sessizlik)
+    assert len(plan["bedSegments"]) == 2
+    assert len(plan["gecisCues"]) <= 4
+    assert len(plan["vurguCues"]) <= 3
+    assert all(c["maxDurSec"] <= 1.3 for c in plan["gecisCues"])
+    assert all(c["maxDurSec"] <= 1.7 for c in plan["vurguCues"])
+
+    out_wav = tmp_path / "sparse_cinema_sfx.wav"
+    res = render_3layer_master_sfx_wav(
+        specs,
+        words=words,
+        total_duration_sec=dur,
+        output_wav_path=str(out_wav),
+        title="Asr Sûresi",
+        non_melodic_only=True,
+    )
+    assert res["ok"] is True
+    m = res["metrics"]
+    assert m["bedCoverageRatio"] <= 0.45
+    assert m["sfxActiveCoverageRatio"] <= 0.50
+    assert m["measuredSpeechDuckingDb"] is not None and m["measuredSpeechDuckingDb"] <= -8.0
+
 
