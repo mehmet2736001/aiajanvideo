@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03 16:59:40",
+  "updated_at": "2026-12-04 21:48:49",
   "immutable_locks": [
     {
       "id": "ONLY_HANEFI_FIGURELESS",
@@ -55,6 +55,34 @@
       "title": "Seyrek & Yerinde Sinematik SFX (Aralıksız Çalmaz)",
       "rule": "Arka plan SFX sesleri video boyunca aralıksız çalmaz; anlatıcı sesi temiz ve önde kalır. Atmosfer zemini yalnızca açılış, doruk/kapanış gibi seçili anlarda yumuşak nefesle girip sessizliğe çekilir; geçiş (<=1.3 sn) ve vurgu (<=1.7 sn) sesleri yalnızca gerçek perde/âyet dönüm noktalarında seyrek ve ölçülü çalar.",
       "updated_at": "2026-12-03 16:59:40"
+    },
+    {
+      "id": "rehberim_kuran_logo_outro",
+      "category": "marka_ve_kapanis",
+      "title": "Kalıcı Rehberim Kur'an Logo Kapanışı",
+      "rule": "Her videonun kapanış sahnesinde şeffaf Rehberim Kur'an logosu (public/assets/branding/rehberim_kuran_logo.png), 'REHBERİM KUR'AN' başlığı ve 'KARE KARE KUR'ÂN-I KERÎM' alt başlığı altın hale ve göksel yörünge halkaları içinde yer alır.",
+      "updated_at": "2026-12-04 00:30:56"
+    },
+    {
+      "id": "tts_zero_missing_words_audit",
+      "category": "ses_ve_senkron",
+      "title": "%100 Eksiksiz #0069 Seslendirme & Ham Whisper Denetimi",
+      "rule": "TTS metninde yutulmaya açık ardışık ikilemeler ('tek tek', 'ayrı ayrı') kullanılmaz; ses üretiminden sonra ham faster_whisper transkripsiyonuyla 0 eksik kelime doğrulanır ve şok dalgaları son hecenin +0.04 sn sonrasındaki sessiz nefese kilitlenir.",
+      "updated_at": "2026-12-04 00:30:56"
+    },
+    {
+      "id": "uygulama_gelistirme_kanunu_gunlugu",
+      "category": "surekli_gelisim",
+      "title": "Her Video Sonrası Uygulama Geliştirme Kanunu Kaydı",
+      "rule": "Her video tesliminden ve her kullanıcı geri bildiriminden sonra yol_haritasi/09_UYGULAMA_GELISTIRME_KANUNU.md dosyasına ne yapıldığı, kullanıcının beğendikleri/beğenmedikleri, öz-eleştiri eksiklikleri ve kalıcı iyileştirmeler eksiksiz kaydedilir.",
+      "updated_at": "2026-12-04 21:48:49"
+    },
+    {
+      "id": "rehberim_selcuklu_safir_tema",
+      "category": "marka_ve_kapanis",
+      "title": "Kalıcı Rehberim Kur'an Özgün Teması (Saf Yön C — Canlı Logo Safir-Kehribar)",
+      "rule": "Tüm Rehberim Kur'an videolarında kalıcı özgün arka plan olarak Saf Yön C (safir_kehribar: parlak kobalt safir #0F3A80->#165498 ve sıcak gün batımı turuncusu #C46224->#8A3C16, ince altın dış çerçeve ve 4 köşede 8 köşeli Selçuklu yıldızı — merkezde gereksiz daire/usturlap, ağır kemer/çini duvarı ve koyu vinyet olmadan) kullanılır.",
+      "updated_at": "2026-12-04 21:48:49"
     }
   ]
 }

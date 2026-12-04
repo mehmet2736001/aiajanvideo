@@ -12,7 +12,7 @@ import time
 import unicodedata
 import wave
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 from urllib.parse import urlparse
 
 import numpy as np
@@ -2115,3 +2115,220 @@ def synthesize_and_align(
 
 def core_voice_label(voice_row: Dict[str, Any]) -> str:
     return f"{voice_row.get('display_name', 'ses')} / {voice_row.get('api_voice_name', 'Umbriel')}"
+
+
+# ============================================================================
+# 5. KALICI HAM WHISPER EKSİK KELİME & AKUSTİK ZAMAN DENETÇİSİ
+# ============================================================================
+_TR_AUDIT_FOLD = str.maketrans(
+    "âîûÂÎÛçÇğĞıİöÖşŞüÜ",
+    "aiuaiuccggiioossuu",
+)
+
+_TR_ONES = ("", "bir", "iki", "uc", "dort", "bes", "alti", "yedi", "sekiz", "dokuz")
+_TR_TENS = ("", "on", "yirmi", "otuz", "kirk", "elli", "altmis", "yetmis", "seksen", "doksan")
+
+
+def _int_to_tr_audit_words(n: int) -> List[str]:
+    """Tam sayıyı Türkçe aksansız okunuş kelimelerine çevirir (ör. 6236 -> ['alti','bin','iki','yuz','otuz','alti'])."""
+    if n < 0 or n > 999999:
+        return [str(n)]
+    if n == 0:
+        return ["sifir"]
+    parts: List[str] = []
+    thousands = n // 1000
+    rem = n % 1000
+    if thousands > 0:
+        if thousands > 1:
+            parts.extend(_int_to_tr_audit_words(thousands))
+        parts.append("bin")
+    hundreds = rem // 100
+    tens_rem = rem % 100
+    if hundreds > 0:
+        if hundreds > 1:
+            parts.append(_TR_ONES[hundreds])
+        parts.append("yuz")
+    tens = tens_rem // 10
+    ones = tens_rem % 10
+    if tens > 0:
+        parts.append(_TR_TENS[tens])
+    if ones > 0:
+        parts.append(_TR_ONES[ones])
+    return parts
+
+
+def _normalize_tr_audit_token(tok: str) -> str:
+    """Türkçe aksan/kesme işaretlerini sadeleştirerek ham Whisper karşılaştırmasını güvenilir kılar."""
+    s = (tok or "").translate(_TR_AUDIT_FOLD).lower()
+    s = re.sub(r"['’`\".,;:!?()—\-–…]+", "", s)
+    return s.strip()
+
+
+def _expand_whisper_digits_to_tokens(raw_words: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Whisper'ın rakam yazdığı token'ları (ör. '6.236', '115', '8.', '12dir') Türkçe
+    okunuş kelimelerine genişletir; böylece yazıyla yazılmış metinle birebir eşleşir.
+    """
+    expanded: List[Dict[str, Any]] = []
+    i = 0
+    while i < len(raw_words):
+        cur = raw_words[i]
+        w_str = str(cur["w"]).strip()
+        # Whisper bazen '6' ve '.236' olarak ikiye böler -> birleştir
+        if (
+            re.fullmatch(r"\d+", w_str)
+            and i + 1 < len(raw_words)
+            and re.fullmatch(r"\.\d+", str(raw_words[i + 1]["w"]).strip())
+        ):
+            nxt = raw_words[i + 1]
+            combined_digits = w_str + str(nxt["w"]).strip().lstrip(".")
+            for tok in _int_to_tr_audit_words(int(combined_digits)):
+                expanded.append({"w": tok, "norm": tok, "s": cur["s"], "e": nxt["e"]})
+            i += 2
+            continue
+
+        m = re.fullmatch(r"(\d+(?:\.\d+)?)\.?([a-zA-ZçÇğĞıİöÖşŞüÜ']*)", w_str.replace("’", "'"))
+        if m:
+            num_val = int(m.group(1).replace(".", ""))
+            suffix = _normalize_tr_audit_token(m.group(2))
+            words = _int_to_tr_audit_words(num_val)
+            for idx_w, tok in enumerate(words):
+                out_tok = tok + (suffix if idx_w == len(words) - 1 and suffix else "")
+                expanded.append({"w": out_tok, "norm": out_tok, "s": cur["s"], "e": cur["e"]})
+            i += 1
+            continue
+
+        expanded.append(cur)
+        i += 1
+    return expanded
+
+
+def audit_tts_completeness_whisper(
+    audio_wav_path: str,
+    expected_lines: Sequence[str],
+    *,
+    model_size: str = "base",
+    language: str = "tr",
+    min_coverage: float = 0.93,
+) -> Dict[str, Any]:
+    """
+    Üretilen TTS WAV kaydını ZORLAMASIZ (ham) `faster_whisper` ile dinler:
+      1. Yutulan / okunmayan kelimeleri (`missing_tokens`) tespit eder.
+      2. Her satırın gerçek akustik başlangıç/bitiş milisaniyelerini (`line_timings_raw`)
+         ve tek tek ham kelime zaman damgalarını (`raw_words`) döndürür.
+    Anayasa / Canlı Kural `tts_zero_missing_words_audit` kilidini kod düzeyinde uygular.
+    """
+    import difflib
+
+    if not os.path.isfile(audio_wav_path):
+        raise FileNotFoundError(f"Denetlenecek WAV bulunamadı: {audio_wav_path}")
+
+    if model_size == "base":
+        whisper_model = _get_whisper()
+    else:
+        from faster_whisper import WhisperModel
+        whisper_model = WhisperModel(model_size, device="cpu", compute_type="int8")
+
+    raw_ww: List[Dict[str, Any]] = []
+    if language == "tr":
+        raw_ww = _extract_whisper_words(whisper_model, audio_wav_path)
+    else:
+        segs, _ = whisper_model.transcribe(audio_wav_path, language=language, word_timestamps=True)
+        for seg in segs:
+            for w in (seg.words or []):
+                cw = w.word.strip()
+                if cw:
+                    raw_ww.append({"w": cw, "s": w.start, "e": w.end})
+
+    raw_words: List[Dict[str, Any]] = []
+    for item in raw_ww:
+        raw_tok = str(item.get("word") or item.get("w") or "").strip()
+        norm_tok = _normalize_tr_audit_token(raw_tok)
+        if not norm_tok:
+            continue
+        raw_words.append(
+            {
+                "w": raw_tok,
+                "norm": norm_tok,
+                "s": round(float(item.get("start", item.get("s", 0.0))), 3),
+                "e": round(float(item.get("end", item.get("e", 0.0))), 3),
+            }
+        )
+
+    exp_flat: List[Tuple[int, str, str]] = []
+    for l_idx, line in enumerate(expected_lines):
+        for tok in str(line or "").split():
+            norm = _normalize_tr_audit_token(tok)
+            if norm:
+                exp_flat.append((l_idx, tok, norm))
+
+    exp_norms = [x[2] for x in exp_flat]
+    audit_raw_words = _expand_whisper_digits_to_tokens(raw_words)
+    raw_norms = [x["norm"] for x in audit_raw_words]
+
+    # Exact & yakın fonetik eşleştirme (SequenceMatcher)
+    sm = difflib.SequenceMatcher(None, exp_norms, raw_norms, autojunk=False)
+    matched_exp_to_raw: Dict[int, int] = {}
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                matched_exp_to_raw[i1 + k] = j1 + k
+        elif tag == "replace":
+            # Aynı uzunluklu veya yakın fonetik Türkçe kök/ek eşleşmelerini bağla
+            span_e = i2 - i1
+            span_r = j2 - j1
+            for k in range(min(span_e, span_r)):
+                ew = exp_norms[i1 + k]
+                rw = raw_norms[j1 + k]
+                sim = difflib.SequenceMatcher(None, ew, rw).ratio()
+                if sim >= 0.56 or ew[:3] == rw[:3]:
+                    matched_exp_to_raw[i1 + k] = j1 + k
+
+    missing_tokens: List[str] = []
+    per_line_raw_indices: Dict[int, List[int]] = {i: [] for i in range(len(expected_lines))}
+    per_line_exp_counts: Dict[int, int] = {i: 0 for i in range(len(expected_lines))}
+
+    for e_idx, (l_idx, raw_label, _norm) in enumerate(exp_flat):
+        per_line_exp_counts[l_idx] = per_line_exp_counts.get(l_idx, 0) + 1
+        r_idx = matched_exp_to_raw.get(e_idx)
+        if r_idx is not None:
+            per_line_raw_indices[l_idx].append(r_idx)
+        else:
+            missing_tokens.append(f"L{l_idx}:{raw_label}")
+
+    line_timings_raw: List[Dict[str, Any]] = []
+    prev_end = 0.0
+    for l_idx in range(len(expected_lines)):
+        r_list = sorted(per_line_raw_indices.get(l_idx, []))
+        if r_list:
+            st = float(audit_raw_words[r_list[0]]["s"])
+            en = float(audit_raw_words[r_list[-1]]["e"])
+            prev_end = max(prev_end, en)
+        else:
+            st = prev_end
+            en = prev_end + 0.5
+            prev_end = en
+        line_timings_raw.append(
+            {
+                "line_idx": l_idx,
+                "start": round(st, 3),
+                "end": round(en, 3),
+                "duration": round(max(0.05, en - st), 3),
+                "matched_words": len(r_list),
+                "expected_words": per_line_exp_counts.get(l_idx, 0),
+            }
+        )
+
+    total_exp = max(1, len(exp_flat))
+    coverage = round(len(matched_exp_to_raw) / float(total_exp), 4)
+    return {
+        "ok": coverage >= float(min_coverage),
+        "coverage": coverage,
+        "expected_word_count": len(exp_flat),
+        "matched_word_count": len(matched_exp_to_raw),
+        "raw_word_count": len(raw_words),
+        "missing_tokens": missing_tokens,
+        "raw_transcript": " ".join(x["w"] for x in raw_words),
+        "line_timings_raw": line_timings_raw,
+        "raw_words": raw_words,
+    }

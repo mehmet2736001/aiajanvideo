@@ -62,7 +62,16 @@ const cinzelFamily = loadGoogleFontSafe(
 const cormorantFamily = loadGoogleFontSafe(
   () =>
     loadCormorant("normal", {
-      weights: ["600", "700"],
+      weights: ["300", "400", "500", "600", "700"],
+      subsets: ["latin", "latin-ext"],
+    }),
+  "Cormorant Garamond",
+);
+
+const cormorantItalicFamily = loadGoogleFontSafe(
+  () =>
+    loadCormorant("italic", {
+      weights: ["400", "500"],
       subsets: ["latin", "latin-ext"],
     }),
   "Cormorant Garamond",
@@ -70,5 +79,11 @@ const cormorantFamily = loadGoogleFontSafe(
 
 export const SERIF = buildFontFamilyChain(
   [cinzelFamily, cormorantFamily],
+  OFFLINE_SERIF_FALLBACK,
+);
+
+/** Müze kalitesinde zarif ince/orta editoryal serif (Veri-Sanat & Âyet Meâli için). */
+export const EDITORIAL_SERIF = buildFontFamilyChain(
+  [cormorantFamily, cormorantItalicFamily],
   OFFLINE_SERIF_FALLBACK,
 );

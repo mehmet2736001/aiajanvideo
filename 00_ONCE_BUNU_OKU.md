@@ -19,12 +19,13 @@
 | **6** | [`yol_haritasi/06_ZIP_PAKETLEME_VE_TESLIM.md`](yol_haritasi/06_ZIP_PAKETLEME_VE_TESLIM.md) | **TESLİM PROTOKOLÜ** | Dış ajana ZIP tesliminde nelerin dahil/hariç tutulacağı (`cache/`, `node_modules/`, gerçek anahtarlar hariç; `yol_haritasi/ornek_yapilandirma/` dahil). |
 | **7** | [`yol_haritasi/07_SES_URETIM_VE_MASTERING_KILAVUZU.md`](yol_haritasi/07_SES_URETIM_VE_MASTERING_KILAVUZU.md) | **YÖNETMELİK (Ses & Mastering)** | Cloudflare `#0069 (10kalp)` bütünlüklü blok TTS (`coherent_block_v2`), çoklu blokta şeffaf EQ/RMS eşitleme, sıcak oda nefesi, seyrek sinematik SFX (`sfx_sparse_breathing`) ve final MP4 `-14 LUFS` mastering. |
 | **8** | [`yol_haritasi/08_ANLATIM_VE_SENARYO_SANATI_KILAVUZU.md`](yol_haritasi/08_ANLATIM_VE_SENARYO_SANATI_KILAVUZU.md) | **YÖNETMELİK (Anlatım & Senaryo)** | 7 üsluplu akıllı yönlendirici (`auto`), canlı Turso/Fihrist tefsir & Arapça kök madencisi, 100 puanlık edebî denetçi (`script_critic.py`) ve `brain/ustalik_ornekleri.json` altın referansları. |
+| **9** | [`yol_haritasi/09_UYGULAMA_GELISTIRME_KANUNU.md`](yol_haritasi/09_UYGULAMA_GELISTIRME_KANUNU.md) | **CANLI GELİŞTİRME KANUNU** | Her video sonrasında zorunlu doldurulan öz-eleştiri ve geliştirme günlüğü: ne yapıldı, kullanıcı neyi beğendi/beğenmedi, eksiklikler ve kalıcı sistem iyileştirmeleri. |
 
 Ek teknik referanslar:
 - [`yol_haritasi/MASTER_PROMPT.md`](yol_haritasi/MASTER_PROMPT.md) — **Tek Prompt İle Tam Kontrol** (kopyala-yapıştır ana ajan istemi + kanıtlanmış 7 adımlı üretim reçetesi)
 - [`yol_haritasi/AJAN_TEST_GOREVI.md`](yol_haritasi/AJAN_TEST_GOREVI.md) — Dış yapay zekâ ajanını sınamak için hazır görev metni & 10 maddelik puan kartı
 - [`katalog/KULLANIM_KILAVUZU.md`](katalog/KULLANIM_KILAVUZU.md) — `2.749` varlık & `1.953` CC0 SFX içeren SQLite FTS5 kataloğu
-- [`skills/`](skills/) & [`.agents/skills/`](.agents/skills/) — Modüler AI beceri kartları (`nexus-studio-master`, `nexus-video-production`, `nexus-live-rules`, `canvas-story-animation`, `3d-stories-canvas-animation`)
+- [`skills/`](skills/) & [`.agents/skills/`](.agents/skills/) — Modüler AI beceri kartları (`frames-of-quran-ustalik` **Yaşayan Beceri Kanunu**, `nexus-studio-master`, `nexus-video-production`, `nexus-live-rules`, `canvas-story-animation`, `3d-stories-canvas-animation`)
 
 ---
 

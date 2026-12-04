@@ -653,5 +653,243 @@
     "created_at": "2026-12-02T00:02:29.919045",
     "output_path": "cache/projeler/her-can-olumu-tadacaktir-1dk/her-can-olumu-tadacaktir-1dk.mp4",
     "pano_path": "cache/projeler/her-can-olumu-tadacaktir-1dk/pano.jpg"
+  },
+  {
+    "id": "vid_1796241574_her-can-olumu-tadacaktir-1dk",
+    "title": "Her Can Ölümü Tadacaktır · Ankebût 57",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 71.19,
+    "word_count": 99,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-02T22:59:34.280592",
+    "output_path": "cache/projeler/her-can-olumu-tadacaktir-1dk/her-can-olumu-tadacaktir-1dk.mp4",
+    "pano_path": "cache/projeler/her-can-olumu-tadacaktir-1dk/pano.jpg"
+  },
+  {
+    "id": "vid_1796242661_asr-suresi-30sn",
+    "title": "Asr Sûresi · Ömür Sermayesi",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 35.74,
+    "word_count": 49,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-02T23:17:41.427618",
+    "output_path": "cache/projeler/asr-suresi-30sn/asr-suresi-30sn.mp4",
+    "pano_path": "cache/projeler/asr-suresi-30sn/pano.jpg"
+  },
+  {
+    "id": "vid_1796244277_asr-suresi-30sn",
+    "title": "Asr Sûresi · Ömür Sermayesi",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 32.9,
+    "word_count": 49,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-02T23:44:37.981947",
+    "output_path": "cache/projeler/asr-suresi-30sn/asr-suresi-30sn.mp4",
+    "pano_path": "cache/projeler/asr-suresi-30sn/pano.jpg"
+  },
+  {
+    "id": "vid_1796307679_uslup-1-kalp-aynasi-insirah",
+    "title": "Zorluğun İçindeki Kapı · İnşirâh 5",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 28.84,
+    "word_count": 44,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-03T17:21:19.621771",
+    "output_path": "cache/projeler/uslup-1-kalp-aynasi-insirah/uslup-1-kalp-aynasi-insirah.mp4",
+    "pano_path": "cache/projeler/uslup-1-kalp-aynasi-insirah/pano.jpg"
+  },
+  {
+    "id": "vid_1796307800_uslup-2-gece-fisiltisi-bakara186",
+    "title": "Araya Kimseyi Koymayan Yakınlık · Bakara 186",
+    "category": "İslami Tefekkür",
+    "narration_style": "munacat_seher",
+    "narration_style_name": "Seher Münâcatı & Yakarış",
+    "duration_seconds": 28.65,
+    "word_count": 45,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-03T17:23:20.341640",
+    "output_path": "cache/projeler/uslup-2-gece-fisiltisi-bakara186/uslup-2-gece-fisiltisi-bakara186.mp4",
+    "pano_path": "cache/projeler/uslup-2-gece-fisiltisi-bakara186/pano.jpg"
+  },
+  {
+    "id": "vid_1796307920_uslup-3-sessiz-kissa-zumer53",
+    "title": "Hâlâ Açık Olan Kapı · Zümer 53",
+    "category": "İslami Tefekkür",
+    "narration_style": "kissadan_hisse",
+    "narration_style_name": "Menkıbe & Kıssa Anlatıcısı",
+    "duration_seconds": 25.98,
+    "word_count": 44,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-03T17:25:20.859482",
+    "output_path": "cache/projeler/uslup-3-sessiz-kissa-zumer53/uslup-3-sessiz-kissa-zumer53.mp4",
+    "pano_path": "cache/projeler/uslup-3-sessiz-kissa-zumer53/pano.jpg"
+  },
+  {
+    "id": "vid_1796308052_uslup-4-kozmik-tefekkur-zariyat47",
+    "title": "Genişleyen Gökler · Zâriyât 47",
+    "category": "İslami Tefekkür",
+    "narration_style": "tefekkur_hikmet",
+    "narration_style_name": "Kozmik Tefekkür & Hakikat",
+    "duration_seconds": 28.43,
+    "word_count": 45,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-03T17:27:32.839127",
+    "output_path": "cache/projeler/uslup-4-kozmik-tefekkur-zariyat47/uslup-4-kozmik-tefekkur-zariyat47.mp4",
+    "pano_path": "cache/projeler/uslup-4-kozmik-tefekkur-zariyat47/pano.jpg"
+  },
+  {
+    "id": "vid_1796308184_uslup-5-seher-munacati-duha3",
+    "title": "Sessizlik Terk Edilmek Değildir · Duhâ 3",
+    "category": "İslami Tefekkür",
+    "narration_style": "munacat_seher",
+    "narration_style_name": "Seher Münâcatı & Yakarış",
+    "duration_seconds": 29.83,
+    "word_count": 43,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-03T17:29:44.986782",
+    "output_path": "cache/projeler/uslup-5-seher-munacati-duha3/uslup-5-seher-munacati-duha3.mp4",
+    "pano_path": "cache/projeler/uslup-5-seher-munacati-duha3/pano.jpg"
+  },
+  {
+    "id": "vid_1796308754_uslup-1-kalp-aynasi-insirah",
+    "title": "Zorluğun İçindeki Kapı · İnşirâh 5",
+    "category": "İslami Tefekkür",
+    "narration_style": "hasbihal_gurup",
+    "narration_style_name": "Gurup & Hasbihâl",
+    "duration_seconds": 27.69,
+    "word_count": 44,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-03T17:39:14.081647",
+    "output_path": "cache/projeler/uslup-1-kalp-aynasi-insirah/uslup-1-kalp-aynasi-insirah.mp4",
+    "pano_path": "cache/projeler/uslup-1-kalp-aynasi-insirah/pano.jpg"
+  },
+  {
+    "id": "vid_1796308871_uslup-2-gece-fisiltisi-bakara186",
+    "title": "Araya Kimseyi Koymayan Yakınlık · Bakara 186",
+    "category": "İslami Tefekkür",
+    "narration_style": "munacat_seher",
+    "narration_style_name": "Seher Münâcatı & Yakarış",
+    "duration_seconds": 28.18,
+    "word_count": 45,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-03T17:41:11.529445",
+    "output_path": "cache/projeler/uslup-2-gece-fisiltisi-bakara186/uslup-2-gece-fisiltisi-bakara186.mp4",
+    "pano_path": "cache/projeler/uslup-2-gece-fisiltisi-bakara186/pano.jpg"
+  },
+  {
+    "id": "vid_1796309003_uslup-3-sessiz-kissa-zumer53",
+    "title": "Hâlâ Açık Olan Kapı · Zümer 53",
+    "category": "İslami Tefekkür",
+    "narration_style": "kissadan_hisse",
+    "narration_style_name": "Menkıbe & Kıssa Anlatıcısı",
+    "duration_seconds": 26.07,
+    "word_count": 44,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-03T17:43:23.716621",
+    "output_path": "cache/projeler/uslup-3-sessiz-kissa-zumer53/uslup-3-sessiz-kissa-zumer53.mp4",
+    "pano_path": "cache/projeler/uslup-3-sessiz-kissa-zumer53/pano.jpg"
+  },
+  {
+    "id": "vid_1796309192_uslup-4-kozmik-tefekkur-zariyat47",
+    "title": "Genişleyen Gökler · Zâriyât 47",
+    "category": "İslami Tefekkür",
+    "narration_style": "tefekkur_hikmet",
+    "narration_style_name": "Kozmik Tefekkür & Hakikat",
+    "duration_seconds": 25.8,
+    "word_count": 45,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-03T17:46:32.516761",
+    "output_path": "cache/projeler/uslup-4-kozmik-tefekkur-zariyat47/uslup-4-kozmik-tefekkur-zariyat47.mp4",
+    "pano_path": "cache/projeler/uslup-4-kozmik-tefekkur-zariyat47/pano.jpg"
+  },
+  {
+    "id": "vid_1796309402_uslup-5-seher-munacati-duha3",
+    "title": "Sessizlik Terk Edilmek Değildir · Duhâ 3",
+    "category": "İslami Tefekkür",
+    "narration_style": "munacat_seher",
+    "narration_style_name": "Seher Münâcatı & Yakarış",
+    "duration_seconds": 29.39,
+    "word_count": 43,
+    "quality_score": 100,
+    "quality_notes": [
+      "Kareler dolu, kontrast, ışık yayı ve hareket yeterli."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-03T17:50:02.054039",
+    "output_path": "cache/projeler/uslup-5-seher-munacati-duha3/uslup-5-seher-munacati-duha3.mp4",
+    "pano_path": "cache/projeler/uslup-5-seher-munacati-duha3/pano.jpg"
+  },
+  {
+    "id": "vid_20261204_ref01_v5_kuran_nokta_pusulasi",
+    "title": "Kur'ân Nokta Pusulası (V5) · 6.236 Âyet & Matematiksel Kelime Simetrisi",
+    "category": "Kur'ân Mucizeleri · Veri Sanatı",
+    "narration_style": "tefekkur_hikmet",
+    "narration_style_name": "Kozmik Tefekkür & Hakikat (#0069 10kalp)",
+    "duration_seconds": 86.61,
+    "word_count": 155,
+    "quality_score": 100,
+    "quality_notes": [
+      "Saf Yön C (merkez dairesiz), 114-sûre / 6.236-âyet gerçek RTL Mushaf pusulası, 956/956 sıfır hatalı koordinat doğrulaması, -14.0 LUFS / -1.1 dBFS, Rehberim Kur'an şeffaf logo kapanışı."
+    ],
+    "status": "mastered",
+    "created_at": "2026-12-04T22:50:00",
+    "output_path": "cache/projeler/ref01-kuran-matematik-matrisi/ref01-kuran-matematik-matrisi.mp4",
+    "pano_path": "cache/projeler/ref01-kuran-matematik-matrisi/pano.jpg"
   }
 ]

@@ -3,7 +3,7 @@
 > **Anayasa → Kanunlar → Yönetmelikler (Seviye 2: Kanunlar):**
 > Bu dosya `brain/studio_rules.json` üzerinden otomatik üretilir.
 > Yapay zekâ ajanları (`director_brain.py`), video üretim hattı (`orchestrator.py`), meâl servisi (`quran_verse_service.py`) ve Web Stüdyosu tüm kuralları buradaki tek kaynaktan anlık okur.
-> Son güncelleme: `2026-12-03 16:59:40`
+> Son güncelleme: `2026-12-04 21:48:49`
 
 ## 1. Yasaklı Kelimeler & Anlık Terim İkameleri
 
@@ -14,6 +14,10 @@
 - **[Dil & İtikat] Ehl-i Sünnet & Doğru Türkçe** (`tr_kurani_saygi`): Kur'ân âyetleri hadis gibi 'Efendimiz buyurdu ki' kalıbıyla sunulmaz; ters itikat tamlamaları ve robotik geçiş kalıpları kullanılmaz.
 - **[Görsel & Tipografi] 9:16 Dikey Güvenli Alan & Kontrast** (`reels_safe_zone`): Tüm sahneler 1080x1920 30 FPS dikey formatta ve alt altyazılar bottom>=300px güvenli alanında üretilir.
 - **[ses_tasarimi] Seyrek & Yerinde Sinematik SFX (Aralıksız Çalmaz)** (`sfx_sparse_breathing`): Arka plan SFX sesleri video boyunca aralıksız çalmaz; anlatıcı sesi temiz ve önde kalır. Atmosfer zemini yalnızca açılış, doruk/kapanış gibi seçili anlarda yumuşak nefesle girip sessizliğe çekilir; geçiş (<=1.3 sn) ve vurgu (<=1.7 sn) sesleri yalnızca gerçek perde/âyet dönüm noktalarında seyrek ve ölçülü çalar.
+- **[marka_ve_kapanis] Kalıcı Rehberim Kur'an Logo Kapanışı** (`rehberim_kuran_logo_outro`): Her videonun kapanış sahnesinde şeffaf Rehberim Kur'an logosu (public/assets/branding/rehberim_kuran_logo.png), 'REHBERİM KUR'AN' başlığı ve 'KARE KARE KUR'ÂN-I KERÎM' alt başlığı altın hale ve göksel yörünge halkaları içinde yer alır.
+- **[ses_ve_senkron] %100 Eksiksiz #0069 Seslendirme & Ham Whisper Denetimi** (`tts_zero_missing_words_audit`): TTS metninde yutulmaya açık ardışık ikilemeler ('tek tek', 'ayrı ayrı') kullanılmaz; ses üretiminden sonra ham faster_whisper transkripsiyonuyla 0 eksik kelime doğrulanır ve şok dalgaları son hecenin +0.04 sn sonrasındaki sessiz nefese kilitlenir.
+- **[surekli_gelisim] Her Video Sonrası Uygulama Geliştirme Kanunu Kaydı** (`uygulama_gelistirme_kanunu_gunlugu`): Her video tesliminden ve her kullanıcı geri bildiriminden sonra yol_haritasi/09_UYGULAMA_GELISTIRME_KANUNU.md dosyasına ne yapıldığı, kullanıcının beğendikleri/beğenmedikleri, öz-eleştiri eksiklikleri ve kalıcı iyileştirmeler eksiksiz kaydedilir.
+- **[marka_ve_kapanis] Kalıcı Rehberim Kur'an Özgün Teması (Saf Yön C — Canlı Logo Safir-Kehribar)** (`rehberim_selcuklu_safir_tema`): Tüm Rehberim Kur'an videolarında kalıcı özgün arka plan olarak Saf Yön C (safir_kehribar: parlak kobalt safir #0F3A80->#165498 ve sıcak gün batımı turuncusu #C46224->#8A3C16, ince altın dış çerçeve ve 4 köşede 8 köşeli Selçuklu yıldızı — merkezde gereksiz daire/usturlap, ağır kemer/çini duvarı ve koyu vinyet olmadan) kullanılır.
 
 ## 3. Değişmez Çekirdek Kilitler
 

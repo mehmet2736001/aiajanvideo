@@ -5,6 +5,18 @@ import { IslamicMotionVideo } from './IslamicMotionVideo';
 import { OlumSonMuVideo, sure as OLUM_FRAMES } from './olum-son-mu/Video';
 import { Hud112Video, sureKare as HUD112_FRAMES } from './hud-112/Video';
 import { TefekkurVideo, TefekkurProps, computeDurationFrames } from './templates/TefekkurVideo';
+import {
+  QuranDataArtVideo,
+  QuranDataArtProps,
+  DEFAULT_QURAN_DATA_ART_PROPS,
+  computeQuranDataArtFrames,
+} from './templates/QuranDataArtVideo';
+import {
+  SurahRingMirrorVideo,
+  SurahRingMirrorProps,
+  DEFAULT_SURAH_RING_PROPS,
+  computeSurahRingFrames,
+} from './templates/SurahRingMirrorVideo';
 import { finiteOr } from './templates/animations/mathUtils';
 import generatedJson from './generatedData.json';
 import olumWords from './olum-son-mu/kelimeler.json';
@@ -85,6 +97,48 @@ export const RemotionRoot: React.FC = () => {
           return {
             durationInFrames: computeDurationFrames(safe, FPS),
             props: safe as unknown as Record<string, unknown>,
+          };
+        }}
+      />
+
+      {/* 0b. 6.236 Âyet Kur'ân Veri-Sanat & Kare-Hassas Akustik Şablonu (Döngü #1) */}
+      <Composition
+        id="QuranDataArtVideo"
+        component={QuranDataArtVideo as unknown as React.FC<Record<string, unknown>>}
+        durationInFrames={computeQuranDataArtFrames(DEFAULT_QURAN_DATA_ART_PROPS, FPS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={DEFAULT_QURAN_DATA_ART_PROPS as unknown as Record<string, unknown>}
+        calculateMetadata={({ props }) => {
+          const merged = {
+            ...DEFAULT_QURAN_DATA_ART_PROPS,
+            ...(props as unknown as Partial<QuranDataArtProps>),
+          } as QuranDataArtProps;
+          return {
+            durationInFrames: computeQuranDataArtFrames(merged, FPS),
+            props: merged as unknown as Record<string, unknown>,
+          };
+        }}
+      />
+
+      {/* 0c. Sûre Halka & Ayna Mimarisi Şablonu (Döngü #2 — Bakara 286 Âyet) */}
+      <Composition
+        id="SurahRingMirrorVideo"
+        component={SurahRingMirrorVideo as unknown as React.FC<Record<string, unknown>>}
+        durationInFrames={computeSurahRingFrames(DEFAULT_SURAH_RING_PROPS, FPS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={DEFAULT_SURAH_RING_PROPS as unknown as Record<string, unknown>}
+        calculateMetadata={({ props }) => {
+          const merged = {
+            ...DEFAULT_SURAH_RING_PROPS,
+            ...(props as unknown as Partial<SurahRingMirrorProps>),
+          } as SurahRingMirrorProps;
+          return {
+            durationInFrames: computeSurahRingFrames(merged, FPS),
+            props: merged as unknown as Record<string, unknown>,
           };
         }}
       />
